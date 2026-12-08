@@ -14,3 +14,4 @@ import Zitter.Bilinear
 import Zitter.Gordon
 import Zitter.Torque
 import Zitter.Tetrode
+import Zitter.Singular

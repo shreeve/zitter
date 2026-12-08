@@ -88,6 +88,11 @@ current `e/m` times its momentum and gives `g = 1`. So the spin is orbital angul
 the wave's circulating momentum, which lives where the spin density varies (at the edge of a
 packet), not the momentum `m ṙ` of a point charge on the helix of P1.
 
+**Spinors with `ψψ̃ = 0`** have no canonical form, but they have their own: `ψψ̃ = 0` exactly
+when `ψ n = ψ` for a unit relative vector `n`, and exactly when `ψ = λ V ½(1 + σ₃) W̃` with
+`λ ≥ 0` and spatial rotors `V`, `W`. The idempotent `½(1 + σ₃)` takes the place of `e^{Iβ}`, and
+the current is `(λ²/2)(γ₀ + Vγ₃Ṽ)`, lightlike.
+
 In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
 (postulate P4):
 
@@ -117,6 +122,7 @@ Gordon decomposition (above).
 | Gordon decomposition `m J = J_conv + ∇·S`; magnetization `(e/m) S` (`g = 2`) | `gordon`, `gordon_charge` | Proved from Dirac–Hestenes |
 | P1's charge, as a current loop, has moment `(e/2m) S` (`g = 1`), half of Dirac's | `loop_moment_half`, `loop_ne_gordon` | Conditional on P1, P3 and the classical loop moment `(e/2) r ∧ ṙ`; a tension with P4 |
 | No orbit of a charge carrying the spin as `m r ∧ ṙ` gives `g = 2` | `orbital_moment`, `no_orbit_gives_g2` | Impossibility theorem: P4 and P5 with a classical moment cannot both hold |
+| `ψψ̃ = 0` ⇔ `ψ n = ψ` for a unit relative vector `n` ⇔ `ψ = λ V ½(1 + σ₃) W̃` | `singular_iff`, `singular_factor`, `singular_factor_current` | Mathematical theorem |
 | No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
 | The field `F = ∇∧A` is gauge invariant | `hasCurl_gauge`, `gauge_keeps_field` | Mathematical theorem (for `C²` gauges) |
 | Along a plane wave, P4 with `ω = 2m/ħ` ⇔ `e A₀·v = 0`; the covariant form always holds | `planeWave_P4_iff`, `planeWave_P4_covariant` | Proved from Dirac–Hestenes, for plane waves in a constant potential |
@@ -157,6 +163,7 @@ Gordon decomposition (above).
 | [`Bilinear.lean`](Zitter/Bilinear.lean) | Fierz identities; the current; singular spinors; the Takabayasi angle of plane waves |
 | [`Gordon.lean`](Zitter/Gordon.lean) | The Gordon decomposition; magnetization `(e/m) S`; the loop moment of the circulating charge |
 | [`Torque.lean`](Zitter/Torque.lean) | The field `F = ∇∧A` and its gauge invariance; P4 tested against the coupled Dirac equation |
+| [`Singular.lean`](Zitter/Singular.lean) | Spinors with `ψψ̃ = 0`: fixed by an idempotent; the factorization `λ V ½(1 + σ₃) W̃` |
 | [`Tetrode.lean`](Zitter/Tetrode.lean) | The Tetrode tensor; the spin as orbital angular momentum of the Belinfante flow; P5 tested |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
@@ -197,7 +204,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] The canonical form `ψ = (ρe^{Iβ})^{1/2} R` (for `ψψ̃ ≠ 0`)
 - [x] Minimal coupling and local gauge covariance; what the gauge does and does not fix
 - [x] Takabayasi angle of plane waves; Fierz identities; the current of spinors with `ψψ̃ = 0`
-- [ ] A factorization of spinors with `ψψ̃ = 0`
+- [x] A factorization of spinors with `ψψ̃ = 0`: `ψ = λ V ½(1 + σ₃) W̃`
 - [x] Gordon decomposition; the magnetic moment of a circulating lightlike charge
 - [x] Hestenes' account of the factor of two (2025 paper), checked: it needs P5 or the classical moment given up
 - [x] P4 from the coupled Dirac equation: the assumptions it needs (exact for plane waves; counterexamples)

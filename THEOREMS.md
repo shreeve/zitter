@@ -261,3 +261,24 @@ Postulate P4 is the definition `ZitterInField`.
 | `belinfante_moment` | The current `(e/m)∇×s` has moment `(e/m)∫ s`: `g = 2` |
 | `belinfante_nonvacuous` | A compactly supported smooth `s` with `∫ s ≠ 0` exists |
 | `belinfante_ratio` | The current is `2e/m` times the momentum at every point |
+
+## Spinors with `ψψ̃ = 0` — `Singular.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `relVec`, `reverse_relVec`, `relVec_sq`, `relVec_smul` | Relative vectors `n·σ`: `ñ = −n`, `n² = |n|²` |
+| `spatialRotor`, `spatialRotor_mem_even`, `spatialRotor_smul` | Quaternions `d₀ + d₁γ₂γ₁ + d₂γ₃γ₂ + d₃γ₃γ₁` |
+| `spatialRotor_mul_reverse`, `reverse_spatialRotor_mul`, `spatialRotor_comm_γ0` | `VṼ = ṼV = |d|²`; spatial rotors commute with `γ₀` |
+| `spatialRotor_conj_σ3` | `Vσ₃Ṽ` is the third column of the rotation matrix |
+| `exists_spatialRotor_to` | Every unit relative vector is `Wσ₃W̃` for a unit spatial rotor |
+| `spinorOf_revMul`, `mulRev_eq_revMul` | `ψ̃ψ = ψψ̃` for every spinor |
+| `hermVec`, `spinorOf_herm` | `ψ†ψ = γ₀ψ̃γ₀ψ = J⁰ + h·σ` |
+| `vec_γ0_anticomm` | `jγ₀ + γ₀j = 2j⁰` |
+| `singular_cayley` | `ψψ̃ = 0` gives `ψψ†ψ = 2J⁰ψ` |
+| `singular_iff` | **`ψψ̃ = 0` ⇔ `ψn = ψ` for a unit relative vector `n`** |
+| `P3`, `P3_mul_reverse`, `P3_mul_P3` | The idempotent `½(1 + σ₃)`, with `P P̃ = 0` |
+| `spinorOf_mul_P3` | `ψ ½(1 + σ₃) = q ½(1 + σ₃)` with `q` a quaternion |
+| `conj_P3` | `W ½(1 + σ₃) W̃ = ½(1 + Wσ₃W̃)` |
+| `singular_factor` | **`ψψ̃ = 0` ⇔ `ψ = λ V ½(1 + σ₃) W̃`, `λ ≥ 0`, `V`, `W` unit spatial rotors** |
+| `singular_factor_current` | Its current is `(λ²/2)(γ₀ + Vγ₃Ṽ)` |
+| `P3_singular`, `one_not_fixed` | `½(1 + σ₃)` is singular; `1` is fixed by no unit `n` |
