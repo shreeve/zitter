@@ -86,6 +86,10 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
    `g = 2`**; in a magnetic field along the spin the zitter frequency shifts by the **Zeeman**
    amount of one Bohr magneton.
 
+Here `g = 2` follows from the form of P4, which postulates one rotor for both velocity and spin;
+it is not derived from Dirac's equation. Dirac's equation gives `g = 2` separately, through the
+Gordon decomposition (above).
+
 ### Status of each result
 
 | Result | Theorems | Status |

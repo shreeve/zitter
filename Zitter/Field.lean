@@ -25,10 +25,9 @@ From P4 alone, with no further assumption:
 * `bmt_iff_g_eq_two` — the Bargmann–Michel–Telegdi equation with gyromagnetic ratio `g` agrees
   with that law for every field and spin **exactly when `g = 2`**.
 
-So within the model, `g = 2` is not a free parameter: the spin is carried by the same rotor as
-the velocity, and the coupling constant `e/2m` is fixed by the Lorentz force. (The Dirac
-equation's own route to `g = 2`, through its non-relativistic limit, is separate and not done
-here.)
+So `g = 2` is a consequence of the form of P4, not of Dirac's equation: P4 postulates one rotor
+for both velocity and spin, and the Lorentz force then fixes the coupling `e/2m` for both. Dirac's
+equation reaches `g = 2` by its own route, the Gordon magnetization `(e/m) S` (`gordon_charge`).
 
 Here `F·a` is the commutator product `½(Fa − aF)`, which for a bivector `F` and vector `a` is
 the vector `F·a`.
