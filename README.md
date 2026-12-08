@@ -23,6 +23,8 @@ lake build
 | `Zitter/Rotor.lean` | The spin-plane bivector `B = γ₂γ₁ = iσ₃` with `B² = −1`; the rotor `R(θ) = cos(θ/2) − B sin(θ/2)` satisfies `RR̃ = R̃R = 1`, rotates `γ₁, γ₂` through `θ`, fixes `γ₀, γ₃` and `B`. |
 | `Zitter/Kinematics.lean` | Zitter kinematics in the rest frame of the mean motion (below). |
 | `Zitter/Dirac.lean` | The free Dirac–Hestenes equation and its plane waves; P2 and P3 derived from it (below). |
+| `Zitter/Lorentz.lean` | Lorentz rotors = Mathlib's `spinGroup`. `v ↦ RvR̃` is a linear isometry `lorentz` of spacetime (preserves `Q` and `p·x`); products `ab` of vectors with `Q a Q b = 1` are rotors; the spin-plane rotation and the boost `Λ(α)` are rotors; `Λ(α)γ₀Λ̃ = cosh α γ₀ + sinh α γ₁`. |
+| `Zitter/Covariance.lean` | Everything above in any inertial frame (below). |
 
 ## Postulates
 
@@ -63,14 +65,32 @@ unique, so this is the equation itself, not a weakened form.
 * `wrongEnergy_not_solution` — the equation rejects a wave with energy `2m`, so the predicate is
   not vacuous.
 
+## Theorems in any inertial frame
+
+For any Lorentz rotor `S`, the moving electron has frame rotor `S R(ωτ)` and worldline `L_S z(τ)`.
+
+* `vec_movingVel`, `Q_movingVel`, `hasDerivAt_movingPos` — its charge velocity is `e₀' + e₂'`,
+  lightlike, and is the derivative of the worldline.
+* `hasDerivAt_movingCenter`, `Q_movingCenterVel` — the centre moves with unit timelike velocity
+  `v = S γ₀ S̃`, so `τ` is proper time.
+* `movingRadial_orthogonal`, `moving_zitter_radius` — the radius vector is orthogonal to `v`, of
+  length `ħ/2m`.
+* `moving_spin`, `moving_spin_sq` — the angular momentum is `(ħ/2) S γ₁γ₂ S̃`, of invariant
+  magnitude `ħ/2`.
+* `movingWave_iff` — the plane wave `S exp(−iσ₃ p·x/ħ)` solves the Dirac–Hestenes equation exactly
+  when `p = m v`.
+* `movingWave_zitter`, `movingWave_frame` — along `x = τ v` that wave is `S R(2mτ/ħ)`, and its
+  comoving frame is the moving zitter frame with `ω = 2m/ħ`: P2 and P3 in every frame.
+* `boost_lorentz_basis0`, `boosted_electron` — for a boost of rapidity `α`: momentum
+  `(m cosh α, m sinh α, 0, 0)` and rotor `Λ(α) R(2mτ/ħ)`.
+
 ## Roadmap
 
 1. ~~Spacetime algebra foundations.~~
 2. ~~Zitter kinematics in the rest frame.~~
-3. Lorentz covariance: carry the results to a boosted frame `R = Λ R(τ)`; prove that a general
-   rotor maps vectors to vectors and preserves `Q`.
-4. ~~Dirac → zitter, for free plane waves in the rest frame.~~ Still open here: moving plane
-   waves (`p` not along `γ₀`), which needs step 3, and the general amplitude `ψ₀`.
+3. ~~Lorentz covariance.~~
+4. ~~Dirac → zitter for free plane waves, in every frame.~~ Still open: amplitudes with a density
+   and Yvon–Takabayasi factor, `ψ₀ = (ρ e^{Iβ})^{1/2} S` — see step 5.
 5. Equivalence of the matrix Dirac equation with the Dirac–Hestenes equation; the canonical form
    `ψ = (ρ e^{Iβ})^{1/2} R`.
 6. Gordon decomposition, the rotor equation of motion in an electromagnetic field, `g = 2`.
