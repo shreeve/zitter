@@ -296,3 +296,15 @@ Postulate P4 is the definition `ZitterInField`.
 | `canonical_form_spin` | The canonical form's `R` is a proper orthochronous rotor |
 | `singular_factor_spin` | `ψψ̃ = 0` ⇔ `ψ = λ V ½(1 + σ₃) W̃` with `V`, `W` rotors commuting with `γ₀` |
 | `I_not_spin`, `γ0_not_spin` | `I` (`IĨ = −1`) and `γ₀` (odd) are not rotors |
+
+## The Takabayasi angle beyond plane waves — `Takabayasi.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `HasPartial.add`, `HasPartial.const_smul` | Weak partial derivatives are linear |
+| `DiracHestenes.add`, `DiracHestenes.smul` | The free Dirac–Hestenes equation is linear |
+| `mixedSign_solves` | `ψ = R(2m x⁰/ħ) + s I R(−2m x⁰/ħ)` solves the free equation |
+| `mixedSign_eq`, `mix_mulRev`, `mixedSign_mulRev` | Its bilinear: `ψψ̃ = (1 − s²) + 2s cos(2m x⁰/ħ) I` |
+| `takabayasi_any` | **For every `β ∈ (−π, π)`, a free solution has `ψψ̃ = (1 + tan²(β/2)) e^{Iβ}` at the origin** |
+| `mix_add_rev` | `ψ + ψ̃ = 2cos(θ/2)(1 + I)` for `s = 1` |
+| `mixedSign_singular` | **With `s = 1`: `ψψ̃ = 2e^{Iπ/2}` at the origin; `ψψ̃ = 0` and `ψ ≠ 0` at `x⁰ = πħ/4m`** |
