@@ -194,3 +194,16 @@ Postulate P4 is the definition `ZitterInField`.
 | `planeWave_takabayasi_angle` | In canonical form: `sin β = 0`; `β = 0` for positive energy, `β = π` for negative |
 | `restAmplitude_beta`, `negativeEnergy_amplitude` | Both cases occur: `ψ₀ = 1, p = mγ₀` and `ψ₀ = I, p = −mγ₀` |
 | `halfPi_not_planeWave` | The amplitude `e^{Iπ/4}` (`β = π/2`) is no massive plane wave |
+
+## The Gordon decomposition and the magnetic moment — `Gordon.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `hasPartial_spinDensity` | `∂_μ(ψ iσ₃ ψ̃) = X_μ − X̃_μ` with `X_μ = ∂_μψ iσ₃ ψ̃` |
+| `gordon` | **Gordon decomposition**: `m J = J_conv + ∇·S`, `S = (ħ/2) ψ iσ₃ ψ̃` |
+| `convective_vec` | Each convective term `γ^μ Y_μ + Y_μ γ^μ` is `2a γ^μ`: a vector |
+| `gordon_charge` | `eJ = (e/m) J_conv + ∇·M` with `M = (e/m) S`: gyromagnetic ratio `e/m`, `g = 2` |
+| `gordon_planeWave` | For plane waves the magnetization term vanishes and `m J = α (p − eA₀)` |
+| `loop_moment` | The classical moment `(e/2) r ∧ ṙ` of P1's charge is `(e/2m) S`: `g = 1` |
+| `loop_moment_half` | That is half of `(e/m) S`; in magnitude `eħ/4m`, half the Bohr magneton |
+| `loop_ne_gordon` | With `e, ħ ≠ 0` the two moments differ |

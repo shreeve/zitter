@@ -11,3 +11,4 @@ import Zitter.Matrix
 import Zitter.Canonical
 import Zitter.Coupling
 import Zitter.Bilinear
+import Zitter.Gordon

@@ -57,7 +57,7 @@ For one file while iterating: `lake env lean Zitter/File.lean`.
 
 One topic per file in `Zitter/`, each importing the one before:
 `STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field → Gauge → Matrix → Canonical →
-Coupling → Bilinear`, with `Finite` (imports `STA`) also feeding `Field`. Add new files to `Zitter.lean`.
+Coupling → Bilinear → Gordon`, with `Finite` (imports `STA`) also feeding `Field`. Add new files to `Zitter.lean`.
 
 ## Commits
 
