@@ -207,3 +207,5 @@ Postulate P4 is the definition `ZitterInField`.
 | `loop_moment` | The classical moment `(e/2) r ∧ ṙ` of P1's charge is `(e/2m) S`: `g = 1` |
 | `loop_moment_half` | That is half of `(e/m) S`; in magnitude `eħ/4m`, half the Bohr magneton |
 | `loop_ne_gordon` | With `e, ħ ≠ 0` the two moments differ |
+| `orbital_moment` | For every orbit, `(e/2) r ∧ ṙ = (e/2m)(m r ∧ ṙ)`: the orbital ratio is `e/2m` |
+| `no_orbit_gives_g2` | No `r, ṙ` with `m r ∧ ṙ = S ≠ 0` has classical moment `(e/m) S`: no orbit gives `g = 2` |

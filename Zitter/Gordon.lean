@@ -20,6 +20,12 @@ gyromagnetic ratio `e/2m`, **`g = 1`**, half the moment the Gordon magnetization
 same spin (`loop_moment_half`). So the classical moment of P1's charge does not reproduce Dirac's
 magnetic moment; P4, which encodes `g = 2` (`bmt_iff_g_eq_two`, `zeeman_shift`), is not the
 magnetic moment of a circulating point charge.
+
+**Every orbit** (`orbital_moment`, `no_orbit_gives_g2`). The ratio `e/2m` holds for any radius
+and speed, so no circulation of a charge that carries the spin as `m r ∧ ṙ` gives `g = 2`.
+Hestenes (*Gyromagnetics of the electron clock*, 2025, §VI.F, after eq. 231) identifies the
+Gordon term `∇·(ρS)` with the flow of the circulating charge; by `no_orbit_gives_g2`, that
+identification needs P5 or the classical moment of the charge to be given up.
 -/
 
 noncomputable section
@@ -178,5 +184,27 @@ theorem loop_ne_gordon {m ħ e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (he : e �
   rcases mul_eq_zero.mp this with h1 | h1
   · exact he h1
   · exact hħ h1
+
+/-! ## Every orbit has `g = 1` -/
+
+/-- **The orbital gyromagnetic ratio is `e/2m` for every orbit.** For any relative position `r`
+and velocity `ṙ` — any radius, any speed — the classical moment `(e/2) r ∧ ṙ` of a point charge is
+`(e/2m)` times its angular momentum `m r ∧ ṙ`. -/
+theorem orbital_moment {m : ℝ} (hm : m ≠ 0) (e : ℝ) (r v : STA) :
+    (e / 2) • wedge r v = (e / (2 * m)) • (m • wedge r v) := by
+  rw [smul_smul]; congr 1; field_simp
+
+/-- **No orbit gives `g = 2`.** If a charge `e` of mass `m` carries the spin `S ≠ 0` as orbital
+angular momentum `m r ∧ ṙ` (P5), its classical moment `(e/2) r ∧ ṙ` cannot be the Gordon
+magnetization `(e/m) S`, whatever the radius and speed. So reading the magnetization current
+`∇·S` as the flow of P1's circulating charge requires giving up P5 or the classical moment
+formula for that charge. -/
+theorem no_orbit_gives_g2 {m e : ℝ} (hm : m ≠ 0) (he : e ≠ 0) {S : STA} (hS : S ≠ 0) :
+    ¬ ∃ r v : STA, m • wedge r v = S ∧ (e / 2) • wedge r v = (e / m) • S := by
+  rintro ⟨r, v, hL, hM⟩
+  rw [orbital_moment hm e r v, hL, ← sub_eq_zero, ← sub_smul] at hM
+  have := (smul_eq_zero.mp hM).resolve_right hS
+  field_simp at this
+  exact he (by linarith)
 
 end Zitter

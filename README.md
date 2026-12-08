@@ -49,7 +49,11 @@ The **Gordon decomposition** splits the current as `m J = J_conv + ∇·S`, with
 the spin density, so the electric current carries the magnetization `(e/m) S`: `g = 2`. The
 classical loop moment of P1's circulating charge, `(e/2) r ∧ ṙ`, is `(e/2m) S`, which gives
 `g = 1` and half the Bohr magneton. The moment P4 encodes is Dirac's, not the moment of a
-circulating point charge.
+circulating point charge. The ratio `e/2m` holds for every orbit, whatever the radius and
+speed, so no circulation of a charge that carries the spin as `m r ∧ ṙ` (P5) gives `g = 2`.
+Hestenes (*Gyromagnetics of the electron clock*, 2025, §VI.F) reads the Gordon term `∇·(ρS)`
+as the flow of the circulating charge; Lean shows that reading needs P5 or the classical
+moment of the charge to be given up.
 
 Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
 frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
@@ -87,6 +91,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | Plane waves have `β = 0` (positive energy) or `β = π` (negative energy) | `planeWave_takabayasi_angle` | Proved from Dirac–Hestenes, for plane waves only |
 | Gordon decomposition `m J = J_conv + ∇·S`; magnetization `(e/m) S` (`g = 2`) | `gordon`, `gordon_charge` | Proved from Dirac–Hestenes |
 | P1's charge, as a current loop, has moment `(e/2m) S` (`g = 1`), half of Dirac's | `loop_moment_half`, `loop_ne_gordon` | Conditional on P1, P3 and the classical loop moment `(e/2) r ∧ ṙ`; a tension with P4 |
+| No orbit of a charge carrying the spin as `m r ∧ ṙ` gives `g = 2` | `orbital_moment`, `no_orbit_gives_g2` | Impossibility theorem: P4 and P5 with a classical moment cannot both hold |
 | No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
@@ -160,7 +165,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] Takabayasi angle of plane waves; Fierz identities; the current of spinors with `ψψ̃ = 0`
 - [ ] A factorization of spinors with `ψψ̃ = 0`
 - [x] Gordon decomposition; the magnetic moment of a circulating lightlike charge
-- [ ] Hestenes' own account of the factor of two, checked against his papers
+- [x] Hestenes' account of the factor of two (2025 paper), checked: it needs P5 or the classical moment given up
 - [ ] P4 from the coupled Dirac equation: the assumptions it needs
 - [ ] P5 from an energy-momentum tensor
 
@@ -169,6 +174,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 * D. Hestenes, *Space-Time Algebra* (1966; 2nd ed. Birkhäuser, 2015).
 * D. Hestenes, "Zitterbewegung in Quantum Mechanics", *Foundations of Physics* **40**, 1 (2010).
 * D. Hestenes, "Quantum Mechanics of the Electron Particle-Clock", arXiv:1910.10478 (2019).
+* D. Hestenes, "Gyromagnetics of the electron clock" (2025).
 * C. Doran and A. Lasenby, *Geometric Algebra for Physicists* (Cambridge, 2003).
 
 ## License
