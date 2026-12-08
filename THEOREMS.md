@@ -209,3 +209,34 @@ Postulate P4 is the definition `ZitterInField`.
 | `loop_ne_gordon` | With `e, ħ ≠ 0` the two moments differ |
 | `orbital_moment` | For every orbit, `(e/2) r ∧ ṙ = (e/2m)(m r ∧ ṙ)`: the orbital ratio is `e/2m` |
 | `no_orbit_gives_g2` | No `r, ṙ` with `m r ∧ ṙ = S ≠ 0` has classical moment `(e/m) S`: no orbit gives `g = 2` |
+
+## The field strength and P4 — `Torque.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `HasCurl.unique` | The field `F = ∇∧A` of a potential is unique |
+| `curl_add`, `curl_sub`, `curl_smul` | The curl is linear |
+| `curl_grad` | A gradient with symmetric second derivatives has no curl |
+| `curl_grad_antisymm` | Without symmetry it can: the hypothesis is needed |
+| `hasDerivAt_line`, `hasDerivAt_partial_fderiv`, `hasDerivAt_gradOf` | Partial derivatives of `χ` and of `∇χ` from Mathlib's `fderiv` |
+| `hasCurl_add` | Adding a potential with zero curl leaves the field unchanged |
+| `hasCurl_gauge` | **Gauge invariance of `F`**: `A + c∇χ` has the field of `A`, for `C²` `χ` |
+| `gauge_keeps_field` | The local gauge change maps solutions to solutions and keeps `F` |
+| `hasCurl_const` | A constant potential has no field |
+| `magneticPotential_add_smul`, `hasCurl_magnetic` | `A = (b/2)(x¹γ₂ − x²γ₁)` has the uniform field `b iσ₃` |
+| `hasCurl_magnetic_ne_zero` | For `b ≠ 0` that field is not zero |
+| `zitterInField_rephase` | An extra frame rotor `R(κτ)` shifts P4's frequency from `ω` to `ω + κ` |
+| `ZitterInField.freq_unique` | P4 fixes `ω` for a frame that is invertible at some time |
+| `zitterInField_spin_rotor` | `S R(κτ)` obeys P4 in zero field ⇔ `κ = ω` |
+| `mdot_sub_left`, `planeWave_line` | Along `x = τv` a plane wave is `S R(2p·v τ/ħ)` |
+| `planeWave_rate` | In a constant potential the rate along the worldline is `2(m + eA₀·v)/ħ` |
+| `planeWave_P4_covariant` | The frame obeys P4 with `F = 0` and `ω = 2(m + eA₀·v)/ħ` |
+| `planeWave_P4_iff` | **P4 with `ω = 2m/ħ` ⇔ `e A₀·v = 0`** |
+| `planeWave_P4_fails` | For `e ≠ 0`, a field-free constant potential and a solution in it that fail P4 |
+| `mixAmp_mem_even`, `mixAmp_anticomm_B` | The amplitude `cosh α + sinh α γ₂γ₀` is even; `B` flips the sign of `α` |
+| `mixedWave_split` | `R(θ)V` is a positive- plus a negative-frequency plane wave |
+| `mixedWave_norm` | `ψψ̃ = 1`: `ρ = 1`, `β = 0` |
+| `mixedWave_current` | The current `cosh 2α γ₀ + sinh 2α (cos θ γ₂ − sin θ γ₁)` circulates |
+| `mixedWave_solves` | `R(2m x⁰/ħ)(cosh α + sinh α γ₂γ₀)` solves the free equation |
+| `γ20_ne_zero` | `γ₂γ₀ ≠ 0` |
+| `mixedWave_not_P4` | **For `α ≠ 0`, `ω ≠ 0`, no `R(κτ)V` obeys P4 in zero field** |

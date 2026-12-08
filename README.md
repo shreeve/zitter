@@ -67,6 +67,16 @@ spinor in a constant potential with zero field. What survives every gauge is the
 frequency `2(p − eA)·v/ħ = 2m/ħ`; the rate at which the phase of `ψ` turns can be any number. So
 the zitter frequency of P2–P3 is a statement about the covariant derivative, not about the phase.
 
+The field `F = ∇∧A` is unchanged by a local gauge change with twice continuously differentiable
+`χ`. **P4 does not follow from the coupled equation without further assumptions.** Along the
+worldline of a plane wave in a constant potential `A₀` (so `F = 0`), the frame rotor obeys P4 with
+`ω = 2m/ħ` exactly when `e A₀·v = 0`. P4 involves `F` only, while a gauge change turns the frame
+and shifts its frequency, so P4 can hold only in a gauge fixed along the worldline. A free solution
+with `ρ = 1` and `β = 0`, a superposition of positive and negative frequencies, violates P4 for
+every rate of rotation. Deriving P4 needs a chosen worldline, a gauge with `e A·v = 0` along it,
+a single positive-frequency component and, for `F ≠ 0`, an approximation that neglects
+derivatives of the amplitude. That last case is open.
+
 In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
 (postulate P4):
 
@@ -93,6 +103,10 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | P1's charge, as a current loop, has moment `(e/2m) S` (`g = 1`), half of Dirac's | `loop_moment_half`, `loop_ne_gordon` | Conditional on P1, P3 and the classical loop moment `(e/2) r ∧ ṙ`; a tension with P4 |
 | No orbit of a charge carrying the spin as `m r ∧ ṙ` gives `g = 2` | `orbital_moment`, `no_orbit_gives_g2` | Impossibility theorem: P4 and P5 with a classical moment cannot both hold |
 | No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
+| The field `F = ∇∧A` is gauge invariant | `hasCurl_gauge`, `gauge_keeps_field` | Mathematical theorem (for `C²` gauges) |
+| Along a plane wave, P4 with `ω = 2m/ħ` ⇔ `e A₀·v = 0`; the covariant form always holds | `planeWave_P4_iff`, `planeWave_P4_covariant` | Proved from Dirac–Hestenes, for plane waves in a constant potential |
+| P4 fails in a field-free potential; P4 is not gauge invariant | `planeWave_P4_fails`, `zitterInField_rephase` | Counterexample: P4 holds only in a fixed gauge |
+| A free solution with `ρ = 1`, `β = 0` violates P4 for every rate | `mixedWave_solves`, `mixedWave_not_P4` | Counterexample: P4 needs a single positive-frequency component |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
 
@@ -103,7 +117,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) for `A = 0`; a local gauge can remove the rotation (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
-| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`) |
+| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`) |
 | **P5** | The electron's angular momentum is `m r ∧ ṙ`, the rest mass carried by the charge | Assumed: `m ṙ` is not a derived momentum for a light-speed charge |
 
 ## Files
@@ -124,6 +138,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Coupling.lean`](Zitter/Coupling.lean) | Minimal coupling; local gauge covariance; the zitter rotation gauged away; covariant frequency; no gauge-invariant charge position |
 | [`Bilinear.lean`](Zitter/Bilinear.lean) | Fierz identities; the current; singular spinors; the Takabayasi angle of plane waves |
 | [`Gordon.lean`](Zitter/Gordon.lean) | The Gordon decomposition; magnetization `(e/m) S`; the loop moment of the circulating charge |
+| [`Torque.lean`](Zitter/Torque.lean) | The field `F = ∇∧A` and its gauge invariance; P4 tested against the coupled Dirac equation |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -166,7 +181,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [ ] A factorization of spinors with `ψψ̃ = 0`
 - [x] Gordon decomposition; the magnetic moment of a circulating lightlike charge
 - [x] Hestenes' account of the factor of two (2025 paper), checked: it needs P5 or the classical moment given up
-- [ ] P4 from the coupled Dirac equation: the assumptions it needs
+- [x] P4 from the coupled Dirac equation: the assumptions it needs (exact for plane waves; counterexamples)
+- [ ] P4 for `F ≠ 0` in an eikonal (WKB) limit
 - [ ] P5 from an energy-momentum tensor
 
 ## References

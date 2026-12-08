@@ -15,8 +15,7 @@ and they are still the same equation (`diracMatrixA_iff`). With `A = 0` they are
   `A ↦ A + (ħ/2e) ∇χ` maps solutions to solutions (`diracHestenesA_gauge`); in matrix language
   `Ψ ↦ e^{−iχ/2} Ψ` (`diracMatrixA_gauge`). Only the partial derivatives of `χ` are assumed.
   The added potential is the gradient `∇χ`; for twice continuously differentiable `χ` its curl
-  vanishes, so `F = ∇∧A` is unchanged. That last step is standard and not formalized here: the
-  field `F` is not defined in this file.
+  vanishes, so `F = ∇∧A` is unchanged (`hasCurl_gauge`, `gauge_keeps_field` in `Torque.lean`).
 * **The zitter rotation can be gauged away.** The gauge `χ = −2m x⁰/ħ` turns the free rest-frame
   solution `R(2m x⁰/ħ)` into the constant spinor `1`, solving the coupled equation in the constant
   potential `A = −(m/e) γ₀`, whose field is zero (`zitter_gauged_away`). The constant spinor does
