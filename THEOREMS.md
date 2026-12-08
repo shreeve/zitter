@@ -240,3 +240,24 @@ Postulate P4 is the definition `ZitterInField`.
 | `mixedWave_solves` | `R(2m x⁰/ħ)(cosh α + sinh α γ₂γ₀)` solves the free equation |
 | `γ20_ne_zero` | `γ₂γ₀ ≠ 0` |
 | `mixedWave_not_P4` | **For `α ≠ 0`, `ω ≠ 0`, no `R(κτ)V` obeys P4 in zero field** |
+
+## Energy-momentum tensors and P5 — `Tetrode.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `reverse_current`, `η_mul_self`, `conj_rotor_γ0`, `rotor_B_mul`, `B_mul_B_mul` | Algebraic helpers |
+| `tetrode_gauge` | **The Tetrode tensor is gauge invariant** under `ψ ↦ ψR(χ)`, `A ↦ A + (ħ/2e)∇χ` |
+| `planeWave_current` | Along a plane wave `ψγ₀ψ̃ = Sγ₀S̃ = v` |
+| `tetrode_planeWave_kinetic` | For any plane wave in a constant potential, `T_ν = (p − eA₀)_ν v` |
+| `tetrode_planeWave` | **For a solution, `T_ν = m v_ν v`**: energy-momentum flows along `v` |
+| `lorentz_one` | The identity rotor fixes every vector |
+| `tetrode_rest` | In the rest frame `T_0 = m γ₀`, `T_k = 0`: the momentum density is zero |
+| `tetrode_wrongEnergy` | A non-solution (energy `2m`) has `T_0 = 2m γ₀`: the equation matters |
+| `pd`, `curl3` | Partial derivatives and the curl on `ℝ³` |
+| `continuous_pd`, `hasCompactSupport_pd`, `integrable_coord_mul` | Regularity for the integrals |
+| `integral_coord_mul_pd` | Integration by parts: `∫ xᵢ ∂ⱼf = −δᵢⱼ ∫ f` |
+| `integral_cross_curl_aux`, `integral_cross_curl` | **`∫ x × (∇×s) = 2 ∫ s`** for compactly supported `C¹` `s` |
+| `belinfante_angular_momentum` | The flow `½∇×s` carries orbital angular momentum `∫ s`: the spin |
+| `belinfante_moment` | The current `(e/m)∇×s` has moment `(e/m)∫ s`: `g = 2` |
+| `belinfante_nonvacuous` | A compactly supported smooth `s` with `∫ s ≠ 0` exists |
+| `belinfante_ratio` | The current is `2e/m` times the momentum at every point |
