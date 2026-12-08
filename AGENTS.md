@@ -50,3 +50,6 @@ One topic per file in `Zitter/`, each importing the one before:
 ## Commits
 
 No AI attribution lines in commits or pull requests.
+
+Outside contributors, human or AI, work on branches and open pull requests. Nothing merges to
+`main` without the owner's approval.
