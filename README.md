@@ -7,6 +7,8 @@ helix, with spin arising from that circulation. This project states the model in
 algebra and proves its mathematics in [Lean 4](https://lean-lang.org) with
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
+A plain-language summary of the results, for physicists, is in [SUMMARY.md](SUMMARY.md).
+
 Lean checks mathematics, not physics. Every physical assumption is written down as a labelled
 postulate, and everything else is proved from it, with no `sorry`.
 
