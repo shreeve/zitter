@@ -44,7 +44,7 @@ For one file while iterating: `lake env lean Zitter/File.lean`.
 ## Layout
 
 One topic per file in `Zitter/`, each importing the one before:
-`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field → Gauge`, with `Finite`
+`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field → Gauge → Matrix`, with `Finite`
 (imports `STA`) also feeding `Field`. Add new files to `Zitter.lean`.
 
 ## Commits

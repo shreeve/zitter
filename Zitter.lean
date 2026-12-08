@@ -7,3 +7,4 @@ import Zitter.Covariance
 import Zitter.Finite
 import Zitter.Field
 import Zitter.Gauge
+import Zitter.Matrix

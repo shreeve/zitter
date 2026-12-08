@@ -30,6 +30,10 @@ So the rotation and its frequency follow from Dirac's equation. What is left is 
 motion of the charge (P1) and its internal momentum `m ṙ` (P5): Lean pins down exactly what
 Hestenes adds to Dirac's theory.
 
+This is Dirac's own theory, not a variant of it: with the standard Dirac matrices, a column
+spinor `Ψ` solves `iħ γ̂^μ ∂_μ Ψ = m Ψ` **exactly when** the even multivector it corresponds to
+solves the Dirac–Hestenes equation, under an explicit bijection `ℂ⁴ ≅ STA⁺`.
+
 Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
 frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
 helix, not the charge's phase on it.
@@ -66,6 +70,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Finite.lean`](Zitter/Finite.lean) | The algebra is 16-dimensional; a norm on it; product rule for curves |
 | [`Field.lean`](Zitter/Field.lean) | The electromagnetic field: Lorentz force, spin precession, `g = 2`, Zeeman shift |
 | [`Gauge.lean`](Zitter/Gauge.lean) | Gauge invariance; what it fixes (current, spin, helix) and what it does not (the charge's phase) |
+| [`Matrix.lean`](Zitter/Matrix.lean) | The Dirac matrices as a representation of the algebra; the matrix Dirac equation ⇔ Dirac–Hestenes |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -101,7 +106,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] Lorentz covariance
 - [x] Dirac → zitter for free plane waves, in every frame
 - [x] The electromagnetic field: rotor equation of motion, Lorentz force, `g = 2`
-- [ ] The matrix Dirac equation ⇔ Dirac–Hestenes; the canonical form `ψ = (ρe^{Iβ})^{1/2} R`
+- [x] The matrix Dirac equation ⇔ Dirac–Hestenes
+- [ ] The canonical form `ψ = (ρe^{Iβ})^{1/2} R`
 - [ ] Gordon decomposition of the Dirac current
 
 ## References

@@ -125,3 +125,19 @@ Postulate P4 is the definition `ZitterInField`.
 | `gauge_pi_velocity` | For `φ = π`, P1's velocity `e₀ + e₂` becomes `e₀ − e₂` |
 | `gauge_is_phase_shift` | On the zitter rotor, gauge by `φ` is a proper-time shift by `φ/ω` |
 | `gauge_radial` | The gauged charge is on the same circle about the same centre, `φ` further round |
+
+## The matrix Dirac equation — `Matrix.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `gammaMap_sq`, `diracRep_γ` | The Dirac–Pauli matrices `γ̂_μ` obey the Clifford relations, so `γ_μ ↦ γ̂_μ` is a representation of the algebra |
+| `fromSTA_toSTA`, `toSTA_fromSTA`, `toSTA_mem_even` | `toSTA : ℂ⁴ → STA` is a bijection onto the even subalgebra, with inverse `ψ ↦ ρ(ψ)(1,0,0,0)` |
+| `spinorEquiv` | The same bijection as a real-linear equivalence `ℂ⁴ ≃ STA⁺` |
+| `toSTA_γhat` | `γ̂_μ Ψ` corresponds to `γ_μ ψ γ₀` |
+| `toSTA_I` | `iΨ` corresponds to `ψ iσ₃` |
+| `hasDerivAt_of_dual` | In finite dimensions, a derivative seen by every linear functional is a derivative |
+| `toSTA_diracOp` | `iħ γ̂^μ ∂_μ Ψ` corresponds to `ħ ∇ψ iσ₃ γ₀` |
+| `diracMatrix_iff` | **`Ψ` solves `iħ γ̂^μ ∂_μ Ψ = m Ψ` ⇔ `toSTA ∘ Ψ` solves Dirac–Hestenes** |
+| `diracHestenes_iff_matrix` | An even field `ψ` solves Dirac–Hestenes ⇔ its column spinor solves the matrix equation |
+| `fromSTA_restWave` | The rest-frame solution is the column spinor `(e^{−imx⁰/ħ}, 0, 0, 0)` |
+| `matrix_restSolution`, `matrix_wrongEnergy` | That spinor solves the matrix equation; with energy `2m` it does not |
