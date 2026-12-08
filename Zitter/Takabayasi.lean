@@ -21,6 +21,13 @@ bilinear is `ψψ̃ = (1 − s²) + 2s cos(2m x⁰/ħ) I` (`mixedSign_mulRev`):
 * **Solutions pass through singular points** (`mixedSign_singular`). With `s = 1`,
   `ψψ̃ = 2 cos(2m x⁰/ħ) I`, which vanishes at `x⁰ = πħ/4m` while `ψ ≠ 0`. There the canonical form
   does not exist (`singular_no_canonical`), so it cannot hold globally for every solution.
+
+Negative energy is not needed. Adding to the rest wave a positive-energy wave boosted along the
+spin axis, `L = 5/4 + (3/4) γ₃γ₀` with momentum `m (17/8, 0, 0, 15/8)` (`twoWave_solves`,
+`boost3Mom_positive`), gives `ψψ̃ = (2 + (5/2) cos φ) + (3/2) sin φ I` (`twoWave_mulRev`). This
+is an ellipse with a focus at the origin, so `ψψ̃ = ρ e^{Iβ}` with `ρ = 9/(10 − 8 cos β)` for
+every `β` (`twoWave_any`), `β = π` included (`twoWave_pi`), and `ψψ̃` never vanishes
+(`twoWave_nonsingular`). So neither `β ≠ 0` nor `β = π` signals negative energy.
 -/
 
 noncomputable section
@@ -147,5 +154,116 @@ theorem mixedSign_singular {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) :
     rw [show π / 2 / 2 = π / 4 by ring, cos_pi_div_four] at h2
     have : 0 < Real.sqrt 2 := by positivity
     linarith
+
+/-! ## Positive energy alone -/
+
+/-- An angle with given cosine and sine. -/
+theorem exists_angle {u v : ℝ} (h : u ^ 2 + v ^ 2 = 1) : ∃ φ : ℝ, cos φ = u ∧ sin φ = v := by
+  have hu1 : -1 ≤ u := by nlinarith [sq_nonneg v, sq_nonneg (u + 1)]
+  have hu2 : u ≤ 1 := by nlinarith [sq_nonneg v, sq_nonneg (u - 1)]
+  have hs : sqrt (1 - u ^ 2) = |v| := by
+    rw [show 1 - u ^ 2 = v ^ 2 by linarith, sqrt_sq_eq_abs]
+  rcases le_total 0 v with hv | hv
+  · exact ⟨arccos u, cos_arccos hu1 hu2, by rw [sin_arccos, hs, abs_of_nonneg hv]⟩
+  · exact ⟨-arccos u, by rw [cos_neg, cos_arccos hu1 hu2],
+      by rw [sin_neg, sin_arccos, hs, abs_of_nonpos hv, neg_neg]⟩
+
+/-- The amplitude `L = 5/4 + (3/4) γ₃γ₀`: a boost along `γ₃`, the axis of the spin plane
+`B = γ₂γ₁`. -/
+def boost3 : STA := (5 / 4 : ℝ) • (1 : STA) + (3 / 4 : ℝ) • (γ 3 * γ 0)
+
+/-- The momentum `m L γ₀ L̃ = m (17/8, 0, 0, 15/8)`. -/
+def boost3Mom (m : ℝ) : Spacetime := m • ![17 / 8, 0, 0, 15 / 8]
+
+theorem boost3_mem_spin : boost3 ∈ spinGroup Q := by
+  rw [mem_spinGroup_iff]
+  refine ⟨Subalgebra.add_mem _ (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+    (Subalgebra.smul_mem _ (vec_mul_vec_mem_even (basis 3) (basis 0)) _), ?_⟩
+  simp only [boost3, map_add, map_smul, reverse.map_mul, reverse_γ, reverse.map_one]
+  sta_norm
+  match_scalars <;> norm_num
+
+theorem boost3_momentum (m : ℝ) : vec (boost3Mom m) * boost3 = m • (boost3 * γ 0) := by
+  simp only [boost3Mom, boost3, vec_eq]
+  simp
+  sta_norm
+  match_scalars <;> ring
+
+/-- Both components are positive-energy plane waves: the second has a rotor amplitude and
+momentum with `p⁰ = 17m/8 > 0` on the mass shell. -/
+theorem boost3Mom_positive {m : ℝ} (hm : 0 < m) :
+    0 < boost3Mom m 0 ∧ Q (boost3Mom m) = m ^ 2 := by
+  refine ⟨by simp [boost3Mom]; positivity, ?_⟩
+  simp [boost3Mom, Q_apply]
+  ring
+
+/-- The rest wave plus the boosted wave: a superposition of positive energies only. -/
+def twoWave (m ħ : ℝ) (x : Spacetime) : STA :=
+  planeWave 1 (m • basis 0) ħ x + planeWave boost3 (boost3Mom m) ħ x
+
+theorem twoWave_solves {m ħ : ℝ} (hħ : ħ ≠ 0) : DiracHestenes m ħ (twoWave m ħ) :=
+  (restFrame_solution hħ).add
+    (planeWave_solves hħ (spinGroup.mem_even boost3_mem_spin) (boost3_momentum m))
+
+theorem two_mulRev (a b : ℝ) :
+    (rotor a + boost3 * rotor b) * reverse (rotor a + boost3 * rotor b) =
+      (2 + 5 / 2 * cos ((a - b) / 2)) • (1 : STA) + (3 / 2 * sin ((a - b) / 2)) • I := by
+  have h1 := sin_sq_add_cos_sq (a / 2)
+  have h2 := sin_sq_add_cos_sq (b / 2)
+  rw [sub_div, cos_sub, sin_sub]
+  simp only [rotor, boost3, I, B, map_add, map_smul, map_sub, reverse.map_mul, reverse_γ,
+    reverse.map_one]
+  sta_norm
+  match_scalars <;> first | ring1 | linear_combination h1 + h2
+
+/-- The bilinear of the positive-energy superposition: with
+`φ = (m x⁰ − p·x)/ħ`, `ψψ̃ = (2 + (5/2) cos φ) + (3/2) sin φ I`. -/
+theorem twoWave_mulRev (m ħ : ℝ) (x : Spacetime) :
+    twoWave m ħ x * reverse (twoWave m ħ x) =
+      (2 + 5 / 2 * cos ((2 * mdot (m • basis 0) x / ħ - 2 * mdot (boost3Mom m) x / ħ) / 2)) •
+          (1 : STA) +
+        (3 / 2 * sin ((2 * mdot (m • basis 0) x / ħ - 2 * mdot (boost3Mom m) x / ħ) / 2)) • I := by
+  rw [twoWave, planeWave, planeWave, one_mul, two_mulRev]
+
+/-- **Every Takabayasi angle occurs with positive energy alone.** For every `β`, the
+superposition of two positive-energy plane waves has `ψψ̃ = ρ e^{Iβ}` at some point, with
+`ρ = 9/(10 − 8 cos β) > 0`. In particular `β = π` occurs, which for a plane wave means negative
+energy. -/
+theorem twoWave_any {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (β : ℝ) :
+    ∃ x, twoWave m ħ x * reverse (twoWave m ħ x) = (9 / (10 - 8 * cos β)) • expI β := by
+  have hd : 0 < 10 - 8 * cos β := by linarith [cos_le_one β]
+  set r := 9 / (10 - 8 * cos β) with hr
+  obtain ⟨φ, hc, hs⟩ := exists_angle (u := 2 / 5 * (r * cos β - 2)) (v := 2 / 3 * (r * sin β)) (by
+    have := sin_sq_add_cos_sq β
+    rw [hr]
+    field_simp
+    linear_combination (8100 : ℝ) * this)
+  refine ⟨(-(8 * φ * ħ / (9 * m))) • basis 0, ?_⟩
+  have hφ : (2 * mdot (m • basis 0) ((-(8 * φ * ħ / (9 * m))) • basis 0) / ħ -
+      2 * mdot (boost3Mom m) ((-(8 * φ * ħ / (9 * m))) • basis 0) / ħ) / 2 = φ := by
+    simp [mdot, boost3Mom, basis]
+    field_simp
+    ring
+  rw [twoWave_mulRev, hφ, hc, hs, expI, smul_add, smul_smul, smul_smul]
+  match_scalars <;> ring
+
+/-- `β = π` with positive energy only: `ψψ̃ = ½ e^{Iπ} = −½` at some point. -/
+theorem twoWave_pi {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) :
+    ∃ x, twoWave m ħ x * reverse (twoWave m ħ x) = (1 / 2 : ℝ) • expI π := by
+  obtain ⟨x, hx⟩ := twoWave_any hm hħ π
+  refine ⟨x, ?_⟩
+  rw [hx, cos_pi]
+  norm_num
+
+/-- The superposition is never singular: `ψψ̃ ≠ 0` everywhere, so it has a canonical form at
+every point, while `β` runs through every value. -/
+theorem twoWave_nonsingular (m ħ : ℝ) (x : Spacetime) :
+    twoWave m ħ x * reverse (twoWave m ħ x) ≠ 0 := by
+  rw [twoWave_mulRev]
+  set φ := (2 * mdot (m • basis 0) x / ħ - 2 * mdot (boost3Mom m) x / ħ) / 2
+  intro h
+  have := (scalar_pseudo_inj (a' := 0) (b' := 0) (by rw [h]; simp)).1
+  have h2 := (scalar_pseudo_inj (a' := 0) (b' := 0) (by rw [h]; simp)).2
+  nlinarith [sin_sq_add_cos_sq φ]
 
 end Zitter

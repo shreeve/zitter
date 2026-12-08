@@ -308,3 +308,11 @@ Postulate P4 is the definition `ZitterInField`.
 | `takabayasi_any` | **For every `β ∈ (−π, π)`, a free solution has `ψψ̃ = (1 + tan²(β/2)) e^{Iβ}` at the origin** |
 | `mix_add_rev` | `ψ + ψ̃ = 2cos(θ/2)(1 + I)` for `s = 1` |
 | `mixedSign_singular` | **With `s = 1`: `ψψ̃ = 2e^{Iπ/2}` at the origin; `ψψ̃ = 0` and `ψ ≠ 0` at `x⁰ = πħ/4m`** |
+| `exists_angle` | `u² + v² = 1` ⇒ `u = cos φ`, `v = sin φ` for some `φ` |
+| `boost3`, `boost3_mem_spin`, `boost3_momentum` | `L = 5/4 + (3/4) γ₃γ₀` is a rotor; `L R(2p·x/ħ)` solves with `p = m (17/8, 0, 0, 15/8)` |
+| `boost3Mom_positive` | For `m > 0`: `p⁰ > 0` and `p² = m²` |
+| `twoWave_solves` | The rest wave plus the boosted wave solves the free equation |
+| `two_mulRev`, `twoWave_mulRev` | Its bilinear: `ψψ̃ = (2 + (5/2) cos φ) + (3/2) sin φ I` |
+| `twoWave_any` | **For every `β`, at some point `ψψ̃ = (9/(10 − 8 cos β)) e^{Iβ}`: positive energy alone gives every angle** |
+| `twoWave_pi` | `ψψ̃ = ½ e^{Iπ}` at some point |
+| `twoWave_nonsingular` | `ψψ̃ ≠ 0` everywhere |

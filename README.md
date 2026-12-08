@@ -47,7 +47,9 @@ value occurs. The restriction belongs to plane waves, not to the Dirac equation:
 mixing a positive- and a negative-energy rest wave, `ψ = R(2m x⁰/ħ) + s I R(−2m x⁰/ħ)`, has
 `ψψ̃ = (1 − s²) + 2s cos(2m x⁰/ħ) I`. So every `β ∈ (−π, π)` occurs, the angle oscillates at the
 zitter frequency, and with `s = 1` the solution passes through `ψψ̃ = 0` with `ψ ≠ 0`, where the
-canonical form does not exist.
+canonical form does not exist. Negative energy is not needed: two positive-energy plane waves,
+one boosted along the spin axis, give `ψψ̃ = ρ e^{Iβ}` with every `β`, `β = π` included, and
+`ψψ̃ ≠ 0` everywhere. So `β` does not detect the sign of the energy except for plane waves.
 
 The **Gordon decomposition** splits the current as `m J = J_conv + ∇·S`, with `S = (ħ/2) ψ iσ₃ ψ̃`
 the spin density, so the electric current carries the magnetization `(e/m) S`: `g = 2`. The
@@ -129,6 +131,7 @@ Gordon decomposition (above).
 | Fierz identities; the current is future-pointing, timelike or (for `ψψ̃ = 0`) lightlike | `fierz`, `current_future`, `current_dichotomy` | Mathematical theorem |
 | Plane waves have `β = 0` (positive energy) or `β = π` (negative energy) | `planeWave_takabayasi_angle` | Proved from Dirac–Hestenes, for plane waves only |
 | Free solutions take every `β ∈ (−π, π)`; a free solution passes through `ψψ̃ = 0`, `ψ ≠ 0` | `takabayasi_any`, `mixedSign_singular` | Counterexample: the plane-wave restriction on `β`, and a global canonical form, fail for superpositions of both energy signs |
+| Two positive-energy plane waves give every `β`, `β = π` included, with `ψψ̃ ≠ 0` | `twoWave_any`, `twoWave_pi`, `twoWave_nonsingular` | Counterexample: `β` does not detect negative energy beyond plane waves |
 | Gordon decomposition `m J = J_conv + ∇·S`; magnetization `(e/m) S` (`g = 2`) | `gordon`, `gordon_charge` | Proved from Dirac–Hestenes |
 | P1's charge, as a current loop, has moment `(e/2m) S` (`g = 1`), half of Dirac's | `loop_moment_half`, `loop_ne_gordon` | Conditional on P1, P3 and the classical loop moment `(e/2) r ∧ ṙ`; a tension with P4 |
 | No orbit of a charge carrying the spin as `m r ∧ ṙ` gives `g = 2` | `orbital_moment`, `no_orbit_gives_g2` | Impossibility theorem: P4 and P5 with a classical moment cannot both hold |
@@ -177,7 +180,7 @@ Gordon decomposition (above).
 | [`Singular.lean`](Zitter/Singular.lean) | Spinors with `ψψ̃ = 0`: fixed by an idempotent; the factorization `λ V ½(1 + σ₃) W̃` |
 | [`SpinGroup.lean`](Zitter/SpinGroup.lean) | Mathlib's spin group is the group of unit even elements; all rotors are orthochronous |
 | [`Tetrode.lean`](Zitter/Tetrode.lean) | The Tetrode tensor; the spin as orbital angular momentum of the Belinfante flow; P5 tested |
-| [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, and one passing through `ψψ̃ = 0` |
+| [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, with or without negative energy; one passing through `ψψ̃ = 0` |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -217,7 +220,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] The canonical form `ψ = (ρe^{Iβ})^{1/2} R` (for `ψψ̃ ≠ 0`)
 - [x] Minimal coupling and local gauge covariance; what the gauge does and does not fix
 - [x] Takabayasi angle of plane waves; Fierz identities; the current of spinors with `ψψ̃ = 0`
-- [x] The Takabayasi angle beyond plane waves: every `β` occurs; solutions can pass through `ψψ̃ = 0`
+- [x] The Takabayasi angle beyond plane waves: every `β` occurs, with positive energy alone;
+  solutions can pass through `ψψ̃ = 0`
 - [x] A factorization of spinors with `ψψ̃ = 0`: `ψ = λ V ½(1 + σ₃) W̃`
 - [x] Gordon decomposition; the magnetic moment of a circulating lightlike charge
 - [x] Hestenes' account of the factor of two (2025 paper), checked: it needs P5 or the classical moment given up
