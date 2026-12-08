@@ -106,6 +106,8 @@ These results involve no physical assumption.
   $\int x\times(\tfrac12\nabla\times s) = \int s$ (`belinfante_angular_momentum`). That flow is spread
   through the wave and lives where the spin density varies, not on the helix of a point charge.
   Its magnetization current is $(e/m)\nabla\times s$, which gives $g = 2$ (`belinfante_moment`).
+  Belinfante's flow is the standard choice of momentum density (the symmetric one), not the only
+  one: other improvements of the tensor have the same totals and different local flows.
 * **That flow is derived from the Dirac equation.** For any solution, in any field, the
   antisymmetric part of the Tetrode tensor is the curl of the spin vector $s = \tfrac{\hbar}{2}\psi\gamma_3\tilde\psi$:
   $\sum_\nu \gamma^\nu\wedge T_\nu = I(\nabla\wedge s)$ (`tetrode_skew`). So the symmetric part
@@ -113,9 +115,45 @@ These results involve no physical assumption.
   trivector $Is$, antisymmetric as Belinfante's construction requires. That is the Belinfante
   tensor, and its momentum density is Tetrode's plus $\tfrac12\nabla\times s$
   (`belinfante_derived`, `belinfante_slice`). The Tetrode tensor is not symmetric in general: a
-  rest wave plus a moving wave has $\nabla\times s \neq 0$ (`tetrode_not_symmetric`).
+  rest wave plus a moving wave has $\nabla\times s \neq 0$ (`tetrode_not_symmetric`). The
+  construction is Belinfante's (1939, 1940) and Rosenfeld's (1940); its spacetime-algebra form
+  for the Dirac field is in Hestenes (1973) and Doran and Lasenby (2003).
+* **$g = 2$ means the charge circulates twice as strongly as the momentum.** For Pauli spinors
+  the Gordon spin current $(e/m)\nabla\cdot S$ is $2e/m$ times the Belinfante momentum
+  $\tfrac12\nabla\times s$ at every point (`gordon_twice_belinfante`). A current that rides with
+  the momentum, $(e/m)\cdot\tfrac12\nabla\times s$, has moment $\frac{e}{2m}\int s$: $g = 1$
+  (`comoving_charge_g1`). So no model in which the charge and the momentum circulate together
+  gives Dirac's moment; a torus or any other orbit is covered by `no_orbit_gives_g2`.
+* **A free field cannot hold itself together** (Laue's theorem). A localized, time-periodic,
+  source-free Maxwell field is zero everywhere (`maxwell_laue`); the conservation of Maxwell's
+  stress tensor is proved from Maxwell's equations (`maxwellT_conserved`). An electron made of
+  field needs something else to carry stress.
+* **A point charge circling at light speed radiates without bound.** By Liénard's formula (an
+  input, not derived), a charge on a circle radiates $\frac23 e^2 v^4/(r^2(1-v^2)^2)$, which
+  tends to infinity as $v \to 1$ (`circlePower_tendsto`). On P1's circle, $r = \hbar/2m$, it
+  radiates more than $mc^2$ per turn already at $v = 0.9$ (`zitter_radiates_rest_energy`). So P1
+  needs an explicit no-radiation postulate.
+* **Dirac's aether gauge is not P4's gauge.** In the gauge $eA = c\,v$ of Dirac (1951), P4 at
+  $2m/\hbar$ fails along every plane wave (`planeWave_P4_diracGauge`).
 
-## 5. Experimental predictions
+## 5. What Hestenes 2025 proposes
+
+*Gyromagnetics of the electron clock* (2025) fills in the model as follows (paraphrased):
+* a point charge circling at $c$ on radius $\hbar/2mc$ about a centre of mass (P1), with
+  momentum carried along its null velocity and a null "spindle" $m\, r\wedge u$ for the spin (P5);
+* the Gordon term read as the circulating charge's flow, with no moment calculated, and a torus
+  for the anomalous moment;
+* the mass as the energy of the electron's field in a polarizable vacuum;
+* Dirac's aether gauge;
+* the Takabayasi angle as the chirality of the orbit and the duality ("zilch") angle of the
+  ambient field;
+* stability against radiation attributed to the zilch field.
+
+Section 4 bears on each: co-moving charge and momentum give $g = 1$; a free field cannot hold
+itself together, so the medium must carry stress; a light-speed point charge radiates; the aether
+gauge is not P4's. The identification of the Takabayasi angle is not tested here.
+
+## 6. Experimental predictions
 
 Every testable consequence derived here is also a prediction of standard Dirac theory and agrees
 with experiment:
@@ -125,17 +163,30 @@ with experiment:
 
 Nothing proved here separates the zitter model from Dirac theory by experiment.
 
-## 6. Summary
+## 7. Summary
 
 * The zitter is a faithful reading of the free plane-wave solutions of the Dirac equation.
 * Hestenes' rotor equation P4 is the semiclassical limit of the Dirac equation in a field, with
   $g = 2$, along the flow of the current and in the gauge $eA\cdot v = 0$.
 * As a model of a point charge, the model adds P1 and P5, which the Dirac equation does not
   supply. In its classical form, a charge whose orbit carries the spin, it is in tension with
-  $g = 2$.
+  $g = 2$, and it needs a no-radiation postulate.
+* None of this is new physics: the facts are classical (Laue, Liénard, Gordon, Belinfante). What
+  is new is that each is machine-checked and aimed at a named postulate.
 
 ## Open questions
 
 * Proving that the WKB expansion is a valid approximation, rather than assuming its form.
 * Checking the matrix correspondence in the Weyl and Majorana representations as well as the
   Dirac representation.
+* Whether the Takabayasi angle is the duality ("zilch") angle of the field, as Hestenes 2025
+  proposes.
+
+## References
+
+M. Laue, *Ann. Phys.* **35**, 524 (1911). A. Liénard, *L'Éclairage Électrique* **16** (1898).
+W. Gordon, *Z. Phys.* **50**, 630 (1928). F. J. Belinfante, *Physica* **6**, 887 (1939) and
+**7**, 449 (1940). L. Rosenfeld, *Mém. Acad. Roy. Belg., Cl. Sci.* **18**, fasc. 6 (1940).
+P. A. M. Dirac, *Nature* **168**, 906 (1951). D. Hestenes, *J. Math. Phys.* **14**, 893 (1973).
+C. Doran and A. Lasenby, *Geometric Algebra for Physicists* (Cambridge, 2003). D. Hestenes,
+*Gyromagnetics of the electron clock* (2025).

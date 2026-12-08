@@ -59,6 +59,11 @@ classical loop moment of P1's circulating charge, `(e/2) r ∧ ṙ`, is `(e/2m) 
 `g = 1` and half the Bohr magneton. The moment P4 encodes is Dirac's, not the moment of a
 circulating point charge. The ratio `e/2m` holds for every orbit, whatever the radius and
 speed, so no circulation of a charge that carries the spin as `m r ∧ ṙ` (P5) gives `g = 2`.
+Where `g = 2` does come from: per unit `e/m`, the charge circulates **twice as strongly as the
+momentum**. For Pauli spinors the Gordon spin current `(e/m)∇·S` is `2e/m` times the Belinfante
+momentum `½∇×s` at every point (`gordon_twice_belinfante`), and a current riding with the
+momentum would give `g = 1` (`comoving_charge_g1`). A torus or any other orbit of the charge is
+covered by `no_orbit_gives_g2`.
 Hestenes (*Gyromagnetics of the electron clock*, 2025, §VI.F) reads the Gordon term `∇·(ρS)`
 as the flow of the circulating charge; Lean shows that reading needs P5 or the classical
 moment of the charge to be given up.
@@ -114,7 +119,12 @@ zero. So the spin is not the orbital angular momentum of the Tetrode tensor. The
 (symmetric) tensor adds the circulating momentum `½∇×s`; for a compactly supported spin density
 `s`, `∫ x × (½∇×s) = ∫ s`, so this flow carries exactly the spin. The magnetization current of
 the Gordon decomposition is `2e/m` times the same flow, which gives `g = 2`; a point charge carries
-current `e/m` times its momentum and gives `g = 1`. So the spin is orbital angular momentum of
+current `e/m` times its momentum and gives `g = 1` (`gordon_twice_belinfante`, `comoving_charge_g1`).
+Belinfante's flow is the standard choice, not the only one: adding the divergence of any
+antisymmetric superpotential to a conserved tensor gives another conserved tensor with the same
+total energy and momentum but a different local momentum density. Belinfante's is the one that
+is symmetric, the tensor that couples to gravity; "the spin is the orbital angular momentum of
+the Belinfante flow" holds for that choice. So the spin is orbital angular momentum of
 the wave's circulating momentum, which lives where the spin density varies (at the edge of a
 packet), not the momentum `m ṙ` of a point charge on the helix of P1.
 
@@ -124,7 +134,9 @@ symmetric part, the Belinfante tensor, is therefore Tetrode's plus the divergenc
 superpotential built from the spin trivector `Is`, antisymmetric as Belinfante's construction
 requires, and its momentum density is Tetrode's plus `½∇×s`. On a time slice this is the flow
 whose orbital angular momentum is `∫ s`. The Tetrode tensor is not symmetric in general: a rest
-wave plus a moving wave has `∇×s ≠ 0`.
+wave plus a moving wave has `∇×s ≠ 0`. The construction is Belinfante's (1939, 1940) and
+Rosenfeld's (1940); its spacetime-algebra form for the Dirac field is in Hestenes (1973) and
+Doran and Lasenby (2003). What is added here is the machine check.
 
 **Spinors with `ψψ̃ = 0`** have no canonical form, but they have their own: `ψψ̃ = 0` exactly
 when `ψ n = ψ` for a unit relative vector `n`, and exactly when `ψ = λ V ½(1 + σ₃) W̃` with
@@ -196,7 +208,9 @@ Gordon decomposition (above).
 
 ## Conclusions
 
-What the proofs and counterexamples above establish, sorted by kind.
+What the proofs and counterexamples above establish, sorted by kind. None of it is new physics:
+the facts are classical (Laue 1911, Gordon 1928, Belinfante 1939–40, Liénard 1898). What is new
+is that each is machine-checked and aimed at a named postulate of the zitter model.
 
 **Mathematical equivalences.** The spacetime-algebra form of the Dirac equation is the matrix
 Dirac equation, with or without an electromagnetic potential. Every spinor has a canonical form
@@ -219,8 +233,8 @@ covariant frequency is fixed.
   gauge `e A·v = 0`, the normalized spinor obeys P4 exactly, with `g = 2`. The leading order
   alone gives the Lorentz force in every gauge but leaves the spin free.
 * P5, the spin as orbital angular momentum, does not come from the Tetrode tensor. The spin is
-  the orbital angular momentum of the Belinfante flow `½∇×s`, spread through the wave, not of a
-  point charge. That flow is derived from the Dirac equation: it is what symmetrizing the Tetrode
+  the orbital angular momentum of the Belinfante flow `½∇×s` (the standard symmetric choice of
+  momentum density, not the only possible one), spread through the wave, not of a point charge. That flow is derived from the Dirac equation: it is what symmetrizing the Tetrode
   tensor adds.
 * A point charge whose orbit carries the spin as `m r ∧ ṙ` has the classical moment of `g = 1`,
   and no orbit gives `g = 2`. So P4 and P5 cannot both hold with a classical moment.
@@ -247,6 +261,34 @@ experiment.
 equation, and Hestenes' rotor equation P4 is its semiclassical limit in a field, with `g = 2`.
 As a model of a point charge it adds P1 and P5, which the Dirac equation does not supply, and in
 its classical form (a charge whose orbit carries the spin) it is in tension with `g = 2`.
+
+## What Hestenes 2025 proposes
+
+*Gyromagnetics of the electron clock* (2025), paraphrased with its section and equation numbers,
+and what this project says about each part:
+
+* **Charge.** A point charge circles at `c`, radius `ħ/2mc`, about a centre of mass moving with
+  the Dirac current (§VI.A–B, eqs 176–177, 197–199). This is P1: the radius is proved
+  (`moving_zitter_radius`); a classical point charge there radiates without bound
+  (`circlePower_tendsto`), so P1 needs a no-radiation postulate.
+* **Spin.** A null "spindle" `S = m r ∧ u` whose zitter average is the spin (eqs 178–180): P5 in
+  null form.
+* **Momentum.** Carried along the charge's null velocity `u` (eqs 188–190). The charge and the
+  momentum then circulate together, which gives `g = 1` (`comoving_charge_g1`).
+* **Moment.** Not calculated. The Gordon term `∇·(ρS)` is read as the circulating charge's flow
+  (§VI.F, eq 229). That puts the mass flow along the mean velocity, in tension with eq 188, and
+  `no_orbit_gives_g2` shows it needs P5 or the classical moment given up.
+* **Anomalous moment.** The circle thickened into a torus (§VI.E). Any orbit, a torus included,
+  starts from the `g = 1` of `no_orbit_gives_g2`.
+* **Mass.** Energy of the electron's own field in a polarizable vacuum with a position-dependent
+  permittivity (§VIII). A free Maxwell field cannot hold itself together (`maxwell_laue`); the
+  medium must carry stress, and the paper does not give that stress.
+* **Gauge.** Dirac's 1951 aether gauge (§VII.A, §IX.A, eq 277). In it P4 at `2m/ħ` fails along
+  every plane wave (`planeWave_P4_diracGauge`).
+* **Takabayasi angle.** Read as the chirality of the charge's orbit and identified with the
+  duality ("zilch") angle of the ambient field (§VI.E–F, §VII). Not tested here: open.
+* **Stability.** No stress balance; stability against radiation is attributed to the zilch field
+  (§IX.B–C), and the electron is described as a superconducting current loop (§VIII.A).
 
 ## Postulates
 
@@ -344,7 +386,20 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 
 ## References
 
+* M. Laue, "Zur Dynamik der Relativitätstheorie", *Annalen der Physik* **35**, 524 (1911).
+* A. Liénard, "Champ électrique et magnétique produit par une charge électrique concentrée en un
+  point et animée d'un mouvement quelconque", *L'Éclairage Électrique* **16** (1898).
+* W. Gordon, "Der Strom der Diracschen Elektronentheorie", *Zeitschrift für Physik* **50**, 630
+  (1928).
+* F. J. Belinfante, "On the spin angular momentum of mesons", *Physica* **6**, 887 (1939).
+* F. J. Belinfante, "On the current and the density of the electric charge, the energy, the
+  linear momentum and the angular momentum of arbitrary fields", *Physica* **7**, 449 (1940).
+* L. Rosenfeld, "Sur le tenseur d'impulsion-énergie", *Mémoires de l'Académie royale de
+  Belgique, Classe des Sciences* **18**, fasc. 6 (1940).
+* P. A. M. Dirac, "Is there an Æther?", *Nature* **168**, 906 (1951).
 * D. Hestenes, *Space-Time Algebra* (1966; 2nd ed. Birkhäuser, 2015).
+* D. Hestenes, "Local observables in the Dirac theory", *Journal of Mathematical Physics* **14**,
+  893 (1973).
 * D. Hestenes, "Zitterbewegung in Quantum Mechanics", *Foundations of Physics* **40**, 1 (2010).
 * D. Hestenes, "Quantum Mechanics of the Electron Particle-Clock", arXiv:1910.10478 (2019).
 * D. Hestenes, "Gyromagnetics of the electron clock" (2025).
