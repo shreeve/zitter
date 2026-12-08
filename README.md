@@ -30,6 +30,15 @@ So the rotation and its frequency follow from Dirac's equation. The one assumpti
 lightlike motion of the charge (postulate P1): Lean pins down exactly what Hestenes adds to
 Dirac's theory.
 
+In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
+(postulate P4):
+
+4. The mean velocity obeys the **Lorentz force** `v̇ = (e/m) F·v`, and the spin precesses by the
+   **same** law, `ṡ = (e/m) F·s`, untouched by the zitter rotation.
+5. The Bargmann–Michel–Telegdi spin equation agrees with that law for every field **exactly when
+   `g = 2`**; in a magnetic field along the spin the zitter frequency shifts by the **Zeeman**
+   amount of one Bohr magneton.
+
 ## Postulates
 
 | | Statement | Status |
@@ -37,6 +46,7 @@ Dirac's theory.
 | **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
+| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`) |
 
 ## Files
 
@@ -48,6 +58,8 @@ Dirac's theory.
 | [`Dirac.lean`](Zitter/Dirac.lean) | The Dirac–Hestenes equation, plane waves, mass shell, P2 and P3 at rest |
 | [`Lorentz.lean`](Zitter/Lorentz.lean) | Lorentz rotors as Mathlib's `spinGroup`; `v ↦ RvR̃` is an isometry; boosts |
 | [`Covariance.lean`](Zitter/Covariance.lean) | All of the above in any inertial frame |
+| [`Finite.lean`](Zitter/Finite.lean) | The algebra is 16-dimensional; a norm on it; product rule for curves |
+| [`Field.lean`](Zitter/Field.lean) | The electromagnetic field: Lorentz force, spin precession, `g = 2`, Zeeman shift |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -69,8 +81,12 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 * Units `c = 1`; `ħ` and `m` stay symbolic.
 * `γ₀² = 1`, `γₖ² = −1`, `I = γ₀γ₁γ₂γ₃`, `σₖ = γₖγ₀`, and `iσ₃ = γ₂γ₁`.
 * `R̃` is Mathlib's `reverse`. A rotor is an element of `spinGroup Q`.
-* Derivatives of algebra-valued fields are weak: tested against every linear functional. They are
-  proved unique, so the equations are the real ones, not weaker stand-ins.
+* Partial derivatives of algebra-valued fields (`Dirac.lean`) are weak: tested against every
+  linear functional. They are proved unique, so the equations are the real ones, not weaker
+  stand-ins.
+* Curves in the algebra (`Field.lean`) use Mathlib's ordinary `HasDerivAt`, through a norm on
+  the 16-dimensional algebra (`Finite.lean`). Every norm on a finite-dimensional space gives the
+  same derivatives.
 
 ## Roadmap
 
@@ -78,7 +94,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] Zitter kinematics in the rest frame
 - [x] Lorentz covariance
 - [x] Dirac → zitter for free plane waves, in every frame
-- [ ] The electromagnetic field: rotor equation of motion, Lorentz force, `g = 2`
+- [x] The electromagnetic field: rotor equation of motion, Lorentz force, `g = 2`
 - [ ] The matrix Dirac equation ⇔ Dirac–Hestenes; the canonical form `ψ = (ρe^{Iβ})^{1/2} R`
 - [ ] Gordon decomposition of the Dirac current
 

@@ -28,7 +28,9 @@ For one file while iterating: `lake env lean Zitter/File.lean`.
 * `I = γ₀γ₁γ₂γ₃`, `σₖ = γₖγ₀`, `iσ₃ = B = γ₂γ₁`.
 * Vectors live in `Spacetime = Fin 4 → ℝ` and enter the algebra through `vec`.
 * Rotors are elements of Mathlib's `spinGroup Q`; `reverse` is `R ↦ R̃`.
-* Derivatives of algebra-valued maps are weak (`HasPartial`), with uniqueness proved.
+* Partial derivatives of algebra-valued fields are weak (`HasPartial`), with uniqueness proved.
+  Curves in the algebra use ordinary `HasDerivAt` through the norm in `Finite.lean`; use
+  `HasDerivAt.sta_mul` (call it as a function, not with dot notation) for products.
 
 ## Proof toolkit
 
@@ -42,7 +44,8 @@ For one file while iterating: `lake env lean Zitter/File.lean`.
 ## Layout
 
 One topic per file in `Zitter/`, each importing the one before:
-`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance`. Add new files to `Zitter.lean`.
+`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field`, with `Finite` (imports
+`STA`) also feeding `Field`. Add new files to `Zitter.lean`.
 
 ## Commits
 

@@ -80,3 +80,31 @@ Postulates P1 and P2 are definitions here; P3 is a hypothesis where used.
 | `movingWave_iff` | `S exp(−iσ₃p·x/ħ)` solves the equation ⇔ `p = m v` |
 | `movingWave_zitter`, `movingWave_frame` | Along `x = τv` it is `S R(2mτ/ħ)`: P2 and P3 in every frame |
 | `boost_lorentz_basis0`, `boosted_electron` | A boost: momentum `(m cosh α, m sinh α, 0, 0)` |
+
+## The algebra is finite-dimensional — `Finite.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `V_eq_top` | The 16 monomials `γ_{μ₁}⋯γ_{μₖ}` span the algebra |
+| `HasDerivAt.sta_mul` | Product rule for curves in the algebra |
+| `HasDerivAt.sta_reverse`, `HasDerivAt.sta_vec` | `reverse` and `vec` commute with differentiation |
+| `projL_vec` | `vec` has a linear left inverse |
+| `exists_hasDerivAt_of_vec` | The derivative of a vector curve is a vector |
+
+## The electromagnetic field — `Field.lean`
+
+Postulate P4 is the definition `ZitterInField`.
+
+| Theorem | Meaning |
+| --- | --- |
+| `hasDerivAt_conj` | If `Ṙ = ½ΩR + ½RΛ`, then `d/dτ(RaR̃) = Ω·(RaR̃) + R(Λ·a)R̃` |
+| `zitterInField_free` | With `F = 0`, P4 is solved by the free zitter rotor (P2) |
+| `zitterInField_nontrivial` | A non-rotating frame fails P4: it is not vacuous |
+| `zitterInField_magnetic` | In a field `b iσ₃` P4 is solved by a rotor of frequency `ω − eb/m` |
+| `zeeman_shift` | With `ω = 2m/ħ` that is the energy `m − (eħ/2m) b`: one Bohr magneton |
+| `field_velocity` | **Lorentz force**: `v̇ = (e/m) F·v` |
+| `field_spinVector`, `field_spinBivector` | The spin precesses by the same law: `ṡ = (e/m) F·s` |
+| `dotV_electric` | An electric field `E σ₁` pushes a charge at rest along `γ₁` |
+| `dotV_magnetic_rest`, `dotV_magnetic_moving` | A magnetic field gives no force at rest, and the `v × B` force in motion |
+| `dotV_magnetic_spin_parallel`, `dotV_magnetic_spin_transverse` | A spin along the field is still; a transverse one turns |
+| `bmt_iff_g_eq_two` | The BMT equation matches the rotor law for every field ⇔ **`g = 2`** |
