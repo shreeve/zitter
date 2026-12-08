@@ -141,3 +141,20 @@ Postulate P4 is the definition `ZitterInField`.
 | `diracHestenes_iff_matrix` | An even field `ψ` solves Dirac–Hestenes ⇔ its column spinor solves the matrix equation |
 | `fromSTA_restWave` | The rest-frame solution is the column spinor `(e^{−imx⁰/ħ}, 0, 0, 0)` |
 | `matrix_restSolution`, `matrix_wrongEnergy` | That spinor solves the matrix equation; with energy `2m` it does not |
+
+## The canonical form — `Canonical.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `expI_mul`, `reverse_expI`, `expI_ne_zero` | `e^{Iβ} = cos β + I sin β` adds angles, is its own reverse, and is never zero |
+| `commute_I_even`, `vec_mul_expI` | `I` commutes with even elements and anticommutes with vectors |
+| `even_selfReverse`, `mul_reverse_eq` | `ψψ̃` is a scalar plus a pseudoscalar, `α + Iβ'` |
+| `odd_selfReverse` | An odd element equal to its reverse is a vector |
+| `sqrt_expI_sq` | `(√ρ e^{Iβ/2})² = ρ e^{Iβ}` |
+| `canonical_mul_reverse` | If `ψ = √ρ e^{Iβ/2} R` with `RR̃ = 1`, then `ψψ̃ = ρ e^{Iβ}` |
+| `canonical_form` | **Every spinor with `ψψ̃ ≠ 0` is `(ρe^{Iβ})^{1/2} R`**, `ρ > 0`, `R` even, `RR̃ = 1` |
+| `canonical_unique` | `ρ` and `e^{Iβ}` are fixed by `ψ` |
+| `canonical_rotor` | `a ↦ RaR̃` maps vectors to vectors of the same square: a Lorentz transformation |
+| `canonical_vec` | `ψaψ̃ = ρ RaR̃`: `β` drops out |
+| `canonical_current` | The Dirac current `ψγ₀ψ̃` is `ρ v`, `ρ > 0`, `v² = 1` |
+| `null_spinor` | `1 + γ₀γ₃` is a nonzero spinor with `ψψ̃ = 0` and no canonical form |

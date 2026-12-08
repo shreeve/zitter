@@ -34,6 +34,11 @@ This is Dirac's own theory, not a variant of it: with the standard Dirac matrice
 spinor `Ψ` solves `iħ γ̂^μ ∂_μ Ψ = m Ψ` **exactly when** the even multivector it corresponds to
 solves the Dirac–Hestenes equation, under an explicit bijection `ℂ⁴ ≅ STA⁺`.
 
+Every spinor with `ψψ̃ ≠ 0` has Hestenes' canonical form `ψ = (ρe^{Iβ})^{1/2} R`: a density
+`ρ > 0`, an angle `β` and a rotor `R` that acts on vectors as a Lorentz transformation, with `ρ`
+and `e^{Iβ}` fixed by `ψ`. Then the Dirac current is `ψγ₀ψ̃ = ρ Rγ₀R̃`, `ρ` times a unit timelike
+vector: `β` drops out. Spinors with `ψψ̃ = 0` exist and have no such form (`null_spinor`).
+
 Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
 frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
 helix, not the charge's phase on it.
@@ -71,6 +76,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Field.lean`](Zitter/Field.lean) | The electromagnetic field: Lorentz force, spin precession, `g = 2`, Zeeman shift |
 | [`Gauge.lean`](Zitter/Gauge.lean) | Gauge invariance; what it fixes (current, spin, helix) and what it does not (the charge's phase) |
 | [`Matrix.lean`](Zitter/Matrix.lean) | The Dirac matrices as a representation of the algebra; the matrix Dirac equation ⇔ Dirac–Hestenes |
+| [`Canonical.lean`](Zitter/Canonical.lean) | The canonical form `ψ = (ρe^{Iβ})^{1/2} R`; the Dirac current is `ρ` times a unit timelike vector |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -107,7 +113,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] Dirac → zitter for free plane waves, in every frame
 - [x] The electromagnetic field: rotor equation of motion, Lorentz force, `g = 2`
 - [x] The matrix Dirac equation ⇔ Dirac–Hestenes
-- [ ] The canonical form `ψ = (ρe^{Iβ})^{1/2} R`
+- [x] The canonical form `ψ = (ρe^{Iβ})^{1/2} R` (for `ψψ̃ ≠ 0`)
 - [ ] Gordon decomposition of the Dirac current
 
 ## References
