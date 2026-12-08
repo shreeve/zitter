@@ -91,7 +91,19 @@ approximation) gives the Hamilton–Jacobi equation `(∇S − eA)² = m²`. The
   gauge, as P4 predicts;
 * the phase turns at `2(m + eA·v)/ħ`, which is P4's `2m/ħ` only where `e A·v = 0`;
 * the spin direction is not fixed at this order: any rotation commuting with `γ₀` can be applied
-  pointwise. P4's spin precession needs the next order in `ħ`, which is not formalized here.
+  pointwise.
+
+**P4 at first order in `ħ`.** Expanding `L = L₀ + ħ L₁ + …`, the order-`ħ` equation has a
+solution only if the part of `L̃₀ ∇L₀` commuting with `γ₀` vanishes. That condition is equivalent
+to the transport equation `2 (v·∇) L₀ = −(∇v) L₀`, and since `m ∇∧v = −e F`, along the flow
+
+$$\dot L_0 = \frac{e}{2m} F L_0 - \tfrac12 (\nabla\cdot v) L_0 .$$
+
+The last term is the continuity equation. So the normalized spinor `R = ψ/√ρ` obeys **P4 exactly,
+with `g = 2`**, in a gauge with `e A·v = 0`. In a crossed field the condition holds exactly
+when the spin turns at `e/2m`, not at any other rate. P4 is therefore the semiclassical limit of
+the Dirac equation: derived, not postulated, under the WKB ansatz, along the flow of the current,
+in that gauge.
 
 **P5 and energy-momentum tensors.** The Tetrode (canonical) tensor is gauge invariant, and for a
 plane wave it is `T_ν = m v_ν v`: energy and momentum flow along the mean velocity, with no
@@ -155,6 +167,8 @@ Gordon decomposition (above).
 | For `ψ = L exp(−iσ₃S/ħ)`: the coupled equation ⇔ `(∇S − eA) L − m L γ₀ = −ħ (∇L) iσ₃` | `wkb_iff`, `wkb_residual` | Proved from Dirac–Hestenes (exact) |
 | Eikonal limit: Hamilton–Jacobi gives the Lorentz force for any `F`, in every gauge; the phase rate is `2m/ħ` only where `e A·v = 0` | `eikonal_hamiltonJacobi`, `eikonal_lorentz`, `eikonal_phase_rate`, `crossed_lorentz` | Conditional on the eikonal approximation (dropping `ħ ∇L`) |
 | At leading order the spin direction is free | `eikonal_spin_free` | Theorem: P4's spin precession is not fixed by the eikonal limit |
+| Order `ħ`: solvability ⇔ transport `2(v·∇)L = −(∇v)L`; then `ψ/√ρ` obeys P4 with `g = 2` | `solvability`, `transport_core`, `transport_field`, `semiclassical_P4` | Proved from Dirac–Hestenes under the WKB ansatz, along the flow, in the gauge `e A·v = 0` |
+| In a crossed field the condition holds exactly at spin rate `e/2m`, and P4 follows | `crossedL_solv_iff`, `crossed_semiclassical` | Non-vacuity, with `F ≠ 0` |
 | The Tetrode tensor is gauge invariant; for plane waves `T_ν = m v_ν v` | `tetrode_gauge`, `tetrode_planeWave` | Proved from Dirac–Hestenes (Hestenes' form of the canonical tensor taken as its definition) |
 | In the rest frame the Tetrode momentum density is zero | `tetrode_rest` | Counterexample: P5 is not Tetrode orbital angular momentum |
 | `∫ x × (½∇×s) = ∫ s`; moment of `(e/m)∇×s` is `(e/m)∫ s` | `belinfante_angular_momentum`, `belinfante_moment` | Mathematical theorem; that `½∇×s` is the Belinfante momentum is taken from standard theory |
@@ -180,11 +194,11 @@ covariant frequency is fixed.
 
 * P1, a point charge moving at light speed on the helix, is a postulate. Dirac's observables fix
   the helix but not where the charge is on it.
-* P4, the rotor equation in a field, holds along plane waves only in the gauge `e A·v = 0`, and
-  fails for some free solutions. It needs a chosen worldline, that gauge and a single
-  positive-frequency component. In the eikonal limit, for any field, its velocity law (the
-  Lorentz force) holds in every gauge and its frequency only where `e A·v = 0`; its spin law is
-  not fixed at that order.
+* P4, the rotor equation in a field, is not an exact consequence: it fails for some free
+  solutions and depends on the gauge. But it is the **semiclassical limit** of the Dirac
+  equation: to first order in `ħ` in the WKB expansion, along the flow of the current and in the
+  gauge `e A·v = 0`, the normalized spinor obeys P4 exactly, with `g = 2`. The leading order
+  alone gives the Lorentz force in every gauge but leaves the spin free.
 * P5, the spin as orbital angular momentum, does not come from the Tetrode tensor. The spin is
   the orbital angular momentum of the Belinfante flow `½∇×s`, spread through the wave, not of a
   point charge.
@@ -199,8 +213,9 @@ a prediction of standard Dirac theory, and agrees with experiment. Nothing prove
 experiment.
 
 **In short.** The zitter is a faithful reading of free plane-wave solutions of the Dirac
-equation. As a model of a point charge it adds postulates that hold only in a fixed gauge or for
-single plane waves, and in its classical form it is in tension with `g = 2`.
+equation, and Hestenes' rotor equation P4 is its semiclassical limit in a field, with `g = 2`.
+As a model of a point charge it adds P1 and P5, which the Dirac equation does not supply, and in
+its classical form (a charge whose orbit carries the spin) it is in tension with `g = 2`.
 
 ## Postulates
 
@@ -209,7 +224,7 @@ single plane waves, and in its classical form it is in tension with `g = 2`.
 | **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) for `A = 0`; a local gauge can remove the rotation (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
-| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`). In the eikonal limit its velocity law holds for any `F` and gauge (`eikonal_lorentz`), its frequency only where `e A·v = 0` (`eikonal_phase_rate`), and its spin law is not fixed (`eikonal_spin_free`) |
+| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`). In the eikonal limit its velocity law holds for any `F` and gauge (`eikonal_lorentz`), its frequency only where `e A·v = 0` (`eikonal_phase_rate`), and its spin law is not fixed (`eikonal_spin_free`). **At first order in `ħ` P4 holds exactly, with `g = 2`, along the flow in that gauge (`semiclassical_P4`)** |
 | **P5** | The electron's angular momentum is `m r ∧ ṙ`, the rest mass carried by the charge | Assumed: `m ṙ` is not a derived momentum for a light-speed charge. Not the orbital angular momentum of the Tetrode tensor (`tetrode_rest`); the spin is the orbital angular momentum of the Belinfante flow `½∇×s` (`belinfante_angular_momentum`), a property of the wave, not of a point charge |
 
 ## Files
@@ -235,6 +250,7 @@ single plane waves, and in its classical form it is in tension with `g = 2`.
 | [`SpinGroup.lean`](Zitter/SpinGroup.lean) | Mathlib's spin group is the group of unit even elements; all rotors are orthochronous |
 | [`Tetrode.lean`](Zitter/Tetrode.lean) | The Tetrode tensor; the spin as orbital angular momentum of the Belinfante flow; P5 tested |
 | [`Eikonal.lean`](Zitter/Eikonal.lean) | `ψ = L exp(−iσ₃S/ħ)`: the exact equation, the eikonal limit, and which parts of P4 it gives |
+| [`Transport.lean`](Zitter/Transport.lean) | The order-`ħ` solvability condition, the transport equation, and P4 with `g = 2` |
 | [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, with or without negative energy; one passing through `ψψ̃ = 0` |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
@@ -283,7 +299,7 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] P4 from the coupled Dirac equation: the assumptions it needs (exact for plane waves; counterexamples)
 - [x] P4 for `F ≠ 0` in the eikonal limit: velocity law yes, frequency in a gauge, spin law not at
   leading order
-- [ ] P4's spin precession from the next (transport) order of the WKB expansion
+- [x] P4's spin precession from the next (transport) order of the WKB expansion: P4 with `g = 2`
 - [x] P5 from an energy-momentum tensor: not from Tetrode's; the spin is the moment of the Belinfante flow
 - [ ] The Belinfante term `½∇×s` derived from the Dirac tensor in STA
 

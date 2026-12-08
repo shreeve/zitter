@@ -336,3 +336,19 @@ Postulate P4 is the definition `ZitterInField`.
 | `crossed_field` | Its field `γ₀∧γ₁ + γ₃∧γ₁` is not zero |
 | `crossed_lorentz` | `eikonal_lorentz` in that field |
 | `sum_basis`, `line_coord`, `crossedS_line`, `crossedS_fderiv`, `crossedS_contDiff`, `crossedA_differentiable` | Helpers |
+
+## P4 at first order in `ħ` — `Transport.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `Pγ0`, `Pγ0_comm_sub`, `γ0_mul_Pγ0`, `Pγ0_mul_comm`, `Pγ0_smul`, `Pγ0_neg` | `P(W) = ½(W + γ₀Wγ₀)`, the part commuting with `γ₀`; it kills `γ₀Z − Zγ₀` |
+| `reverse_eikonal` | `pL = mLγ₀` ⇒ `L̃p = mγ₀L̃` |
+| `solvability` | **If `pL₀ = mL₀γ₀` and `pL₁ − mL₁γ₀ = −(∇L₀)iσ₃` has a solution, then `P(L̃₀∇L₀) = 0`** |
+| `γup_anticomm`, `γup_mul_vec`, `nabla_split` | `γ^μw + wγ^μ = 2w^μ`; `∇v = ∇·v + ∇∧v` |
+| `transport_core` | **`vL = Lγ₀`, its derivative, `LL̃ = ρ ≠ 0`, `P(L̃∇L) = 0` ⇒ `2(v·∇)L = −(∇v)L`** |
+| `divKin`, `transport_field` | Along the flow of `v = (∇S − eA)/m`: `L̇ = (e/2m)FL − ½(∇·v)L` |
+| `reverse_curl`, `exists_dual_one`, `hasDerivAt_of_smul_one` | Helpers: `F̃ = −F`; extracting a real derivative |
+| `semiclassical_P4` | **`R = ψ/√ρ` obeys `Ṙ = (e/2m)FR − (ω/2)R iσ₃`, `ω = 2m/ħ`, in the gauge `e A·v = 0`: P4 with `g = 2`** |
+| `crossed_kinMom`, `crossedL`, `crossedρ`, `crossedL_eikonal`, `crossedL_norm`, `crossedL_differentiable`, `crossedL_line`, `crossedL_fderiv`, `crossedL_P` | An amplitude for the crossed field with spin rate `κ` |
+| `crossedL_solv_iff` | **Its solvability condition holds exactly when `κ = e/2m`** |
+| `crossed_semiclassical` | Every hypothesis of `semiclassical_P4` holds there, with `F ≠ 0` |
