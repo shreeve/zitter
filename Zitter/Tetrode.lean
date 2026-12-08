@@ -27,9 +27,9 @@ momentum `½∇×s`, which vanishes wherever `s` is uniform (inside a plane wave
 spin density changes, at the edge of a packet. It is not the momentum `m ṙ` of a point charge on a
 helix of radius `ħ/2m`: the Tetrode momentum of a plane wave has no component along `ṙ − v`.
 
-Two inputs are taken from standard Dirac theory and not derived here: that `tetrode` is the
-canonical tensor `Re(Ψ̄ γ^μ iħ∂_νΨ) − eA_ν Ψ̄γ^μΨ` in Hestenes' notation, and that the Belinfante
-term in the rest frame is `½∇×s`.
+One input is taken from standard Dirac theory: that `tetrode` is the canonical tensor
+`Re(Ψ̄ γ^μ iħ∂_νΨ) − eA_ν Ψ̄γ^μΨ` in Hestenes' notation. The Belinfante term `½∇×s` is derived
+from it in `Belinfante.lean`.
 -/
 
 noncomputable section

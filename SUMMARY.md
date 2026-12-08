@@ -106,6 +106,14 @@ These results involve no physical assumption.
   $\int x\times(\tfrac12\nabla\times s) = \int s$ (`belinfante_angular_momentum`). That flow is spread
   through the wave and lives where the spin density varies, not on the helix of a point charge.
   Its magnetization current is $(e/m)\nabla\times s$, which gives $g = 2$ (`belinfante_moment`).
+* **That flow is derived from the Dirac equation.** For any solution, in any field, the
+  antisymmetric part of the Tetrode tensor is the curl of the spin vector $s = \tfrac{\hbar}{2}\psi\gamma_3\tilde\psi$:
+  $\sum_\nu \gamma^\nu\wedge T_\nu = I(\nabla\wedge s)$ (`tetrode_skew`). So the symmetric part
+  of the Tetrode tensor is Tetrode's plus the divergence of a superpotential built from the spin
+  trivector $Is$, antisymmetric as Belinfante's construction requires. That is the Belinfante
+  tensor, and its momentum density is Tetrode's plus $\tfrac12\nabla\times s$
+  (`belinfante_derived`, `belinfante_slice`). The Tetrode tensor is not symmetric in general: a
+  rest wave plus a moving wave has $\nabla\times s \neq 0$ (`tetrode_not_symmetric`).
 
 ## 5. Experimental predictions
 
@@ -128,8 +136,6 @@ Nothing proved here separates the zitter model from Dirac theory by experiment.
 
 ## Open questions
 
-* Deriving the Belinfante term $\tfrac12\nabla\times s$ from the Dirac tensor within the spacetime
-  algebra. It is currently taken from standard theory.
 * Proving that the WKB expansion is a valid approximation, rather than assuming its form.
 * Checking the matrix correspondence in the Weyl and Majorana representations as well as the
   Dirac representation.

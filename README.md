@@ -118,6 +118,14 @@ current `e/m` times its momentum and gives `g = 1`. So the spin is orbital angul
 the wave's circulating momentum, which lives where the spin density varies (at the edge of a
 packet), not the momentum `m ṙ` of a point charge on the helix of P1.
 
+**The Belinfante term, derived.** For any solution of the Dirac equation, in any field, the
+antisymmetric part of the Tetrode tensor is the curl of the spin: `Σ γ^ν ∧ T_ν = I(∇∧s)`. Its
+symmetric part, the Belinfante tensor, is therefore Tetrode's plus the divergence of a
+superpotential built from the spin trivector `Is`, antisymmetric as Belinfante's construction
+requires, and its momentum density is Tetrode's plus `½∇×s`. On a time slice this is the flow
+whose orbital angular momentum is `∫ s`. The Tetrode tensor is not symmetric in general: a rest
+wave plus a moving wave has `∇×s ≠ 0`.
+
 **Spinors with `ψψ̃ = 0`** have no canonical form, but they have their own: `ψψ̃ = 0` exactly
 when `ψ n = ψ` for a unit relative vector `n`, and exactly when `ψ = λ V ½(1 + σ₃) W̃` with
 `λ ≥ 0` and spatial rotors `V`, `W`. The idempotent `½(1 + σ₃)` takes the place of `e^{Iβ}`, and
@@ -173,7 +181,10 @@ Gordon decomposition (above).
 | In a crossed field the condition holds exactly at spin rate `e/2m`, and P4 follows | `crossedL_solv_iff`, `crossed_semiclassical` | Non-vacuity, with `F ≠ 0` |
 | The Tetrode tensor is gauge invariant; for plane waves `T_ν = m v_ν v` | `tetrode_gauge`, `tetrode_planeWave` | Proved from Dirac–Hestenes (Hestenes' form of the canonical tensor taken as its definition) |
 | In the rest frame the Tetrode momentum density is zero | `tetrode_rest` | Counterexample: P5 is not Tetrode orbital angular momentum |
-| `∫ x × (½∇×s) = ∫ s`; moment of `(e/m)∇×s` is `(e/m)∫ s` | `belinfante_angular_momentum`, `belinfante_moment` | Mathematical theorem; that `½∇×s` is the Belinfante momentum is taken from standard theory |
+| `∫ x × (½∇×s) = ∫ s`; moment of `(e/m)∇×s` is `(e/m)∫ s` | `belinfante_angular_momentum`, `belinfante_moment` | Mathematical theorem |
+| For a solution, `Σ γ^ν ∧ T_ν = I(∇∧s)`: the antisymmetric part of the Tetrode tensor is the curl of the spin | `tetrode_skew` | Proved from the coupled Dirac–Hestenes equation, in any field |
+| The Belinfante tensor (Tetrode's plus the divergence of the spin superpotential) is `½(T + T̄)`, symmetric, with momentum density Tetrode's plus `½∇×s`; on a slice, `½ curl3 s⃗` | `belinfante_derived`, `belinfante_slice` | Proved from Dirac–Hestenes (Hestenes' form of the canonical tensor taken as its definition) |
+| The Tetrode tensor is not symmetric in general | `tetrode_not_symmetric` | Non-vacuity: `∇×s ≠ 0` for a two-wave solution |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
 
@@ -203,7 +214,8 @@ covariant frequency is fixed.
   alone gives the Lorentz force in every gauge but leaves the spin free.
 * P5, the spin as orbital angular momentum, does not come from the Tetrode tensor. The spin is
   the orbital angular momentum of the Belinfante flow `½∇×s`, spread through the wave, not of a
-  point charge.
+  point charge. That flow is derived from the Dirac equation: it is what symmetrizing the Tetrode
+  tensor adds.
 * A point charge whose orbit carries the spin as `m r ∧ ṙ` has the classical moment of `g = 1`,
   and no orbit gives `g = 2`. So P4 and P5 cannot both hold with a classical moment.
 * The Takabayasi angle is `0` or `π` only for plane waves. Superpositions take every `β`, with
@@ -254,6 +266,7 @@ its classical form (a charge whose orbit carries the spin) it is in tension with
 | [`Eikonal.lean`](Zitter/Eikonal.lean) | `ψ = L exp(−iσ₃S/ħ)`: the exact equation, the eikonal limit, and which parts of P4 it gives |
 | [`Transport.lean`](Zitter/Transport.lean) | The order-`ħ` solvability condition, the transport equation, and P4 with `g = 2` |
 | [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, with or without negative energy; one passing through `ψψ̃ = 0` |
+| [`Belinfante.lean`](Zitter/Belinfante.lean) | The antisymmetric part of the Tetrode tensor is `I(∇∧s)`; the Belinfante tensor and its flow `½∇×s`, derived |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -303,7 +316,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
   leading order
 - [x] P4's spin precession from the next (transport) order of the WKB expansion: P4 with `g = 2`
 - [x] P5 from an energy-momentum tensor: not from Tetrode's; the spin is the moment of the Belinfante flow
-- [ ] The Belinfante term `½∇×s` derived from the Dirac tensor in STA
+- [x] The Belinfante term `½∇×s` derived from the Dirac tensor in STA: the antisymmetric part of
+  Tetrode's tensor is `I(∇∧s)`
 
 ## References
 

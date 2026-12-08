@@ -352,3 +352,29 @@ Postulate P4 is the definition `ZitterInField`.
 | `crossed_kinMom`, `crossedL`, `crossedρ`, `crossedL_eikonal`, `crossedL_norm`, `crossedL_differentiable`, `crossedL_line`, `crossedL_fderiv`, `crossedL_P` | An amplitude for the crossed field with spin rate `κ` |
 | `crossedL_solv_iff` | **Its solvability condition holds exactly when `κ = e/2m`** |
 | `crossed_semiclassical` | Every hypothesis of `semiclassical_P4` holds there, with `F ≠ 0` |
+
+## The Belinfante term, derived — `Belinfante.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `wedgeSum`, `spinVec`, `dspin`, `hasPartial_spinVec` | `Σ γ^ν ∧ X_ν`; the spin vector `s = (ħ/2)ψγ₃ψ̃` and its partial derivatives |
+| `HasPartial.mem_even` | Partial derivatives of an even field are even |
+| `polar_vec` | `yγₖz̃ + zγₖỹ` is a vector for even `y`, `z` (`k = 0, 3`) |
+| `skew_core` | The algebra behind `tetrode_skew`, with the bilinears as atoms |
+| `tetrode_skew` | **For a solution, `Σ γ^ν ∧ T_ν = I(∇∧s)`: the antisymmetric part of the Tetrode tensor is the curl of the spin, in any field** |
+| `adjoint`, `IsSymmetric` | `T̄(γ_ν) = Σ_λ (γ_ν·T_λ) γ^λ`; `T_{μν} = T_{νμ}` |
+| `tensor_split` | For vector-valued `T`: `T_ν + ½(Σ γ^λ ∧ T_λ)·γ_ν = ½(T_ν + T̄_ν)` |
+| `adjoint_comp`, `isSymmetric_add_adjoint`, `adjoint_add`, `frame_expand`, `adjoint_of_symmetric` | `γ_μ·T̄_ν = γ_ν·T_μ`; `T + T̄` is symmetric; a symmetric `T` is its own adjoint |
+| `spatialCurl`, `improvement`, `improvement_momentum` | **The improvement `½(I∇∧s)·γ_ν` has momentum density `½∇×s`** |
+| `dotT`, `superpot`, `superpot_antisymm` | The superpotential `K(a, b) = −½(a·Is)·b` of the spin trivector, antisymmetric in `a, b` |
+| `improvement_eq_div` | The improvement is `Σ_λ ∂_λ K(γ^λ, γ_ν)`: Belinfante's form |
+| `belinfanteT`, `tetrode_vec`, `dspin_vec` | `T_B = T + ½(I∇∧s)·γ_ν`; `T_ν` and `∂_μ s` are vectors |
+| `belinfante_split` | **`T_B = ½(T + T̄)`, the symmetric part of the Tetrode tensor** |
+| `belinfante_symmetric` | **`T_B` is symmetric** |
+| `belinfante_momentum` | **`T̄_B(γ₀) = T̄(γ₀) + ½∇×s`** |
+| `belinfante_derived` | **All of the above at every point of a solution of the coupled Dirac–Hestenes equation** |
+| `slice`, `spatial`, `slice_add_smul`, `differentiable_slice`, `pd_slice`, `hasPartial_vec`, `spatialCurl_slice` | The slice `x⁰ = t` and the spatial curl `curl3` of `Tetrode.lean` |
+| `belinfante_slice` | **On a slice, the Belinfante flow is `½ curl3 s⃗`, the field of `belinfante_angular_momentum`** |
+| `boost1`, `boost1Mom`, `boost1_mem_even`, `boost1_momentum`, `sideWave`, `sideWave_solves`, `sidePoint` | A rest wave plus a positive-energy wave moving along `x¹` |
+| `tetrode_not_symmetric` | **There `∇×s = (0, 0, 75m/32, 0)` and the Tetrode tensor is not symmetric** |
+| `γup_mul_I`, `sum_η_γup`, `B_γ0_mul`, `B_γ3_mul`, `comm_I_mul`, `vec_I_mul`, `γ_I_mul`, `B_mem_even` | Helpers |
