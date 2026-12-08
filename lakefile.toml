@@ -16,3 +16,6 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "Zitter"
+# Mathlib asks for the module system; these files predate it. Without this, Lake copies its
+# warning into every downstream trace, doubling each time, until the build overflows.
+allowNonModules = true

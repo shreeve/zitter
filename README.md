@@ -185,6 +185,12 @@ Gordon decomposition (above).
 | For a solution, `Σ γ^ν ∧ T_ν = I(∇∧s)`: the antisymmetric part of the Tetrode tensor is the curl of the spin | `tetrode_skew` | Proved from the coupled Dirac–Hestenes equation, in any field |
 | The Belinfante tensor (Tetrode's plus the divergence of the spin superpotential) is `½(T + T̄)`, symmetric, with momentum density Tetrode's plus `½∇×s`; on a slice, `½ curl3 s⃗` | `belinfante_derived`, `belinfante_slice` | Proved from Dirac–Hestenes (Hestenes' form of the canonical tensor taken as its definition) |
 | The Tetrode tensor is not symmetric in general | `tetrode_not_symmetric` | Non-vacuity: `∇×s ≠ 0` for a two-wave solution |
+| Laue: a localized, conserved, traceless, time-periodic tensor with `T⁰⁰ ≥ 0` is zero | `laue_virial`, `laue` | Mathematical theorem |
+| Maxwell's tensor is conserved, traceless, positive; a localized, time-periodic, source-free Maxwell field is zero | `maxwellT_conserved`, `maxwell_laue` | Proved from the vacuum Maxwell equations: an electron cannot be a self-held free field; something else (Hestenes 2025: Blinder's medium) must carry stress |
+| In Dirac's aether gauge `eA = c·v`, P4 at `2m/ħ` fails along every plane wave | `planeWave_P4_diracGauge` | Proved from Dirac–Hestenes, for plane waves: the gauge Hestenes 2025 adopts is not P4's |
+| For Pauli spinors `∇·S = ∇×s`: the Gordon spin current is `2e/m` times the Belinfante momentum `½∇×s` | `spinDensity_div`, `gordon_twice_belinfante` | Proved (no boost, `β = 0`) |
+| Charge carried with the spin's momentum flow has moment `(e/2m)∫s`: `g = 1` | `moment_of_flow`, `comoving_charge_g1` | Mathematical theorem: `g = 2` needs the charge to circulate twice as strongly as the momentum |
+| A point charge on a circle radiates `(2/3)e²v⁴/(r²(1 − v²)²)`, unbounded as `v → 1`; on P1's circle more than `mc²` per turn at `v = 9/10` | `circle_lienard`, `circlePower_tendsto`, `zitter_radiates_rest_energy` | Conditional on Liénard's formula: P1 needs a no-radiation postulate |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
 
@@ -218,6 +224,17 @@ covariant frequency is fixed.
   tensor adds.
 * A point charge whose orbit carries the spin as `m r ∧ ṙ` has the classical moment of `g = 1`,
   and no orbit gives `g = 2`. So P4 and P5 cannot both hold with a classical moment.
+* The spin part of the Dirac current circulates **twice** as strongly as the spin part of the
+  momentum (`gordon_twice_belinfante`): that is where `g = 2` comes from. A model in which the
+  charge rides with the momentum gets `g = 1` (`comoving_charge_g1`). Any orbit, a torus
+  included, is covered by `no_orbit_gives_g2`.
+* A free electromagnetic field cannot hold itself together: a localized, time-periodic,
+  source-free Maxwell field is zero (`maxwell_laue`, Laue's theorem). A field electron needs
+  something else that carries stress.
+* A point charge circling at light speed radiates without bound (`circlePower_tendsto`). P1
+  holds only with an added no-radiation postulate.
+* Dirac's aether gauge, adopted by Hestenes 2025, is not the gauge in which P4 holds at
+  `2m/ħ` (`planeWave_P4_diracGauge`).
 * The Takabayasi angle is `0` or `π` only for plane waves. Superpositions take every `β`, with
   positive energy alone, and can pass through `ψψ̃ = 0` where the canonical form fails.
 
@@ -235,7 +252,7 @@ its classical form (a charge whose orbit carries the spin) it is in tension with
 
 | | Statement | Status |
 | --- | --- | --- |
-| **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
+| **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim. It also needs that the charge **does not radiate**: a classical point charge on this circle radiates more than `mc²` per turn as `v → 1` (`zitter_radiates_rest_energy`, `circlePower_tendsto`) |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) for `A = 0`; a local gauge can remove the rotation (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
 | **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`). In the eikonal limit its velocity law holds for any `F` and gauge (`eikonal_lorentz`), its frequency only where `e A·v = 0` (`eikonal_phase_rate`), and its spin law is not fixed (`eikonal_spin_free`). **At first order in `ħ` P4 holds exactly, with `g = 2`, along the flow in that gauge (`semiclassical_P4`)** |
@@ -267,6 +284,10 @@ its classical form (a charge whose orbit carries the spin) it is in tension with
 | [`Transport.lean`](Zitter/Transport.lean) | The order-`ħ` solvability condition, the transport equation, and P4 with `g = 2` |
 | [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, with or without negative energy; one passing through `ψψ̃ = 0` |
 | [`Belinfante.lean`](Zitter/Belinfante.lean) | The antisymmetric part of the Tetrode tensor is `I(∇∧s)`; the Belinfante tensor and its flow `½∇×s`, derived |
+| [`Laue.lean`](Zitter/Laue.lean) | The virial identity; Laue's theorem; Maxwell's tensor, conserved from Maxwell's equations; no self-held free field |
+| [`Aether.lean`](Zitter/Aether.lean) | Dirac's aether gauge and P4 |
+| [`Circulation.lean`](Zitter/Circulation.lean) | The charge's spin current is twice the momentum's; co-moving charge gives `g = 1` |
+| [`Radiation.lean`](Zitter/Radiation.lean) | Liénard's power on a circle; unbounded at light speed; on P1's circle |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -318,6 +339,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] P5 from an energy-momentum tensor: not from Tetrode's; the spin is the moment of the Belinfante flow
 - [x] The Belinfante term `½∇×s` derived from the Dirac tensor in STA: the antisymmetric part of
   Tetrode's tensor is `I(∇∧s)`
+- [x] Obstructions: Laue's theorem for a free field; the aether gauge; charge vs momentum
+  circulation; radiation at light speed
 
 ## References
 

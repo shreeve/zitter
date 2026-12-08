@@ -378,3 +378,56 @@ Postulate P4 is the definition `ZitterInField`.
 | `boost1`, `boost1Mom`, `boost1_mem_even`, `boost1_momentum`, `sideWave`, `sideWave_solves`, `sidePoint` | A rest wave plus a positive-energy wave moving along `x¹` |
 | `tetrode_not_symmetric` | **There `∇×s = (0, 0, 75m/32, 0)` and the Tetrode tensor is not symmetric** |
 | `γup_mul_I`, `sum_η_γup`, `B_γ0_mul`, `B_γ3_mul`, `comm_I_mul`, `vec_I_mul`, `γ_I_mul`, `B_mem_even` | Helpers |
+
+## Laue's theorem: a free field cannot hold itself together — `Laue.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `dt`, `Localized`, `Localized.hasDerivAt`, `Localized.dt_eq`, `Localized.continuous_dt`, `Localized.continuous`, `Localized.slice`, `Localized.compact`, `Localized.dt_supp`, `Localized.coord_mul`, `Localized.dt_coord_mul` | Time derivative; a `C¹` field on `ℝ × ℝ³` vanishing outside a compact set `K` |
+| `integrable_slab`, `slab_ftc`, `integral_pd` | `∫ₐᵇ ∫ ∂ₜF = ∫F(b) − ∫F(a)`; `∫ ∂ₖf = 0` |
+| `Tensor`, `Conserved`, `Traceless` | A stress-energy tensor `T^{μν}(t, x)`; `∂_μ T^{μν} = 0`; `T^{00} = Σ T^{kk}` |
+| `slice_virial` | **`∫ xⁱ ∂ₜT^{0j} = ∫ T^{ij}`** (the virial identity) |
+| `laue_virial` | **If `T^{0j}` is periodic in time, the time-averaged stress `∫∫ T^{ij}` is zero** |
+| `energy_const` | The total energy `∫T^{00}` is constant |
+| `laue` | **Laue: a localized, conserved, traceless, time-periodic tensor with `T^{00} ≥ 0` is zero** |
+| `pd_slice_eq`, `Maxwell`, `emEnergy`, `maxwellT` | The vacuum Maxwell equations (`c = 1`, no sources) and Maxwell's stress-energy tensor |
+| `maxwellT_traceless`, `maxwellT_energy_nonneg`, `maxwellT_energy_eq_zero`, `maxwellT_localized` | It is traceless, its energy density is `≥ 0` and zero only where `E = B = 0` |
+| `maxwellT_conserved` | **It is conserved, proved from Maxwell's equations (Poynting's theorem and momentum balance)** |
+| `maxwell_laue` | **A localized, time-periodic, source-free Maxwell field is zero everywhere: no self-held electron made of a free field** |
+| `maxwell_uniform`, `maxwell_not_ramp`, `maxwell_uniform_energy` | Non-vacuity: a uniform field solves `Maxwell` (with energy `½`), `E = (t, 0, 0)` does not |
+| `not_conserved_growing`, `not_localized_const`, `laue_needs_traceless` | Non-vacuity: `Conserved` and `Localized` reject something; a static dust bump is localized, conserved and positive but not traceless, so `laue` needs the trace condition |
+
+## Dirac's aether gauge — `Aether.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `mdot_future_pos` | Two future-pointing unit vectors have positive product |
+| `lorentz_basis0_unit` | `Rγ₀R̃` is a unit vector |
+| `planeWave_P4_diracGauge` | **In Dirac's 1951 aether gauge `eA = c·v` (`c ≠ 0`), P4 at `ω = 2m/ħ` fails along every plane wave** |
+| `diracGauge_exists` | Non-vacuity: the gauge condition can be met |
+
+## Charge circulates twice as strongly as momentum — `Circulation.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `pauli`, `reverse_pauli`, `pauli_comm_γ0`, `pauli_current`, `pauli_takabayasi` | Pauli spinors `q⁰ + qᵏ iσₖ`: they commute with `γ₀`, their current is `ργ₀` (at rest), their Takabayasi angle is `0` |
+| `pauliSpinDeriv`, `pauli_dspin_core`, `pauli_dS_core`, `div_I_γ0`, `pauliPartials`, `hasPartial_pauli` | The algebra: `∂S = I(∂s)γ₀`, and `∇·(I w γ₀) = ∇×w` for spatial `w` |
+| `spinDensity_div` | **For a Pauli field, `∇·S = ∇×s`** |
+| `gordon_twice_belinfante` | **The Gordon spin current `(e/m)∇·S` is `2e/m` times the Belinfante momentum `½∇×s`, at every point** |
+| `moment_of_flow` | **A current `κ · ½∇×s` has moment `(κ/2)∫s`** |
+| `comoving_charge_g1` | **Charge carried with the momentum (`κ = e/m`) has moment `(e/2m)∫s`: `g = 1`** |
+| `comoving_ne_gordon` | That differs from Dirac's `(e/m)∫s` whenever `e, m, ∫s ≠ 0` |
+| `twistField`, `twistField_diff`, `twistField_curl` | Non-vacuity: for `ψ = 1 + x¹ iσ₁` both flows are nonzero at the origin |
+
+## A light-speed charge radiates — `Radiation.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `lienard` | Liénard's radiated power `(2/3)e²(a² − (β×a)²)/(1 − β²)³`: an input from classical electrodynamics, not derived |
+| `lienard_rest`, `lienard_accel` | Non-vacuity: zero for an unaccelerated charge at rest, positive for an accelerated one |
+| `circle`, `circleVel`, `circleAcc`, `hasDerivAt_circle`, `hasDerivAt_circleVel` | Uniform circular motion; its velocity and acceleration, by differentiation |
+| `circlePower`, `circle_lienard` | **On a circle at speed `v = rω` the power is `(2/3)e²v⁴/(r²(1 − v²)²)`** |
+| `circlePower_tendsto` | **It tends to `∞` as `v → 1`** |
+| `zitterTurnEnergy`, `zitter_energy_per_turn` | **On the zitter circle `r = ħ/2m`, with `e² = αħ`, one turn radiates `(8π/3)αm v³/(1 − v²)²`** |
+| `zitter_radiates_rest_energy` | **At `v = 9/10` that is more than `mc²` per turn** |
+| `zitterTurnEnergy_tendsto` | **And it tends to `∞` as `v → 1`** |

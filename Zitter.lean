@@ -20,3 +20,7 @@ import Zitter.Takabayasi
 import Zitter.Eikonal
 import Zitter.Transport
 import Zitter.Belinfante
+import Zitter.Laue
+import Zitter.Aether
+import Zitter.Circulation
+import Zitter.Radiation
