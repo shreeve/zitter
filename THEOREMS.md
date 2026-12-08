@@ -282,3 +282,17 @@ Postulate P4 is the definition `ZitterInField`.
 | `singular_factor` | **`ψψ̃ = 0` ⇔ `ψ = λ V ½(1 + σ₃) W̃`, `λ ≥ 0`, `V`, `W` unit spatial rotors** |
 | `singular_factor_current` | Its current is `(λ²/2)(γ₀ + Vγ₃Ṽ)` |
 | `P3_singular`, `one_not_fixed` | `½(1 + σ₃)` is singular; `1` is fixed by no unit `n` |
+
+## The spin group — `SpinGroup.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `spatialRotor_mem_spin` | A unit quaternion is a product of two unit spatial vectors, so a rotor |
+| `quaternion_of_comm_γ0` | An even element commuting with `γ₀` is a quaternion |
+| `vec_γ0_vec` | `aγ₀a = 2a⁰ a − a² γ₀` |
+| `boost_to` | For `v² = 1`, `v⁰ > 0`, the boost `(γ₀ + v)γ₀/|γ₀ + v|` is a rotor taking `γ₀` to `v` |
+| `mem_spinGroup_iff` | **`R ∈ spinGroup Q` ⇔ `R` even with `RR̃ = 1`** |
+| `spin_orthochronous` | **Every rotor keeps `γ₀` future-pointing** |
+| `canonical_form_spin` | The canonical form's `R` is a proper orthochronous rotor |
+| `singular_factor_spin` | `ψψ̃ = 0` ⇔ `ψ = λ V ½(1 + σ₃) W̃` with `V`, `W` rotors commuting with `γ₀` |
+| `I_not_spin`, `γ0_not_spin` | `I` (`IĨ = −1`) and `γ₀` (odd) are not rotors |

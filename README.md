@@ -93,6 +93,11 @@ when `ψ n = ψ` for a unit relative vector `n`, and exactly when `ψ = λ V ½(
 `λ ≥ 0` and spatial rotors `V`, `W`. The idempotent `½(1 + σ₃)` takes the place of `e^{Iβ}`, and
 the current is `(λ²/2)(γ₀ + Vγ₃Ṽ)`, lightlike.
 
+**Rotors.** Mathlib's spin group (products of an even number of invertible vectors with
+`RR̃ = 1`) is exactly the set of even elements with `RR̃ = 1`, and every such rotor is
+orthochronous. So the `R` of the canonical form and the `V`, `W` of the singular factorization
+are proper orthochronous Lorentz rotors.
+
 In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
 (postulate P4):
 
@@ -123,6 +128,7 @@ Gordon decomposition (above).
 | P1's charge, as a current loop, has moment `(e/2m) S` (`g = 1`), half of Dirac's | `loop_moment_half`, `loop_ne_gordon` | Conditional on P1, P3 and the classical loop moment `(e/2) r ∧ ṙ`; a tension with P4 |
 | No orbit of a charge carrying the spin as `m r ∧ ṙ` gives `g = 2` | `orbital_moment`, `no_orbit_gives_g2` | Impossibility theorem: P4 and P5 with a classical moment cannot both hold |
 | `ψψ̃ = 0` ⇔ `ψ n = ψ` for a unit relative vector `n` ⇔ `ψ = λ V ½(1 + σ₃) W̃` | `singular_iff`, `singular_factor`, `singular_factor_current` | Mathematical theorem |
+| Spin group = even elements with `RR̃ = 1`; every rotor is orthochronous; the canonical `R` and the singular `V`, `W` are rotors | `mem_spinGroup_iff`, `spin_orthochronous`, `canonical_form_spin`, `singular_factor_spin` | Mathematical theorem |
 | No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
 | The field `F = ∇∧A` is gauge invariant | `hasCurl_gauge`, `gauge_keeps_field` | Mathematical theorem (for `C²` gauges) |
 | Along a plane wave, P4 with `ω = 2m/ħ` ⇔ `e A₀·v = 0`; the covariant form always holds | `planeWave_P4_iff`, `planeWave_P4_covariant` | Proved from Dirac–Hestenes, for plane waves in a constant potential |
@@ -164,6 +170,7 @@ Gordon decomposition (above).
 | [`Gordon.lean`](Zitter/Gordon.lean) | The Gordon decomposition; magnetization `(e/m) S`; the loop moment of the circulating charge |
 | [`Torque.lean`](Zitter/Torque.lean) | The field `F = ∇∧A` and its gauge invariance; P4 tested against the coupled Dirac equation |
 | [`Singular.lean`](Zitter/Singular.lean) | Spinors with `ψψ̃ = 0`: fixed by an idempotent; the factorization `λ V ½(1 + σ₃) W̃` |
+| [`SpinGroup.lean`](Zitter/SpinGroup.lean) | Mathlib's spin group is the group of unit even elements; all rotors are orthochronous |
 | [`Tetrode.lean`](Zitter/Tetrode.lean) | The Tetrode tensor; the spin as orbital angular momentum of the Belinfante flow; P5 tested |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
