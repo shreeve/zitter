@@ -12,7 +12,7 @@ postulate, and everything else is proved from it, with no `sorry`.
 
 ## The result so far
 
-Starting from the free Dirac–Hestenes equation
+Starting from the free Dirac–Hestenes equation for an even (spinor) field `ψ`
 
 $$\nabla\psi\, i\sigma_3\, \hbar = m\,\psi\,\gamma_0 ,$$
 
@@ -23,12 +23,16 @@ the project proves, in every inertial frame:
 2. Along its worldline the wave is the rotor `S R(ωτ)`, turning in the spin plane at the
    **zitter frequency** `ω = 2m/ħ`.
 3. If the charge rides that frame with lightlike velocity `u = e₀ + e₂`, its path is a helix of
-   **radius `ħ/2m`** around the mean worldline, and its angular momentum is
-   **`S = (ħ/2) iσ₃`**, the electron's spin.
+   **radius `ħ/2m`** around the mean worldline, and `m r ∧ ṙ` is exactly
+   **`S = (ħ/2) iσ₃`**, the electron's spin (calling it the angular momentum is postulate P5).
 
-So the rotation and its frequency follow from Dirac's equation. The one assumption left is the
-lightlike motion of the charge (postulate P1): Lean pins down exactly what Hestenes adds to
-Dirac's theory.
+So the rotation and its frequency follow from Dirac's equation. What is left is the lightlike
+motion of the charge (P1) and its internal momentum `m ṙ` (P5): Lean pins down exactly what
+Hestenes adds to Dirac's theory.
+
+Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
+frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
+helix, not the charge's phase on it.
 
 In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
 (postulate P4):
@@ -47,6 +51,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
 | **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`) |
+| **P5** | The electron's angular momentum is `m r ∧ ṙ`, the rest mass carried by the charge | Assumed: `m ṙ` is not a derived momentum for a light-speed charge |
 
 ## Files
 
@@ -60,6 +65,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Covariance.lean`](Zitter/Covariance.lean) | All of the above in any inertial frame |
 | [`Finite.lean`](Zitter/Finite.lean) | The algebra is 16-dimensional; a norm on it; product rule for curves |
 | [`Field.lean`](Zitter/Field.lean) | The electromagnetic field: Lorentz force, spin precession, `g = 2`, Zeeman shift |
+| [`Gauge.lean`](Zitter/Gauge.lean) | Gauge invariance; what it fixes (current, spin, helix) and what it does not (the charge's phase) |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 

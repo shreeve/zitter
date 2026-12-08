@@ -7,7 +7,10 @@ The free Dirac–Hestenes equation (with `c = 1`) is
 
   `∇ψ iσ₃ ħ = m ψ γ₀`,   `∇ = γ^μ ∂_μ`,
 
-for a field `ψ : ℝ^{1,3} → STA⁺`. Here `iσ₃ = B = γ₂γ₁` (`B_eq_Iσ3`).
+for a field `ψ : ℝ^{1,3} → STA⁺` with values in the even subalgebra (8 real dimensions, the
+spinors). Here `iσ₃ = B = γ₂γ₁` (`B_eq_Iσ3`). Without the evenness condition an odd amplitude
+such as `γ₀` would pass the algebraic test (`oddAmplitude_algebraic`); with it, it is rejected
+(`oddAmplitude_not_solution`).
 
 ## Derivatives
 
@@ -22,7 +25,8 @@ weaker condition. In finite dimensions it agrees with the usual derivative.
 
 * `planeWave_solves` — a plane wave `ψ = ψ₀ exp(−iσ₃ p·x/ħ)` solves the equation whenever
   `p ψ₀ = m ψ₀ γ₀`.
-* `planeWave_solves_iff` — conversely that condition is necessary.
+* `planeWave_solves_iff` — a plane wave solves it exactly when `ψ₀` is even and
+  `p ψ₀ = m ψ₀ γ₀`.
 * `massShell` — any nonzero solution of that kind has `p² = m²`.
 * `restFrame_zitter` — a positive-energy plane wave at rest must have energy `m`, and along its
   worldline it is `ψ₀ R(ωτ)` with `ω = 2m/ħ`: **postulates P2 and P3 of `Kinematics` are
@@ -57,10 +61,32 @@ theorem HasPartial.unique {ψ : Spacetime → STA} {μ : Fin 4} {x : Spacetime} 
 /-- The reciprocal frame `γ^μ = η_μμ γ_μ`, so that `γ^μ · γ_ν = δ^μ_ν`. -/
 def γup (μ : Fin 4) : STA := η μ • γ μ
 
-/-- The free Dirac–Hestenes equation `∇ψ iσ₃ ħ = m ψ γ₀`, with `∇ψ = Σ γ^μ ∂_μψ`. -/
+/-- The free Dirac–Hestenes equation `∇ψ iσ₃ ħ = m ψ γ₀`, with `∇ψ = Σ γ^μ ∂_μψ`, for a spinor
+field `ψ`: one with values in the even subalgebra. -/
 def DiracHestenes (m ħ : ℝ) (ψ : Spacetime → STA) : Prop :=
-  ∀ x, ∃ D : Fin 4 → STA, (∀ μ, HasPartial ψ μ x (D μ)) ∧
-    ħ • ((∑ μ, γup μ * D μ) * B) = m • (ψ x * γ 0)
+  (∀ x, ψ x ∈ even Q) ∧
+    ∀ x, ∃ D : Fin 4 → STA, (∀ μ, HasPartial ψ μ x (D μ)) ∧
+      ħ • ((∑ μ, γup μ * D μ) * B) = m • (ψ x * γ 0)
+
+/-! ## Even and odd -/
+
+theorem vec_mul_vec_mem_even (a b : Spacetime) : vec a * vec b ∈ even Q := by
+  change _ ∈ Subalgebra.toSubmodule (even Q)
+  rw [even_toSubmodule]
+  exact ι_mul_ι_mem_evenOdd_zero Q a b
+
+theorem rotor_mem_even (θ : ℝ) : rotor θ ∈ even Q := by
+  unfold rotor B γ
+  exact sub_mem (Subalgebra.smul_mem _ (one_mem _) _)
+    (Subalgebra.smul_mem _ (vec_mul_vec_mem_even _ _) _)
+
+/-- A nonzero vector is not even. -/
+theorem vec_not_mem_even {v : Spacetime} (hv : v ≠ 0) : vec v ∉ even Q := by
+  intro h
+  have h0 : vec v ∈ evenOdd Q 0 := by rw [← even_toSubmodule]; exact h
+  have h1 : vec v ∈ evenOdd Q 1 := ι_mem_evenOdd_one Q v
+  exact hv (vec_injective (by
+    rw [map_zero]; exact Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ h0 h1))
 
 /-! ## Plane waves -/
 
@@ -116,20 +142,23 @@ theorem nabla_planeWave (p : Spacetime) {ħ : ℝ} (hħ : ħ ≠ 0) (w : STA) :
   simp only [η, mul_neg, smul_neg, add_mul, smul_mul_assoc, smul_add, smul_smul]
   match_scalars <;> simp <;> field_simp
 
-/-- **Sufficiency.** A plane wave with `p ψ₀ = m ψ₀ γ₀` solves the Dirac–Hestenes equation. -/
-theorem planeWave_solves {m ħ : ℝ} (hħ : ħ ≠ 0) {ψ₀ : STA} {p : Spacetime}
+/-- **Sufficiency.** A plane wave with even `ψ₀` and `p ψ₀ = m ψ₀ γ₀` solves the Dirac–Hestenes equation. -/
+theorem planeWave_solves {m ħ : ℝ} (hħ : ħ ≠ 0) {ψ₀ : STA} {p : Spacetime} (hψ : ψ₀ ∈ even Q)
     (h : vec p * ψ₀ = m • (ψ₀ * γ 0)) : DiracHestenes m ħ (planeWave ψ₀ p ħ) := by
-  intro x
+  refine ⟨fun x => mul_mem hψ (rotor_mem_even _), fun x => ?_⟩
   refine ⟨_, fun μ => hasPartial_planeWave ψ₀ p hħ x μ, ?_⟩
   rw [nabla_planeWave p hħ, planeWave, ← mul_assoc, h, smul_mul_assoc, mul_assoc,
     ← rotor_comm_γ0, mul_assoc]
 
-/-- **Necessity.** A plane wave solves the Dirac–Hestenes equation exactly when
-`p ψ₀ = m ψ₀ γ₀`. -/
+theorem planeWave_zero (ψ₀ : STA) (p : Spacetime) (ħ : ℝ) : planeWave ψ₀ p ħ 0 = ψ₀ := by
+  simp [planeWave, mdot, rotor_zero]
+
+/-- **Necessity.** A plane wave solves the Dirac–Hestenes equation exactly when `ψ₀` is even
+and `p ψ₀ = m ψ₀ γ₀`. -/
 theorem planeWave_solves_iff {m ħ : ℝ} (hħ : ħ ≠ 0) (ψ₀ : STA) (p : Spacetime) :
-    DiracHestenes m ħ (planeWave ψ₀ p ħ) ↔ vec p * ψ₀ = m • (ψ₀ * γ 0) := by
-  refine ⟨fun hD => ?_, planeWave_solves hħ⟩
-  obtain ⟨D, hpart, heq⟩ := hD 0
+    DiracHestenes m ħ (planeWave ψ₀ p ħ) ↔ ψ₀ ∈ even Q ∧ vec p * ψ₀ = m • (ψ₀ * γ 0) := by
+  refine ⟨fun hD => ⟨planeWave_zero ψ₀ p ħ ▸ hD.1 0, ?_⟩, fun h => planeWave_solves hħ h.1 h.2⟩
+  obtain ⟨D, hpart, heq⟩ := hD.2 0
   have hD : D = fun μ => -(η μ * p μ / ħ) • (planeWave ψ₀ p ħ 0 * B) :=
     funext fun μ => (hpart μ).unique (hasPartial_planeWave ψ₀ p hħ 0 μ)
   rw [hD, nabla_planeWave p hħ] at heq
@@ -152,7 +181,7 @@ along the rest worldline `x = τγ₀` it is `ψ₀ R(ωτ)` with `ω = 2m/ħ` �
 theorem restFrame_zitter {m ħ E : ℝ} (hm : 0 < m) (hħ : ħ ≠ 0) (hE : 0 < E) {ψ₀ : STA}
     (hψ : ψ₀ ≠ 0) (hD : DiracHestenes m ħ (planeWave ψ₀ (E • basis 0) ħ)) :
     E = m ∧ ∀ τ, planeWave ψ₀ (E • basis 0) ħ (τ • basis 0) = ψ₀ * rotor (2 * m / ħ * τ) := by
-  have hQ := massShell hψ ((planeWave_solves_iff hħ _ _).mp hD)
+  have hQ := massShell hψ ((planeWave_solves_iff hħ _ _).mp hD).2
   have hEm : E = m := by
     have : E ^ 2 = m ^ 2 := by simpa [Q_apply, basis] using hQ
     nlinarith
@@ -165,13 +194,24 @@ theorem restFrame_zitter {m ħ E : ℝ} (hm : 0 < m) (hħ : ħ ≠ 0) (hE : 0 < 
 /-- The rest-frame solution exists: `ψ₀ = 1`, `p = m γ₀` solves the equation. -/
 theorem restFrame_solution {m ħ : ℝ} (hħ : ħ ≠ 0) :
     DiracHestenes m ħ (planeWave 1 (m • basis 0) ħ) :=
-  planeWave_solves hħ (by simp [γ])
+  planeWave_solves hħ (one_mem _) (by simp [γ])
 
 /-- The equation is not vacuous: a rest-frame plane wave with the wrong energy `2m` fails it. -/
 theorem wrongEnergy_not_solution {m ħ : ℝ} (hm : 0 < m) (hħ : ħ ≠ 0) :
     ¬ DiracHestenes m ħ (planeWave 1 ((2 * m) • basis 0) ħ) := fun hD => by
   have := (restFrame_zitter hm hħ (by positivity) one_ne_zero hD).1
   linarith
+
+/-- An odd amplitude passes the algebraic condition `p ψ₀ = m ψ₀ γ₀`… -/
+theorem oddAmplitude_algebraic (m : ℝ) : vec (m • basis 0) * γ 0 = m • (γ 0 * γ 0) := by
+  rw [map_smul, smul_mul_assoc]; rfl
+
+/-- …but is not a spinor, so it does not solve the Dirac–Hestenes equation. -/
+theorem oddAmplitude_not_solution (m ħ : ℝ) :
+    ¬ DiracHestenes m ħ (planeWave (γ 0) (m • basis 0) ħ) := fun hD => by
+  have h := hD.1 0
+  rw [planeWave_zero] at h
+  exact vec_not_mem_even (v := basis 0) (by simp [basis]) h
 
 /-- For that solution the comoving frame `e_μ = ψ γ_μ ψ̃` along the rest worldline is exactly
 the zitter frame with `ω = 2m/ħ`. In particular `e₀ = γ₀` is the Dirac current direction,

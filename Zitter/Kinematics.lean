@@ -13,17 +13,21 @@ as definitions or explicit hypotheses, and are marked where used.
 * **(P2) Uniform rotation in the spin plane.** In the rest frame of the mean motion,
   `R(τ) = exp(−B ωτ/2)` with `B = γ₂γ₁ = iσ₃`.
 * **(P3) Zitter frequency.** `ω = 2m/ħ` (with `c = 1`).
+* **(P5) Internal momentum.** The electron's angular momentum is that of its rest mass `m`
+  carried by the circulating charge: `L = m r ∧ ṙ`. The identities below about `m r ∧ ṙ` are pure
+  algebra; reading them as the electron's spin is this postulate, since the charge moves at the
+  speed of light and `m ṙ` is not a derived momentum. (P4, the field coupling, is in `Field`.)
 
 (P2) gives a rotor phase of frequency `ω/2`; with (P3) this is `m/ħ`, the rest-energy phase
-frequency of a Dirac plane wave. Deriving (P2)+(P3) from the Dirac–Hestenes equation is a later
-milestone.
+frequency of a Dirac plane wave. (P2) and (P3) are derived from the Dirac–Hestenes equation in
+`Dirac` and `Covariance`.
 
 ## What is proved
 
 From (P1)+(P2): the charge velocity is lightlike, the worldline is a helix of radius `1/ω`
 around a centre moving with timelike velocity `γ₀`, and the radius vector is the rotating frame
-vector `e₁/ω`. Adding (P3): the radius is `ħ/2m` and the angular momentum of the circulating
-mass is exactly Hestenes' spin `S = (ħ/2) iσ₃`.
+vector `e₁/ω`. Adding (P3): the radius is `ħ/2m`, and `m r ∧ ṙ` is exactly Hestenes' spin
+`S = (ħ/2) iσ₃` — which, by (P5), is the electron's angular momentum.
 -/
 
 noncomputable section
@@ -129,8 +133,8 @@ theorem vec_circVel (ω τ : ℝ) : vec (zitterVel ω τ - basis 0) = frame ω �
 /-- The outer product of two algebra elements, `a ∧ b = (ab − ba)/2` (for vectors). -/
 def wedge (a b : STA) : STA := (1 / 2 : ℝ) • (a * b - b * a)
 
-/-- The angular momentum `m r ∧ ṙ` of mass `m` circulating on the helix, as a spacetime
-bivector. It is constant: the circulation sweeps a fixed plane at a fixed rate. -/
+/-- The bivector `m r ∧ ṙ` of mass `m` circulating on the helix — its angular momentum under
+(P5). It is constant: the circulation sweeps a fixed plane at a fixed rate. -/
 theorem angularMomentum (m ω τ : ℝ) :
     m • wedge (vec (radial ω τ)) (vec (zitterVel ω τ - basis 0)) = (m / ω) • (γ 1 * γ 2) := by
   simp only [wedge, vec_eq]
@@ -159,8 +163,8 @@ theorem zitter_radius {m ħ ω : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (hP3 : ω 
   rw [Q_radial hω, hP3]
   field_simp
 
-/-- **Spin from geometry.** Under (P3), the angular momentum of the circulating mass is exactly
-Hestenes' spin `S = (ħ/2) iσ₃`, a bivector of magnitude `ħ/2`. -/
+/-- **Spin from geometry.** Under (P3), `m r ∧ ṙ` is exactly Hestenes' spin `S = (ħ/2) iσ₃`, a
+bivector of magnitude `ħ/2`. Calling it the electron's angular momentum is (P5). -/
 theorem zitter_spin {m ħ ω : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (hP3 : ω = 2 * m / ħ) (τ : ℝ) :
     m • wedge (vec (radial ω τ) * γ 0) (vec (zitterVel ω τ - basis 0) * γ 0)
       = (ħ / 2) • (I * (γ 3 * γ 0)) := by

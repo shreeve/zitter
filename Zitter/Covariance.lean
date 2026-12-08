@@ -12,7 +12,7 @@ is the Lorentz transformation `v ↦ S v S̃`.
 Every rest-frame result of `Kinematics` holds in the moving frame. The charge velocity is
 `e₀' + e₂'` for the moving frame `e_μ' = (S R) γ_μ (S R)~` and is lightlike; the helix centre
 moves with unit timelike velocity `v = S γ₀ S̃`; the radius vector is orthogonal to `v` with
-length `ħ/2m`; and the angular momentum is `(ħ/2) S γ₁γ₂ S̃`, a bivector of magnitude `ħ/2`.
+length `ħ/2m`; and `m r ∧ ṙ` (the angular momentum, by P5) is `(ħ/2) S γ₁γ₂ S̃`, of magnitude `ħ/2`.
 
 ## Dirac
 
@@ -86,7 +86,8 @@ theorem moving_zitter_radius (hS : S ∈ spinGroup Q) {m ħ ω : ℝ} (hm : m �
 
 theorem γ12_sq : γ 1 * γ 2 * (γ 1 * γ 2) = -1 := by sta_norm
 
-/-- Under P3 the angular momentum in the moving frame is `(ħ/2) S γ₁γ₂ S̃`. -/
+/-- Under P3, `m r ∧ ṙ` in the moving frame is `(ħ/2) S γ₁γ₂ S̃` — the angular momentum under
+P5. -/
 theorem moving_spin (hS : S ∈ spinGroup Q) {m ħ ω : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0)
     (hP3 : ω = 2 * m / ħ) (τ : ℝ) :
     m • wedge (vec (lorentz hS (radial ω τ))) (vec (lorentz hS (zitterVel ω τ - basis 0))) =
@@ -112,7 +113,7 @@ theorem mdot_smul_left (p x : Spacetime) (t : ℝ) : mdot (t • p) x = t * mdot
 when its momentum is `m S γ₀ S̃`. -/
 theorem movingWave_iff (hS : S ∈ spinGroup Q) {m ħ : ℝ} (hħ : ħ ≠ 0) (p : Spacetime) :
     DiracHestenes m ħ (planeWave S p ħ) ↔ p = m • lorentz hS (basis 0) := by
-  rw [planeWave_solves_iff hħ]
+  rw [planeWave_solves_iff hħ, and_iff_right (spinGroup.mem_even hS)]
   constructor
   · intro h
     apply vec_injective

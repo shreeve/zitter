@@ -28,7 +28,8 @@ Every result below is fully proved and rests only on Lean's standard axioms
 
 ## Zitter kinematics at rest — `Kinematics.lean`
 
-Postulates P1 and P2 are definitions here; P3 is a hypothesis where used.
+Postulates P1 and P2 are definitions here; P3 is a hypothesis where used. Reading `m r ∧ ṙ` as
+the electron's angular momentum is postulate P5.
 
 | Theorem | Meaning |
 | --- | --- |
@@ -50,10 +51,13 @@ Postulates P1 and P2 are definitions here; P3 is a hypothesis where used.
 | `HasPartial.unique` | Weak partial derivatives are unique |
 | `hasPartial_planeWave` | `∂_μψ = −(p_μ/ħ) ψ iσ₃` for a plane wave |
 | `nabla_planeWave` | `∇ψ iσ₃ ħ = pψ` |
-| `planeWave_solves_iff` | A plane wave solves the equation ⇔ `pψ₀ = mψ₀γ₀` |
+| `vec_mul_vec_mem_even`, `rotor_mem_even`, `vec_not_mem_even` | Products of two vectors and rotors are even; nonzero vectors are not |
+| `planeWave_zero` | A plane wave equals its amplitude at the origin |
+| `planeWave_solves_iff` | A plane wave solves the equation ⇔ `ψ₀` is even and `pψ₀ = mψ₀γ₀` |
 | `massShell` | Then `p² = m²` |
 | `restFrame_zitter` | At rest: energy `m`, and `ψ = ψ₀ R(2mτ/ħ)` — P2 and P3 |
 | `restFrame_solution`, `restFrame_frame` | `ψ₀ = 1` solves it, and its frame is the zitter frame |
+| `oddAmplitude_algebraic`, `oddAmplitude_not_solution` | The odd amplitude `γ₀` passes `pψ₀ = mψ₀γ₀` but is rejected as not a spinor |
 | `wrongEnergy_not_solution` | A wave with energy `2m` fails: the equation is not vacuous |
 
 ## Lorentz rotors — `Lorentz.lean`
@@ -108,3 +112,16 @@ Postulate P4 is the definition `ZitterInField`.
 | `dotV_magnetic_rest`, `dotV_magnetic_moving` | A magnetic field gives no force at rest, and the `v × B` force in motion |
 | `dotV_magnetic_spin_parallel`, `dotV_magnetic_spin_transverse` | A spin along the field is still; a transverse one turns |
 | `bmt_iff_g_eq_two` | The BMT equation matches the rotor law for every field ⇔ **`g = 2`** |
+
+## Gauge — `Gauge.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `rotor_add`, `rotor_comm_γ3` | `R(a)R(b) = R(a+b)`; rotors commute with `γ₃` |
+| `diracHestenes_gauge_imp`, `diracHestenes_gauge` | `ψR(φ)` solves the equation ⇔ `ψ` does |
+| `gauge_conj`, `gauge_turn` | How `ψaψ̃` changes under `ψ ↦ ψR(φ)` |
+| `gauge_γ0`, `gauge_γ3`, `gauge_B` | Current direction, spin axis and spin bivector are gauge invariant |
+| `gauge_γ1`, `gauge_γ2` | `ψγ₁ψ̃`, `ψγ₂ψ̃` turn through `φ` |
+| `gauge_pi_velocity` | For `φ = π`, P1's velocity `e₀ + e₂` becomes `e₀ − e₂` |
+| `gauge_is_phase_shift` | On the zitter rotor, gauge by `φ` is a proper-time shift by `φ/ω` |
+| `gauge_radial` | The gauged charge is on the same circle about the same centre, `φ` further round |
