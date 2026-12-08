@@ -81,7 +81,17 @@ and shifts its frequency, so P4 can hold only in a gauge fixed along the worldli
 with `ρ = 1` and `β = 0`, a superposition of positive and negative frequencies, violates P4 for
 every rate of rotation. Deriving P4 needs a chosen worldline, a gauge with `e A·v = 0` along it,
 a single positive-frequency component and, for `F ≠ 0`, an approximation that neglects
-derivatives of the amplitude. That last case is open.
+derivatives of the amplitude.
+
+**P4 in the eikonal limit.** For `ψ = L exp(−iσ₃ S/ħ)` the coupled equation is exactly
+`(∇S − eA) L − m L γ₀ = −ħ (∇L) iσ₃`. Dropping the right side (the eikonal limit, an
+approximation) gives the Hamilton–Jacobi equation `(∇S − eA)² = m²`. Then, for any `F`:
+
+* the velocity `v = (∇S − eA)/m` obeys the Lorentz force `v̇ = (e/m) F·v` along its flow, in every
+  gauge, as P4 predicts;
+* the phase turns at `2(m + eA·v)/ħ`, which is P4's `2m/ħ` only where `e A·v = 0`;
+* the spin direction is not fixed at this order: any rotation commuting with `γ₀` can be applied
+  pointwise. P4's spin precession needs the next order in `ħ`, which is not formalized here.
 
 **P5 and energy-momentum tensors.** The Tetrode (canonical) tensor is gauge invariant, and for a
 plane wave it is `T_ν = m v_ν v`: energy and momentum flow along the mean velocity, with no
@@ -142,11 +152,55 @@ Gordon decomposition (above).
 | Along a plane wave, P4 with `ω = 2m/ħ` ⇔ `e A₀·v = 0`; the covariant form always holds | `planeWave_P4_iff`, `planeWave_P4_covariant` | Proved from Dirac–Hestenes, for plane waves in a constant potential |
 | P4 fails in a field-free potential; P4 is not gauge invariant | `planeWave_P4_fails`, `zitterInField_rephase` | Counterexample: P4 holds only in a fixed gauge |
 | A free solution with `ρ = 1`, `β = 0` violates P4 for every rate | `mixedWave_solves`, `mixedWave_not_P4` | Counterexample: P4 needs a single positive-frequency component |
+| For `ψ = L exp(−iσ₃S/ħ)`: the coupled equation ⇔ `(∇S − eA) L − m L γ₀ = −ħ (∇L) iσ₃` | `wkb_iff`, `wkb_residual` | Proved from Dirac–Hestenes (exact) |
+| Eikonal limit: Hamilton–Jacobi gives the Lorentz force for any `F`, in every gauge; the phase rate is `2m/ħ` only where `e A·v = 0` | `eikonal_hamiltonJacobi`, `eikonal_lorentz`, `eikonal_phase_rate`, `crossed_lorentz` | Conditional on the eikonal approximation (dropping `ħ ∇L`) |
+| At leading order the spin direction is free | `eikonal_spin_free` | Theorem: P4's spin precession is not fixed by the eikonal limit |
 | The Tetrode tensor is gauge invariant; for plane waves `T_ν = m v_ν v` | `tetrode_gauge`, `tetrode_planeWave` | Proved from Dirac–Hestenes (Hestenes' form of the canonical tensor taken as its definition) |
 | In the rest frame the Tetrode momentum density is zero | `tetrode_rest` | Counterexample: P5 is not Tetrode orbital angular momentum |
 | `∫ x × (½∇×s) = ∫ s`; moment of `(e/m)∇×s` is `(e/m)∫ s` | `belinfante_angular_momentum`, `belinfante_moment` | Mathematical theorem; that `½∇×s` is the Belinfante momentum is taken from standard theory |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
+
+## Conclusions
+
+What the proofs and counterexamples above establish, sorted by kind.
+
+**Mathematical equivalences.** The spacetime-algebra form of the Dirac equation is the matrix
+Dirac equation, with or without an electromagnetic potential. Every spinor has a canonical form
+`(ρe^{Iβ})^{1/2} R` when `ψψ̃ ≠ 0`, and `λ V ½(1 + σ₃) W̃` when `ψψ̃ = 0`. The Fierz identities
+and the Gordon decomposition hold. Hestenes' formalism contains no error.
+
+**What the Dirac equation gives.** For free plane waves, in every inertial frame, the comoving
+frame turns in the spin plane at `ω = 2m/ħ` (P2, P3), the helix of P1 has radius `ħ/2m`, and the
+Gordon magnetization `(e/m) S` gives `g = 2`. These are the zitter features, and they are in
+Dirac's theory. But the rate at which the phase of `ψ` turns depends on the gauge; only the
+covariant frequency is fixed.
+
+**What it does not give.** The rest is an added physical reading:
+
+* P1, a point charge moving at light speed on the helix, is a postulate. Dirac's observables fix
+  the helix but not where the charge is on it.
+* P4, the rotor equation in a field, holds along plane waves only in the gauge `e A·v = 0`, and
+  fails for some free solutions. It needs a chosen worldline, that gauge and a single
+  positive-frequency component. In the eikonal limit, for any field, its velocity law (the
+  Lorentz force) holds in every gauge and its frequency only where `e A·v = 0`; its spin law is
+  not fixed at that order.
+* P5, the spin as orbital angular momentum, does not come from the Tetrode tensor. The spin is
+  the orbital angular momentum of the Belinfante flow `½∇×s`, spread through the wave, not of a
+  point charge.
+* A point charge whose orbit carries the spin as `m r ∧ ṙ` has the classical moment of `g = 1`,
+  and no orbit gives `g = 2`. So P4 and P5 cannot both hold with a classical moment.
+* The Takabayasi angle is `0` or `π` only for plane waves. Superpositions take every `β`, with
+  positive energy alone, and can pass through `ψψ̃ = 0` where the canonical form fails.
+
+**Experimental predictions.** Every testable consequence derived here (`g = 2` from the Gordon
+decomposition; under P4, the Zeeman shift of one Bohr magneton and BMT spin precession) is also
+a prediction of standard Dirac theory, and agrees with experiment. Nothing proved here separates the zitter model from Dirac's by
+experiment.
+
+**In short.** The zitter is a faithful reading of free plane-wave solutions of the Dirac
+equation. As a model of a point charge it adds postulates that hold only in a fixed gauge or for
+single plane waves, and in its classical form it is in tension with `g = 2`.
 
 ## Postulates
 
@@ -155,7 +209,7 @@ Gordon decomposition (above).
 | **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) for `A = 0`; a local gauge can remove the rotation (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
-| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`) |
+| **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`). Not implied by the coupled equation: holds along plane waves only in the gauge `e A·v = 0` (`planeWave_P4_iff`), and fails for some free solutions (`mixedWave_not_P4`). In the eikonal limit its velocity law holds for any `F` and gauge (`eikonal_lorentz`), its frequency only where `e A·v = 0` (`eikonal_phase_rate`), and its spin law is not fixed (`eikonal_spin_free`) |
 | **P5** | The electron's angular momentum is `m r ∧ ṙ`, the rest mass carried by the charge | Assumed: `m ṙ` is not a derived momentum for a light-speed charge. Not the orbital angular momentum of the Tetrode tensor (`tetrode_rest`); the spin is the orbital angular momentum of the Belinfante flow `½∇×s` (`belinfante_angular_momentum`), a property of the wave, not of a point charge |
 
 ## Files
@@ -180,6 +234,7 @@ Gordon decomposition (above).
 | [`Singular.lean`](Zitter/Singular.lean) | Spinors with `ψψ̃ = 0`: fixed by an idempotent; the factorization `λ V ½(1 + σ₃) W̃` |
 | [`SpinGroup.lean`](Zitter/SpinGroup.lean) | Mathlib's spin group is the group of unit even elements; all rotors are orthochronous |
 | [`Tetrode.lean`](Zitter/Tetrode.lean) | The Tetrode tensor; the spin as orbital angular momentum of the Belinfante flow; P5 tested |
+| [`Eikonal.lean`](Zitter/Eikonal.lean) | `ψ = L exp(−iσ₃S/ħ)`: the exact equation, the eikonal limit, and which parts of P4 it gives |
 | [`Takabayasi.lean`](Zitter/Takabayasi.lean) | Free solutions with every Takabayasi angle, with or without negative energy; one passing through `ψψ̃ = 0` |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
@@ -226,7 +281,9 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] Gordon decomposition; the magnetic moment of a circulating lightlike charge
 - [x] Hestenes' account of the factor of two (2025 paper), checked: it needs P5 or the classical moment given up
 - [x] P4 from the coupled Dirac equation: the assumptions it needs (exact for plane waves; counterexamples)
-- [ ] P4 for `F ≠ 0` in an eikonal (WKB) limit
+- [x] P4 for `F ≠ 0` in the eikonal limit: velocity law yes, frequency in a gauge, spin law not at
+  leading order
+- [ ] P4's spin precession from the next (transport) order of the WKB expansion
 - [x] P5 from an energy-momentum tensor: not from Tetrode's; the spin is the moment of the Belinfante flow
 - [ ] The Belinfante term `½∇×s` derived from the Dirac tensor in STA
 

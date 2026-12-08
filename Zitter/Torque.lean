@@ -37,7 +37,7 @@ assumptions the equation does not supply:
 3. a single positive-frequency component: `β = 0` and `ρ = 1` are not enough
    (`mixedWave_not_P4`);
 4. for `F ≠ 0`, an approximation that neglects derivatives of the amplitude (an eikonal or
-   WKB limit). That case is not formalized here.
+   WKB limit). That case is treated in `Eikonal.lean`.
 -/
 
 noncomputable section

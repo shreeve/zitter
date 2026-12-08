@@ -316,3 +316,23 @@ Postulate P4 is the definition `ZitterInField`.
 | `twoWave_any` | **For every `β`, at some point `ψψ̃ = (9/(10 − 8 cos β)) e^{Iβ}`: positive energy alone gives every angle** |
 | `twoWave_pi` | `ψψ̃ = ½ e^{Iπ}` at some point |
 | `twoWave_nonsingular` | `ψψ̃ ≠ 0` everywhere |
+
+## P4 in the eikonal limit — `Eikonal.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `lorentz_core` | Algebra: symmetric `H` and `p · ∂_μp = 0` give `Σ p^μ ∂_μp = e F·p` |
+| `kinMom`, `hasDerivAt_kinMom`, `kinMom_deriv_sum` | The kinetic momentum `p = ∇S − eA` and its derivative along a curve |
+| `shell_deriv` | Differentiating `p² = m²`: `p · ∂_μp = 0` |
+| `eikonal_lorentz` | **Hamilton–Jacobi `(∇S − eA)² = m²` ⇒ `v̇ = (e/m) F·v` along any curve tangent to `v = p/m`, in every gauge** |
+| `eikonal_phase_rate` | Along the flow, `2S/ħ` turns at `2(m + eA·v)/ħ` |
+| `eikonal_spin_free` | `p L = m L γ₀` ⇒ `p (LW) = m (LW) γ₀` for any `W` commuting with `γ₀` |
+| `wkbWave`, `hasPartial_wkbWave` | `ψ = L R(2S/ħ)` and its partial derivatives |
+| `wkb_residual` | `∇ψ iσ₃ħ − eAψ − mψγ₀ = (ħ(∇L)iσ₃ + (∇S − eA)L − mLγ₀) R(2S/ħ)` |
+| `wkb_iff` | **The coupled equation for `L R(2S/ħ)` ⇔ `(∇S − eA)L − mLγ₀ = −ħ(∇L)iσ₃`** |
+| `eikonal_hamiltonJacobi` | `(∇S − eA) L = m L γ₀`, `L ≠ 0` ⇒ `(∇S − eA)² = m²` |
+| `shell_not_automatic` | With `S = 0`, `A = 0`: `p² = 0`, so Hamilton–Jacobi is a real condition |
+| `crossedA`, `crossedS`, `crossed_shell` | `A = (0, x⁰ − x³, 0, 0)`, `S = m x⁰ + e²(x⁰ − x³)³/6m` solve Hamilton–Jacobi everywhere |
+| `crossed_field` | Its field `γ₀∧γ₁ + γ₃∧γ₁` is not zero |
+| `crossed_lorentz` | `eikonal_lorentz` in that field |
+| `sum_basis`, `line_coord`, `crossedS_line`, `crossedS_fderiv`, `crossedS_contDiff`, `crossedA_differentiable` | Helpers |

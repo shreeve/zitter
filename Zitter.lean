@@ -17,3 +17,4 @@ import Zitter.Tetrode
 import Zitter.Singular
 import Zitter.SpinGroup
 import Zitter.Takabayasi
+import Zitter.Eikonal
