@@ -39,6 +39,12 @@ Every spinor with `ψψ̃ ≠ 0` has Hestenes' canonical form `ψ = (ρe^{Iβ})^
 and `e^{Iβ}` fixed by `ψ`. Then the Dirac current is `ψγ₀ψ̃ = ρ Rγ₀R̃`, `ρ` times a unit timelike
 vector: `β` drops out. Spinors with `ψψ̃ = 0` exist and have no such form (`null_spinor`).
 
+The Fierz identities hold: `J² = α² + β'²` for `ψψ̃ = α + Iβ'`. The current `J = ψγ₀ψ̃` of any
+nonzero spinor points to the future (`J⁰ = Ψ†Ψ > 0`); it is timelike when `ψψ̃ ≠ 0` and
+**lightlike** when `ψψ̃ = 0`, and then the spin vector lies along it. For a massive plane wave
+the Takabayasi angle is `β = 0` at positive energy and `β = π` at negative energy, and no other
+value occurs.
+
 Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
 frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
 helix, not the charge's phase on it, and no gauge-invariant function of `ψ` can
@@ -71,6 +77,8 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | The phase rate of `ψ` is gauge dependent and can be removed | `zitter_gauged_away`, `phase_frequency_arbitrary` | Theorem (limits what P2–P3 mean) |
 | Helix radius `ħ/2m` | `moving_zitter_radius` | Conditional on P1 |
 | `m r ∧ ṙ = (ħ/2) iσ₃` is the spin | `moving_spin` | Conditional on P1; "angular momentum" is P5 |
+| Fierz identities; the current is future-pointing, timelike or (for `ψψ̃ = 0`) lightlike | `fierz`, `current_future`, `current_dichotomy` | Mathematical theorem |
+| Plane waves have `β = 0` (positive energy) or `β = π` (negative energy) | `planeWave_takabayasi_angle` | Proved from Dirac–Hestenes, for plane waves only |
 | No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
@@ -101,6 +109,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Matrix.lean`](Zitter/Matrix.lean) | The Dirac matrices as a representation of the algebra; the matrix Dirac equation ⇔ Dirac–Hestenes |
 | [`Canonical.lean`](Zitter/Canonical.lean) | The canonical form `ψ = (ρe^{Iβ})^{1/2} R`; the Dirac current is `ρ` times a unit timelike vector |
 | [`Coupling.lean`](Zitter/Coupling.lean) | Minimal coupling; local gauge covariance; the zitter rotation gauged away; covariant frequency; no gauge-invariant charge position |
+| [`Bilinear.lean`](Zitter/Bilinear.lean) | Fierz identities; the current; singular spinors; the Takabayasi angle of plane waves |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -139,7 +148,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] The matrix Dirac equation ⇔ Dirac–Hestenes
 - [x] The canonical form `ψ = (ρe^{Iβ})^{1/2} R` (for `ψψ̃ ≠ 0`)
 - [x] Minimal coupling and local gauge covariance; what the gauge does and does not fix
-- [ ] Takabayasi angle of plane waves; Fierz identity; spinors with `ψψ̃ = 0`
+- [x] Takabayasi angle of plane waves; Fierz identities; the current of spinors with `ψψ̃ = 0`
+- [ ] A factorization of spinors with `ψψ̃ = 0`
 - [ ] Gordon decomposition; the magnetic moment of a circulating lightlike charge
 - [ ] P4 from the coupled Dirac equation: the assumptions it needs
 - [ ] P5 from an energy-momentum tensor

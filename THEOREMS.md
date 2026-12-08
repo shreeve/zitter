@@ -177,3 +177,20 @@ Postulate P4 is the definition `ZitterInField`.
 | `planeWave_gauge` | Plane waves of different momenta differ by the gauge `χ = 2q·x/ħ` |
 | `no_gaugeInvariant_offset` | No gauge-invariant function of `ψ` determines `ψγ₁ψ̃`, the direction to the charge |
 | `observables_dont_fix_offset` | In particular the current, spin axis and spin bivector do not |
+
+## Bilinears, singular spinors, the Takabayasi angle — `Bilinear.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `exists_spinorOf` | Every spinor is `Σ cₖ eₖ` over the eight even basis elements |
+| `spinorOf_mulRev`, `spinorOf_current`, `spinorOf_spin` | `ψψ̃`, `ψγ₀ψ̃` and `ψγ₃ψ̃` in those coordinates |
+| `fromSTA_I`, `scalar_pseudo_inj` | `1` and `I` are independent: `α + Iβ'` determines `α` and `β'` |
+| `fierz` | **Fierz identities**: `J² = α² + β'²`, `s² = −(α² + β'²)`, `J·s = 0` |
+| `current_future` | `J⁰ = Σ cₖ² = Ψ†Ψ ≥ 0`, zero only for `ψ = 0` |
+| `current_dichotomy` | A nonzero spinor's current is future-pointing: timelike if `ψψ̃ ≠ 0`, lightlike if `ψψ̃ = 0` |
+| `singular_no_canonical` | A spinor with `ψψ̃ = 0` has no canonical form |
+| `singular_spin_parallel` | For a nonzero spinor with `ψψ̃ = 0`, the spin vector is a multiple of the lightlike current |
+| `planeWave_takabayasi` | A massive plane-wave amplitude has `ψ₀ψ̃₀ = a ≠ 0` real, with `a > 0` ⇔ `p⁰ > 0` |
+| `planeWave_takabayasi_angle` | In canonical form: `sin β = 0`; `β = 0` for positive energy, `β = π` for negative |
+| `restAmplitude_beta`, `negativeEnergy_amplitude` | Both cases occur: `ψ₀ = 1, p = mγ₀` and `ψ₀ = I, p = −mγ₀` |
+| `halfPi_not_planeWave` | The amplitude `e^{Iπ/4}` (`β = π/2`) is no massive plane wave |
