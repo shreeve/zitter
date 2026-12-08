@@ -13,6 +13,18 @@ Lean 4 + Mathlib formalization of Hestenes' zitter model. Read [README.md](READM
 * **Never weaken a statement to make a proof go through.** Fix the proof.
 * Keep `README.md` and `THEOREMS.md` in step with every new or renamed public theorem.
 
+## Closing check (end of every step)
+
+Lean cannot flag a definition that accepts too much or an assumption left unstated. Before
+committing a step:
+
+1. For each new definition or predicate, ask what it admits that it should not, and prove a
+   non-example (like `wrongEnergy_not_solution`).
+2. For each headline theorem, list every hypothesis and definition it leans on, and confirm each
+   is proved or a labelled postulate in the README table.
+3. Note any hypothesis Lean reports unused, and any result that holds vacuously (for example at
+   `ω = 0` or `ħ = 0`, since `1 / 0 = 0` in Lean).
+
 ## Build and check
 
 ```bash
@@ -44,8 +56,8 @@ For one file while iterating: `lake env lean Zitter/File.lean`.
 ## Layout
 
 One topic per file in `Zitter/`, each importing the one before:
-`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field → Gauge → Matrix → Canonical`, with `Finite`
-(imports `STA`) also feeding `Field`. Add new files to `Zitter.lean`.
+`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance → Field → Gauge → Matrix → Canonical →
+Coupling`, with `Finite` (imports `STA`) also feeding `Field`. Add new files to `Zitter.lean`.
 
 ## Commits
 

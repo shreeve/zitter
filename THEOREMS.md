@@ -158,3 +158,22 @@ Postulate P4 is the definition `ZitterInField`.
 | `canonical_vec` | `ψaψ̃ = ρ RaR̃`: `β` drops out |
 | `canonical_current` | The Dirac current `ψγ₀ψ̃` is `ρ v`, `ρ > 0`, `v² = 1` |
 | `null_spinor` | `1 + γ₀γ₃` is a nonzero spinor with `ψψ̃ = 0` and no canonical form |
+
+## Minimal coupling and local gauge — `Coupling.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `hasPartial_iff` | Weak and ordinary partial derivatives agree |
+| `HasDerivAt.rotor_comp` | Chain rule for `R(χ(t))` |
+| `diracHestenesA_zero` | With `A = 0` the coupled equation is the free one |
+| `toSTA_slash` | `γ̂_μ A^μ Ψ` corresponds to `A ψ γ₀` |
+| `diracMatrixA_iff` | **`iħ γ̂^μ ∂_μ Ψ − e γ̂^μ A_μ Ψ = m Ψ` ⇔ `∇ψ iσ₃ ħ − e A ψ = m ψ γ₀`** |
+| `diracHestenesA_gauge_imp`, `diracHestenesA_gauge` | **Local gauge covariance**: `ψR(χ)` with `A + (ħ/2e)∇χ` ⇔ `ψ` with `A` |
+| `toSTA_phase`, `diracMatrixA_gauge` | The same in matrix form: `Ψ ↦ e^{−iχ/2} Ψ` |
+| `restWave_gauged`, `zitter_gauged_away` | The gauge `χ = −2m x⁰/ħ` turns the free rest solution into the constant spinor `1` in the potential `−(m/e)γ₀`; `1` does not solve the free equation |
+| `coupledWave_iff`, `coupledWave_spin_iff` | In a constant potential a plane wave solves the equation ⇔ the kinetic momentum is `p − eA₀ = m v` |
+| `covariant_frequency` | `2(p − eA₀)·v/ħ = 2m/ħ`, in every gauge |
+| `phase_frequency_arbitrary` | The phase rate `2p·v/ħ` can be any real number for the same `S` and zero field |
+| `planeWave_gauge` | Plane waves of different momenta differ by the gauge `χ = 2q·x/ħ` |
+| `no_gaugeInvariant_offset` | No gauge-invariant function of `ψ` determines `ψγ₁ψ̃`, the direction to the charge |
+| `observables_dont_fix_offset` | In particular the current, spin axis and spin bivector do not |

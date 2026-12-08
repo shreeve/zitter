@@ -9,3 +9,4 @@ import Zitter.Field
 import Zitter.Gauge
 import Zitter.Matrix
 import Zitter.Canonical
+import Zitter.Coupling

@@ -41,7 +41,15 @@ vector: `β` drops out. Spinors with `ψψ̃ = 0` exist and have no such form (`
 
 Gauge (`ψ ↦ ψR(φ)`) leaves the equation, the current, the spin and the helix's axis, radius and
 frequency unchanged, but moves the charge round the helix by `φ`. So Dirac's observables fix the
-helix, not the charge's phase on it.
+helix, not the charge's phase on it, and no gauge-invariant function of `ψ` can
+(`no_gaugeInvariant_offset`).
+
+With an electromagnetic potential `A` both equations gain the minimal-coupling term, stay
+equivalent, and are covariant under local gauge changes `ψ ↦ ψR(χ(x))`, `A ↦ A + (ħ/2e)∇χ`. A
+local gauge can remove the zitter rotation of the free electron altogether: it becomes a constant
+spinor in a constant potential with zero field. What survives every gauge is the covariant
+frequency `2(p − eA)·v/ħ = 2m/ħ`; the rate at which the phase of `ψ` turns can be any number. So
+the zitter frequency of P2–P3 is a statement about the covariant derivative, not about the phase.
 
 In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R − (ω/2) R B`
 (postulate P4):
@@ -52,12 +60,27 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
    `g = 2`**; in a magnetic field along the spin the zitter frequency shifts by the **Zeeman**
    amount of one Bohr magneton.
 
+### Status of each result
+
+| Result | Theorems | Status |
+| --- | --- | --- |
+| Matrix Dirac equation ⇔ Dirac–Hestenes, free and with a potential | `diracMatrix_iff`, `diracMatrixA_iff` | Mathematical equivalence |
+| Canonical form; the current is `ρ` × a unit timelike vector | `canonical_form`, `canonical_current` | Mathematical theorem |
+| Plane wave solves ⇔ `p = m v`; `p² = m²` | `movingWave_iff`, `massShell` | Proved from Dirac–Hestenes |
+| The frame turns at `ω = 2m/ħ` | `movingWave_frame`, `movingWave_zitter` | Proved from Dirac–Hestenes for `A = 0`; gauge-invariantly as the covariant frequency (`covariant_frequency`) |
+| The phase rate of `ψ` is gauge dependent and can be removed | `zitter_gauged_away`, `phase_frequency_arbitrary` | Theorem (limits what P2–P3 mean) |
+| Helix radius `ħ/2m` | `moving_zitter_radius` | Conditional on P1 |
+| `m r ∧ ṙ = (ħ/2) iσ₃` is the spin | `moving_spin` | Conditional on P1; "angular momentum" is P5 |
+| No gauge-invariant charge position | `no_gaugeInvariant_offset`, `observables_dont_fix_offset` | Impossibility theorem |
+| Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
+| BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
+
 ## Postulates
 
 | | Statement | Status |
 | --- | --- | --- |
 | **P1** | The charge velocity is `u = e₀ + e₂`, with `e_μ = R γ_μ R̃` | Assumed: the model's own physical claim |
-| **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) |
+| **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ ωτ/2)` | Proved from Dirac–Hestenes (`movingWave_frame`) for `A = 0`; a local gauge can remove the rotation (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | Proved from Dirac–Hestenes (`movingWave_zitter`) |
 | **P4** | In a field `F`, `Ṙ = (e/2m) F R − (ω/2) R B` | Assumed: Hestenes' rotor equation; reduces to P2 when `F = 0` (`zitterInField_free`) |
 | **P5** | The electron's angular momentum is `m r ∧ ṙ`, the rest mass carried by the charge | Assumed: `m ṙ` is not a derived momentum for a light-speed charge |
@@ -77,6 +100,7 @@ In an electromagnetic field `F`, with Hestenes' rotor equation `Ṙ = (e/2m) F R
 | [`Gauge.lean`](Zitter/Gauge.lean) | Gauge invariance; what it fixes (current, spin, helix) and what it does not (the charge's phase) |
 | [`Matrix.lean`](Zitter/Matrix.lean) | The Dirac matrices as a representation of the algebra; the matrix Dirac equation ⇔ Dirac–Hestenes |
 | [`Canonical.lean`](Zitter/Canonical.lean) | The canonical form `ψ = (ρe^{Iβ})^{1/2} R`; the Dirac current is `ρ` times a unit timelike vector |
+| [`Coupling.lean`](Zitter/Coupling.lean) | Minimal coupling; local gauge covariance; the zitter rotation gauged away; covariant frequency; no gauge-invariant charge position |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -114,7 +138,11 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 - [x] The electromagnetic field: rotor equation of motion, Lorentz force, `g = 2`
 - [x] The matrix Dirac equation ⇔ Dirac–Hestenes
 - [x] The canonical form `ψ = (ρe^{Iβ})^{1/2} R` (for `ψψ̃ ≠ 0`)
-- [ ] Gordon decomposition of the Dirac current
+- [x] Minimal coupling and local gauge covariance; what the gauge does and does not fix
+- [ ] Takabayasi angle of plane waves; Fierz identity; spinors with `ψψ̃ = 0`
+- [ ] Gordon decomposition; the magnetic moment of a circulating lightlike charge
+- [ ] P4 from the coupled Dirac equation: the assumptions it needs
+- [ ] P5 from an energy-momentum tensor
 
 ## References
 
