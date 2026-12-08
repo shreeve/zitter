@@ -22,12 +22,15 @@ lake build
 | `Zitter/STA.lean` | The spacetime algebra `Cl(1,3)` as Mathlib's `CliffordAlgebra` of the Minkowski form. `γ_μγ_ν + γ_νγ_μ = 2η_μν`; vectors and scalars embed faithfully; `I = γ₀γ₁γ₂γ₃` has `I² = −1`, anticommutes with vectors, commutes with bivectors, `Ĩ = I`. A `sta_norm` tactic that sorts products of `γ`s into normal form. |
 | `Zitter/Rotor.lean` | The spin-plane bivector `B = γ₂γ₁ = iσ₃` with `B² = −1`; the rotor `R(θ) = cos(θ/2) − B sin(θ/2)` satisfies `RR̃ = R̃R = 1`, rotates `γ₁, γ₂` through `θ`, fixes `γ₀, γ₃` and `B`. |
 | `Zitter/Kinematics.lean` | Zitter kinematics in the rest frame of the mean motion (below). |
+| `Zitter/Dirac.lean` | The free Dirac–Hestenes equation and its plane waves; P2 and P3 derived from it (below). |
 
-## Postulates (not proved)
+## Postulates
 
-* **P1** — the charge velocity is `u = e₀ + e₂`, where `e_μ = R γ_μ R̃`.
-* **P2** — in the rest frame of the mean motion, `R(τ) = exp(−B ωτ/2)`.
-* **P3** — `ω = 2m/ħ`.
+* **P1** — the charge velocity is `u = e₀ + e₂`, where `e_μ = R γ_μ R̃`. *Not derived: this is
+  the physical content the zitter model adds to Dirac's theory.*
+* **P2** — in the rest frame of the mean motion, `R(τ) = exp(−B ωτ/2)`. *Derived from the
+  Dirac–Hestenes equation for free plane waves (`restFrame_zitter`).*
+* **P3** — `ω = 2m/ħ`. *Derived likewise.*
 
 ## Theorems from the postulates
 
@@ -43,14 +46,31 @@ lake build
 * `zitter_spin` — with P3 that angular momentum is exactly Hestenes' spin `S = (ħ/2) iσ₃`.
 * `spin_sq`, `spin_comoving` — `S² = −(ħ/2)²`, and `S` is the same in the comoving frame.
 
+## Theorems of the Dirac–Hestenes equation
+
+The equation is `∇ψ iσ₃ ħ = m ψ γ₀`. Partial derivatives are weak (tested against every linear
+functional), since the Clifford algebra has no norm in Mathlib; `HasPartial.unique` shows they are
+unique, so this is the equation itself, not a weakened form.
+
+* `hasPartial_planeWave`, `nabla_planeWave` — for `ψ = ψ₀ exp(−iσ₃ p·x/ħ)`,
+  `∂_μψ = −(p_μ/ħ) ψ iσ₃` and `∇ψ iσ₃ ħ = pψ`.
+* `planeWave_solves_iff` — a plane wave solves the equation exactly when `p ψ₀ = m ψ₀ γ₀`.
+* `massShell` — then `p² = m²` (if `ψ₀ ≠ 0`).
+* `restFrame_zitter` — a nonzero positive-energy plane wave at rest that solves the equation has
+  energy `m` and, along its worldline, equals `ψ₀ R(ωτ)` with `ω = 2m/ħ`: P2 and P3.
+* `restFrame_solution`, `restFrame_frame` — `ψ₀ = 1` is such a solution, and its comoving frame
+  `ψ γ_μ ψ̃` is exactly the zitter frame of `Kinematics`, with `e₀ = γ₀` the Dirac current.
+* `wrongEnergy_not_solution` — the equation rejects a wave with energy `2m`, so the predicate is
+  not vacuous.
+
 ## Roadmap
 
 1. ~~Spacetime algebra foundations.~~
 2. ~~Zitter kinematics in the rest frame.~~
 3. Lorentz covariance: carry the results to a boosted frame `R = Λ R(τ)`; prove that a general
    rotor maps vectors to vectors and preserves `Q`.
-4. Dirac → zitter: free positive-energy plane-wave solutions of the Dirac–Hestenes equation
-   `∇ψ Iσ₃ ħ = m ψ γ₀` have the form of P2 with P3's frequency, turning P2 and P3 into theorems.
+4. ~~Dirac → zitter, for free plane waves in the rest frame.~~ Still open here: moving plane
+   waves (`p` not along `γ₀`), which needs step 3, and the general amplitude `ψ₀`.
 5. Equivalence of the matrix Dirac equation with the Dirac–Hestenes equation; the canonical form
    `ψ = (ρ e^{Iβ})^{1/2} R`.
 6. Gordon decomposition, the rotor equation of motion in an electromagnetic field, `g = 2`.
