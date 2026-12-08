@@ -1,0 +1,49 @@
+# Working on zitter
+
+Lean 4 + Mathlib formalization of Hestenes' zitter model. Read [README.md](README.md) first.
+
+## Rules
+
+* **No `sorry`, no new axioms.** Every theorem must rest only on `propext`, `Classical.choice`
+  and `Quot.sound`. Check with `#print axioms`.
+* **Physics is postulated, never smuggled.** A physical assumption enters as a definition or a
+  hypothesis named in the docstring (P1, P2, …), and is listed in the README table.
+* **Non-vacuity.** When a definition could be trivially true or false (an equation, a predicate),
+  add a theorem showing it holds for something and fails for something else.
+* **Never weaken a statement to make a proof go through.** Fix the proof.
+* Keep `README.md` and `THEOREMS.md` in step with every new or renamed public theorem.
+
+## Build and check
+
+```bash
+lake exe cache get   # once
+lake build           # must finish with no errors
+```
+
+For one file while iterating: `lake env lean Zitter/File.lean`.
+
+## Conventions
+
+* Units `c = 1`. Signature `(+,−,−,−)`: `γ₀² = 1`, `γₖ² = −1`.
+* `I = γ₀γ₁γ₂γ₃`, `σₖ = γₖγ₀`, `iσ₃ = B = γ₂γ₁`.
+* Vectors live in `Spacetime = Fin 4 → ℝ` and enter the algebra through `vec`.
+* Rotors are elements of Mathlib's `spinGroup Q`; `reverse` is `R ↦ R̃`.
+* Derivatives of algebra-valued maps are weak (`HasPartial`), with uniqueness proved.
+
+## Proof toolkit
+
+* `sta_norm` sorts products of `γ`s into a normal form and expands; follow with `match_scalars`,
+  `module`, `abel` or `ring`.
+* Trigonometric coefficients: `nlinarith [sin_sq_add_cos_sq _]` or
+  `linear_combination k * sin_sq_add_cos_sq _`.
+* After `fin_cases`, indices appear as `⟨i, _⟩` and simp lemmas about `γ 0` may not fire: prove the
+  four cases as separate `have`s instead.
+
+## Layout
+
+One topic per file in `Zitter/`, each importing the one before:
+`STA → Rotor → Kinematics → Dirac → Lorentz → Covariance`. Add new files to `Zitter.lean`.
+
+## Commits
+
+No AI attribution lines in commits or pull requests.
