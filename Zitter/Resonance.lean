@@ -66,8 +66,9 @@ zitter) exactly when the momentum is `m sinh η = n m² d / h`. For silicon `⟨
 momentum `2π/d` from the lattice, not a real photon, so it is not the same test as a
 photon–electron collision.
 
-Throughout, `m` is the electron's mass, physically `m > 0`; the theorems hold for any `m ≠ 0`
-(for `m < 0` read `√5 m` as `√5 |m|`).
+Throughout, `m` is the electron's mass, physically `m > 0`. The theorems hold for any `m ≠ 0`
+(for `m < 0` read `√5 m` as `√5 |m|`), except the two reachability theorems
+(`restEnergy_reachable`, `resonance_reachable`), which need `m > 0`.
 -/
 
 noncomputable section
@@ -85,9 +86,7 @@ def restEnergy (m : ℝ) (p k : Spacetime) : ℝ := mdot p k / m
 /-- With the electron at rest, the rest-frame energy is the photon's time component. -/
 theorem restEnergy_rest {m : ℝ} (hm : m ≠ 0) (k : Spacetime) :
     restEnergy m ![m, 0, 0, 0] k = k 0 := by
-  simp only [restEnergy, mdot]
-  simp
-  field_simp
+  simp [restEnergy, mdot, hm]
 
 /-- The rest-frame energy is the same in every frame. -/
 theorem restEnergy_lorentz {R : STA} (hR : R ∈ spinGroup Q) (m : ℝ) (p k : Spacetime) :
@@ -98,22 +97,7 @@ theorem restEnergy_lorentz {R : STA} (hR : R ∈ spinGroup Q) (m : ℝ) (p k : S
 have positive Minkowski product. -/
 theorem mdot_pos_of_timelike_lightlike {m : ℝ} (hm : m ≠ 0) {p k : Spacetime} (hp : Q p = m ^ 2)
     (hp0 : 0 < p 0) (hk : Q k = 0) (hk0 : 0 < k 0) : 0 < mdot p k := by
-  rw [Q_apply] at hp hk
-  have hm2 : 0 < m ^ 2 := by positivity
-  have hcs : (p 1 * k 1 + p 2 * k 2 + p 3 * k 3) ^ 2 ≤
-      (p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2) * (k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2) := by
-    nlinarith [sq_nonneg (p 1 * k 2 - p 2 * k 1), sq_nonneg (p 1 * k 3 - p 3 * k 1),
-      sq_nonneg (p 2 * k 3 - p 3 * k 2)]
-  have hlt : (p 1 * k 1 + p 2 * k 2 + p 3 * k 3) ^ 2 < (p 0 * k 0) ^ 2 := by
-    have hk2 : 0 < k 0 ^ 2 := by positivity
-    nlinarith
-  have hpk : 0 < p 0 * k 0 := mul_pos hp0 hk0
-  have : p 1 * k 1 + p 2 * k 2 + p 3 * k 3 < p 0 * k 0 := by
-    by_contra h
-    have h' := not_lt.mp h
-    nlinarith
-  simp only [mdot]
-  linarith
+  exact mdot_pos_of_timelike (by rw [hp]; positivity) hk.ge hp0 hk0
 
 /-- **The invariant mass.** `(p + k)² = m² + 2m E`, `E` the photon's rest-frame energy. -/
 theorem invariant_mass_sq {m : ℝ} (hm : m ≠ 0) {p k : Spacetime} (hp : Q p = m ^ 2)
@@ -149,7 +133,7 @@ theorem deBroglie_invariant_mass {m : ℝ} (hm : m ≠ 0) {p k : Spacetime} (hp 
 electron's rest frame, `(p + k)² = 5m²`. -/
 theorem resonance_invariant_mass {m : ℝ} (hm : m ≠ 0) {p k : Spacetime} (hp : Q p = m ^ 2)
     (hk : Q k = 0) (hE : restEnergy m p k = 2 * m) : Q (p + k) = 5 * m ^ 2 := by
-  rw [invariant_mass_sq hm hp hk, hE]
+  rw [invariant_mass_of_restEnergy (n := 2) hm hp hk hE]
   ring
 
 /-- An electron of mass `m` and rapidity `η` along `γ₁`: `m(cosh η, sinh η, 0, 0)`. -/
@@ -160,14 +144,12 @@ def headOnPhoton (E : ℝ) : Spacetime := ![E, -E, 0, 0]
 
 /-- The beam electron is on the mass shell. -/
 theorem Q_beamElectron (m η : ℝ) : Q (beamElectron m η) = m ^ 2 := by
-  simp only [beamElectron, Q_apply]
-  simp
+  simp [beamElectron, Q_apply]
   nlinarith [cosh_sq_sub_sinh_sq η]
 
 /-- The head-on photon is lightlike. -/
 theorem Q_headOnPhoton (E : ℝ) : Q (headOnPhoton E) = 0 := by
-  simp only [headOnPhoton, Q_apply]
-  simp
+  simp [headOnPhoton, Q_apply]
 
 /-- **Head-on, the photon's rest-frame energy is `γ(1 + β)E = e^η E`.** -/
 theorem headOn_restEnergy {m : ℝ} (hm : m ≠ 0) (η E : ℝ) :
@@ -214,10 +196,10 @@ theorem headOn_to_rest (m η E : ℝ) :
 
 /-- **Beam energy for a rest-frame energy `a`.** If photons of energy `E` meet the beam head-on
 with rest-frame energy `a ≠ 0`, the electron's energy is `m cosh η = (a/E + E/a) m / 2`. -/
-theorem headOn_energy_at {m E η a : ℝ} (hm : 0 < m) (ha : a ≠ 0)
+theorem headOn_energy_at {m E η a : ℝ} (hm : m ≠ 0) (ha : a ≠ 0)
     (h : restEnergy m (beamElectron m η) (headOnPhoton E) = a) :
     m * cosh η = (a / E + E / a) * m / 2 := by
-  rw [(headOn_restEnergy hm.ne' η E).2] at h
+  rw [(headOn_restEnergy hm η E).2] at h
   have hE : E ≠ 0 := by rintro rfl; simp at h; exact ha h.symm
   have hx : exp η = a / E := by field_simp; linarith
   rw [cosh_eq, exp_neg, hx]
@@ -225,7 +207,7 @@ theorem headOn_energy_at {m E η a : ℝ} (hm : 0 < m) (ha : a ≠ 0)
 
 /-- **Beam energy for the zitter energy.** If photons of energy `E` meet the beam head-on
 with rest-frame energy `2m`, the electron's energy is `m cosh η = (2m/E + E/2m) m / 2`. -/
-theorem headOn_energy {m E η : ℝ} (hm : 0 < m)
+theorem headOn_energy {m E η : ℝ} (hm : m ≠ 0)
     (h : restEnergy m (beamElectron m η) (headOnPhoton E) = 2 * m) :
     m * cosh η = (2 * m / E + E / (2 * m)) * m / 2 :=
   headOn_energy_at hm (by positivity) h
@@ -278,13 +260,16 @@ theorem crossingRate_lab (d η : ℝ) : crossingRate d η = cosh η * (tanh η /
 theorem channeling_resonance {m d h n η : ℝ} (hm : m ≠ 0) (hd : d ≠ 0) (hh : h ≠ 0) :
     h * crossingRate d η = n * m ↔ m * sinh η = n * m ^ 2 * d / h := by
   rw [crossingRate]
-  constructor <;> intro H <;> field_simp at H ⊢ <;> linear_combination H
+  field_simp
 
 /-- **Non-vacuity of `channeling_resonance`.** An electron at rest passes no atoms, so it meets no
 clock of nonzero energy. -/
 theorem crossingRate_rest (d : ℝ) : crossingRate d 0 = 0 := by simp [crossingRate]
 
-/-- **The channeling momenta for silicon `⟨110⟩`.** The right side `n m² d / h` of
+/-- **The channeling momenta for silicon `⟨110⟩`: a numerical evaluation.** The theorem is
+a numeral inequality; nothing in its statement ties it to `channeling_resonance` but this
+docstring. The data are physical inputs: `m = 511 keV`, `d = 384 pm`, `hc = 1239.84198 keV·pm`.
+The right side `n m² d / h` of
 `channeling_resonance`, in numbers: with `m = 511 keV`, `d = 384 pm` and `hc = 1239.84198 keV·pm`
 it is, in `keV/c`, between `80870` and `80880` (`80.87 MeV/c`) for de Broglie's clock (`n = 1`,
 where the 2008 dip was reported) and between `161740` and `161760` (`161.75 MeV/c`) for the zitter

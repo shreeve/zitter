@@ -249,7 +249,10 @@ theorem pd_slice_eq {G : ℝ × Space → ℝ} (hG : Differentiable ℝ G) (t : 
   rfl
 
 /-- **Maxwell's equations in vacuum** (no charges or currents, `c = 1`), for fields `E`, `B` on
-time × space: `∂ₜE = ∇×B`, `∂ₜB = −∇×E`, `∇·E = 0`, `∇·B = 0`. -/
+time × space: `∂ₜE = ∇×B`, `∂ₜB = −∇×E`, `∇·E = 0`, `∇·B = 0`. The derivatives are `fderiv`s,
+which are `0` where a field is not differentiable, so the predicate alone is also satisfied by
+some non-differentiable fields. Every theorem that uses it (`maxwell_laue`, `maxwellT_conserved`)
+assumes `C¹` fields separately. -/
 structure Maxwell (E B : ℝ → Space → Space) : Prop where
   ampere : ∀ t x i, dt (fun t x => E t x i) t x = curl3 (B t) x i
   faraday : ∀ t x i, dt (fun t x => B t x i) t x = -curl3 (E t) x i
@@ -379,14 +382,15 @@ theorem maxwell_laue (hK : IsCompact K) (hE : ∀ i, ContDiff ℝ 1 fun p : ℝ 
 
 /-! ## The hypotheses are needed -/
 
-/-- `Maxwell` is not vacuous: a uniform electric field solves it, and `E = (t, 0, 0)` with
-`B = 0` does not. -/
+/-- `Maxwell` is not vacuous: a uniform electric field solves it (`maxwell_not_ramp` shows that
+the ramp `E = (t, 0, 0)` with `B = 0` does not). -/
 theorem maxwell_uniform : Maxwell (fun _ _ => Pi.single 0 1) (fun _ _ => 0) where
   ampere t x i := by fin_cases i <;> simp [dt, curl3, pd]
   faraday t x i := by fin_cases i <;> simp [dt, curl3, pd]
   gaussE t x := by simp [pd]
   gaussB t x := by simp [pd]
 
+/-- The ramp `E = (t, 0, 0)` with `B = 0` does not solve `Maxwell`: `Maxwell` fails somewhere. -/
 theorem maxwell_not_ramp : ¬ Maxwell (fun t _ => Pi.single 0 t) (fun _ _ => 0) := by
   intro h
   have := h.ampere 0 0 0
@@ -397,8 +401,7 @@ theorem maxwell_not_ramp : ¬ Maxwell (fun t _ => Pi.single 0 t) (fun _ _ => 0) 
   rw [hl.dt_eq hd] at this
   simp [curl3, pd] at this
 
-/-- **Compact support is needed.** The uniform field solves Maxwell's equations, is periodic for
-every `P`, and has energy density `½ ≠ 0`: it is not localized. -/
+/-- The uniform field of `maxwell_uniform` has energy density `½` at every point. -/
 theorem maxwell_uniform_energy (t : ℝ) (x : Space) :
     maxwellT (fun _ _ => Pi.single 0 1) (fun _ _ => 0) 0 0 t x = 1 / 2 := by
   simp [maxwellT, emEnergy]
@@ -421,6 +424,14 @@ theorem not_localized_const (hK : IsCompact K) {c : ℝ} (hc : c ≠ 0) :
   intro h
   obtain ⟨x, hx⟩ := (Set.ne_univ_iff_exists_notMem K).mp hK.ne_univ
   exact hc (h.supp 0 x hx)
+
+/-- **Compact support is needed.** The uniform field solves Maxwell's equations (`maxwell_uniform`),
+is periodic for every `P` (it is constant in time), and its energy density `½` is not localized in
+any compact set. -/
+theorem maxwell_uniform_not_localized (hK : IsCompact K) :
+    ¬ Localized K (maxwellT (fun _ _ => Pi.single 0 1) (fun _ _ => 0) 0 0) :=
+  fun h => not_localized_const hK (c := 1 / 2) (by norm_num)
+    (by convert h using 1; exact (funext₂ maxwell_uniform_energy).symm)
 
 /-- **Tracelessness is needed: a static lump of matter.** The tensor with energy density a smooth
 bump `f ≥ 0` and every other component zero (dust at rest) is localized, conserved, unchanged in
