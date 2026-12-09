@@ -113,11 +113,6 @@ theorem mdot_add_smul_basis (p x : Spacetime) (t : ℝ) (μ : Fin 4) :
 def planeWave (ψ₀ : STA) (p : Spacetime) (ħ : ℝ) (x : Spacetime) : STA :=
   ψ₀ * rotor (2 * mdot p x / ħ)
 
-theorem rotor_zero : rotor 0 = 1 := by simp [rotor]
-
-theorem rotor_comm_γ0 (θ : ℝ) : rotor θ * γ 0 = γ 0 * rotor θ := by
-  simp only [rotor, B]; sta_norm
-
 private theorem dual_mul_rotor (φ : Module.Dual ℝ STA) (ψ₀ : STA) (θ : ℝ) :
     φ (ψ₀ * rotor θ) = cos (θ / 2) * φ ψ₀ - sin (θ / 2) * φ (ψ₀ * B) := by
   simp [rotor, mul_sub]

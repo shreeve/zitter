@@ -50,16 +50,6 @@ theorem hasPartial_iff {ψ : Spacetime → STA} {μ : Fin 4} {x : Spacetime} {D 
   ⟨fun h => hasDerivAt_of_dual h, fun h φ =>
     (LinearMap.toContinuousLinearMap φ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h⟩
 
-theorem HasDerivAt.rotor_comp {f : ℝ → ℝ} {f' t : ℝ} (hf : HasDerivAt f f' t) :
-    HasDerivAt (fun s => rotor (f s)) (-(f' / 2) • (rotor (f t) * B)) t := by
-  have h1 : HasDerivAt (fun s => f s / 2) (f' / 2) t := hf.div_const 2
-  have h := (h1.cos.smul_const (1 : STA)).sub (h1.sin.smul_const B)
-  convert h using 1
-  · funext s; simp only [Pi.sub_apply, rotor]
-  · simp only [rotor, sub_mul, smul_mul_assoc, one_mul, B_mul_B, smul_neg, sub_neg_eq_add,
-      smul_add]
-    module
-
 /-! ## The coupled equations -/
 
 /-- The Dirac–Hestenes equation with potential `A`: `∇ψ iσ₃ ħ − e A ψ = m ψ γ₀`. -/

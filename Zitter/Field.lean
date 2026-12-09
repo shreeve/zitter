@@ -74,22 +74,19 @@ in the field `F` obeys `Ṙ = (e/2m) F R − (ω/2) R B`. -/
 def ZitterInField (e m ω : ℝ) (F R : ℝ → STA) : Prop :=
   ∀ τ, HasDerivAt R ((e / (2 * m)) • (F τ * R τ) - (ω / 2) • (R τ * B)) τ
 
+theorem HasDerivAt.rotor_comp {f : ℝ → ℝ} {f' t : ℝ} (hf : HasDerivAt f f' t) :
+    HasDerivAt (fun s => rotor (f s)) (-(f' / 2) • (rotor (f t) * B)) t := by
+  have h1 : HasDerivAt (fun s => f s / 2) (f' / 2) t := hf.div_const 2
+  have h := (h1.cos.smul_const (1 : STA)).sub (h1.sin.smul_const B)
+  convert h using 1
+  · funext s; simp only [Pi.sub_apply, rotor]
+  · simp only [rotor, sub_mul, smul_mul_assoc, one_mul, B_mul_B, smul_neg, sub_neg_eq_add,
+      smul_add]
+    module
+
 theorem hasDerivAt_rotor_lin (κ τ : ℝ) :
     HasDerivAt (fun t => rotor (κ * t)) (-(κ / 2) • (rotor (κ * τ) * B)) τ := by
-  have h1 : HasDerivAt (fun t : ℝ => κ * t / 2) (κ / 2) τ := by
-    simpa using ((hasDerivAt_id' τ).const_mul κ).div_const 2
-  have h := (h1.cos.smul_const (1 : STA)).sub (h1.sin.smul_const B)
-  have hf : (fun t => rotor (κ * t)) =
-      (fun y => cos (κ * y / 2) • (1 : STA)) - fun y => sin (κ * y / 2) • B := by
-    funext t; simp [rotor]
-  rw [hf]
-  convert h using 1
-  simp only [rotor, sub_mul, smul_mul_assoc, one_mul, B_mul_B, smul_neg, sub_neg_eq_add,
-    smul_add]
-  module
-
-theorem rotor_comm_B (θ : ℝ) : B * rotor θ = rotor θ * B := by
-  simp only [rotor, B]; sta_norm; abel
+  simpa using HasDerivAt.rotor_comp ((hasDerivAt_id' τ).const_mul κ)
 
 /-- With no field, P4 is solved by the free zitter rotor of P2. -/
 theorem zitterInField_free (e m ω : ℝ) :
@@ -118,10 +115,7 @@ theorem zeeman_shift {e m ħ ω : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (hP3 : ω
   rw [hP3]; field_simp
 
 theorem B_ne_zero : B ≠ 0 := by
-  intro h
-  have := B_mul_B
-  rw [h, zero_mul, eq_comm, neg_eq_zero] at this
-  exact one_ne_zero this
+  rintro h; simpa [h] using B_mul_B
 
 /-- P4 is not vacuous: a non-rotating frame does not solve it when `ω ≠ 0`. -/
 theorem zitterInField_nontrivial (e m : ℝ) {ω : ℝ} (hω : ω ≠ 0) :
@@ -156,9 +150,6 @@ theorem field_conj {e m ω : ℝ} {F R : ℝ → STA} (hF : ∀ t, reverse (F t)
     smul_zero]
   rw [hz, mul_zero, zero_mul, add_zero, dotV_smul] at hd
   exact hd
-
-theorem B_comm_γ0 : B * γ 0 = γ 0 * B := by simp only [B]; sta_norm
-theorem B_comm_γ3 : B * γ 3 = γ 3 * B := by simp only [B]; sta_norm
 
 /-! ## Lorentz force and spin precession -/
 
