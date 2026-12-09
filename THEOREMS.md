@@ -283,7 +283,7 @@ Postulate P4 is the definition `ZitterInField`.
 | `conj_Pplus` | `W ½(1 + σ₃) W̃ = ½(1 + Wσ₃W̃)` |
 | `singular_factor` | **`ψψ̃ = 0` ⇔ `ψ = λ V ½(1 + σ₃) W̃`, `λ ≥ 0`, `V`, `W` unit spatial rotors** |
 | `singular_factor_current` | Its current is `(λ²/2)(γ₀ + Vγ₃Ṽ)` |
-| `Pplus_mul_reverse`, `one_not_fixed` | `½(1 + σ₃)` is singular; `1` is fixed by no unit `n` |
+| `one_not_fixed` | `1` is fixed by no unit `n` (`½(1 + σ₃)` is singular by `Pplus_mul_reverse`) |
 
 ## The spin group — `SpinGroup.lean`
 
@@ -315,7 +315,7 @@ Postulate P4 is the definition `ZitterInField`.
 | `boost3Mom_positive` | For `m > 0`: `p⁰ > 0` and `p² = m²` |
 | `twoWave_solves` | The rest wave plus the boosted wave solves the free equation |
 | `two_mulRev`, `twoWave_mulRev` | Its bilinear: `ψψ̃ = (2 + (5/2) cos φ) + (3/2) sin φ I` |
-| `twoWave_any` | **For every `β`, at some point `ψψ̃ = (9/(10 − 8 cos β)) e^{Iβ}`: positive energy alone gives every angle** |
+| `twoWave_any` | **For every `β` and `m ≠ 0`, at some point `ψψ̃ = (9/(10 − 8 cos β)) e^{Iβ}`** |
 | `twoWave_any_positive` | For `m > 0` both waves lie on the positive mass shell, so every `β` occurs with positive energy |
 | `twoWave_pi` | `ψψ̃ = ½ e^{Iπ}` at some point |
 | `twoWave_nonsingular` | `ψψ̃ ≠ 0` everywhere |

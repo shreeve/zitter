@@ -27,9 +27,10 @@ one-line meaning in [THEOREMS.md](THEOREMS.md).
   and the charge's circle gives a third of the Darwin term. If they act at the centroid, as P4
   assumes, the zitter phase drops out of the dynamics. A light-speed point charge also radiates
   without bound, and a compactly supported, periodic, free Maxwell field is zero (Laue).
-* **Experiment.** Everything testable derived here is also a prediction of Dirac theory. The
-  special-relativistic kinematics of resonance searches is proved; the postulates predict no
-  resonance.
+* **Experiment.** Under P4 the zitter phase drops out of the dynamics
+  (`zitter_phase_decouples`), so P4 gives no resonance at the zitter frequency. The
+  special-relativistic kinematics of resonance searches, at de Broglie's and at the zitter
+  frequency, is proved independently of the model.
 
 ## Postulates and inputs
 
@@ -61,15 +62,15 @@ out every choice in a stated class.
 | No gauge-invariant function of `ψ` locates the charge | `no_gaugeInvariant_offset` | Impossibility | |
 | Gordon decomposition; magnetization `(e/m) S` | `gordon`, `gordon_charge` | Dirac | |
 | P4 ⇒ Lorentz force and spin precession by one law; BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `field_velocity`, `field_spinVector`, `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional | P4 |
-| P4 along a plane wave ⇔ `eA₀·v = 0`; a mixed-frequency solution violates P4 at every rate | `planeWave_P4_iff`, `mixedWave_not_P4` | Counterexample | |
+| P4 along a plane wave ⇔ `eA₀·v = 0`; a mixed-frequency solution violates P4 at every rate | `planeWave_P4_iff`, `mixedWave_not_P4` | Counterexample | coupled Dirac–Hestenes equation |
 | Eikonal limit: Lorentz force in every gauge; spin left free | `eikonal_lorentz`, `eikonal_spin_free` | Conditional | eikonal approximation |
 | First order in `ħ`: `ψ/√ρ` obeys P4 with `g = 2`; non-vacuous in a crossed field | `semiclassical_P4`, `crossed_semiclassical` | Dirac | WKB ansatz, flow of the current, gauge `eA·v = 0` |
 | Dirac's aether gauge `eA = v` breaks P4 along every plane wave | `planeWave_P4_diracGauge` | Counterexample | |
-| Two positive-energy plane waves give every Takabayasi angle | `twoWave_any`, `mixedSign_singular` | Counterexample | |
+| Two positive-energy plane waves give every Takabayasi angle; a mixed-sign solution passes through `ψψ̃ = 0` | `twoWave_any_positive`, `mixedSign_singular` | Counterexample | free Dirac–Hestenes equation |
 | Tetrode momentum density is zero at rest; its antisymmetric part is `I(∇∧s)`; the Belinfante flow `½∇×s` carries the spin | `tetrode_rest`, `tetrode_skew`, `belinfante_derived`, `belinfante_angular_momentum` | Dirac | Hestenes' form of the Tetrode tensor |
 | Pauli spinors: the Gordon spin current is `2e/m` times the Belinfante momentum; co-moving charge gives `g = 1` | `gordon_twice_belinfante`, `comoving_charge_g1` | Conditional | Pauli spinors at rest; classical moment |
 | No orbit carrying the spin as `m r ∧ ṙ` has Dirac's moment | `orbital_moment`, `no_orbit_gives_g2` | Impossibility | classical moment, P5 |
-| A charge on P1's circle radiates without bound as `v → 1`; over `mc²` per turn at `v = 0.9` | `circlePower_tendsto`, `zitter_radiates_rest_energy` | Conditional | Liénard, P1 |
+| A charge on P1's circle radiates without bound as `v → 1`; over `mc²` per turn at `v = 0.9` | `circlePower_tendsto`, `zitter_radiates_rest_energy` | Conditional | Liénard, P1, `α ≥ 1/138` |
 | Laue: a compactly supported, periodic, conserved traceless tensor with `T⁰⁰ ≥ 0` vanishes; so does such a source-free Maxwell field | `laue`, `maxwell_laue` | Theorem | Maxwell for the second |
 | A ring of radius `ħ/2m` gives a third of Dirac's Darwin term; every orbit has `g = 1` | `ring_darwin_third`, `point_charge_dilemma` | Conditional | fields acting at the charge; Darwin coefficient |
 | Under P4 the zitter phase drops out of the dynamics | `zitter_phase_decouples` | Conditional | P4 |
@@ -85,6 +86,7 @@ git clone https://github.com/shreeve/zitter && cd zitter
 lake exe cache get              # Mathlib build cache
 lake build --wfail              # every proof; fails on any warning
 lake env lean scripts/Axioms.lean   # every theorem rests only on the standard axioms
+python3 scripts/check_names.py      # every theorem the docs cite exists
 ```
 
 The paper builds with [Tectonic](https://tectonic-typesetting.github.io): `tectonic paper/zitter.tex`.
@@ -92,8 +94,9 @@ Lean and Mathlib versions are pinned in `lean-toolchain` and `lake-manifest.json
 
 ## Files
 
-One topic per file in [`Zitter/`](Zitter), each importing the one before; the module docstring of
-each file states its scope and the postulates it uses.
+One topic per file in [`Zitter/`](Zitter), each importing the one before (`Finite` also feeds
+`Field` and `Matrix`); the module docstring of each file states its scope and the postulates it
+uses.
 
 | File | Contents |
 | --- | --- |
