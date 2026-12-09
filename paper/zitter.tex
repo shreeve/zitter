@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Lean declaration names: typewriter, breakable, underscores allowed.
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\newcommand{\repo}{\url{https://github.com/shreeve/zitter}}
+\newcommand{\revtilde}[1]{\widetilde{#1}}
+\newcommand{\Rt}{\revtilde{R}}
+\newcommand{\psit}{\revtilde{\psi}}
+\newcommand{\Isig}{I\sigma_3}
+\newcommand{\dd}{\mathrm{d}}
+
+\theoremstyle{definition}
+\newtheorem{postulate}{Postulate}
+\renewcommand{\thepostulate}{P\arabic{postulate}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+
+\title{What the Dirac equation gives the zitter electron,\\ and what it does not:
+a machine-checked audit}
+\author{Steve Shreeve\\[2pt] \small AFFILIATION}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hestenes' zitter model reads the Dirac electron as a point charge circling at the speed of light
+on a helix of radius $\hbar/2m$, with a frame that turns at the zitter frequency $2m/\hbar$. We
+formalize the model in the spacetime algebra in the Lean~4 proof assistant with the Mathlib
+library, state each physical assumption as a named hypothesis, and machine-check about 550
+results, all resting on Lean's standard axioms. The spacetime-algebra Dirac equation is proved
+equivalent to the matrix equation, with and without an electromagnetic potential. For free plane
+waves the frame turns at $2m/\hbar$ in every inertial frame, and Hestenes' rotor equation in a
+field is the semiclassical (first order in $\hbar$) limit of the Dirac equation, with $g = 2$.
+The rest of the model is added to the Dirac equation, not derived from it, and the additions
+meet a dilemma. If external fields act at the circulating charge, every orbit has the classical
+moment of $g = 1$, and the charge's circle smears the potential by a third of Dirac's Darwin
+term. If they act at the centroid, as the rotor equation assumes, the zitter phase drops out of
+the dynamics and the charge's place on the circle never enters it. Further theorems show that a
+light-speed point charge radiates without bound, that a free electromagnetic field cannot hold
+itself together (Laue's theorem), and that the zitter phase frequency depends on the gauge. We
+give the special-relativistic kinematics of proposed resonance searches: the reported channeling
+dip near $81~\mathrm{MeV}/c$ sits at de Broglie's frequency $m/\hbar$, while the zitter
+frequency's direct resonance, near $161.75~\mathrm{MeV}/c$ in silicon, has not been measured.
+Nothing proved here separates the model from Dirac theory by experiment.
+\end{abstract}
+
+\section{Introduction}
+
+In 1930 Schr\"odinger found that the position operator of a free Dirac electron trembles at
+the frequency $2E/\hbar$, the \emph{zitterbewegung}~\cite{Schrodinger1930}. Hestenes took the
+tremor to be real~\cite{Hestenes1990,Hestenes2010}. In his spacetime-algebra form of the Dirac
+equation~\cite{Hestenes1967,Hestenes1973,DoranLasenby} the wave function carries a local frame, and for a free
+plane wave that frame turns at $2m/\hbar$ in the plane of the spin. Hestenes reads the turning
+as the motion of a point charge: the electron is a charge circling at the speed of light about
+its centre of mass, with a clock that ticks at the zitter frequency. In later
+work~\cite{Hestenes2008,Hestenes2025} he adds a mechanism for the magnetic moment and proposes
+experiments to read the clock.
+
+A model of this kind mixes mathematics, which is either right or wrong, with interpretation,
+which is neither. Its mathematics is heavy (Clifford algebra, spinor fields, gauge freedom,
+semiclassical expansions), and errors in such derivations are easy to make and hard to find. Its
+interpretation enters through steps that are easy to take without noticing. This paper separates
+the two by machine-checking the mathematics. We state the model in the spacetime algebra in the
+Lean~4 proof assistant~\cite{Lean4} with the Mathlib library~\cite{Mathlib}, write each physical
+assumption as a named hypothesis (postulates P1--P5 below), and prove each result from exactly
+the hypotheses it names. Every theorem rests only on Lean's three standard axioms (propositional
+extensionality, choice and quotient soundness). There is no unproved step.
+
+Each result falls into one of five kinds:
+\begin{itemize}[nosep]
+  \item a \emph{mathematical equivalence} or theorem, with no physical assumption;
+  \item a result \emph{proved from the Dirac equation};
+  \item a result \emph{conditional} on named postulates;
+  \item a \emph{counterexample}, showing that a hypothesis cannot be dropped or that a claim fails;
+  \item an \emph{impossibility}, showing that no choice within a stated class works.
+\end{itemize}
+Definitions that could be true of everything, or of nothing, are paired with a theorem showing
+that they hold for something and fail for something else. This guards against the commonest
+failure of formal verification, a statement that is proved but empty.
+
+The verdict is mixed, and it is sharper than an informal reading gives. The formalism is sound
+where it was checked. Dirac theory supplies more of the model than one might expect: the zitter
+frequency of free plane waves in every frame, and Hestenes' rotor equation in a field as the
+semiclassical limit with $g = 2$. What it does not supply, the point charge and its orbital
+spin, meets a dilemma (Section~\ref{sec:dilemma}). If fields act at the charge, the moment and
+the Darwin term both come out wrong. If they act at the centroid, the charge's place on its
+circle is invisible to the dynamics. No experimental prediction separating the model from Dirac
+theory follows from the postulates (Section~\ref{sec:experiment}).
+
+To our knowledge this is the first formalization of the Dirac--Hestenes equation, and of its
+equivalence with the matrix Dirac equation, in any proof assistant, and the first machine-checked
+audit of a model of the electron. Geometric algebra has been formalized in
+Lean~\cite{WieserSong}, Mathlib contains the pin and spin groups of a quadratic form, and the
+Physlib project identifies the Clifford algebra of the Dirac form with the algebra of $\gamma$
+matrices~\cite{Physlib}. None of these, as of our search on 9 December 2026, contains the Dirac
+equation's solutions or its spacetime-algebra form. The physics in the theorems is classical
+(Gordon, Laue, Belinfante, Darwin, Li\'enard); what is new is that each piece is machine-checked
+and aimed at a named postulate.
+
+The development has about 550 theorems in 27 files and is available at \repo{}. Lean names are
+given in typewriter type, such as \lean{diracMatrixA_iff}, so that each claim can be found in the
+source.
+
+\section{The model and its postulates}\label{sec:model}
+
+\paragraph{Spacetime algebra.}
+The spacetime algebra $\mathcal{G}_{1,3}$ is the real Clifford algebra of Minkowski space with
+signature $(+,-,-,-)$, generated by $\gamma_0, \dots, \gamma_3$ with $\gamma_0^2 = 1$ and
+$\gamma_k^2 = -1$. We write $I = \gamma_0\gamma_1\gamma_2\gamma_3$ for the pseudoscalar,
+$\sigma_k = \gamma_k\gamma_0$, and $B = \Isig = \gamma_2\gamma_1$ for the spin plane;
+$\widetilde{M}$ is the reverse of $M$, and units have $c = 1$. In Lean the algebra is Mathlib's
+\lean{CliffordAlgebra} of the Minkowski quadratic form on $\mathbb{R}^4$. A tactic,
+\lean{sta_norm}, sorts products of generators into a normal form, which makes identities in the
+algebra routine to prove. A \emph{rotor} is an element of Mathlib's spin group. We prove that the
+rotors are exactly the even elements with $R\Rt = 1$, and that each preserves the direction of
+time (\lean{mem_spinGroup_iff}, \lean{spin_orthochronous}). A rotor acts on vectors by
+$a \mapsto R a \Rt$, and this is a Lorentz transformation.
+
+\paragraph{The Dirac--Hestenes equation.}
+The electron is an even field $\psi$ obeying
+\begin{equation}\label{eq:DH}
+  \hbar\, \nabla\psi\, \Isig - e A \psi = m\, \psi \gamma_0 ,
+\end{equation}
+with $\nabla = \gamma^\mu \partial_\mu$ and $A$ the electromagnetic potential. Derivatives of
+algebra-valued fields are taken in a weak sense (\lean{HasPartial}), and we prove that they are
+unique. When $\psi\psit \neq 0$, every even $\psi$ has the canonical form
+\begin{equation}\label{eq:canonical}
+  \psi = (\rho e^{I\beta})^{1/2} R, \qquad \rho > 0,\quad R\Rt = 1
+\end{equation}
+(\lean{canonical_form}). The rotor $R$ carries a frame $e_\mu = R\gamma_\mu\Rt$, with
+$v = e_0$ the velocity of the Dirac current, $e_3$ the spin axis, and $\beta$ the Takabayasi
+angle~\cite{Takabayasi1957}.
+
+\paragraph{The postulates.}
+The model adds five assumptions to equation~\eqref{eq:DH}. In the development each is a
+hypothesis of the theorems that use it, never an axiom.
+
+\begin{postulate}\label{P1}
+The electron's charge is a point that moves at the speed of light, with velocity
+$u = e_0 + e_2$.
+\end{postulate}
+\begin{postulate}\label{P2}
+In the rest frame of the mean motion, the rotor turns uniformly in the spin plane:
+$R(\tau) = e^{-B\omega\tau/2}$.
+\end{postulate}
+\begin{postulate}\label{P3}
+The rate is the zitter frequency, $\omega = 2m/\hbar$.
+\end{postulate}
+\begin{postulate}\label{P4}
+In an electromagnetic field $F$, the rotor obeys
+$\dot R = \frac{e}{2m} F R - \frac{\omega}{2} R B$.
+\end{postulate}
+\begin{postulate}\label{P5}
+The spin $S = \frac{\hbar}{2} R B \Rt$ is the orbital angular momentum $m\, r \wedge \dot r$ of
+the circulating charge.
+\end{postulate}
+
+Besides P1--P5, some results use inputs from standard physics, each named where it is used:
+minimal coupling to the potential in~\eqref{eq:DH}, the vacuum Maxwell equations, Li\'enard's
+radiation formula, and Dirac's Darwin coefficient. They are hypotheses or definitions in the
+Lean source, never axioms.
+
+P1 and P5 are the physical core of the model: they turn a property of a field into the motion
+of a particle. P2 and P3 fix the clock, and P4 says how the clock and the charge respond to a
+field.
+
+\section{Exact mathematics}\label{sec:exact}
+
+These results involve no physical assumption.
+
+\begin{theorem}[Matrix equivalence]
+Under an explicit real-linear bijection between $\mathbb{C}^4$-valued fields and even fields,
+$\Psi$ solves the matrix Dirac equation in the Dirac representation, with or without a
+potential, if and only if its image solves equation~\eqref{eq:DH}
+(\lean{diracMatrix_iff}, \lean{diracMatrixA_iff}).
+\end{theorem}
+
+This settles, for the Dirac representation, that the spacetime-algebra form is not a different
+theory: anything proved about solutions of~\eqref{eq:DH} is a statement about the Dirac
+equation.
+
+\begin{theorem}[Spinor structure]
+(i) Every even $\psi$ with $\psi\psit \neq 0$ has the canonical form~\eqref{eq:canonical}
+(\lean{canonical_form}). (ii) Every $\psi$ with $\psi\psit = 0$ factors as
+$\psi = \lambda\, V \tfrac12(1+\sigma_3) \widetilde{W}$ with $V$, $W$ spatial rotors
+(\lean{singular_factor}). (iii) The Fierz identities hold, and the Dirac current
+$J = \psi\gamma_0\psit$ is future-pointing: timelike when $\psi\psit \neq 0$ and lightlike when
+$\psi\psit = 0$ (\lean{fierz}, \lean{current_dichotomy}). (iv) The Gordon decomposition~\cite{Gordon1928}
+$mJ = J_{\mathrm{conv}} + \nabla\cdot S$ holds, with magnetization $(e/m)S$
+(\lean{gordon}, \lean{gordon_charge}).
+\end{theorem}
+
+Part (iv) is where Dirac theory's $g = 2$ comes from: the spin part of the current is
+$(e/m)$ times the spin, twice the classical orbital ratio $e/2m$. In the parts formalized here,
+no mathematical error was found in Hestenes' formalism.
+
+\section{What the Dirac equation gives}\label{sec:gives}
+
+\paragraph{Free plane waves.}
+A plane wave $\psi = S\, e^{-B\, p\cdot x/\hbar}$, with $S$ a rotor, solves the free equation if
+and only if $p = m v$ with $v = S\gamma_0\widetilde{S}$, so $p^2 = m^2$
+(\lean{movingWave_iff}, \lean{massShell}). Along its worldline the frame turns in the spin plane
+at the rate $\omega = 2m/\hbar$, in every inertial frame (\lean{movingWave_frame},
+\lean{movingWave_zitter}). So P2 and P3 hold for free plane waves, as consequences of the Dirac
+equation and not as assumptions. Given P1, the charge then moves on a helix of radius
+$\hbar/2m$, and $m\, r \wedge \dot r$ is exactly the spin bivector (\lean{moving_zitter_radius},
+\lean{moving_spin}).
+
+\paragraph{The gauge caveat.}
+The zitter frequency is the rate of the phase of $\psi$, and phases depend on the gauge. A local
+gauge change $\psi \mapsto \psi\, e^{-B\chi(x)/2}$ can remove the rotation altogether: the free
+electron becomes a constant spinor in a pure-gauge potential (\lean{zitter_gauged_away}), and the
+phase frequency can be given any value (\lean{phase_frequency_arbitrary}). What every gauge
+preserves is the covariant frequency $2(p - eA)\cdot v/\hbar$, which equals $2m/\hbar$
+(\lean{covariant_frequency}). The same freedom moves the charge of P1 round its helix while
+leaving the current, spin, axis, radius and frequency unchanged, so no gauge-invariant function
+of $\psi$ locates the charge (\lean{no_gaugeInvariant_offset}).
+
+\paragraph{The rotor equation as a semiclassical limit.}
+Write $\psi = L\, e^{-B S/\hbar}$ and expand $L = L_0 + \hbar L_1 + \cdots$. The coupled Dirac
+equation becomes exactly $(\nabla S - eA)L - m L\gamma_0 = -\hbar (\nabla L) B$
+(\lean{wkb_iff}). At order $\hbar^0$, $p = \nabla S - eA$ obeys $p^2 = m^2$, and the velocity
+$v = p/m$ obeys the Lorentz force law $\dot v = \frac{e}{m} F\cdot v$ along its flow, in every
+gauge (\lean{eikonal_lorentz}); the spin is not determined at this order
+(\lean{eikonal_spin_free}). At order $\hbar$ the equation for $L_1$ is solvable only if a
+projection of $\widetilde{L}_0 \nabla L_0$ vanishes (\lean{solvability}), which is equivalent to
+the transport equation $2(v\cdot\nabla) L_0 = -(\nabla v) L_0$ (\lean{transport_core}).
+
+\begin{theorem}[P4 is the semiclassical limit]\label{thm:P4}
+Suppose $L$ satisfies the eikonal equation and the solvability condition, $L\widetilde{L} = \rho$
+with $\rho > 0$ on the worldline $X$, $\dot X = p/m$, and $eA\cdot v = 0$ there. Then
+$R = \rho^{-1/2}\psi$ obeys P4 along $X$ with $\omega = 2m/\hbar$ and $F = \nabla\wedge A$
+(\lean{semiclassical_P4}).
+\end{theorem}
+
+So P4, and with it $g = 2$, follows from the Dirac equation at first order in $\hbar$, along
+the flow of the current and in a gauge with $eA\cdot v = 0$. The theorem is not vacuous: in a
+null crossed field, an amplitude whose spin turns at rate $\kappa$ satisfies every hypothesis,
+with $F \neq 0$, exactly when $\kappa = e/2m$ (\lean{crossedL_solv_iff},
+\lean{crossed_semiclassical}). Under P4 the velocity obeys the Lorentz force and the spin
+precesses by the same law; the Bargmann--Michel--Telegdi equation~\cite{BMT} agrees with that
+law for every field exactly when $g = 2$, and the zitter frequency shifts by one Bohr magneton
+in a magnetic field (\lean{field_velocity}, \lean{field_spinVector}, \lean{bmt_iff_g_eq_two},
+\lean{zeeman_shift}).
+
+\paragraph{Limits of P4.}
+P4 is not an exact consequence of the Dirac equation. Along a plane wave in a constant potential
+$A_0$ (so $F = 0$) the frame obeys P4 exactly when $eA_0\cdot v = 0$
+(\lean{planeWave_P4_iff}). A free solution that superposes positive and negative frequencies,
+with $\rho = 1$ and $\beta = 0$, violates P4 at every rotation rate (\lean{mixedWave_not_P4}).
+In the gauge $eA = v$ of Dirac's aether~\cite{Dirac1951}, which Hestenes adopts~\cite{Hestenes2025},
+P4 at $2m/\hbar$ fails along every plane wave (\lean{planeWave_P4_diracGauge}). The Takabayasi
+angle is $0$ or $\pi$ only for plane waves: two positive-energy plane waves superpose to give
+every $\beta$, and free solutions can pass through $\psi\psit = 0$, where the canonical form does
+not exist (\lean{twoWave_any}, \lean{mixedSign_singular}).
+
+Hestenes' zitter is the turning of the frame of a single plane wave. It is not Schr\"odinger's
+zitterbewegung, which is an interference between positive and negative energies and is absent
+from a positive-energy packet; the counterexample \lean{mixedWave_not_P4} shows where the two
+notions come apart.
+
+\section{What is added, and what it costs}\label{sec:added}
+
+P1 and P5 are not consequences of the Dirac equation: the Dirac observables fix the helix but not
+a charge on it (Section~\ref{sec:gives}). The following theorems test what the additions cost.
+
+\paragraph{The spin is not the orbit of a point.}
+The canonical (Tetrode) energy-momentum tensor of a plane wave is $T_\nu = m\, v_\nu v$, with
+zero momentum density in the rest frame (\lean{tetrode_rest}), so P5 does not come from it. For
+any solution in any field, the antisymmetric part of the Tetrode tensor is the curl of the spin
+vector $s$: $\sum_\nu \gamma^\nu\wedge T_\nu = I(\nabla\wedge s)$ (\lean{tetrode_skew}).
+Symmetrizing gives the Belinfante tensor~\cite{Belinfante1939,Belinfante1940,Rosenfeld1940}, whose
+momentum density adds the flow $\tfrac12\nabla\times s$ (\lean{belinfante_derived}). The spin
+is the orbital angular momentum of that flow, $\int x\times\tfrac12\nabla\times s = \int s$
+(\lean{belinfante_angular_momentum}), spread through the wave rather than carried by a point.
+The flow is a choice, the standard symmetric one, not the only possible one.
+
+\paragraph{$g = 2$ needs the charge to circulate twice as strongly as the momentum.}
+For Pauli spinors (at rest, with $\beta = 0$) the Gordon spin current is $2e/m$ times the
+Belinfante momentum density at every point (\lean{gordon_twice_belinfante}); for a general
+solution the two flows are not proportional, but their integrated moments still differ by the
+factor two (\lean{belinfante_moment}, \lean{belinfante_angular_momentum}). A charge that rides with the momentum has moment
+$\frac{e}{2m}\int s$, which is $g = 1$ (\lean{comoving_charge_g1}). More generally:
+
+\begin{theorem}[No orbit gives $g = 2$]
+For every relative position $r$ and velocity $\dot r$, the classical moment
+$\frac{e}{2}\, r\wedge\dot r$ is $\frac{e}{2m}$ times $m\, r\wedge\dot r$. Hence, for $e \neq 0$ and
+$S \neq 0$, no orbit with $m\, r\wedge\dot r = S$ (P5) has the Dirac moment $\frac{e}{m}S$
+(\lean{orbital_moment}, \lean{no_orbit_gives_g2}).
+\end{theorem}
+
+The proof is one line of algebra. Its content is the modelling: a torus or any other orbit is
+covered, so Hestenes' proposal of a toroidal orbit for the anomalous moment~\cite{Hestenes2025}
+starts from $g = 1$.
+
+\paragraph{A light-speed charge radiates.}
+By Li\'enard's formula~\cite{Lienard1898}, taken as an input, a charge on a circle of radius $r$ at speed $v$
+radiates $\frac23 e^2 v^4/(r^2(1-v^2)^2)$ (\lean{circle_lienard}), which tends to infinity as
+$v\to 1$ (\lean{circlePower_tendsto}). On P1's circle, $r = \hbar/2m$ with $e^2 = \alpha\hbar$,
+one turn at $v = 0.9$ already radiates more than $mc^2$ (\lean{zitter_radiates_rest_energy}).
+P1 therefore needs an explicit no-radiation postulate.
+
+\paragraph{A free field cannot hold itself together.}
+Laue's theorem~\cite{Laue1911}: a localized, conserved, traceless, time-periodic tensor with
+$T^{00}\geq 0$ vanishes (\lean{laue}). Maxwell's stress tensor is conserved by the vacuum Maxwell
+equations (\lean{maxwellT_conserved}), so a source-free Maxwell field that is supported in a
+fixed compact set and exactly periodic in time is zero everywhere (\lean{maxwell_laue}). A field
+electron of that kind needs stress from something other than the free field. The theorem does
+not cover fields with sources or with unbounded support, such as the polarizable medium
+of~\cite{Hestenes2025}, for which no stress tensor is given.
+
+\section{The point-charge dilemma}\label{sec:dilemma}
+
+Where does an external field act on the charge of P1?
+
+\paragraph{At the charge.}
+Then the charge's position enters every coupling. The moment is $g = 1$ by the theorem above.
+The potential is sampled on the charge's circle. For a potential with Hessian $H$ felt at the
+moving point $x + \rho(\theta)$, $\rho(\theta) = r(\cos\theta\, u + \sin\theta\, v)$, the
+quadratic term $\tfrac12\rho^{\mathsf T}H\rho$ averages over a turn to
+$\tfrac{r^2}{4}(u^{\mathsf T}Hu + v^{\mathsf T}Hv)$ (\lean{ring_smear}); the linear term averages to
+zero. When $H$ is isotropic, as the expectation of $\partial_i\partial_j V$ is in an S state of
+a central potential, this is $\tfrac{r^2}{6}\nabla^2 V$ (\lean{ring_smear_isotropic}).
+
+\begin{theorem}[The first horn]\label{thm:horn1}
+For $\hbar, m\neq 0$: every orbit has $g = 1$ and none has Dirac's moment; and a ring of radius
+$\hbar/2m$ smears an isotropic potential by $\frac{\hbar^2}{24m^2}\nabla^2V$, one third of
+Dirac's Darwin coefficient $\frac{\hbar^2}{8m^2}$, and never the full coefficient
+(\lean{ring_darwin_third}, \lean{point_charge_dilemma}).
+\end{theorem}
+
+Dirac's coefficient is an input here, the Darwin term of the Foldy--Wouthuysen expansion of the
+Dirac Hamiltonian~\cite{Darwin1928,FoldyWouthuysen1950}. For hydrogen S states it shifts the
+level by $m\alpha^4/2n^3$, about $21.9~\mathrm{GHz}$ for $2S$. A third of it would leave $2S$
+about $14.6~\mathrm{GHz}$ lower, some fourteen times the measured Lamb shift of
+$1.06~\mathrm{GHz}$~\cite{LundeenPipkin1981}; and $g = 1$ would remove the spin--orbit fine
+structure, which scales as $g - 1$. These figures are standard values quoted for scale, not
+theorems.
+
+\paragraph{At the centroid.}
+P4 drives the rotor with the field on the mean worldline, and Theorem~\ref{thm:P4} derives it
+there. Then:
+
+\begin{theorem}[The second horn]\label{thm:horn2}
+$R = R_0\, e^{-B\omega\tau/2}$ solves P4 if and only if $\dot R_0 = \frac{e}{2m} F R_0$, an
+equation that does not contain $\omega$ (\lean{zitter_phase_decouples}).
+\end{theorem}
+
+So under P4 the zitter rotation never couples to the field: P4 predicts no resonance at a zitter
+frequency, and the charge's place on the circle does not enter the dynamics. The Darwin term,
+of order $\hbar^2$, lies beyond P4, so on neither horn does the circle account for it.
+
+Taken together: where the circulating charge would change a number, the number is wrong, and
+where the numbers are right, the charge plays no part. A model that escapes the dilemma has to
+say how the field couples to the charge, which P1--P5 do not.
+
+\section{Experimental predictions}\label{sec:experiment}
+
+Every testable consequence derived here, namely $g = 2$, the Zeeman shift of one Bohr magneton
+and BMT precession, is also a prediction of Dirac theory and agrees with experiment.
+
+\paragraph{Resonance searches.}
+Hestenes proposes to read the electron clock by driving it resonantly~\cite{Hestenes2008}. Two
+clock frequencies are on offer: de Broglie's $m/\hbar$ and the zitter frequency $2m/\hbar$. We
+prove only the special-relativistic kinematics, which constrain where to look and not whether
+anything is there.
+\begin{itemize}
+  \item A free electron cannot absorb a photon: for a future-pointing electron and a nonzero
+  future-pointing photon, $(p+k)^2 > m^2$ (\lean{absorption_forbidden}), and every hypothesis is
+  needed (\lean{absorption_hypotheses_sharp}). A resonance at rest-frame photon energy $m$ or
+  $2m$ would be a new state of invariant mass $\sqrt3\,m \approx 0.885~\mathrm{MeV}$ or
+  $\sqrt5\,m \approx 1.14~\mathrm{MeV}$ (\lean{deBroglie_invariant_mass},
+  \lean{resonance_invariant_mass}).
+  \item A photon of energy $E$ meeting an electron of rapidity $\eta$ head-on has rest-frame
+  energy $e^\eta E$, and the boost by $-\eta$ turns the collision into a photon of that energy
+  hitting an electron at rest (\lean{headOn_restEnergy}, \lean{headOn_to_rest}). With
+  $10~\mathrm{keV}$ X-rays and $m = 511~\mathrm{keV}$, the beam's kinetic energy is exactly
+  $12.55005~\mathrm{MeV}$ for rest-frame energy $m$, and $25.6036~\mathrm{MeV}$ for $2m$
+  (\lean{xray_beam_energy_deBroglie}, \lean{xray_beam_energy}). The case $m$ is the same as
+  $511~\mathrm{keV}$ annihilation photons on electrons at rest. A fixed target is not the same
+  test: bound electrons smear the rest-frame energy, and at $1.022~\mathrm{MeV}$ pair production
+  in the nuclear field begins.
+  \item In channeling, an electron of rapidity $\eta$ passes the atoms of a row spaced $d$, in
+  its rest frame, at the rate $\sinh\eta/d$. That rate matches a clock of energy $nm$ exactly
+  when the momentum is $n m^2 d/h$ (\lean{channeling_resonance}). For silicon
+  $\langle 110\rangle$, $d = 3.84$~\AA, this is $80.87~\mathrm{MeV}/c$ for $n = 1$ and
+  $161.75~\mathrm{MeV}/c$ for $n = 2$ (\lean{channeling_momenta}).
+\end{itemize}
+
+The one reported signal, an 8\% dip in channeled transmission near $81~\mathrm{MeV}/c$ from a
+single exploratory scan~\cite{Catillon2008}, sits at de Broglie's frequency. Hestenes reaches it
+from the zitter clock through a parametric resonance at half the zitter
+frequency~\cite{Hestenes2008}, and others give different readings~\cite{Rivas2008,Bauer2014}; the
+kinematics alone cannot tell the two clocks apart. The direct zitter resonance near
+$161.75~\mathrm{MeV}/c$ in silicon has not been measured, and we know of no published
+replication of the dip. A scan there, with an independent energy calibration and control
+crystals, is the most direct test of the zitter clock. For real photons, existing Compton data
+near $511~\mathrm{keV}$ may already constrain a broad resonance at $m$; we have not checked them
+to the precision needed, and nothing we know of constrains a narrow one at $2m$.
+
+None of this is a prediction of the model. By Theorem~\ref{thm:horn2}, P1--P5 with P4 predict no
+resonance at all; a signal needs an extra coupling at the charge, such as Hestenes' rotating
+dipole, which is the first horn of the dilemma.
+
+\section{Discussion}\label{sec:discussion}
+
+The audit leaves a ledger. On the credit side, the spacetime-algebra formalism is equivalent to
+the matrix Dirac equation, and the zitter frequency and the rotor equation are features of Dirac
+theory, the latter at first order in $\hbar$ and in a gauge. On the debit side, the point charge
+and its orbital spin are added; a classical charge at light speed radiates; a field electron
+cannot hold itself together without stress from elsewhere; and the charge's coupling to fields
+meets the dilemma of Section~\ref{sec:dilemma}. The model's distinctive content is postulated,
+and where it would change a number the number is wrong.
+
+Two things would change this verdict: a dynamical coupling between the zitter and external
+fields that is not P4, from which the strength and width of a resonance could be computed, or an
+observation of a resonance at $161.75~\mathrm{MeV}/c$ in silicon channeling or at
+$1.022~\mathrm{MeV}$ in the rest frame of free electrons.
+
+The exercise also shows what formalization contributes to foundations. Most theorems here are
+easy once stated; the value lies in the statements. Writing each assumption as a hypothesis
+exposed where the informal arguments use more than they say: the gauge in which P4 holds, the
+order in $\hbar$ at which it holds, the point at which the circulating charge's moment is
+assumed classical. Pairing each definition with a non-example caught statements that would
+otherwise have been proved but empty.
+
+\paragraph{Open questions.}
+The WKB expansion is assumed in form, not proved valid; the matrix correspondence is checked in
+the Dirac representation only; and Hestenes' identification of the Takabayasi angle with the
+duality (``zilch'') angle of the ambient field~\cite{Hestenes2025} is not tested here.
+
+\section*{Data availability}
+The Lean source, with a table of every theorem and its meaning, is at \repo{} (version 1.0).
+It builds with Lean~4 and Mathlib at the versions pinned in the repository. Every theorem rests
+only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, which the
+repository's axiom check confirms.
+
+\section*{Acknowledgments}
+The Lean development and the text of this paper were prepared with substantial assistance from
+Claude, an AI system made by Anthropic. Every proof is checked by Lean; the author reviewed the
+text and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+
+\bibitem{Schrodinger1930}
+E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen
+Quantenmechanik'', Sitzungsber. Preuss. Akad. Wiss., Phys.-Math. Kl. \textbf{24}, 418 (1930).
+
+\bibitem{Hestenes1967}
+D. Hestenes, ``Real spinor fields'', J. Math. Phys. \textbf{8}, 798 (1967).
+
+\bibitem{Hestenes1973}
+D. Hestenes, ``Local observables in the Dirac theory'', J. Math. Phys. \textbf{14}, 893 (1973).
+
+\bibitem{Hestenes1990}
+D. Hestenes, ``The zitterbewegung interpretation of quantum mechanics'', Found. Phys.
+\textbf{20}, 1213 (1990).
+
+\bibitem{Hestenes2008}
+D. Hestenes, ``Reading the electron clock'', arXiv:0802.3227 (2008).
+
+\bibitem{Hestenes2010}
+D. Hestenes, ``Zitterbewegung in quantum mechanics'', Found. Phys. \textbf{40}, 1 (2010).
+
+\bibitem{Hestenes2025}
+D. Hestenes, ``Gyromagnetics of the electron clock'' (2025).
+
+\bibitem{Takabayasi1957}
+T. Takabayasi, ``Relativistic hydrodynamics of the Dirac matter'', Prog. Theor. Phys. Suppl.
+\textbf{4}, 1 (1957).
+
+\bibitem{Lean4}
+L. de Moura and S. Ullrich, ``The Lean 4 theorem prover and programming language'', in
+\emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, 625 (Springer, 2021).
+
+\bibitem{Mathlib}
+The mathlib Community, ``The Lean mathematical library'', in \emph{Proceedings of the 9th ACM
+SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367 (2020).
+
+\bibitem{WieserSong}
+E. Wieser and U. Song, ``Formalizing geometric algebra in Lean'', Adv. Appl. Clifford Algebras
+\textbf{32}, 28 (2022).
+
+\bibitem{Physlib}
+Physlib (formerly PhysLean), \url{https://github.com/leanprover-community/physlib}; pull request
+\#1871 (2026).
+
+\bibitem{BMT}
+V. Bargmann, L. Michel and V. L. Telegdi, ``Precession of the polarization of particles moving
+in a homogeneous electromagnetic field'', Phys. Rev. Lett. \textbf{2}, 435 (1959).
+
+\bibitem{Dirac1951}
+P. A. M. Dirac, ``Is there an \AE ther?'', Nature \textbf{168}, 906 (1951).
+
+\bibitem{Belinfante1939}
+F. J. Belinfante, ``On the spin angular momentum of mesons'', Physica \textbf{6}, 887 (1939).
+
+\bibitem{Belinfante1940}
+F. J. Belinfante, ``On the current and the density of the electric charge, the energy, the
+linear momentum and the angular momentum of arbitrary fields'', Physica \textbf{7}, 449 (1940).
+
+\bibitem{Rosenfeld1940}
+L. Rosenfeld, ``Sur le tenseur d'impulsion-\'energie'', M\'em. Acad. Roy. Belg., Cl. Sci.
+\textbf{18}, fasc. 6 (1940).
+
+\bibitem{Laue1911}
+M. Laue, ``Zur Dynamik der Relativit\"atstheorie'', Ann. Phys. \textbf{35}, 524 (1911).
+
+\bibitem{Darwin1928}
+C. G. Darwin, ``The wave equations of the electron'', Proc. R. Soc. Lond. A \textbf{118}, 654
+(1928).
+
+\bibitem{FoldyWouthuysen1950}
+L. L. Foldy and S. A. Wouthuysen, ``On the Dirac theory of spin 1/2 particles and its
+non-relativistic limit'', Phys. Rev. \textbf{78}, 29 (1950).
+
+\bibitem{LundeenPipkin1981}
+S. R. Lundeen and F. M. Pipkin, ``Measurement of the Lamb shift in hydrogen, $n = 2$'', Phys.
+Rev. Lett. \textbf{46}, 232 (1981).
+
+\bibitem{Catillon2008}
+P. Catillon \emph{et al.}, ``A search for the de Broglie particle internal clock by means of
+electron channeling'', Found. Phys. \textbf{38}, 659 (2008).
+
+\bibitem{Rivas2008}
+M. Rivas, ``Measuring the internal clock of the electron'', arXiv:0809.3635 (2008).
+
+\bibitem{Bauer2014}
+M. Bauer, ``On electron channeling and the de Broglie internal clock'', arXiv:1409.0888 (2014).
+
+\bibitem{Lienard1898}
+A. Li\'enard, ``Champ \'electrique et magn\'etique produit par une charge \'electrique
+concentr\'ee en un point et anim\'ee d'un mouvement quelconque'', L'\'Eclairage \'Electrique
+\textbf{16} (1898).
+
+\bibitem{Gordon1928}
+W. Gordon, ``Der Strom der Diracschen Elektronentheorie'', Z. Phys. \textbf{50}, 630 (1928).
+
+\bibitem{DoranLasenby}
+C. Doran and A. Lasenby, \emph{Geometric Algebra for Physicists} (Cambridge University Press,
+2003).
+
+\end{thebibliography}
+
+\end{document}
