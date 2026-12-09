@@ -10,7 +10,7 @@ hypothesis, never an axiom, and every theorem rests only on Lean's standard axio
 (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`.
 
 The paper, [*What the Dirac equation gives the zitter electron, and what it does not*](paper/zitter.pdf)
-([source](paper/zitter.tex)), tells the story for physicists. Every theorem is listed with a
+([source](paper/zitter.tex)), tells the story for physicists. The results are listed with a
 one-line meaning in [THEOREMS.md](THEOREMS.md).
 
 ## The verdict in brief

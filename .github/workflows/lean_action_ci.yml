@@ -19,3 +19,5 @@ jobs:
           build-args: "--wfail"
       - name: Check axioms
         run: lake env lean scripts/Axioms.lean
+      - name: Check that the docs cite only declared names
+        run: python3 scripts/check_names.py

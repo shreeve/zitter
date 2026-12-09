@@ -1,7 +1,9 @@
 # Theorems
 
-Every result below is fully proved and rests only on Lean's standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`). All names live in the `Zitter` namespace.
+Every theorem below is proved and rests only on Lean's standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`); `lake env lean scripts/Axioms.lean` checks this. Rows that name
+a definition taken from standard physics (`lienard`, `diracDarwin`) say so. All names live in the
+`Zitter` namespace.
 
 ## Spacetime algebra — `STA.lean`
 
@@ -10,7 +12,7 @@ Every result below is fully proved and rests only on Lean's standard axioms
 | `Q_apply` | `Q(x) = x₀² − x₁² − x₂² − x₃²` |
 | `γ_clifford` | `γ_μγ_ν + γ_νγ_μ = 2η_μν` |
 | `γ_anticomm` | Distinct frame vectors anticommute |
-| `vec_injective`, `algebraMap_injective`, `γ_ne_zero` | Vectors and scalars embed faithfully; the algebra is not trivial |
+| `vec_injective`, `γ_ne_zero` | Vectors embed faithfully; the algebra is not trivial (scalars embed by Mathlib's `(algebraMap ℝ STA).injective`) |
 | `vec_eq` | `x = x⁰γ₀ + x¹γ₁ + x²γ₂ + x³γ₃` |
 | `I_mul_I` | `I² = −1` |
 | `γ_mul_I`, `vec_mul_I` | `I` anticommutes with vectors |
@@ -366,7 +368,7 @@ Postulate P4 is the definition `ZitterInField`.
 | `tensor_split` | For vector-valued `T`: `T_ν + ½(Σ γ^λ ∧ T_λ)·γ_ν = ½(T_ν + T̄_ν)` |
 | `adjoint_comp`, `isSymmetric_add_adjoint`, `adjoint_add`, `frame_expand`, `adjoint_of_symmetric` | `γ_μ·T̄_ν = γ_ν·T_μ`; `T + T̄` is symmetric; a symmetric `T` is its own adjoint |
 | `spatialCurl`, `improvement`, `improvement_momentum` | **The improvement `½(I∇∧s)·γ_ν` has momentum density `½∇×s`** |
-| `dotT`, `superpot`, `superpot_antisymm` | The superpotential `K(a, b) = −½(a·Is)·b` of the spin trivector, antisymmetric in `a, b` |
+| `dotT`, `superpot`, `superpot_add_left`, `superpot_add_right`, `superpot_smul_left`, `superpot_smul_right`, `superpot_antisymm` | The superpotential `K(a, b) = −½(a·Is)·b` of the spin trivector, bilinear and antisymmetric in `a, b` |
 | `improvement_eq_div` | The improvement is `Σ_λ ∂_λ K(γ^λ, γ_ν)`: Belinfante's form |
 | `belinfanteT`, `tetrode_vec`, `dspin_vec` | `T_B = T + ½(I∇∧s)·γ_ν`; `T_ν` and `∂_μ s` are vectors |
 | `belinfante_split` | **`T_B = ½(T + T̄)`, the symmetric part of the Tetrode tensor** |
@@ -394,17 +396,18 @@ Postulate P4 is the definition `ZitterInField`.
 | `maxwellT_traceless`, `maxwellT_energy_nonneg`, `maxwellT_energy_eq_zero`, `maxwellT_localized` | It is traceless, its energy density is `≥ 0` and zero only where `E = B = 0` |
 | `maxwellT_conserved` | **It is conserved, proved from Maxwell's equations (Poynting's theorem and momentum balance)** |
 | `maxwell_laue` | **A localized, time-periodic, source-free Maxwell field is zero everywhere: no self-held electron made of a free field** |
-| `maxwell_uniform`, `maxwell_not_ramp`, `maxwell_uniform_energy` | Non-vacuity: a uniform field solves `Maxwell` (with energy `½`), `E = (t, 0, 0)` does not |
+| `maxwell_uniform`, `maxwell_not_ramp`, `maxwell_uniform_energy`, `maxwell_uniform_not_localized` | Non-vacuity: a uniform field solves `Maxwell` (with energy `½`) and is not localized; `E = (t, 0, 0)` does not solve it |
 | `not_conserved_growing`, `not_localized_const`, `laue_needs_traceless` | Non-vacuity: `Conserved` and `Localized` reject something; a static dust bump is localized, conserved and positive but not traceless, so `laue` needs the trace condition |
 
 ## Dirac's aether gauge — `Aether.lean`
 
 | Theorem | Meaning |
 | --- | --- |
-| `mdot_future_pos` | Two future-pointing unit vectors have positive product |
+| `mdot_pos_of_timelike` | A future-pointing timelike and a future-pointing causal vector have positive product (reverse Cauchy–Schwarz) |
+| `mdot_future_pos`, `one_le_mdot_future` | Two future-pointing unit vectors have product `≥ 1`, so positive |
 | `lorentz_basis0_unit` | `Rγ₀R̃` is a unit vector |
 | `planeWave_P4_diracGauge` | **In Dirac's 1951 aether gauge `eA = c·v` (`c ≠ 0`), P4 at `ω = 2m/ħ` fails along every plane wave** |
-| `diracGauge_exists` | Non-vacuity: the gauge condition can be met |
+| `diracGauge_exists` | Non-vacuity: a plane wave solves the coupled equation in a constant potential with `eA₀ = c v` |
 
 ## Charge circulates twice as strongly as momentum — `Circulation.lean`
 
@@ -416,7 +419,7 @@ Postulate P4 is the definition `ZitterInField`.
 | `gordon_twice_belinfante` | **The Gordon spin current `(e/m)∇·S` is `2e/m` times the Belinfante momentum `½∇×s`, at every point** |
 | `moment_of_flow` | **A current `κ · ½∇×s` has moment `(κ/2)∫s`** |
 | `comoving_charge_g1` | **Charge carried with the momentum (`κ = e/m`) has moment `(e/2m)∫s`: `g = 1`** |
-| `comoving_ne_gordon` | That differs from Dirac's `(e/m)∫s` whenever `e, m, ∫s ≠ 0` |
+| `comoving_ne_gordon`, `comoving_ne_gordon_flow` | That differs from Dirac's `(e/m)∫s` whenever `e, m, ∫s ≠ 0`; stated for the flows themselves |
 | `twistField`, `twistField_diff`, `twistField_curl` | Non-vacuity: for `ψ = 1 + x¹ iσ₁` both flows are nonzero at the origin |
 
 ## A light-speed charge radiates — `Radiation.lean`
@@ -427,10 +430,11 @@ Postulate P4 is the definition `ZitterInField`.
 | `lienard_rest`, `lienard_accel` | Non-vacuity: zero for an unaccelerated charge at rest, positive for an accelerated one |
 | `circle`, `circleVel`, `circleAcc`, `hasDerivAt_circle`, `hasDerivAt_circleVel` | Uniform circular motion; its velocity and acceleration, by differentiation |
 | `circlePower`, `circle_lienard` | **On a circle at speed `v = rω` the power is `(2/3)e²v⁴/(r²(1 − v²)²)`** |
-| `circlePower_tendsto` | **It tends to `∞` as `v → 1`** |
+| `tendsto_pow_div_one_sub_sq_sq` | `c v⁴/(1 − v²)² → ∞` as `v → 1⁻`, for `c > 0` |
+| `circlePower_tendsto` | **It tends to `∞` as `v → 1⁻`** (at `v = 1` the formula has no value) |
 | `zitterTurnEnergy`, `zitter_energy_per_turn` | **On the zitter circle `r = ħ/2m`, with `e² = αħ`, one turn radiates `(8π/3)αm v³/(1 − v²)²`** |
 | `zitter_radiates_rest_energy` | **At `v = 9/10` that is more than `mc²` per turn** |
-| `zitterTurnEnergy_tendsto` | **And it tends to `∞` as `v → 1`** |
+| `zitterTurnEnergy_tendsto` | **And it tends to `∞` as `v → 1⁻`** |
 
 ## Kinematics of a resonance search — `Resonance.lean`
 
@@ -438,7 +442,7 @@ Postulate P4 is the definition `ZitterInField`.
 | --- | --- |
 | `restEnergy` | The photon's energy in the electron's rest frame, `p·k / m` |
 | `restEnergy_rest`, `restEnergy_lorentz` | It is `k⁰` for an electron at rest, and the same in every frame |
-| `mdot_pos_of_timelike_lightlike` | A massive future-pointing `p` and a nonzero future-pointing lightlike `k` have `p·k > 0` |
+| `mdot_pos_of_timelike_lightlike` | A massive future-pointing `p` and a nonzero future-pointing lightlike `k` have `p·k > 0` (from `mdot_pos_of_timelike`) |
 | `invariant_mass_sq` | `(p + k)² = m² + 2m E`, `E` the rest-frame photon energy |
 | `absorption_forbidden` | **A free electron cannot absorb a photon: `(p + k)² > m²`** |
 | `absorption_hypotheses_sharp` | Non-vacuity: the hypotheses hold for an electron at rest and a photon, and none can be dropped (spacelike `k`, past-pointing `k` or `p`, `m = 0`) |
