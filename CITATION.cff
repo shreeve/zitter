@@ -4,6 +4,7 @@ title: "zitter: a machine-checked audit of Hestenes' zitter model of the electro
 authors:
   - family-names: Shreeve
     given-names: Steve
+    affiliation: "Independent researcher, North Logan, Utah, USA"
 version: 1.0.0
 date-released: 2026-12-09
 license: Apache-2.0
