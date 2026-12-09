@@ -203,7 +203,10 @@ Gordon decomposition (above).
 | For Pauli spinors `∇·S = ∇×s`: the Gordon spin current is `2e/m` times the Belinfante momentum `½∇×s` | `spinDensity_div`, `gordon_twice_belinfante` | Proved (no boost, `β = 0`) |
 | Charge carried with the spin's momentum flow has moment `(e/2m)∫s`: `g = 1` | `moment_of_flow`, `comoving_charge_g1` | Mathematical theorem: `g = 2` needs the charge to circulate twice as strongly as the momentum |
 | A point charge on a circle radiates `(2/3)e²v⁴/(r²(1 − v²)²)`, unbounded as `v → 1`; on P1's circle more than `mc²` per turn at `v = 9/10` | `circle_lienard`, `circlePower_tendsto`, `zitter_radiates_rest_energy` | Conditional on Liénard's formula: P1 needs a no-radiation postulate |
-| A free electron cannot absorb a photon; at rest-frame photon energy `2m` the invariant mass is `√5 m`; X-rays meeting a beam head-on are, in the electron's frame, photons of energy `e^η E` on a free electron at rest (`10 keV` X-rays need beam kinetic energy `25.6036 MeV`, with `m = 511 keV`) | `absorption_forbidden`, `resonance_invariant_mass`, `headOn_to_rest`, `xray_beam_energy` | Special relativity, model-independent: a resonance at the zitter energy would be a new state of mass `√5 m` |
+| A free electron cannot absorb a photon; at rest-frame photon energy `m` or `2m` the invariant mass is `√3 m` or `√5 m`; X-rays meeting a beam head-on are, in the electron's frame, photons of energy `e^η E` on a free electron at rest (`10 keV` X-rays need beam kinetic energy `12.55005 MeV` for `m`, `25.6036 MeV` for `2m`, with `m = 511 keV`) | `absorption_forbidden`, `deBroglie_invariant_mass`, `resonance_invariant_mass`, `headOn_to_rest`, `xray_beam_energy_deBroglie`, `xray_beam_energy` | Special relativity, model-independent: a resonance at either energy would be a new state of mass `√3 m` or `√5 m` |
+| Channeling: the electron passes one atom per clock period `h/(n m)`, in its rest frame, at momentum `n m² d / h`; for Si `⟨110⟩` that is `80.87 MeV/c` (de Broglie, `n = 1`) and `161.75 MeV/c` (zitter, `n = 2`) | `channeling_resonance`, `channeling_momenta` | Special relativity: the 2008 dip near `81 MeV/c` sits at de Broglie's frequency; the zitter clock reaches it only through Hestenes' parametric resonance, so the kinematics alone cannot tell the two clocks apart |
+| A potential felt at a point circling at radius `r` is smeared by `(r²/6)∇²V` in an isotropic curvature; at `r = ħ/2m` that is a third of Dirac's Darwin term | `ring_smear`, `ring_smear_isotropic`, `ring_darwin_third`, `point_charge_dilemma` | Conditional on fields acting at P1's charge, with Dirac's Darwin coefficient as an input. Together with `g = 1`, the first horn of a dilemma (below) |
+| Under P4 the zitter phase drops out: `R₀ rotor(ωτ)` solves P4 ⇔ `Ṙ₀ = (e/2m) F R₀` | `zitter_phase_decouples` | Conditional on P4: no resonance at a zitter frequency, and the charge's place on the circle does not enter the dynamics; the second horn |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
 
@@ -216,7 +219,8 @@ is that each is machine-checked and aimed at a named postulate of the zitter mod
 **Mathematical equivalences.** The spacetime-algebra form of the Dirac equation is the matrix
 Dirac equation, with or without an electromagnetic potential. Every spinor has a canonical form
 `(ρe^{Iβ})^{1/2} R` when `ψψ̃ ≠ 0`, and `λ V ½(1 + σ₃) W̃` when `ψψ̃ = 0`. The Fierz identities
-and the Gordon decomposition hold. Hestenes' formalism contains no error.
+and the Gordon decomposition hold. In the parts formalized here, no mathematical error was
+found in Hestenes' formalism.
 
 **What the Dirac equation gives.** For free plane waves, in every inertial frame, the comoving
 frame turns in the spin plane at `ω = 2m/ħ` (P2, P3), the helix of P1 has radius `ħ/2m`, and the
@@ -239,6 +243,14 @@ covariant frequency is fixed.
   tensor adds.
 * A point charge whose orbit carries the spin as `m r ∧ ṙ` has the classical moment of `g = 1`,
   and no orbit gives `g = 2`. So P4 and P5 cannot both hold with a classical moment.
+* **A dilemma for P1.** If fields act at the charge itself, the moment is `g = 1` and the
+  Darwin term is a third of Dirac's (`point_charge_dilemma`). From the Darwin term alone,
+  hydrogen's `2S` level would sit about `14.6 GHz` lower, some fourteen times the Lamb shift; and
+  `g = 1` would remove the spin–orbit fine structure, which scales as `g − 1` (standard values,
+  quoted for scale). If fields act at the centroid, as in P4, the zitter phase drops out of the
+  dynamics (`zitter_phase_decouples`) and the charge's place on the circle does not enter it.
+  The Darwin term, of order `ħ²`, lies beyond P4, so on neither horn does the ring account for
+  it.
 * The spin part of the Dirac current circulates **twice** as strongly as the spin part of the
   momentum (`gordon_twice_belinfante`): that is where `g = 2` comes from. A model in which the
   charge rides with the momentum gets `g = 1` (`comoving_charge_g1`). Any orbit, a torus
@@ -258,13 +270,21 @@ decomposition; under P4, the Zeeman shift of one Bohr magneton and BMT spin prec
 a prediction of standard Dirac theory, and agrees with experiment. Nothing proved here separates the zitter model from Dirac's by
 experiment.
 
-A proposed test looks for a resonance in electron–photon scattering at photon energy `2m`
-(`1.022 MeV`) in the electron's rest frame. Special relativity fixes its kinematics, not its
-existence. Colliding `10 keV` X-rays head-on with a `25.6 MeV` electron beam is the same
-collision, seen from another frame, as `1.022 MeV` photons on free electrons at rest
-(`headOn_to_rest`). A free electron cannot absorb a photon (`absorption_forbidden`), so a
-resonance there would need a new state of mass `√5 m ≈ 1.14 MeV` (`resonance_invariant_mass`).
-Nothing here predicts or excludes one.
+A proposed test looks for a resonance when the electron is driven, in its rest frame, at one of
+two clock frequencies: de Broglie's `m/ħ` or the zitter frequency `2m/ħ` (P3). Special
+relativity fixes the kinematics, not the existence. The one reported signal, an `8%` dip in
+channeling near `81 MeV/c` (Catillon et al. 2008, unreplicated), sits at de Broglie's frequency
+(`channeling_momenta`); Hestenes reaches it from the zitter clock only through a parametric
+resonance, and the direct zitter resonance near `161.75 MeV/c` has not been measured. For real
+photons, colliding `10 keV` X-rays head-on with an electron beam is the same collision, seen from
+another frame, as gamma rays on free electrons at rest (`headOn_to_rest`): a beam of
+`12.55 MeV` reaches `511 keV` (`m`), one of `25.6 MeV` reaches `1.022 MeV` (`2m`). A free
+electron cannot absorb a photon (`absorption_forbidden`), so a resonance would need a new state
+of mass `√3 m` or `√5 m`. Whether existing Compton data at `511 keV` already exclude one at `m`
+has not been checked to the needed precision; at `2m` nothing constrains a narrow one. Under P4
+the zitter phase drops out of the dynamics (`zitter_phase_decouples`), so P1–P5 with P4 predict
+no resonance; Hestenes' proposed signal needs an extra dipole coupling at the charge, the first
+horn of the dilemma above. The kinematics here neither predicts nor excludes one.
 
 **In short.** The zitter is a faithful reading of free plane-wave solutions of the Dirac
 equation, and Hestenes' rotor equation P4 is its semiclassical limit in a field, with `g = 2`.
@@ -339,7 +359,8 @@ and what this project says about each part:
 | [`Aether.lean`](Zitter/Aether.lean) | Dirac's aether gauge and P4 |
 | [`Circulation.lean`](Zitter/Circulation.lean) | The charge's spin current is twice the momentum's; co-moving charge gives `g = 1` |
 | [`Radiation.lean`](Zitter/Radiation.lean) | Liénard's power on a circle; unbounded at light speed; on P1's circle |
-| [`Resonance.lean`](Zitter/Resonance.lean) | Kinematics of a resonance search at `ħω = 2m`: no free absorption, invariant mass `√5 m`, head-on X-rays as photons on an electron at rest |
+| [`Resonance.lean`](Zitter/Resonance.lean) | Kinematics of a resonance search at `ħω = m` or `2m`: no free absorption, invariant mass `√3 m` or `√5 m`, head-on X-rays as photons on an electron at rest, channeling momenta |
+| [`Darwin.lean`](Zitter/Darwin.lean) | The point-charge dilemma: a charge on P1's circle gives `g = 1` and a third of the Darwin term; under P4 the zitter phase drops out |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -393,8 +414,13 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
   Tetrode's tensor is `I(∇∧s)`
 - [x] Obstructions: Laue's theorem for a free field; the aether gauge; charge vs momentum
   circulation; radiation at light speed
-- [x] Kinematics of a resonance search at `ħω = 2m`: head-on X-rays are photons on a free electron
-  at rest; a resonance needs a state of mass `√5 m`
+- [x] Kinematics of a resonance search at `ħω = m` or `2m`: head-on X-rays are photons on a free
+  electron at rest; a resonance needs a state of mass `√3 m` or `√5 m`; the channeling momenta
+- [x] The point-charge dilemma: `g = 1` and a third of the Darwin term, or an unobservable charge
+
+Not pursued: the anomalous moment `g − 2`, quantum field theory, a derivation of Liénard's
+formula, the boosted circulation, and the qualitative parts of Hestenes 2025 (the zilch angle).
+None comes with a quantitative proposal the formalization could check.
 
 ## References
 
@@ -413,6 +439,9 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
 * D. Hestenes, "Local observables in the Dirac theory", *Journal of Mathematical Physics* **14**,
   893 (1973).
 * D. Hestenes, "Zitterbewegung in Quantum Mechanics", *Foundations of Physics* **40**, 1 (2010).
+* P. Catillon et al., "A search for the de Broglie particle internal clock by means of electron
+  channeling", *Foundations of Physics* **38**, 659 (2008).
+* D. Hestenes, "Reading the electron clock", arXiv:0802.3227 (2008).
 * D. Hestenes, "Quantum Mechanics of the Electron Particle-Clock", arXiv:1910.10478 (2019).
 * D. Hestenes, "Gyromagnetics of the electron clock" (2025).
 * C. Doran and A. Lasenby, *Geometric Algebra for Physicists* (Cambridge, 2003).

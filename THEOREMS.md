@@ -442,11 +442,33 @@ Postulate P4 is the definition `ZitterInField`.
 | `invariant_mass_sq` | `(p + k)² = m² + 2m E`, `E` the rest-frame photon energy |
 | `absorption_forbidden` | **A free electron cannot absorb a photon: `(p + k)² > m²`** |
 | `absorption_hypotheses_sharp` | Non-vacuity: the hypotheses hold for an electron at rest and a photon, and none can be dropped (spacelike `k`, past-pointing `k` or `p`, `m = 0`) |
+| `invariant_mass_of_restEnergy` | At rest-frame energy `n m` the invariant mass is `√(1 + 2n) m` |
+| `deBroglie_invariant_mass` | **At rest-frame energy `m` the invariant mass is `√3 m`** |
 | `resonance_invariant_mass` | **At rest-frame energy `2m` the invariant mass is `√5 m`** |
 | `beamElectron`, `headOnPhoton`, `Q_beamElectron`, `Q_headOnPhoton` | An electron of rapidity `η` along `γ₁`; a photon of energy `E` meeting it head-on |
 | `headOn_restEnergy` | **Head-on, the rest-frame energy is `γ(1 + β)E = e^η E`** |
 | `boost_lorentz_plane` | The boost of rapidity `α` acts on the `γ₀γ₁` plane as the hyperbolic rotation |
 | `headOn_to_rest` | **The boost by `−η` turns the head-on collision into a photon of energy `e^η E` on a free electron at rest** |
-| `headOn_energy` | Reaching `2m` with photons of energy `E` needs electron energy `(2m/E + E/2m) m / 2` |
-| `resonance_reachable` | Non-vacuity: rapidity `log(2m/E)` reaches `2m` for any `E > 0` (head-on when `E < 2m`) |
-| `xray_beam_energy` | **`10 keV` photons with `m = 511 keV`: beam kinetic energy exactly `25.6036 MeV`** |
+| `headOn_energy_at` | Reaching rest-frame energy `a ≠ 0` with photons of energy `E` needs electron energy `(a/E + E/a) m / 2` |
+| `headOn_energy` | The case `a = 2m`: `(2m/E + E/2m) m / 2` |
+| `restEnergy_reachable` | Non-vacuity: rapidity `log(a/E)` reaches any `a > 0` for any `E > 0` (head-on when `E < a`) |
+| `resonance_reachable` | The case `a = 2m` |
+| `xray_beam_energy_deBroglie` | **`10 keV` photons with `m = 511 keV` reach `m` at beam kinetic energy exactly `12.55005 MeV`** |
+| `xray_beam_energy` | **`10 keV` photons with `m = 511 keV` reach `2m` at beam kinetic energy exactly `25.6036 MeV`** |
+| `crossingRate`, `crossingRate_lab` | The rest-frame rate `sinh η / d` at which an electron passes atoms spaced `d`; `γ` times the lab rate `v/d` |
+| `channeling_resonance` | **It matches a clock of energy `n m` exactly when the momentum is `n m² d / h`** |
+| `crossingRate_rest` | Non-vacuity: an electron at rest passes no atoms |
+| `channeling_momenta` | **Si `⟨110⟩`, `d = 384 pm`: `80.87 MeV/c` for de Broglie's clock, `161.75 MeV/c` for the zitter clock** |
+
+## The point-charge dilemma — `Darwin.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `integral_sin_mul_cos_turn`, `turn_average` | Over a turn, `a cos²θ + 2b sin θ cos θ + c sin²θ` averages to `(a + c)/2` |
+| `ringPoint` | The point `r(cos θ u + sin θ v)` on the ring spanned by `u, v` |
+| `ring_smear` | **A potential felt round the ring is raised, on average, by `(r²/4)(uᵀHu + vᵀHv)`, `H` its Hessian** |
+| `ring_smear_isotropic` | **For `H = λI` and unit `u, v` that is `(r²/6) tr H = (r²/6)∇²V`** |
+| `diracDarwin` | Dirac's Darwin coefficient `ħ²/8m²`: an input from the Foldy–Wouthuysen expansion, not derived |
+| `ring_darwin_third` | **At `r = ħ/2m` the ring gives `ħ²/24m²`, a third of Dirac's, and never equals it** |
+| `zitter_phase_decouples` | **Under P4, `R₀ rotor(ωτ)` is a solution ⇔ `Ṙ₀ = (e/2m) F R₀`: the zitter phase drops out (the dilemma's second horn)** |
+| `point_charge_dilemma` | **Every orbit has `g = 1` and none has Dirac's moment; a ring of radius `ħ/2m` smears by a third of the Darwin term, never the full one (the first horn)** |
