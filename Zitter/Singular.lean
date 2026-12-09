@@ -70,13 +70,6 @@ theorem spatialRotor_mul_reverse (d : Fin 4 → ℝ) :
   sta_norm
   match_scalars <;> ring
 
-theorem reverse_spatialRotor_mul (d : Fin 4 → ℝ) :
-    reverse (spatialRotor d) * spatialRotor d =
-      (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
-  simp only [spatialRotor, map_add, map_smul, reverse.map_one, reverse.map_mul, reverse_γ]
-  sta_norm
-  match_scalars <;> ring
-
 theorem spatialRotor_comm_γ0 (d : Fin 4 → ℝ) : spatialRotor d * γ 0 = γ 0 * spatialRotor d := by
   simp only [spatialRotor]
   sta_norm
@@ -141,6 +134,16 @@ theorem spinorOf_revMul (c : Fin 8 → ℝ) :
 theorem mulRev_eq_revMul {ψ : STA} (hψ : ψ ∈ even Q) : ψ * reverse ψ = reverse ψ * ψ := by
   obtain ⟨c, rfl⟩ := exists_spinorOf hψ
   rw [spinorOf_mulRev, spinorOf_revMul]
+
+theorem reverse_spatialRotor_mul (d : Fin 4 → ℝ) :
+    reverse (spatialRotor d) * spatialRotor d =
+      (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
+  rw [← mulRev_eq_revMul (spatialRotor_mem_even d), spatialRotor_mul_reverse]
+
+/-- `x = -x` forces `x = 0` in `STA`. -/
+theorem eq_zero_of_eq_neg {x : STA} (h : x = -x) : x = 0 := by
+  have := HasUniqueDiv.of_module_rat STA
+  exact self_eq_neg.mp h
 
 /-- The relative-vector part of `ψ†ψ = γ₀ψ̃γ₀ψ`. -/
 def hermVec (c : Fin 8 → ℝ) : Fin 3 → ℝ :=
@@ -231,11 +234,7 @@ theorem singular_iff {ψ : STA} (hψ : ψ ∈ even Q) :
       calc ψ * reverse ψ = ψ * relVec n * reverse ψ := by rw [hn]
         _ = ψ * (relVec n * reverse ψ) := mul_assoc _ _ _
         _ = -(ψ * reverse ψ) := by rw [h1, mul_neg]
-    have h3 : (2 : ℝ) • (ψ * reverse ψ) = 0 := by
-      rw [two_smul]; nth_rewrite 1 [h2]; exact neg_add_cancel _
-    rcases smul_eq_zero.mp h3 with h | h
-    · norm_num at h
-    · exact h
+    exact eq_zero_of_eq_neg h2
 
 /-! ## The factorization -/
 
@@ -269,6 +268,14 @@ theorem conj_Pplus {b : Fin 4 → ℝ} (hb : b 0 ^ 2 + b 1 ^ 2 + b 2 ^ 2 + b 3 ^
   simp only [Pplus, mul_smul_comm, smul_mul_assoc, mul_add, add_mul, mul_one,
     spatialRotor_mul_reverse, hb, one_smul]
 
+/-- `V ½(1 + σ₃) W̃` is singular whenever `W̃W = 1`. -/
+theorem factor_mul_reverse (V W : STA) (hWW : reverse W * W = 1) :
+    V * Pplus * reverse W * reverse (V * Pplus * reverse W) = 0 := by
+  have : V * Pplus * reverse W * reverse (V * Pplus * reverse W) =
+      V * (Pplus * (reverse W * W) * reverse Pplus) * reverse V := by
+    simp only [reverse.map_mul, reverse_reverse, mul_assoc]
+  rw [this, hWW, mul_one, Pplus_mul_reverse, mul_zero, zero_mul]
+
 /-- **The factorization of singular spinors.** For an even `ψ`, `ψψ̃ = 0` exactly when
 `ψ = λ V ½(1 + σ₃) W̃` with `λ ≥ 0` and unit spatial rotors `V`, `W`. -/
 theorem singular_factor {ψ : STA} (hψ : ψ ∈ even Q) :
@@ -291,16 +298,9 @@ theorem singular_factor {ψ : STA} (hψ : ψ ∈ even Q) :
       rw [hfix, hc, spinorOf_mul_Pplus]
     set D := d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2
     by_cases hD : D = 0
-    · have hd : d = 0 := by
-        have h0' : d 0 = 0 := by
-          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h1' : d 1 = 0 := by
-          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h2' : d 2 = 0 := by
-          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h3' : d 3 = 0 := by
-          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        ext i; fin_cases i <;> simp [h0', h1', h2', h3']
+    · have hd : d = 0 :=
+        funext fun i => (Finset.sum_sq_eq_zero_iff Finset.univ d).mp
+          (by rw [Fin.sum_univ_four]; exact hD) i (Finset.mem_univ i)
       refine ⟨0, ![1, 0, 0, 0], b, le_rfl, by simp, hb, ?_⟩
       rw [hψd, hd, zero_smul]
       simp [spatialRotor]
@@ -315,15 +315,8 @@ theorem singular_factor {ψ : STA} (hψ : ψ ∈ even Q) :
       · rw [hψd, spatialRotor_smul, smul_mul_assoc, smul_mul_assoc, smul_smul,
           mul_one_div_cancel hl.ne', one_smul]
   · rintro ⟨l, a, b, -, -, hb, rfl⟩
-    have hWW : reverse (spatialRotor b) * spatialRotor b = 1 := by
-      rw [reverse_spatialRotor_mul, hb, one_smul]
-    have : spatialRotor a * Pplus * reverse (spatialRotor b) *
-        reverse (spatialRotor a * Pplus * reverse (spatialRotor b)) =
-        spatialRotor a * (Pplus * (reverse (spatialRotor b) * spatialRotor b) * reverse Pplus) *
-          reverse (spatialRotor a) := by
-      simp only [reverse.map_mul, reverse_reverse, mul_assoc]
-    rw [map_smul, smul_mul_smul_comm, this, hWW, mul_one, Pplus_mul_reverse, mul_zero, zero_mul,
-      smul_zero]
+    rw [map_smul, smul_mul_smul_comm, factor_mul_reverse _ _ (by
+      rw [reverse_spatialRotor_mul, hb, one_smul]), smul_zero]
 
 /-- **The current of a singular spinor** `λ V ½(1 + σ₃) W̃` is `(λ²/2)(γ₀ + Vγ₃Ṽ)`: lightlike. -/
 theorem singular_factor_current (l : ℝ) {a b : Fin 4 → ℝ}
