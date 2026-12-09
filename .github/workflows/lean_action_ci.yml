@@ -15,3 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+      - name: Check axioms
+        run: lake env lean scripts/Axioms.lean

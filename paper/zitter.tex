@@ -289,9 +289,11 @@ The flow is a choice, the standard symmetric one, not the only possible one.
 
 \paragraph{$g = 2$ needs the charge to circulate twice as strongly as the momentum.}
 For Pauli spinors (at rest, with $\beta = 0$) the Gordon spin current is $2e/m$ times the
-Belinfante momentum density at every point (\lean{gordon_twice_belinfante}); for a general
-solution the two flows are not proportional, but their integrated moments still differ by the
-factor two (\lean{belinfante_moment}, \lean{belinfante_angular_momentum}). A charge that rides with the momentum has moment
+Belinfante momentum density at every point (\lean{gordon_twice_belinfante}). Taking the
+moment of a current $j$ to be $\tfrac12\int x\times j$ and the magnetization current to be
+$(e/m)\nabla\times s$, its moment is $(e/m)\int s$, twice the ratio of the angular momentum
+$\int s$ carried by the Belinfante flow (\lean{belinfante_moment},
+\lean{belinfante_angular_momentum}). A charge that rides with the momentum has moment
 $\frac{e}{2m}\int s$, which is $g = 1$ (\lean{comoving_charge_g1}). More generally:
 
 \begin{theorem}[No orbit gives $g = 2$]
