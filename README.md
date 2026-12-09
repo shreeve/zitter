@@ -203,6 +203,7 @@ Gordon decomposition (above).
 | For Pauli spinors `∇·S = ∇×s`: the Gordon spin current is `2e/m` times the Belinfante momentum `½∇×s` | `spinDensity_div`, `gordon_twice_belinfante` | Proved (no boost, `β = 0`) |
 | Charge carried with the spin's momentum flow has moment `(e/2m)∫s`: `g = 1` | `moment_of_flow`, `comoving_charge_g1` | Mathematical theorem: `g = 2` needs the charge to circulate twice as strongly as the momentum |
 | A point charge on a circle radiates `(2/3)e²v⁴/(r²(1 − v²)²)`, unbounded as `v → 1`; on P1's circle more than `mc²` per turn at `v = 9/10` | `circle_lienard`, `circlePower_tendsto`, `zitter_radiates_rest_energy` | Conditional on Liénard's formula: P1 needs a no-radiation postulate |
+| A free electron cannot absorb a photon; at rest-frame photon energy `2m` the invariant mass is `√5 m`; X-rays meeting a beam head-on are, in the electron's frame, photons of energy `e^η E` on a free electron at rest (`10 keV` X-rays need beam kinetic energy `25.6036 MeV`, with `m = 511 keV`) | `absorption_forbidden`, `resonance_invariant_mass`, `headOn_to_rest`, `xray_beam_energy` | Special relativity, model-independent: a resonance at the zitter energy would be a new state of mass `√5 m` |
 | Lorentz force; spin precession by the same law | `field_velocity`, `field_spinVector` | Conditional on P4 |
 | BMT agrees ⇔ `g = 2`; Zeeman shift of one Bohr magneton | `bmt_iff_g_eq_two`, `zeeman_shift` | Conditional on P4; consistent with the measured `g ≈ 2` |
 
@@ -256,6 +257,14 @@ covariant frequency is fixed.
 decomposition; under P4, the Zeeman shift of one Bohr magneton and BMT spin precession) is also
 a prediction of standard Dirac theory, and agrees with experiment. Nothing proved here separates the zitter model from Dirac's by
 experiment.
+
+A proposed test looks for a resonance in electron–photon scattering at photon energy `2m`
+(`1.022 MeV`) in the electron's rest frame. Special relativity fixes its kinematics, not its
+existence. Colliding `10 keV` X-rays head-on with a `25.6 MeV` electron beam is the same
+collision, seen from another frame, as `1.022 MeV` photons on free electrons at rest
+(`headOn_to_rest`). A free electron cannot absorb a photon (`absorption_forbidden`), so a
+resonance there would need a new state of mass `√5 m ≈ 1.14 MeV` (`resonance_invariant_mass`).
+Nothing here predicts or excludes one.
 
 **In short.** The zitter is a faithful reading of free plane-wave solutions of the Dirac
 equation, and Hestenes' rotor equation P4 is its semiclassical limit in a field, with `g = 2`.
@@ -330,6 +339,7 @@ and what this project says about each part:
 | [`Aether.lean`](Zitter/Aether.lean) | Dirac's aether gauge and P4 |
 | [`Circulation.lean`](Zitter/Circulation.lean) | The charge's spin current is twice the momentum's; co-moving charge gives `g = 1` |
 | [`Radiation.lean`](Zitter/Radiation.lean) | Liénard's power on a circle; unbounded at light speed; on P1's circle |
+| [`Resonance.lean`](Zitter/Resonance.lean) | Kinematics of a resonance search at `ħω = 2m`: no free absorption, invariant mass `√5 m`, head-on X-rays as photons on an electron at rest |
 
 Every theorem is listed, with a one-line meaning, in [THEOREMS.md](THEOREMS.md).
 
@@ -383,6 +393,8 @@ A clean build prints no errors. Check that a theorem rests only on Lean's standa
   Tetrode's tensor is `I(∇∧s)`
 - [x] Obstructions: Laue's theorem for a free field; the aether gauge; charge vs momentum
   circulation; radiation at light speed
+- [x] Kinematics of a resonance search at `ħω = 2m`: head-on X-rays are photons on a free electron
+  at rest; a resonance needs a state of mass `√5 m`
 
 ## References
 

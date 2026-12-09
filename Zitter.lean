@@ -24,3 +24,4 @@ import Zitter.Laue
 import Zitter.Aether
 import Zitter.Circulation
 import Zitter.Radiation
+import Zitter.Resonance

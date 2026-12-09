@@ -431,3 +431,22 @@ Postulate P4 is the definition `ZitterInField`.
 | `zitterTurnEnergy`, `zitter_energy_per_turn` | **On the zitter circle `r = ħ/2m`, with `e² = αħ`, one turn radiates `(8π/3)αm v³/(1 − v²)²`** |
 | `zitter_radiates_rest_energy` | **At `v = 9/10` that is more than `mc²` per turn** |
 | `zitterTurnEnergy_tendsto` | **And it tends to `∞` as `v → 1`** |
+
+## Kinematics of a resonance search — `Resonance.lean`
+
+| Theorem | Meaning |
+| --- | --- |
+| `restEnergy` | The photon's energy in the electron's rest frame, `p·k / m` |
+| `restEnergy_rest`, `restEnergy_lorentz` | It is `k⁰` for an electron at rest, and the same in every frame |
+| `mdot_pos_of_timelike_lightlike` | A massive future-pointing `p` and a nonzero future-pointing lightlike `k` have `p·k > 0` |
+| `invariant_mass_sq` | `(p + k)² = m² + 2m E`, `E` the rest-frame photon energy |
+| `absorption_forbidden` | **A free electron cannot absorb a photon: `(p + k)² > m²`** |
+| `absorption_hypotheses_sharp` | Non-vacuity: the hypotheses hold for an electron at rest and a photon, and none can be dropped (spacelike `k`, past-pointing `k` or `p`, `m = 0`) |
+| `resonance_invariant_mass` | **At rest-frame energy `2m` the invariant mass is `√5 m`** |
+| `beamElectron`, `headOnPhoton`, `Q_beamElectron`, `Q_headOnPhoton` | An electron of rapidity `η` along `γ₁`; a photon of energy `E` meeting it head-on |
+| `headOn_restEnergy` | **Head-on, the rest-frame energy is `γ(1 + β)E = e^η E`** |
+| `boost_lorentz_plane` | The boost of rapidity `α` acts on the `γ₀γ₁` plane as the hyperbolic rotation |
+| `headOn_to_rest` | **The boost by `−η` turns the head-on collision into a photon of energy `e^η E` on a free electron at rest** |
+| `headOn_energy` | Reaching `2m` with photons of energy `E` needs electron energy `(2m/E + E/2m) m / 2` |
+| `resonance_reachable` | Non-vacuity: rapidity `log(2m/E)` reaches `2m` for any `E > 0` (head-on when `E < 2m`) |
+| `xray_beam_energy` | **`10 keV` photons with `m = 511 keV`: beam kinetic energy exactly `25.6036 MeV`** |
