@@ -44,10 +44,10 @@ open CliffordAlgebra Real
 /-- (P2) The comoving frame `e_μ(τ) = R(τ) γ_μ R̃(τ)`, with `R(τ) = rotor (ωτ)`. -/
 def frame (ω τ : ℝ) (μ : Fin 4) : STA := rotor (ω * τ) * γ μ * reverse (rotor (ω * τ))
 
-/-- The charge velocity, in coordinates. -/
+/-- (P1, P2) The charge velocity `e₀ + e₂` of the frame of `rotor (ωτ)`, in coordinates. -/
 def zitterVel (ω τ : ℝ) : Spacetime := ![1, -sin (ω * τ), cos (ω * τ), 0]
 
-/-- The charge worldline, in coordinates (centred at the origin at `τ = 0`). -/
+/-- (P1, P2) The charge worldline, in coordinates (centred at the origin at `τ = 0`). -/
 def zitterPos (ω τ : ℝ) : Spacetime := ![τ, cos (ω * τ) / ω, sin (ω * τ) / ω, 0]
 
 /-- The centre of the helix: the mean (Dirac-current) worldline. -/

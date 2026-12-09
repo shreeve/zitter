@@ -46,6 +46,7 @@ def γhat : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ :=
     !![0, 0, 0, -Complex.I; 0, 0, Complex.I, 0; 0, Complex.I, 0, 0; -Complex.I, 0, 0, 0],
     !![0, 0, 1, 0; 0, 0, 0, -1; -1, 0, 0, 0; 0, 1, 0, 0]]
 
+/-- The linear map `a ↦ a^μ γ̂_μ` from spacetime vectors to Dirac matrices. -/
 def gammaMap : Spacetime →ₗ[ℝ] Matrix (Fin 4) (Fin 4) ℂ :=
   (LinearMap.proj 0).smulRight (γhat 0) + (LinearMap.proj 1).smulRight (γhat 1) +
   (LinearMap.proj 2).smulRight (γhat 2) + (LinearMap.proj 3).smulRight (γhat 3)
@@ -68,7 +69,6 @@ theorem gammaMap_sq (v : Spacetime) :
         Complex.sub_im, Fin.mk_one, Nat.reduceAdd, ne_eq, zero_ne_one, not_false_eq_true,
         Matrix.one_apply_ne, Complex.zero_re, Complex.zero_im, Fin.reduceFinMk, Fin.reduceEq,
         and_true, one_ne_zero] <;> (first | ring1 | (constructor <;> ring1))
-
 
 /-- The Dirac representation `ρ : STA → M₄(ℂ)`, with `ρ(γ_μ) = γ̂_μ`. -/
 def diracRep : STA →ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ := lift Q ⟨gammaMap, gammaMap_sq⟩
@@ -128,7 +128,6 @@ theorem fromSTA_toSTA (Ψ : Fin 4 → ℂ) : fromSTA (toSTA Ψ) = Ψ := by
 
 theorem toSTA_injective : Function.Injective toSTA :=
   Function.LeftInverse.injective fromSTA_toSTA
-
 
 theorem spinorElt_mem_even (k : Fin 8) : spinorElt k ∈ even Q := by
   fin_cases k

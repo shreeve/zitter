@@ -52,7 +52,11 @@ theorem hasPartial_iff {ψ : Spacetime → STA} {μ : Fin 4} {x : Spacetime} {D 
 
 /-! ## The coupled equations -/
 
-/-- The Dirac–Hestenes equation with potential `A`: `∇ψ iσ₃ ħ − e A ψ = m ψ γ₀`. -/
+/-- The Dirac–Hestenes equation with potential `A`: `∇ψ iσ₃ ħ − e A ψ = m ψ γ₀`.
+
+Minimal coupling, the term `−e A ψ`, is an input from standard Dirac theory, not a zitter
+postulate: this definition assumes it, and `diracHestenesA_gauge_imp` derives gauge covariance
+from it. -/
 def DiracHestenesA (m ħ e : ℝ) (A : Spacetime → Spacetime) (ψ : Spacetime → STA) : Prop :=
   (∀ x, ψ x ∈ even Q) ∧
     ∀ x, ∃ D : Fin 4 → STA, (∀ μ, HasPartial ψ μ x (D μ)) ∧
@@ -63,7 +67,9 @@ theorem diracHestenesA_zero (m ħ e : ℝ) (ψ : Spacetime → STA) :
   simp [DiracHestenesA, DiracHestenes]
 
 /-- The matrix Dirac equation with potential `A`: `iħ γ̂^μ ∂_μ Ψ − e γ̂^μ A_μ Ψ = m Ψ`. Since
-`γ̂^μ A_μ = γ̂_μ A^μ`, the potential enters through its components `A^μ`. -/
+`γ̂^μ A_μ = γ̂_μ A^μ`, the potential enters through its components `A^μ`.
+
+The minimal-coupling form is an input from standard Dirac theory, not a zitter postulate. -/
 def DiracMatrixA (m ħ e : ℝ) (A : Spacetime → Spacetime) (Ψ : Spacetime → (Fin 4 → ℂ)) : Prop :=
   ∀ x, ∃ D : Fin 4 → (Fin 4 → ℂ), (∀ μ, HasDerivAt (fun t : ℝ => Ψ (x + t • basis μ)) (D μ) 0) ∧
     Complex.I • ħ • ∑ μ, (γhatUp μ).mulVec (D μ) - e • ∑ μ, A x μ • (γhat μ).mulVec (Ψ x) =

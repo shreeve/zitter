@@ -21,7 +21,8 @@ frame, about the spin plane `B = iσ₃`). With `F = 0` this is exactly P2 (`zit
 
 ## What is proved
 
-From P4 alone, with no further assumption:
+From P4, for a rotor curve `R` in the spin group and a bivector field `F` (`reverse F = -F`),
+with no further assumption:
 
 * `field_velocity` — the velocity `v = Rγ₀R̃` obeys the **Lorentz force** law `v̇ = (e/m) F·v`;
   `dotV_electric`, `dotV_magnetic_rest`, `dotV_magnetic_moving` check it is the familiar force.
@@ -34,8 +35,8 @@ So `g = 2` is a consequence of the form of P4, not of Dirac's equation: P4 postu
 for both velocity and spin, and the Lorentz force then fixes the coupling `e/2m` for both. Dirac's
 equation reaches `g = 2` by its own route, the Gordon magnetization `(e/m) S` (`gordon_charge`).
 
-Here `F·a` is the commutator product `½(Fa − aF)`, which for a bivector `F` and vector `a` is
-the vector `F·a`.
+Here `F·a` is the commutator product `½(Fa − aF)` (`dotV`), which for a bivector `F` and a vector
+`a` is the vector `F·a`. For a bivector `a` the same product is the commutator `F × a`.
 -/
 
 noncomputable section
@@ -44,7 +45,8 @@ namespace Zitter
 
 open CliffordAlgebra Real
 
-/-- The commutator product `F·a = ½(Fa − aF)`. -/
+/-- The commutator product `F·a = ½(Fa − aF)` (for a bivector `a`, the commutator product
+`F × a`). -/
 def dotV (F a : STA) : STA := (1 / 2 : ℝ) • (F * a - a * F)
 
 theorem dotV_smul (c : ℝ) (F a : STA) : dotV (c • F) a = c • dotV F a := by
@@ -174,7 +176,7 @@ theorem field_spinVector {e m ω : ℝ} {F R : ℝ → STA} (hR : ∀ t, R t ∈
     fun t => vec_lorentz (hR t) _] at hd
   exact exists_hasDerivAt_of_vec hd
 
-/-- The spin bivector `S = (ħ/2) R B R̃` obeys `Ṡ = (e/m) F × S`. -/
+/-- The spin bivector `S = (ħ/2) R B R̃` obeys `Ṡ = (e/m) F × S`, written with `dotV`. -/
 theorem field_spinBivector {e m ω : ℝ} {F R : ℝ → STA} (hF : ∀ t, reverse (F t) = -F t)
     (h : ZitterInField e m ω F R) (ħ τ : ℝ) :
     HasDerivAt (fun t => (ħ / 2) • (R t * B * reverse (R t)))
