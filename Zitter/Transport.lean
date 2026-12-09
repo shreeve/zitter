@@ -255,7 +255,11 @@ Take any curve through that point tangent to `v = (∇S − eA)/m`, in a gauge w
 there. Then the normalized spinor `R = ψ/√ρ` obeys **P4 exactly**, with `g = 2` and
 `ω = 2m/ħ`:
 
-  `Ṙ = (e/2m) F R − (ω/2) R iσ₃`,  `F = ∇∧A`. -/
+  `Ṙ = (e/2m) F R − (ω/2) R iσ₃`,  `F = ∇∧A`.
+
+The statement has no hypothesis `ħ ≠ 0`. At `ħ = 0` Lean's `x/0 = 0` makes the frequency term
+vanish, so the result is then only the statement with `ω = 0`; for `ħ ≠ 0` it is P4 with
+`ω = 2m/ħ`. -/
 theorem semiclassical_P4 {m e ħ : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ}
     {A : Spacetime → Spacetime} {L : Spacetime → STA} {ρ : Spacetime → ℝ}
     (hS : ContDiff ℝ 2 S) (hA : Differentiable ℝ A) (hL : Differentiable ℝ L)

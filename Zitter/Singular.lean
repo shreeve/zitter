@@ -117,7 +117,10 @@ theorem exists_spatialRotor_to {n : Fin 3 → ℝ} (hn : n 0 ^ 2 + n 1 ^ 2 + n 2
       rw [hss, spatialRotor_conj_σ3, ← relVec_smul]
       congr 1
       ext i
-      fin_cases i <;> simp <;> field_simp
+      fin_cases i <;> simp only [Fin.isValue, one_div, mul_inv_rev, Nat.succ_eq_add_one,
+        Nat.reduceAdd, Matrix.cons_val_zero, Matrix.cons_val, Matrix.cons_val_one, zero_mul,
+        add_zero, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Fin.zero_eta,
+        Fin.mk_one, Fin.reduceFinMk, Pi.smul_apply, smul_eq_mul] <;> field_simp
       linear_combination (-1 : ℝ) * hn
 
 /-! ## The idempotent characterization -/

@@ -196,7 +196,8 @@ theorem singular_spin_parallel {ψ : STA} (hψ : ψ ∈ even Q) (hne : ψ ≠ 0)
   have h2 : s 2 * j' 0 - s 0 * j' 2 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
   have h3 : s 3 * j' 0 - s 0 * j' 3 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
   funext μ
-  fin_cases μ <;> simp <;> field_simp
+  fin_cases μ <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+    Pi.smul_apply, smul_eq_mul] <;> field_simp
   · linarith
   · linarith
   · linarith
