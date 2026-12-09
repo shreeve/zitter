@@ -109,7 +109,7 @@ equation's solutions or its spacetime-algebra form. The physics in the theorems 
 (Gordon, Laue, Belinfante, Darwin, Li\'enard); what is new is that each piece is machine-checked
 and aimed at a named postulate.
 
-The development has about 550 theorems in 27 files and is available at \repo{}. Lean names are
+The development has about 550 theorems in 28 files and is available at \repo{}. Lean names are
 given in typewriter type, such as \lean{diracMatrixA_iff}, so that each claim can be found in the
 source.
 
@@ -291,9 +291,9 @@ The flow is a choice, the standard symmetric one, not the only possible one.
 For Pauli spinors (at rest, with $\beta = 0$) the Gordon spin current is $2e/m$ times the
 Belinfante momentum density at every point (\lean{gordon_twice_belinfante}). Taking the
 moment of a current $j$ to be $\tfrac12\int x\times j$ and the magnetization current to be
-$(e/m)\nabla\times s$, its moment is $(e/m)\int s$, twice the ratio of the angular momentum
-$\int s$ carried by the Belinfante flow (\lean{belinfante_moment},
-\lean{belinfante_angular_momentum}). A charge that rides with the momentum has moment
+$(e/m)\nabla\times s$, its moment is $(e/m)\int s$, while the Belinfante flow carries the
+angular momentum $\int s$: the ratio $e/m$ is twice the orbital $e/2m$, which is $g = 2$
+(\lean{belinfante_moment}, \lean{belinfante_angular_momentum}). A charge that rides with the momentum has moment
 $\frac{e}{2m}\int s$, which is $g = 1$ (\lean{comoving_charge_g1}). More generally:
 
 \begin{theorem}[No orbit gives $g = 2$]
