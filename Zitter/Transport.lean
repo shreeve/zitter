@@ -334,6 +334,7 @@ def crossedL (m e κ : ℝ) (y : Spacetime) : STA :=
       (e ^ 2 * (y 0 - y 3) ^ 2 / (2 * m ^ 2)) • (γ 3 * γ 0)) *
     ((1 : STA) + (κ * y 0) • (γ 3 * γ 1))
 
+/-- The norm `LL̃ = ρ` of `crossedL`. -/
 def crossedρ (m e κ : ℝ) (y : Spacetime) : ℝ :=
   2 * (2 + e ^ 2 * (y 0 - y 3) ^ 2 / (2 * m ^ 2)) * (1 + (κ * y 0) ^ 2)
 
@@ -382,7 +383,7 @@ theorem crossedL_line (m e κ : ℝ) (c : Spacetime) :
   · funext t
     simp only [crossedL, Pi.smul_apply, smul_eq_mul]
     congr 2
-    · congr 1; ring
+    · congr 1; module
   · simp
     module
 

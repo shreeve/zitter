@@ -10,11 +10,11 @@ import Zitter.Gordon
 
 **The field `F = ∇∧A`** (`curl`, `HasCurl`). A local gauge change `A ↦ A + c ∇χ` leaves `F`
 unchanged when `χ` is twice continuously differentiable (`hasCurl_gauge`), because the second
-derivatives of `χ` are symmetric (`curl_grad`). With step 7 this gives the full statement: the
-gauge change maps solutions to solutions and keeps the field (`gauge_keeps_field`). A constant
-potential has no field (`hasCurl_const`), so the potential that absorbs the zitter rotation in
-`zitter_gauged_away` is a pure gauge. A linear potential gives the uniform magnetic field `b iσ₃`
-used with P4 in `zitterInField_magnetic` (`hasCurl_magnetic`).
+derivatives of `χ` are symmetric (`curl_grad`). With `diracHestenesA_gauge` (Coupling.lean) this
+gives the full statement: the gauge change maps solutions to solutions and keeps the field
+(`gauge_keeps_field`). A constant potential has no field (`hasCurl_const`), so the potential that
+absorbs the zitter rotation in `zitter_gauged_away` is a pure gauge. A linear potential gives the
+uniform magnetic field `b iσ₃` used with P4 in `zitterInField_magnetic` (`hasCurl_magnetic`).
 
 **P4 along a plane wave** (`planeWave_P4_iff`). Take a plane wave `ψ = S R(2p·x/ħ)` solving the
 coupled equation in a constant potential `A₀`, so its field is `F = 0`, and restrict it to the
