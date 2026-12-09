@@ -130,15 +130,9 @@ theorem toSTA_injective : Function.Injective toSTA :=
   Function.LeftInverse.injective fromSTA_toSTA
 
 theorem spinorElt_mem_even (k : Fin 8) : spinorElt k ∈ even Q := by
-  fin_cases k
-  · exact one_mem _
-  · exact vec_mul_vec_mem_even _ _
-  · exact vec_mul_vec_mem_even _ _
-  · exact vec_mul_vec_mem_even _ _
-  · exact vec_mul_vec_mem_even _ _
-  · exact mul_mem (vec_mul_vec_mem_even _ _) (vec_mul_vec_mem_even _ _)
-  · exact vec_mul_vec_mem_even _ _
-  · exact vec_mul_vec_mem_even _ _
+  fin_cases k <;> simp only [spinorElt, Fin.isValue] <;>
+    first | exact one_mem _ | exact vec_mul_vec_mem_even _ _ |
+      exact mul_mem (vec_mul_vec_mem_even _ _) (vec_mul_vec_mem_even _ _)
 
 theorem toSTA_mem_even (Ψ : Fin 4 → ℂ) : toSTA Ψ ∈ even Q := by
   simp only [toSTA, LinearMap.add_apply, LinearMap.smulRight_apply]
@@ -200,16 +194,9 @@ theorem toSTA_I (Ψ : Fin 4 → ℂ) : toSTA (Complex.I • Ψ) = toSTA Ψ * B :
 /-! ## `toSTA` is onto the even subalgebra -/
 
 theorem toSTA_fromSTA_spinorElt (k : Fin 8) : toSTA (fromSTA (spinorElt k)) = spinorElt k := by
-  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩ := fromSTA_spinorElt
-  fin_cases k
-  · rw [show (⟨0, _⟩ : Fin 8) = 0 from rfl, h0, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨1, _⟩ : Fin 8) = 1 from rfl, h1, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨2, _⟩ : Fin 8) = 2 from rfl, h2, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨3, _⟩ : Fin 8) = 3 from rfl, h3, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨4, _⟩ : Fin 8) = 4 from rfl, h4, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨5, _⟩ : Fin 8) = 5 from rfl, h5, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨6, _⟩ : Fin 8) = 6 from rfl, h6, toSTA_apply]; simp [spinorElt]
-  · rw [show (⟨7, _⟩ : Fin 8) = 7 from rfl, h7, toSTA_apply]; simp [spinorElt]
+  have := fromSTA_spinorElt
+  fin_cases k <;> simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Fin.reduceFinMk, this] <;>
+    simp [toSTA_apply, spinorElt]
 
 /-- The span of the eight spinor basis elements. -/
 abbrev Spinors : Submodule ℝ STA := Submodule.span ℝ (Set.range spinorElt)
