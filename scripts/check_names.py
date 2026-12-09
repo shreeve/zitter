@@ -26,7 +26,7 @@ for doc in ("README.md", "THEOREMS.md"):
         if len(tok) > 4 and re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωₐ-ₜ₀-₉'.]+(_[A-Za-zα-ωΑ-Ω0-9₀-₉'.]+)+|[a-z][a-z0-9]*[A-Z][A-Za-z0-9_'.]*", tok):
             cited.setdefault(tok, doc)
 for tok in re.findall(r"\\lean\{([^}]*)\}", open("paper/zitter.tex", encoding="utf-8").read()):
-    if tok != r"\urlstyle{tt":
+    if not tok.startswith("\\"):  # skip the \lean definition in the preamble
         cited.setdefault(tok, "paper/zitter.tex")
 
 missing = sorted(n for n in cited if n not in decl and n not in external
