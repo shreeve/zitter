@@ -40,8 +40,6 @@ variable {S : STA}
 
 /-! ## Conjugation respects the algebra -/
 
-theorem reverse_conj (S a : STA) : reverse (S * a) = reverse a * reverse S := reverse.map_mul _ _
-
 /-- The frame of the moving electron: `e_μ' = (S R) γ_μ (S R)~ = S e_μ S̃`. -/
 theorem movingFrame (S : STA) (ω τ : ℝ) (μ : Fin 4) :
     S * rotor (ω * τ) * γ μ * reverse (S * rotor (ω * τ)) = S * frame ω τ μ * reverse S := by
@@ -110,9 +108,6 @@ theorem moving_spin_sq (hS : S ∈ spinGroup Q) (ħ : ℝ) :
     smul_neg, neg_smul, sq]
 
 /-! ## Moving plane waves -/
-
-theorem mdot_smul_left (p x : Spacetime) (t : ℝ) : mdot (t • p) x = t * mdot p x := by
-  simp [mdot]; ring
 
 /-- A plane wave with Lorentz-rotor amplitude `S` solves the Dirac–Hestenes equation exactly
 when its momentum is `m S γ₀ S̃`. -/

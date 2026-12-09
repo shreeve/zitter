@@ -76,8 +76,6 @@ def DiracHestenes (m ħ : ℝ) (ψ : Spacetime → STA) : Prop :=
 /-! ## Even and odd -/
 
 theorem vec_mul_vec_mem_even (a b : Spacetime) : vec a * vec b ∈ even Q := by
-  change _ ∈ Subalgebra.toSubmodule (even Q)
-  rw [even_toSubmodule]
   exact ι_mul_ι_mem_evenOdd_zero Q a b
 
 theorem rotor_mem_even (θ : ℝ) : rotor θ ∈ even Q := by
@@ -88,7 +86,7 @@ theorem rotor_mem_even (θ : ℝ) : rotor θ ∈ even Q := by
 /-- A nonzero vector is not even. -/
 theorem vec_not_mem_even {v : Spacetime} (hv : v ≠ 0) : vec v ∉ even Q := by
   intro h
-  have h0 : vec v ∈ evenOdd Q 0 := by rw [← even_toSubmodule]; exact h
+  have h0 : vec v ∈ evenOdd Q 0 := h
   have h1 : vec v ∈ evenOdd Q 1 := ι_mem_evenOdd_one Q v
   exact hv (vec_injective (by
     rw [map_zero]; exact Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ h0 h1))
@@ -97,6 +95,14 @@ theorem vec_not_mem_even {v : Spacetime} (hv : v ≠ 0) : vec v ∉ even Q := by
 
 /-- The Minkowski inner product `p · x = p₀x₀ − p₁x₁ − p₂x₂ − p₃x₃`. -/
 def mdot (p x : Spacetime) : ℝ := p 0 * x 0 - p 1 * x 1 - p 2 * x 2 - p 3 * x 3
+
+theorem mdot_self (p : Spacetime) : mdot p p = Q p := by simp [mdot, Q_apply]; ring
+
+theorem mdot_smul_right (p x : Spacetime) (t : ℝ) : mdot p (t • x) = t * mdot p x := by
+  simp [mdot]; ring
+
+theorem mdot_smul_left (p x : Spacetime) (t : ℝ) : mdot (t • p) x = t * mdot p x := by
+  simp [mdot]; ring
 
 theorem mdot_add_smul_basis (p x : Spacetime) (t : ℝ) (μ : Fin 4) :
     mdot p (x + t • basis μ) = mdot p x + t * (η μ * p μ) := by

@@ -54,13 +54,6 @@ theorem vec_injective : Function.Injective vec := by
   simp only [equivExterior, changeFormEquiv_apply, changeForm_ι] at this
   exact (ExteriorAlgebra.ι_inj ℝ x y).mp this
 
-/-- Scalars embed faithfully. -/
-theorem algebraMap_injective : Function.Injective (algebraMap ℝ STA) := by
-  intro a b h
-  have := congrArg (equivExterior Q) h
-  simp only [equivExterior, changeFormEquiv_apply, changeForm_algebraMap] at this
-  exact (ExteriorAlgebra.algebraMap_leftInverse Spacetime).injective this
-
 theorem γ_ne_zero (μ : Fin 4) : γ μ ≠ 0 := by
   intro h
   have : basis μ = 0 := vec_injective (by simpa [γ] using h)
