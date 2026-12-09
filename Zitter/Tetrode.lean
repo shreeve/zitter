@@ -178,7 +178,7 @@ theorem continuous_pd {f : Space → ℝ} (hf : ContDiff ℝ 1 f) (j : Fin 3) : 
 
 theorem hasCompactSupport_pd {f : Space → ℝ} (hc : HasCompactSupport f) (j : Fin 3) :
     HasCompactSupport (pd f j) :=
-  hc.fderiv (𝕜 := ℝ) |>.comp_left (g := fun L : Space →L[ℝ] ℝ => L (Pi.single j 1)) rfl
+  hc.fderiv_apply ℝ (Pi.single j 1)
 
 theorem integrable_coord_mul {f : Space → ℝ} (hf : Continuous f) (hc : HasCompactSupport f)
     (i : Fin 3) : Integrable (fun x : Space => x i * f x) :=

@@ -164,14 +164,10 @@ theorem mixedSign_singular {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) :
 
 /-- An angle with given cosine and sine. -/
 theorem exists_angle {u v : ℝ} (h : u ^ 2 + v ^ 2 = 1) : ∃ φ : ℝ, cos φ = u ∧ sin φ = v := by
-  have hu1 : -1 ≤ u := by nlinarith [sq_nonneg v, sq_nonneg (u + 1)]
-  have hu2 : u ≤ 1 := by nlinarith [sq_nonneg v, sq_nonneg (u - 1)]
-  have hs : sqrt (1 - u ^ 2) = |v| := by
-    rw [show 1 - u ^ 2 = v ^ 2 by linarith, sqrt_sq_eq_abs]
-  rcases le_total 0 v with hv | hv
-  · exact ⟨arccos u, cos_arccos hu1 hu2, by rw [sin_arccos, hs, abs_of_nonneg hv]⟩
-  · exact ⟨-arccos u, by rw [cos_neg, cos_arccos hu1 hu2],
-      by rw [sin_neg, sin_arccos, hs, abs_of_nonpos hv, neg_neg]⟩
+  have hn : ‖(⟨u, v⟩ : ℂ)‖ = 1 := by
+    rw [Complex.norm_def, Complex.normSq_mk]; simp [← sq, h]
+  have hz : (⟨u, v⟩ : ℂ) ≠ 0 := norm_ne_zero_iff.mp (hn ▸ one_ne_zero)
+  exact ⟨Complex.arg ⟨u, v⟩, by simp [Complex.cos_arg hz, hn], by simp [Complex.sin_arg, hn]⟩
 
 /-- The amplitude `L = 5/4 + (3/4) γ₃γ₀`: a boost along `γ₃`, the axis of the spin plane
 `B = γ₂γ₁`. -/

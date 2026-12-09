@@ -73,8 +73,7 @@ theorem lorentz_core (H : Fin 4 → Fin 4 → ℝ) (hH : ∀ μ ν, H μ ν = H 
 def kinMom (e : ℝ) (S : Spacetime → ℝ) (A : Spacetime → Spacetime) (x : Spacetime) : Spacetime :=
   gradOf S x - e • A x
 
-theorem sum_basis (w : Spacetime) : w = ∑ μ, w μ • basis μ := by
-  ext i; fin_cases i <;> simp [basis, Fin.sum_univ_four]
+theorem sum_basis (w : Spacetime) : w = ∑ μ, w μ • basis μ := pi_eq_sum_univ' w
 
 theorem hasDerivAt_kinMom {e : ℝ} {S : Spacetime → ℝ} {A : Spacetime → Spacetime}
     (hS : ContDiff ℝ 2 S) (hA : Differentiable ℝ A) {X : ℝ → Spacetime} {w : Spacetime} {τ : ℝ}
