@@ -233,61 +233,50 @@ theorem mono_odd_mem (i : Fin 16) (hi : i ∈ ({1, 2, 3, 4, 11, 12, 13, 14} : Fi
     rwa [show (1 : ZMod 2) + (1 + 1) = 1 by decide] at this
   fin_cases i <;> simp at hi <;> first | exact ι_mem_evenOdd_one Q _ | exact h3 _ _ _
 
+/-- Every element is a spinor part, a vector and a self-anti-reverse trivector. -/
+theorem exists_split (y : STA) :
+    ∃ e ∈ Spinors, ∃ (w : Spacetime) (t : STA), t ∈ evenOdd Q 1 ∧ reverse t = -t ∧
+      y = e + vec w + t := by
+  have hy : y ∈ V := V_eq_top ▸ Submodule.mem_top
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hy
+  have m : ∀ k, spinorElt k ∈ Spinors := fun k => Submodule.subset_span ⟨k, rfl⟩
+  have e8 : mono 8 = -spinorElt 1 := by
+    simp only [mono, spinorElt]; simp only [Fin.isValue, Matrix.cons_val]; sta_norm
+  have e9 : mono 9 = -spinorElt 3 := by
+    simp only [mono, spinorElt]; simp only [Fin.isValue, Matrix.cons_val]; sta_norm
+  have e10 : mono 10 = -spinorElt 2 := by
+    simp only [mono, spinorElt]; simp only [Fin.isValue, Matrix.cons_val]; sta_norm
+  have e15 : mono 15 = -spinorElt 5 := by
+    simp only [mono, spinorElt]; simp only [Fin.isValue, Matrix.cons_val]; sta_norm
+  refine ⟨c 0 • mono 0 + c 5 • mono 5 + c 6 • mono 6 + c 7 • mono 7 + c 8 • mono 8 +
+      c 9 • mono 9 + c 10 • mono 10 + c 15 • mono 15, ?_,
+    ![c 1, c 2, c 3, c 4],
+    c 11 • mono 11 + c 12 • mono 12 + c 13 • mono 13 + c 14 • mono 14, ?_, ?_, ?_⟩
+  · rw [e8, e9, e10, e15, show mono 0 = spinorElt 0 from rfl, show mono 5 = spinorElt 7 from rfl,
+      show mono 6 = spinorElt 6 from rfl, show mono 7 = spinorElt 4 from rfl]
+    repeat' apply add_mem
+    all_goals first
+      | exact Submodule.smul_mem _ _ (m _)
+      | exact Submodule.smul_mem _ _ (neg_mem (m _))
+  · repeat' apply add_mem
+    all_goals exact Submodule.smul_mem _ _ (mono_odd_mem _ (by decide))
+  · simp only [map_add, map_smul, mono, Matrix.cons_val, reverse.map_mul, reverse_γ]
+    sta_norm
+    module
+  · rw [vec_eq]
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.reduceSucc, mono, Matrix.cons_val]
+    simp
+    abel
+
 /-- Every even element is a real combination of the eight spinor basis elements. -/
 theorem mem_spinors_of_mem_even {y : STA} (hy : y ∈ even Q) : y ∈ Spinors := by
-  have hy' : y ∈ V := V_eq_top ▸ Submodule.mem_top
-  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hy'
-  set ev : STA := c 0 • mono 0 + c 5 • mono 5 + c 6 • mono 6 + c 7 • mono 7 + c 8 • mono 8 +
-    c 9 • mono 9 + c 10 • mono 10 + c 15 • mono 15 with hev
-  set od : STA := c 1 • mono 1 + c 2 • mono 2 + c 3 • mono 3 + c 4 • mono 4 + c 11 • mono 11 +
-    c 12 • mono 12 + c 13 • mono 13 + c 14 • mono 14 with hod
-  have hsum : ∀ x : STA, x = ev + od → x ∈ even Q → x ∈ Spinors := by
-    intro x hx hxe
-    have hev_sp : ev ∈ Spinors := by
-      have m : ∀ k, spinorElt k ∈ Spinors := fun k => Submodule.subset_span ⟨k, rfl⟩
-      have e5 : mono 5 = spinorElt 7 := rfl
-      have e6 : mono 6 = spinorElt 6 := rfl
-      have e7 : mono 7 = spinorElt 4 := rfl
-      have e8 : mono 8 = -spinorElt 1 := by
-        simp only [mono, spinorElt]
-        simp only [Fin.isValue, Matrix.cons_val, Matrix.cons_val_one, Matrix.cons_val_zero]
-        sta_norm
-      have e9 : mono 9 = -spinorElt 3 := by
-        simp only [mono, spinorElt]
-        simp only [Fin.isValue, Matrix.cons_val]
-        sta_norm
-      have e10 : mono 10 = -spinorElt 2 := by
-        simp only [mono, spinorElt]
-        simp only [Fin.isValue, Matrix.cons_val]
-        sta_norm
-      have e15 : mono 15 = -spinorElt 5 := by
-        simp only [mono, spinorElt]
-        simp only [Fin.isValue, Matrix.cons_val]
-        sta_norm
-      have e0 : mono 0 = spinorElt 0 := rfl
-      rw [hev, e0, e5, e6, e7, e8, e9, e10, e15]
-      repeat' apply add_mem
-      all_goals first
-        | exact Submodule.smul_mem _ _ (m _)
-        | exact Submodule.smul_mem _ _ (neg_mem (m _))
-    have hev_even : ev ∈ even Q := spinors_le_even hev_sp
-    have hod_odd : od ∈ evenOdd Q 1 := by
-      rw [hod]
-      repeat' apply add_mem
-      all_goals exact Submodule.smul_mem _ _ (mono_odd_mem _ (by decide))
-    have hod_even : od ∈ evenOdd Q 0 := by
-      rw [← even_toSubmodule]
-      have : od = x - ev := by rw [hx]; abel
-      rw [this]
-      exact sub_mem hxe hev_even
-    have hod0 : od = 0 :=
-      Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ hod_even hod_odd
-    rw [hx, hod0, add_zero]
-    exact hev_sp
-  apply hsum _ _ hy
-  rw [hev, hod]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.reduceSucc]
-  abel
+  obtain ⟨e, he, w, t, ht, -, rfl⟩ := exists_split y
+  have h0 : vec w + t ∈ evenOdd Q 0 := by
+    have := sub_mem hy (spinors_le_even he)
+    rwa [add_assoc, add_sub_cancel_left] at this
+  rw [add_assoc, Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ h0
+    (add_mem (ι_mem_evenOdd_one Q w) ht), add_zero]
+  exact he
 
 /-- `toSTA` is onto the even subalgebra, with inverse `fromSTA`. -/
 theorem toSTA_fromSTA {y : STA} (hy : y ∈ even Q) : toSTA (fromSTA y) = y :=
