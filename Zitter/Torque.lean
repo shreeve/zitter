@@ -112,24 +112,37 @@ theorem hasDerivAt_line (x : Spacetime) (μ : Fin 4) :
     HasDerivAt (fun t : ℝ => x + t • basis μ) (basis μ) 0 := by
   simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (basis μ)).const_add x
 
+/-- The partial derivative of a differentiable map `f` along `basis μ` is
+`fderiv ℝ f x (basis μ)`. -/
+theorem hasDerivAt_partial {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : Spacetime → F} {x : Spacetime} (hf : DifferentiableAt ℝ f x) (μ : Fin 4) :
+    HasDerivAt (fun t : ℝ => f (x + t • basis μ)) (fderiv ℝ f x (basis μ)) 0 :=
+  hf.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
+
 /-- The partial derivatives of a differentiable `χ` are the components of its derivative. -/
 theorem hasDerivAt_partial_fderiv {χ : Spacetime → ℝ} (hχ : Differentiable ℝ χ) (x : Spacetime)
     (μ : Fin 4) :
     HasDerivAt (fun t : ℝ => χ (x + t • basis μ)) (fderiv ℝ χ x (basis μ)) 0 :=
-  (hχ x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
+  hasDerivAt_partial (hχ x) μ
+
+/-- The derivative of `gradOf χ` along a curve `X` with velocity `w`. -/
+theorem hasDerivAt_gradOf_comp {χ : Spacetime → ℝ} (hχ : ContDiff ℝ 2 χ) {X : ℝ → Spacetime}
+    {w : Spacetime} {τ : ℝ} (hX : HasDerivAt X w τ) :
+    HasDerivAt (fun t => gradOf χ (X t))
+      (grad fun ν => fderiv ℝ (fderiv ℝ χ) (X τ) w (basis ν)) τ := by
+  have hd : Differentiable ℝ (fderiv ℝ χ) :=
+    (hχ.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
+  have hg : HasDerivAt (fun t => fderiv ℝ χ (X t)) (fderiv ℝ (fderiv ℝ χ) (X τ) w) τ :=
+    (hd (X τ)).hasFDerivAt.comp_hasDerivAt τ hX
+  rw [hasDerivAt_pi]
+  intro ν
+  have := (hg.clm_apply (hasDerivAt_const τ (basis ν))).const_mul (η ν)
+  simpa [gradOf, grad] using this
 
 theorem hasDerivAt_gradOf {χ : Spacetime → ℝ} (hχ : ContDiff ℝ 2 χ) (x : Spacetime) (μ : Fin 4) :
     HasDerivAt (fun t : ℝ => gradOf χ (x + t • basis μ))
       (grad fun ν => fderiv ℝ (fderiv ℝ χ) x (basis μ) (basis ν)) 0 := by
-  have hd : Differentiable ℝ (fderiv ℝ χ) :=
-    (hχ.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
-  have hg : HasDerivAt (fun t : ℝ => fderiv ℝ χ (x + t • basis μ))
-      (fderiv ℝ (fderiv ℝ χ) x (basis μ)) 0 :=
-    (hd x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
-  rw [hasDerivAt_pi]
-  intro ν
-  have := (hg.clm_apply (hasDerivAt_const (0 : ℝ) (basis ν))).const_mul (η ν)
-  simpa [gradOf, grad] using this
+  simpa using hasDerivAt_gradOf_comp hχ (hasDerivAt_line x μ)
 
 /-- Adding a potential whose curl vanishes leaves the field unchanged. -/
 theorem hasCurl_add {A G : Spacetime → Spacetime} {x : Spacetime} {dG : Fin 4 → Spacetime}

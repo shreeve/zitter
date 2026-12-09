@@ -187,8 +187,7 @@ theorem transport_field {m e : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ} {A : 
       fderiv ℝ L x (basis μ) = fderiv ℝ L x (basis μ) * γ 0 := by
     intro μ
     have hp := hasDerivAt_kinMom (e := e) hS hA (hasDerivAt_line x μ)
-    have hl : HasDerivAt (fun t : ℝ => L (x + t • basis μ)) (fderiv ℝ L x (basis μ)) 0 :=
-      (hL x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
+    have hl := hasDerivAt_partial (hL x) μ
     simp only [zero_smul, add_zero] at hp
     have hlhs := HasDerivAt.sta_mul (HasDerivAt.sta_vec hp) hl
     have hrhs := (HasDerivAt.sta_mul hl (hasDerivAt_const (0 : ℝ) (γ 0))).const_smul m
@@ -209,8 +208,7 @@ theorem transport_field {m e : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ} {A : 
       curl_smul, curl_sub, curl_smul, curl_grad H hsymm]
     module
   rw [hcurl] at hcore
-  refine ⟨curl dA, ⟨dA, fun μ => (hA x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ)
-    (hasDerivAt_line x μ) (by simp), rfl⟩, ?_⟩
+  refine ⟨curl dA, ⟨dA, fun μ => hasDerivAt_partial (hA x) μ, rfl⟩, ?_⟩
   have hd := (hL x).hasFDerivAt.comp_hasDerivAt τ hX
   refine hd.congr_deriv ?_
   have hsum : fderiv ℝ L x ((1 / m) • kinMom e S A x) =
