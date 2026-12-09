@@ -50,14 +50,7 @@ open Real intervalIntegral
 
 /-- The average of `sin θ cos θ` over a turn is zero. -/
 theorem integral_sin_mul_cos_turn : ∫ θ in (0 : ℝ)..2 * π, sin θ * cos θ = 0 := by
-  have h : ∀ x ∈ Set.uIcc (0 : ℝ) (2 * π),
-      HasDerivAt (fun x => sin x ^ 2 / 2) (sin x * cos x) x := by
-    intro x _
-    have := (hasDerivAt_sin x).pow 2
-    convert this.div_const 2 using 1
-    ring
-  rw [integral_eq_sub_of_hasDerivAt h (by apply Continuous.intervalIntegrable; fun_prop)]
-  simp
+  simp [integral_sin_mul_cos₁]
 
 /-- **The average of a quadratic form over a turn.** The mean of
 `a cos²θ + 2b sin θ cos θ + c sin²θ` over `θ ∈ [0, 2π]` is `(a + c)/2`. -/
@@ -160,9 +153,10 @@ theorem zitter_phase_decouples {e m ω : ℝ} {F R₀ : ℝ → STA} :
 /-- **The point-charge dilemma, first horn.** If fields act at P1's charge, on a circle of radius
 `ħ/2m` (`moving_zitter_radius`), then (1) every orbit has the classical moment `(e/2m)` times its
 angular momentum `m r ∧ ṙ` (`g = 1`), so (2) no orbit carrying a spin `S ≠ 0` has Dirac's moment
-`(e/m) S`; and (3) in an isotropic curvature the ring smears the potential by `ħ²/24m²` times
-`∇²V`, a third of Dirac's Darwin coefficient, (4) never equal to it. Dirac's equation gives
-`g = 2` and the full Darwin term, which hydrogen confirms up to the Lamb shift. -/
+`(e/m) S`; and (3) in an isotropic curvature the ring smears the potential, to second order
+(the exact mean of the quadratic Taylor term), by `ħ²/24m²` times `∇²V`, a third of Dirac's
+Darwin coefficient, (4) never equal to it. Dirac's equation gives `g = 2` and the full Darwin
+coefficient (see the module doc for hydrogen). -/
 theorem point_charge_dilemma {ħ m e : ℝ} (hħ : ħ ≠ 0) (hm : m ≠ 0) :
     (∀ r v : STA, (e / 2) • wedge r v = (e / (2 * m)) • (m • wedge r v)) ∧
       (e ≠ 0 → ∀ S : STA, S ≠ 0 →
