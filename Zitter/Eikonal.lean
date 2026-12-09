@@ -73,25 +73,15 @@ theorem lorentz_core (H : Fin 4 → Fin 4 → ℝ) (hH : ∀ μ ν, H μ ν = H 
 def kinMom (e : ℝ) (S : Spacetime → ℝ) (A : Spacetime → Spacetime) (x : Spacetime) : Spacetime :=
   gradOf S x - e • A x
 
-theorem sum_basis (w : Spacetime) : w = ∑ μ, w μ • basis μ := by
-  ext i; fin_cases i <;> simp [basis, Fin.sum_univ_four]
+theorem sum_basis (w : Spacetime) : w = ∑ μ, w μ • basis μ := pi_eq_sum_univ' w
 
 theorem hasDerivAt_kinMom {e : ℝ} {S : Spacetime → ℝ} {A : Spacetime → Spacetime}
     (hS : ContDiff ℝ 2 S) (hA : Differentiable ℝ A) {X : ℝ → Spacetime} {w : Spacetime} {τ : ℝ}
     (hX : HasDerivAt X w τ) :
     HasDerivAt (fun t => kinMom e S A (X t))
       (grad (fun ν => fderiv ℝ (fderiv ℝ S) (X τ) w (basis ν)) - e • fderiv ℝ A (X τ) w) τ := by
-  have hd : Differentiable ℝ (fderiv ℝ S) :=
-    (hS.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
-  have hg : HasDerivAt (fun t => fderiv ℝ S (X t)) (fderiv ℝ (fderiv ℝ S) (X τ) w) τ :=
-    (hd (X τ)).hasFDerivAt.comp_hasDerivAt τ hX
-  have h1 : HasDerivAt (fun t => gradOf S (X t))
-      (grad fun ν => fderiv ℝ (fderiv ℝ S) (X τ) w (basis ν)) τ := by
-    rw [hasDerivAt_pi]
-    intro ν
-    have := (hg.clm_apply (hasDerivAt_const τ (basis ν))).const_mul (η ν)
-    simpa [gradOf, grad] using this
-  exact h1.sub (((hA (X τ)).hasFDerivAt.comp_hasDerivAt τ hX).const_smul e)
+  exact (hasDerivAt_gradOf_comp hS hX).sub
+    (((hA (X τ)).hasFDerivAt.comp_hasDerivAt τ hX).const_smul e)
 
 /-- The derivative of the kinetic momentum along `w`, as a sum over the partial derivatives
 `H μ ν = ∂_μ∂_νS` and `∂_μA`. -/
@@ -144,8 +134,8 @@ theorem eikonal_lorentz {m e : ℝ} {S : Spacetime → ℝ} {A : Spacetime → S
   set dA : Fin 4 → Spacetime := fun μ => fderiv ℝ A x (basis μ)
   have hsymm : ∀ μ ν, H μ ν = H ν μ := fun μ ν =>
     (hS.contDiffAt.isSymmSndFDerivAt (by simp)) (basis μ) (basis ν)
-  refine ⟨curl dA, ⟨dA, fun μ => (hA x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ)
-    (hasDerivAt_line x μ) (by simp), rfl⟩, _, (hasDerivAt_kinMom hS hA hX).const_smul (1 / m), ?_⟩
+  refine ⟨curl dA, ⟨dA, fun μ => hasDerivAt_partial (hA x) μ, rfl⟩, _,
+    (hasDerivAt_kinMom hS hA hX).const_smul (1 / m), ?_⟩
   rw [kinMom_deriv_sum]
   have hcore := lorentz_core H hsymm dA e p (fun μ => shell_deriv hS hA hshell x μ)
   change vec ((1 / m) • ∑ μ, ((1 / m) • p) μ • (grad (H μ) - e • dA μ)) = _
@@ -202,8 +192,7 @@ theorem hasPartial_wkbWave {L : Spacetime → STA} {S : Spacetime → ℝ} {ħ :
       (fderiv ℝ L x (basis μ) * rotor (2 * S x / ħ) -
         (fderiv ℝ S x (basis μ) / ħ) • (L x * rotor (2 * S x / ħ) * B)) := by
   rw [hasPartial_iff]
-  have hl : HasDerivAt (fun t : ℝ => L (x + t • basis μ)) (fderiv ℝ L x (basis μ)) 0 :=
-    (hL x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
+  have hl := hasDerivAt_partial (hL x) μ
   have hr := HasDerivAt.rotor_comp (((hasDerivAt_partial_fderiv hS x μ).const_mul 2).div_const ħ)
   have h := HasDerivAt.sta_mul hl hr
   simp only [zero_smul, add_zero] at h

@@ -164,14 +164,10 @@ theorem mixedSign_singular {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) :
 
 /-- An angle with given cosine and sine. -/
 theorem exists_angle {u v : ℝ} (h : u ^ 2 + v ^ 2 = 1) : ∃ φ : ℝ, cos φ = u ∧ sin φ = v := by
-  have hu1 : -1 ≤ u := by nlinarith [sq_nonneg v, sq_nonneg (u + 1)]
-  have hu2 : u ≤ 1 := by nlinarith [sq_nonneg v, sq_nonneg (u - 1)]
-  have hs : sqrt (1 - u ^ 2) = |v| := by
-    rw [show 1 - u ^ 2 = v ^ 2 by linarith, sqrt_sq_eq_abs]
-  rcases le_total 0 v with hv | hv
-  · exact ⟨arccos u, cos_arccos hu1 hu2, by rw [sin_arccos, hs, abs_of_nonneg hv]⟩
-  · exact ⟨-arccos u, by rw [cos_neg, cos_arccos hu1 hu2],
-      by rw [sin_neg, sin_arccos, hs, abs_of_nonpos hv, neg_neg]⟩
+  have hn : ‖(⟨u, v⟩ : ℂ)‖ = 1 := by
+    rw [Complex.norm_def, Complex.normSq_mk]; simp [← sq, h]
+  have hz : (⟨u, v⟩ : ℂ) ≠ 0 := norm_ne_zero_iff.mp (hn ▸ one_ne_zero)
+  exact ⟨Complex.arg ⟨u, v⟩, by simp [Complex.cos_arg hz, hn], by simp [Complex.sin_arg, hn]⟩
 
 /-- The amplitude `L = 5/4 + (3/4) γ₃γ₀`: a boost along `γ₃`, the axis of the spin plane
 `B = γ₂γ₁`. -/
@@ -205,7 +201,7 @@ theorem boost3Mom_positive {m : ℝ} (hm : 0 < m) :
   simp [boost3Mom, Q_apply]
   ring
 
-/-- The rest wave plus the boosted wave: a superposition of positive energies only. -/
+/-- The rest wave plus the boosted wave: for `m > 0`, a superposition of positive energies only. -/
 def twoWave (m ħ : ℝ) (x : Spacetime) : STA :=
   planeWave 1 (m • basis 0) ħ x + planeWave boost3 (boost3Mom m) ħ x
 
@@ -233,10 +229,10 @@ theorem twoWave_mulRev (m ħ : ℝ) (x : Spacetime) :
         (3 / 2 * sin ((2 * mdot (m • basis 0) x / ħ - 2 * mdot (boost3Mom m) x / ħ) / 2)) • I := by
   rw [twoWave, planeWave, planeWave, one_mul, two_mulRev]
 
-/-- **Every Takabayasi angle occurs with positive energy alone.** For every `β`, the
-superposition of two positive-energy plane waves has `ψψ̃ = ρ e^{Iβ}` at some point, with
-`ρ = 9/(10 − 8 cos β) > 0`. In particular `β = π` occurs, which for a plane wave means negative
-energy. -/
+/-- **Every Takabayasi angle occurs in the two-wave superposition.** For `m ≠ 0` and every `β`,
+`ψψ̃ = ρ e^{Iβ}` at some point, with `ρ = 9/(10 − 8 cos β) > 0`. The two waves have positive
+energy exactly when `m > 0` (`twoWave_any_positive`). In particular `β = π` occurs, which for a
+plane wave means negative energy. -/
 theorem twoWave_any {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (β : ℝ) :
     ∃ x, twoWave m ħ x * reverse (twoWave m ħ x) = (9 / (10 - 8 * cos β)) • expI β := by
   have hd : 0 < 10 - 8 * cos β := by linarith [cos_le_one β]
@@ -255,7 +251,15 @@ theorem twoWave_any {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (β : ℝ) :
   rw [twoWave_mulRev, hφ, hc, hs, expI, smul_add, smul_smul, smul_smul]
   match_scalars <;> ring
 
-/-- `β = π` with positive energy only: `ψψ̃ = ½ e^{Iπ} = −½` at some point. -/
+/-- **Every Takabayasi angle occurs with positive energy alone.** For `m > 0`, both waves have
+positive energy on the mass shell and every `β` occurs. -/
+theorem twoWave_any_positive {m ħ : ℝ} (hm : 0 < m) (hħ : ħ ≠ 0) (β : ℝ) :
+    ∃ x, twoWave m ħ x * reverse (twoWave m ħ x) = (9 / (10 - 8 * cos β)) • expI β ∧
+      0 < m ∧ 0 < boost3Mom m 0 ∧ Q (boost3Mom m) = m ^ 2 := by
+  obtain ⟨x, hx⟩ := twoWave_any hm.ne' hħ β
+  exact ⟨x, hx, hm, boost3Mom_positive hm⟩
+
+/-- `β = π` for `m ≠ 0` (positive energies when `m > 0`): `ψψ̃ = ½ e^{Iπ} = −½` at some point. -/
 theorem twoWave_pi {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) :
     ∃ x, twoWave m ħ x * reverse (twoWave m ħ x) = (1 / 2 : ℝ) • expI π := by
   obtain ⟨x, hx⟩ := twoWave_any hm hħ π

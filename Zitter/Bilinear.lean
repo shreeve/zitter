@@ -104,11 +104,7 @@ theorem scalar_pseudo_inj {a b a' b' : ℝ} (h : a • (1 : STA) + b • I = a' 
   simp only [map_add, map_smul, h0, fromSTA_I] at hf
   have hc := congrArg (fun v => (v 0).re) hf
   have hs := congrArg (fun v => (v 2).im) hf
-  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.smul_cons, Complex.real_smul, mul_one,
-      smul_zero, Matrix.smul_empty, smul_neg, Fin.isValue, Pi.add_apply, Matrix.cons_val_zero,
-      add_zero, Complex.ofReal_re, Matrix.cons_val, zero_add, Complex.neg_im, Complex.mul_im,
-      Complex.I_im, Complex.ofReal_im, Complex.I_re, mul_zero, neg_inj] at hc hs
-  exact ⟨hc, hs⟩
+  exact ⟨by simpa using hc, by simpa using hs⟩
 
 /-! ## The Fierz identities and the current -/
 
@@ -138,11 +134,8 @@ theorem current_future {ψ : STA} (hψ : ψ ∈ even Q) :
   · simp only [currentOf, Matrix.cons_val_zero]; positivity
   · simp only [currentOf, Matrix.cons_val_zero]
     by_contra hle
-    have hc : ∀ k, c k = 0 := by
-      intro k
-      fin_cases k <;> simp <;>
-        nlinarith [sq_nonneg (c 0), sq_nonneg (c 1), sq_nonneg (c 2), sq_nonneg (c 3),
-          sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+    have hc := (Finset.sum_sq_eq_zero_iff Finset.univ c).mp
+      (by rw [Fin.sum_univ_eight]; exact le_antisymm (not_lt.mp hle) (by positivity))
     exact hne (by simp [spinorOf, hc])
 
 /-- **The current of a nonzero spinor** is future-pointing; it is timelike when `ψψ̃ ≠ 0` and
@@ -157,8 +150,7 @@ theorem current_dichotomy {ψ : STA} (hψ : ψ ∈ even Q) (hne : ψ ≠ 0) :
   refine ⟨j', hj', hpos hne, fun h0 => ?_, fun h0 => ?_⟩
   · rw [hQ]
     by_contra hle
-    have ha : a = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
-    have hb : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+    obtain ⟨ha, hb⟩ := sq_add_sq_eq_zero.mp (le_antisymm (not_lt.mp hle) (by positivity))
     exact h0 (by rw [hab, ha, hb, zero_smul, zero_smul, add_zero])
   · rw [h0] at hab
     obtain ⟨ha, hb⟩ := scalar_pseudo_inj (a := a) (b := b) (a' := 0) (b' := 0)
@@ -204,7 +196,8 @@ theorem singular_spin_parallel {ψ : STA} (hψ : ψ ∈ even Q) (hne : ψ ≠ 0)
   have h2 : s 2 * j' 0 - s 0 * j' 2 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
   have h3 : s 3 * j' 0 - s 0 * j' 3 = 0 := pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
   funext μ
-  fin_cases μ <;> simp <;> field_simp
+  fin_cases μ <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+    Pi.smul_apply, smul_eq_mul] <;> field_simp
   · linarith
   · linarith
   · linarith
@@ -272,13 +265,8 @@ theorem planeWave_takabayasi_angle {m : ℝ} (hm : 0 < m) {p : Spacetime} {ρ β
   obtain ⟨hc, hs⟩ := scalar_pseudo_inj (a := ρ * Real.cos β) (b := ρ * Real.sin β) (a' := a)
     (b' := 0) (by rw [← smul_smul, ← smul_smul, ← smul_add, ha, zero_smul, add_zero])
   have hsin : Real.sin β = 0 := (mul_eq_zero.mp hs).resolve_left hρ.ne'
-  have hcos : Real.cos β = 1 ∨ Real.cos β = -1 := by
-    have h2 := Real.sin_sq_add_cos_sq β
-    rw [hsin] at h2
-    have : (Real.cos β - 1) * (Real.cos β + 1) = 0 := by nlinarith
-    rcases mul_eq_zero.mp this with h | h
-    · left; linarith
-    · right; linarith
+  have hcos : Real.cos β = 1 ∨ Real.cos β = -1 :=
+    mul_self_eq_one_iff.mp (by rw [← sq]; simpa [hsin] using Real.sin_sq_add_cos_sq β)
   refine ⟨hsin, ⟨fun h1 => hpos.mp (by rw [← hc, h1]; linarith), fun hp => ?_⟩,
     ⟨fun h1 => hneg.mp (by rw [← hc, h1]; linarith), fun hp => ?_⟩⟩
   · rcases hcos with h1 | h1
