@@ -192,13 +192,6 @@ theorem canonical_unique {ρ ρ' β β' : ℝ} {R R' : STA} (hρ : 0 < ρ) (hρ'
 
 /-! ## `R` is a Lorentz transformation; the current -/
 
-theorem reverse_mul_eq_one {R : STA} (hR : R * reverse R = 1) : reverse R * R = 1 := by
-  have hinj : Function.Injective (LinearMap.mulLeft ℝ R) := by
-    rw [LinearMap.injective_iff_surjective]
-    intro y; exact ⟨reverse R * y, by simp [← mul_assoc, hR]⟩
-  apply hinj
-  simp only [LinearMap.mulLeft_apply, ← mul_assoc, hR, one_mul, mul_one]
-
 /-- An odd, self-reverse element is a vector. -/
 theorem odd_selfReverse {y : STA} (hy : y ∈ evenOdd Q 1) (hr : reverse y = y) :
     ∃ w, y = vec w := by
@@ -228,7 +221,7 @@ theorem canonical_rotor {R : STA} (hRe : R ∈ even Q) (hR : R * reverse R = 1) 
   have hsq : vec w * vec w = R * (vec v * vec v) * reverse R := by
     rw [← hw]
     simp only [mul_assoc]
-    rw [← mul_assoc (reverse R) R, reverse_mul_eq_one hR, one_mul]
+    rw [← mul_assoc (reverse R) R, mul_eq_one_comm.mp hR, one_mul]
   rw [vec_mul_self, vec_mul_self, mul_smul_comm, mul_one, smul_mul_assoc, hR] at hsq
   exact smul_left_injective ℝ one_ne_zero hsq
 

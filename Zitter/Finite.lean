@@ -41,32 +41,17 @@ macro "mono_mem" : tactic =>
     | exact Submodule.subset_span ⟨12, rfl⟩ | exact Submodule.subset_span ⟨13, rfl⟩
     | exact Submodule.subset_span ⟨14, rfl⟩ | exact Submodule.subset_span ⟨15, rfl⟩))
 
-theorem γ0_mul_mono (i : Fin 16) : γ 0 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
-      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, γ0_mul_γ0, Fin.reduceFinMk,
-      Matrix.cons_val]) <;> (try sta_norm) <;> mono_mem
-
-theorem γ1_mul_mono (i : Fin 16) : γ 1 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
-      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
-      Matrix.cons_val, γ1_mul_γ1, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
-
-theorem γ2_mul_mono (i : Fin 16) : γ 2 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
-      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
-      Matrix.cons_val, γ2_mul_γ2, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
-
-theorem γ3_mul_mono (i : Fin 16) : γ 3 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
-      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
-      Matrix.cons_val, γ3_mul_γ3, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
+theorem γ_mul_mono (μ : Fin 4) (i : Fin 16) : γ μ * mono i ∈ V := by
+  fin_cases μ <;> fin_cases i <;> simp only [mono] <;>
+    (simp only [Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, mul_one, Fin.mk_one,
+      Matrix.cons_val_one, γ0_mul_γ0, γ1_mul_γ1, γ2_mul_γ2, γ3_mul_γ3, Fin.reduceFinMk,
+      Matrix.cons_val, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
 
 theorem γ_mul_mem (μ : Fin 4) {y : STA} (hy : y ∈ V) : γ μ * y ∈ V := by
   induction hy using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
-    fin_cases μ
-    exacts [γ0_mul_mono i, γ1_mul_mono i, γ2_mul_mono i, γ3_mul_mono i]
+    exact γ_mul_mono μ i
   | zero => simp
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | smul a x _ hx => rw [mul_smul_comm]; exact Submodule.smul_mem _ a hx
@@ -93,6 +78,8 @@ theorem V_eq_top : V = ⊤ := by
 
 instance : Module.Finite ℝ STA :=
   ⟨V_eq_top ▸ Submodule.fg_span (Set.finite_range mono)⟩
+
+instance : IsArtinianRing STA := IsArtinianRing.of_finite ℝ STA
 
 /-! ## A norm -/
 
@@ -127,14 +114,11 @@ theorem HasDerivAt.sta_vec {f : ℝ → Spacetime} {f' : Spacetime} {τ : ℝ} (
 
 /-- A linear left inverse of `vec`. -/
 def projL : STA →ₗ[ℝ] Spacetime :=
-  (LinearEquiv.ofInjective vec vec_injective).symm.toLinearMap ∘ₗ
-    Submodule.projectionOnto _ _ (Submodule.exists_isCompl (LinearMap.range vec)).choose_spec
+  (LinearMap.exists_leftInverse_of_injective vec (LinearMap.ker_eq_bot.mpr vec_injective)).choose
 
-theorem projL_vec (x : Spacetime) : projL (vec x) = x := by
-  simp only [projL, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
-  rw [show vec x = ((⟨vec x, LinearMap.mem_range_self vec x⟩ : LinearMap.range vec) : STA)
-    from rfl, Submodule.projectionOnto_apply_left]
-  exact (LinearEquiv.ofInjective vec vec_injective).symm_apply_apply x
+theorem projL_vec (x : Spacetime) : projL (vec x) = x :=
+  LinearMap.congr_fun (LinearMap.exists_leftInverse_of_injective vec
+    (LinearMap.ker_eq_bot.mpr vec_injective)).choose_spec x
 
 /-- The derivative of a vector-valued curve is a vector, and is the curve's own derivative. -/
 theorem exists_hasDerivAt_of_vec {f : ℝ → Spacetime} {D : STA} {τ : ℝ}
