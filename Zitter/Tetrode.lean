@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Torque
 
 /-!
@@ -222,13 +227,13 @@ theorem integral_cross_curl {s : Space → Space} (hs : ∀ i, ContDiff ℝ 1 fu
     (hc : ∀ i, HasCompactSupport fun x => s x i) (i : Fin 3) :
     ∫ x, (x ⨯₃ curl3 s x) i = 2 * ∫ x, s x i := by
   fin_cases i
-  · show ∫ x, (x ⨯₃ curl3 s x) 0 = 2 * ∫ x, s x 0
+  · change ∫ x, (x ⨯₃ curl3 s x) 0 = 2 * ∫ x, s x 0
     rw [← integral_cross_curl_aux hs hc (a := 0) (b := 1) (c := 2) (by decide) (by decide)]
     congr 1; funext x; simp [cross_apply, curl3]; ring
-  · show ∫ x, (x ⨯₃ curl3 s x) 1 = 2 * ∫ x, s x 1
+  · change ∫ x, (x ⨯₃ curl3 s x) 1 = 2 * ∫ x, s x 1
     rw [← integral_cross_curl_aux hs hc (a := 1) (b := 2) (c := 0) (by decide) (by decide)]
     congr 1; funext x; simp [cross_apply, curl3]; ring
-  · show ∫ x, (x ⨯₃ curl3 s x) 2 = 2 * ∫ x, s x 2
+  · change ∫ x, (x ⨯₃ curl3 s x) 2 = 2 * ∫ x, s x 2
     rw [← integral_cross_curl_aux hs hc (a := 2) (b := 0) (c := 1) (by decide) (by decide)]
     congr 1; funext x; simp [cross_apply, curl3]; ring
 

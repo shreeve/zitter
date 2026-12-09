@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Matrix
 
 /-!
@@ -160,12 +165,21 @@ theorem canonical_unique {ρ ρ' β β' : ℝ} {R R' : STA} (hρ : 0 < ρ) (hρ'
   have h0 : fromSTA (1 : STA) = ![1, 0, 0, 0] := fromSTA_spinorElt.1
   have hI : fromSTA I = ![0, 0, -Complex.I, 0] := by
     have h5 : fromSTA (spinorElt 5) = ![0, 0, Complex.I, 0] := fromSTA_spinorElt.2.2.2.2.2.1
-    have : I = -spinorElt 5 := by simp only [I, spinorElt]; simp; sta_norm
+    have : I = -spinorElt 5 := by
+      simp only [I, spinorElt]
+      simp only [Fin.isValue, Matrix.cons_val]
+      sta_norm
     rw [this, map_neg, h5]; funext k; fin_cases k <;> simp
   simp only [expI, map_add, map_smul, h0, hI] at hf
   have hc := congrArg (fun v => (v 0).re) hf
   have hs := congrArg (fun v => (v 2).im) hf
-  simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re] at hc hs
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.smul_cons, Complex.real_smul,
+      Complex.ofReal_cos, mul_one, smul_zero, Matrix.smul_empty, smul_neg, Complex.ofReal_sin,
+      Matrix.add_cons, Matrix.head_cons, add_zero, Matrix.tail_cons, zero_add,
+      Matrix.empty_add_empty, Fin.isValue, Pi.smul_apply, Matrix.cons_val_zero, Complex.mul_re,
+      Complex.ofReal_re, Complex.cos_ofReal_re, Complex.ofReal_im, Complex.cos_ofReal_im, mul_zero,
+      sub_zero, Matrix.cons_val, Complex.neg_im, Complex.mul_im, Complex.sin_ofReal_re,
+      Complex.I_im, Complex.sin_ofReal_im, Complex.I_re, sub_self, neg_inj] at hc hs
   have hcs : ρ ^ 2 = ρ' ^ 2 := by
     have e1 := Real.sin_sq_add_cos_sq β
     have e2 := Real.sin_sq_add_cos_sq β'

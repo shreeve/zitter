@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Coupling
 
 /-!
@@ -86,7 +91,10 @@ theorem spinorOf_spin (c : Fin 8 → ℝ) :
 
 theorem fromSTA_I : fromSTA I = ![0, 0, -Complex.I, 0] := by
   have h5 : fromSTA (spinorElt 5) = ![0, 0, Complex.I, 0] := fromSTA_spinorElt.2.2.2.2.2.1
-  have : I = -spinorElt 5 := by simp only [I, spinorElt]; simp; sta_norm
+  have : I = -spinorElt 5 := by
+    simp only [I, spinorElt]
+    simp only [Fin.isValue, Matrix.cons_val]
+    sta_norm
   rw [this, map_neg, h5]; funext k; fin_cases k <;> simp
 
 theorem scalar_pseudo_inj {a b a' b' : ℝ} (h : a • (1 : STA) + b • I = a' • 1 + b' • I) :
@@ -96,7 +104,10 @@ theorem scalar_pseudo_inj {a b a' b' : ℝ} (h : a • (1 : STA) + b • I = a' 
   simp only [map_add, map_smul, h0, fromSTA_I] at hf
   have hc := congrArg (fun v => (v 0).re) hf
   have hs := congrArg (fun v => (v 2).im) hf
-  simp at hc hs
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.smul_cons, Complex.real_smul, mul_one,
+      smul_zero, Matrix.smul_empty, smul_neg, Fin.isValue, Pi.add_apply, Matrix.cons_val_zero,
+      add_zero, Complex.ofReal_re, Matrix.cons_val, zero_add, Complex.neg_im, Complex.mul_im,
+      Complex.I_im, Complex.ofReal_im, Complex.I_re, mul_zero, neg_inj] at hc hs
   exact ⟨hc, hs⟩
 
 /-! ## The Fierz identities and the current -/
@@ -279,7 +290,8 @@ theorem planeWave_takabayasi_angle {m : ℝ} (hm : 0 < m) {p : Spacetime} {ρ β
 
 /-- Positive energy, `β = 0`: the rest amplitude `ψ₀ = 1`, `p = m γ₀`, has `ψ₀ψ̃₀ = 1`. -/
 theorem restAmplitude_beta (m : ℝ) :
-    vec (m • basis 0) * 1 = m • ((1 : STA) * γ 0) ∧ (1 : STA) * reverse 1 = (1 : ℝ) • (1 : STA) := by
+    vec (m • basis 0) * 1 = m • ((1 : STA) * γ 0) ∧
+      (1 : STA) * reverse 1 = (1 : ℝ) • (1 : STA) := by
   simp [γ]
 
 /-- Negative energy, `β = π`: `ψ₀ = I`, `p = −m γ₀` solves `p ψ₀ = m ψ₀ γ₀`, and `ψ₀ψ̃₀ = −1`. -/

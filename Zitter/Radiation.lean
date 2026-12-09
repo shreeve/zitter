@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Circulation
 
 /-!
@@ -170,7 +175,10 @@ accelerated one does. -/
 theorem lienard_rest (e : ℝ) : lienard e 0 0 = 0 := by simp [lienard]
 
 theorem lienard_accel {e : ℝ} (he : e ≠ 0) : 0 < lienard e 0 (Pi.single 0 1) := by
-  simp [lienard, dotProduct, Fin.sum_univ_three]
+  simp only [lienard, dotProduct, Fin.isValue, Fin.sum_univ_three, Pi.single_eq_same, mul_one,
+      ne_eq, one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne, mul_zero, add_zero, Fin.reduceEq,
+      map_zero, LinearMap.zero_apply, Pi.zero_apply, Finset.sum_const_zero, sub_zero, one_pow,
+      div_one, Nat.ofNat_pos, div_pos_iff_of_pos_left, mul_pos_iff_of_pos_left]
   positivity
 
 end Zitter

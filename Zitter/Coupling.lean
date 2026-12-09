@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Canonical
 
 /-!
@@ -205,7 +210,7 @@ theorem zitter_gauged_away {m ħ e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (he : 
       have hf : (fun t : ℝ => -(2 * m * (x + t • basis μ) 0 / ħ)) =
           fun t => -(2 * m * x 0 / ħ) + t * (-(2 * m / ħ) * basis 0 μ) := by
         funext t; fin_cases μ <;> simp [basis]
-        all_goals ring
+        ring
       rw [hf]
       simpa using ((hasDerivAt_id' (0 : ℝ)).mul_const (-(2 * m / ħ) * basis 0 μ)).const_add
         (-(2 * m * x 0 / ħ))
@@ -214,7 +219,7 @@ theorem zitter_gauged_away {m ħ e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (he : 
     convert this using 1
     · funext x μ
       fin_cases μ <;> simp [grad, basis, η]
-      all_goals field_simp
+      field_simp
     · funext x; exact (restWave_gauged m ħ x).symm
   · rintro ⟨-, h⟩
     obtain ⟨D, hD, heq⟩ := h 0
@@ -245,7 +250,8 @@ theorem coupledWave_iff {m ħ e : ℝ} (hħ : ħ ≠ 0) (ψ₀ : STA) (p A₀ : 
     rw [nabla_planeWave p hħ]
     beta_reduce
     simp only [planeWave]
-    rw [show vec p * (ψ₀ * rotor (2 * mdot p x / ħ)) - e • (vec A₀ * (ψ₀ * rotor (2 * mdot p x / ħ)))
+    rw [show vec p * (ψ₀ * rotor (2 * mdot p x / ħ)) -
+          e • (vec A₀ * (ψ₀ * rotor (2 * mdot p x / ħ)))
         = vec (p - e • A₀) * ψ₀ * rotor (2 * mdot p x / ħ) by
           rw [map_sub, map_smul]; simp only [sub_mul, smul_mul_assoc, mul_assoc],
       h, smul_mul_assoc, mul_assoc, ← rotor_comm_γ0, ← mul_assoc]

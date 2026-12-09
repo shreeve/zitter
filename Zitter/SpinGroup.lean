@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Singular
 
 /-!
@@ -89,10 +94,14 @@ theorem quaternion_of_comm_γ0 {ψ : STA} (hψ : ψ ∈ even Q) (h : ψ * γ 0 =
     have := congrFun (vec_injective (this.symm.trans (map_zero vec).symm)) 0
     simpa using this
   simp only [currentOf, c', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hc'
-  have h4 : c 4 = 0 := by nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h5 : c 5 = 0 := by nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h6 : c 6 = 0 := by nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h7 : c 7 = 0 := by nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+  have h4 : c 4 = 0 := by
+    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+  have h5 : c 5 = 0 := by
+    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+  have h6 : c 6 = 0 := by
+    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+  have h7 : c 7 = 0 := by
+    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
   refine ⟨![c 0, c 1, c 2, c 3], ?_⟩
   simp only [spinorOf, Fin.sum_univ_eight, spinorElt, spatialRotor, h4, h5, h6, h7,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, zero_smul, add_zero]

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.STA
 
 /-!
@@ -37,16 +42,24 @@ macro "mono_mem" : tactic =>
     | exact Submodule.subset_span ⟨14, rfl⟩ | exact Submodule.subset_span ⟨15, rfl⟩))
 
 theorem γ0_mul_mono (i : Fin 16) : γ 0 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (try simp) <;> (try sta_norm) <;> mono_mem
+  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, γ0_mul_γ0, Fin.reduceFinMk,
+      Matrix.cons_val]) <;> (try sta_norm) <;> mono_mem
 
 theorem γ1_mul_mono (i : Fin 16) : γ 1 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (try simp) <;> (try sta_norm) <;> mono_mem
+  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
+      Matrix.cons_val, γ1_mul_γ1, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
 
 theorem γ2_mul_mono (i : Fin 16) : γ 2 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (try simp) <;> (try sta_norm) <;> mono_mem
+  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
+      Matrix.cons_val, γ2_mul_γ2, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
 
 theorem γ3_mul_mono (i : Fin 16) : γ 3 * mono i ∈ V := by
-  fin_cases i <;> simp only [mono] <;> (try simp) <;> (try sta_norm) <;> mono_mem
+  fin_cases i <;> simp only [mono] <;> (simp only [Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_zero, mul_one, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk,
+      Matrix.cons_val, γ3_mul_γ3, neg_mem_iff]) <;> (try sta_norm) <;> mono_mem
 
 theorem γ_mul_mem (μ : Fin 4) {y : STA} (hy : y ∈ V) : γ μ * y ∈ V := by
   induction hy using Submodule.span_induction with

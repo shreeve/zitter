@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Rotor
 
 /-!
@@ -138,7 +143,10 @@ def wedge (a b : STA) : STA := (1 / 2 : ℝ) • (a * b - b * a)
 theorem angularMomentum (m ω τ : ℝ) :
     m • wedge (vec (radial ω τ)) (vec (zitterVel ω τ - basis 0)) = (m / ω) • (γ 1 * γ 2) := by
   simp only [wedge, vec_eq]
-  simp [radial, zitterPos, center, zitterVel, basis]
+  simp only [one_div, radial, zitterPos, center, Fin.isValue, Pi.sub_apply, Matrix.cons_val_zero,
+      sub_self, zero_smul, Matrix.cons_val_one, sub_zero, zero_add, Matrix.cons_val, add_zero,
+      zitterVel, basis, Pi.single_eq_same, ne_eq, one_ne_zero, not_false_eq_true,
+      Pi.single_eq_of_ne, neg_smul, Fin.reduceEq]
   sta_norm
   match_scalars <;> first
     | ring1
@@ -149,7 +157,10 @@ theorem angularMomentum (m ω τ : ℝ) :
 theorem angularMomentum_relative (m ω τ : ℝ) :
     m • wedge (vec (radial ω τ) * γ 0) (vec (zitterVel ω τ - basis 0) * γ 0) = (m / ω) • B := by
   simp only [wedge, vec_eq, B]
-  simp [radial, zitterPos, center, zitterVel, basis]
+  simp only [one_div, radial, zitterPos, center, Fin.isValue, Pi.sub_apply, Matrix.cons_val_zero,
+      sub_self, zero_smul, Matrix.cons_val_one, sub_zero, zero_add, Matrix.cons_val, add_zero,
+      zitterVel, basis, Pi.single_eq_same, ne_eq, one_ne_zero, not_false_eq_true,
+      Pi.single_eq_of_ne, neg_smul, Fin.reduceEq]
   sta_norm
   match_scalars <;> first
     | ring1

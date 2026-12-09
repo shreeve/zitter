@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Transport
 
 /-!
@@ -201,7 +206,8 @@ theorem tensor_split (t : Fin 4 → Spacetime) (ν : Fin 4) :
   fin_cases ν <;>
   · simp only [wedgeSum, wedge, adjoint, dotV, Fin.sum_univ_four, vec_eq, γup, η,
       Fin.reduceFinMk, Fin.isValue]
-    simp
+    simp only [Fin.isValue, one_div, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one, neg_smul,
+        neg_mul, mul_neg, sub_neg_eq_add, smul_add, smul_neg, Matrix.cons_val]
     sta_norm
     match_scalars <;> ring
 
@@ -211,7 +217,8 @@ theorem adjoint_comp (t : Fin 4 → Spacetime) (μ ν : Fin 4) :
       γ ν * vec (t μ) + vec (t μ) * γ ν := by
   fin_cases μ <;> fin_cases ν <;>
   · simp only [adjoint, Fin.sum_univ_four, vec_eq, γup, η, Fin.reduceFinMk, Fin.isValue]
-    simp
+    simp only [Fin.isValue, one_div, smul_add, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one,
+        neg_smul, mul_neg, Matrix.cons_val]
     sta_norm
     match_scalars <;> ring
 
@@ -248,7 +255,9 @@ theorem improvement_momentum (v : Fin 4 → Spacetime) :
       (1 / 2 : ℝ) • vec (spatialCurl v) := by
   simp only [adjoint, improvement, wedgeSum, wedge, dotV, Fin.sum_univ_four, vec_eq, γup, η,
     spatialCurl, I]
-  simp
+  simp only [one_div, Fin.isValue, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one, neg_smul,
+      neg_mul, mul_neg, sub_neg_eq_add, smul_add, smul_neg, Matrix.cons_val, Algebra.mul_smul_comm,
+      Algebra.smul_mul_assoc, zero_smul, zero_add]
   sta_norm
   match_scalars <;> ring
 
@@ -259,6 +268,7 @@ def dotT (a S : STA) : STA := (1 / 2 : ℝ) • (a * S + S * a)
 def superpot (S a b : STA) : STA := -(1 / 2 : ℝ) • dotV (dotT a S) b
 
 set_option maxHeartbeats 400000 in
+-- `sta_norm` expands two nested products of four general vectors into many basis monomials.
 /-- The superpotential is antisymmetric in its two vector slots. -/
 theorem superpot_antisymm (s a b : Spacetime) :
     superpot (I * vec s) (vec a) (vec b) = -superpot (I * vec s) (vec b) (vec a) := by
@@ -274,7 +284,8 @@ theorem improvement_eq_div (v : Fin 4 → Spacetime) (ν : Fin 4) :
   fin_cases ν <;>
   · simp only [improvement, superpot, dotT, wedgeSum, wedge, dotV, Fin.sum_univ_four, vec_eq,
       γup, η, I, Fin.reduceFinMk, Fin.isValue]
-    simp
+    simp only [one_div, Fin.isValue, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one, neg_smul,
+        neg_mul, mul_neg, sub_neg_eq_add, smul_add, smul_neg, Matrix.cons_val]
     sta_norm
     match_scalars <;> ring
 
@@ -282,7 +293,8 @@ theorem improvement_eq_div (v : Fin 4 → Spacetime) (ν : Fin 4) :
 theorem frame_expand (u : Spacetime) :
     ∑ l, ((1 / 2 : ℝ) • (γ l * vec u + vec u * γ l)) * γup l = vec u := by
   simp only [Fin.sum_univ_four, vec_eq, γup, η]
-  simp
+  simp only [one_div, Fin.isValue, smul_add, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one,
+      neg_smul, mul_neg, Matrix.cons_val]
   sta_norm
   match_scalars <;> ring
 
@@ -402,7 +414,8 @@ theorem boost1_mem_even : boost1 ∈ even Q :=
 
 theorem boost1_momentum (m : ℝ) : vec (boost1Mom m) * boost1 = m • (boost1 * γ 0) := by
   simp only [boost1Mom, boost1, vec_eq]
-  simp
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Pi.smul_apply, Matrix.cons_val_zero,
+      smul_eq_mul, Matrix.cons_val_one, Matrix.cons_val, mul_zero, zero_smul, add_zero]
   sta_norm
   match_scalars <;> ring
 
@@ -460,7 +473,13 @@ theorem tetrode_not_symmetric {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (e : 
     fin_cases μ
     iterate 2
       · simp only [dspin, boost1, boost1Mom, η, basis, B, vec_eq, Fin.reduceFinMk, Fin.isValue]
-        simp
+        simp only [Fin.isValue, Matrix.cons_val_zero, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul,
+            mul_one, one_mul, neg_smul, Nat.succ_eq_add_one, Nat.reduceAdd, map_add,
+            reverse.map_one, reverse.map_mul, reverse_γ, map_smul, map_neg, smul_add,
+            Matrix.cons_val', Pi.zero_apply, Matrix.cons_val_fin_one, zero_smul,
+            Matrix.cons_val_one, add_zero, Matrix.cons_val, zero_add, ne_eq, one_ne_zero,
+            not_false_eq_true, Pi.single_eq_of_ne, mul_zero, zero_div, neg_zero, neg_mul,
+            Algebra.smul_mul_assoc, mul_neg, Algebra.mul_smul_comm, smul_neg]
         sta_norm
         match_scalars <;> field_simp <;> ring
     iterate 2
@@ -483,7 +502,8 @@ theorem tetrode_not_symmetric {m ħ : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (e : 
     · rw [← map_zero vec] at h
       have := congrFun (vec_injective h) 2
       rw [hc] at this
-      simp at this
+      simp only [Pi.zero_apply, div_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or,
+          or_false] at this
       exact hm this
 
 /-! ## The flow `½∇×s` on a time slice -/

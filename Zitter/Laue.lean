@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Belinfante
 
 /-!
@@ -208,7 +213,8 @@ theorem laue {T : Tensor} (hT : ∀ μ ν, Localized K (T μ ν)) (hK : IsCompac
     (hper : ∀ (k : Fin 3) x, T 0 k.succ P x = T 0 k.succ 0 x) (t : ℝ) (x : Space) :
     T 0 0 t x = 0 := by
   have hint : ∀ μ ν s, Integrable (T μ ν s) :=
-    fun μ ν s => ((hT μ ν).slice s).continuous.integrable_of_hasCompactSupport ((hT μ ν).compact hK s)
+    fun μ ν s =>
+      ((hT μ ν).slice s).continuous.integrable_of_hasCompactSupport ((hT μ ν).compact hK s)
   have hsum : ∀ s, ∫ y, T 0 0 s y = ∑ k : Fin 3, ∫ y, T k.succ k.succ s y := fun s => by
     rw [← integral_finsetSum _ (fun k _ => hint _ _ s)]
     exact congrArg _ (funext fun y => htr s y)
@@ -238,7 +244,7 @@ theorem laue {T : Tensor} (hT : ∀ μ ν, Localized K (T μ ν)) (hK : IsCompac
 theorem pd_slice_eq {G : ℝ × Space → ℝ} (hG : Differentiable ℝ G) (t : ℝ) (x : Space)
     (k : Fin 3) : pd (fun y => G (t, y)) k x = fderiv ℝ G (t, x) (0, Pi.single k 1) := by
   have h := (hG (t, x)).hasFDerivAt.comp x (hasFDerivAt_prodMk_right t x)
-  show fderiv ℝ (G ∘ Prod.mk t) x (Pi.single k 1) = _
+  change fderiv ℝ (G ∘ Prod.mk t) x (Pi.single k 1) = _
   rw [h.fderiv]
   rfl
 
@@ -304,7 +310,9 @@ theorem maxwellT_localized (hE : ∀ i, ContDiff ℝ 1 fun p : ℝ × Space => E
   smooth := by
     have e0 := hE 0; have e1 := hE 1; have e2 := hE 2
     have b0 := hB 0; have b1 := hB 1; have b2 := hB 2
-    fin_cases μ <;> fin_cases ν <;> simp [maxwellT, emEnergy] <;> fun_prop
+    fin_cases μ <;> fin_cases ν <;> simp only [maxwellT, emEnergy, Fin.isValue, Fin.zero_eta,
+        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Fin.mk_one,
+        Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val] <;> fun_prop
   supp t x hx := by
     obtain ⟨h1, h2⟩ := hs t x hx
     fin_cases μ <;> fin_cases ν <;> simp [maxwellT, emEnergy, h1, h2]
@@ -401,7 +409,8 @@ theorem not_conserved_growing :
     ¬ Conserved (fun μ ν t _ => if μ = 0 ∧ ν = 0 then t else 0) := by
   intro h
   have := h 0 0 0
-  have hl : Localized univ (fun t (_ : Space) => if (0 : Fin 4) = 0 ∧ (0 : Fin 4) = 0 then t else 0) :=
+  have hl :
+      Localized univ (fun t (_ : Space) => if (0 : Fin 4) = 0 ∧ (0 : Fin 4) = 0 then t else 0) :=
     ⟨by simpa using contDiff_fst, fun t x hx => absurd (mem_univ x) hx⟩
   rw [hl.dt_eq (by simpa using hasDerivAt_id' (0 : ℝ))] at this
   simp [Fin.succ_ne_zero, pd] at this

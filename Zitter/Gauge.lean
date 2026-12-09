@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Field
 
 /-!
@@ -82,7 +87,8 @@ theorem gauge_B (w : STA) (φ : ℝ) :
   gauge_conj w φ (rotor_comm_B φ).symm
 
 theorem gauge_turn (w : STA) (φ : ℝ) (a : STA) :
-    w * rotor φ * a * reverse (w * rotor φ) = w * (rotor φ * a * reverse (rotor φ)) * reverse w := by
+    w * rotor φ * a * reverse (w * rotor φ) =
+      w * (rotor φ * a * reverse (rotor φ)) * reverse w := by
   rw [reverse.map_mul]; simp only [mul_assoc]
 
 /-- `ψγ₁ψ̃` turns through `φ`… -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Aether
 
 /-!
@@ -89,7 +94,7 @@ theorem pauli_dspin_core (q d : Fin 4 → ℝ) :
       vec (pauliSpinDeriv q d) := by
   rw [reverse_pauli, reverse_pauli]
   simp only [pauli, pauliSpinDeriv, vec_eq]
-  simp
+  simp only [Fin.isValue, cons_val_zero, zero_smul, cons_val_one, zero_add, cons_val]
   sta_norm
   match_scalars <;> ring
 
@@ -107,7 +112,8 @@ theorem pauli_dS_core (q d : Fin 4 → ℝ) :
 theorem div_I_γ0 (w : Fin 4 → Spacetime) (hw : ∀ μ, w μ 0 = 0) :
     divergence (fun μ => I * (vec (w μ) * γ 0)) = vec (spatialCurl w) := by
   simp only [divergence, spatialCurl, vec_eq, Fin.sum_univ_four, γup, η, I, hw]
-  simp
+  simp only [one_div, Fin.isValue, cons_val_zero, one_smul, zero_smul, zero_add, cons_val_one,
+      neg_smul, neg_mul, mul_neg, sub_neg_eq_add, cons_val, smul_add, smul_neg]
   sta_norm
   match_scalars <;> ring
 
@@ -206,7 +212,8 @@ theorem comoving_ne_gordon {e m : ℝ} (he : e ≠ 0) (hm : m ≠ 0) {L : ℝ} (
 def twistField (z : Spacetime) : Fin 4 → ℝ := ![1, z 1, 0, 0]
 
 theorem twistField_diff (i : Fin 4) : Differentiable ℝ fun z => twistField z i := by
-  fin_cases i <;> simp [twistField]
+  fin_cases i <;> simp only [twistField, Fin.isValue, Fin.zero_eta, cons_val_zero,
+      differentiable_const, Fin.mk_one, cons_val_one, Fin.reduceFinMk, cons_val]
   fun_prop
 
 /-- **The identity is not vacuous.** For `ψ = 1 + x¹ iσ₁` at the origin both sides are

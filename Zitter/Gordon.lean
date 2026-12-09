@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Bilinear
 
 /-!
@@ -169,7 +174,7 @@ theorem loop_moment_half {m ħ ω e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (hP3 
   simp only [smul_smul]
   constructor
   · congr 1; field_simp
-  · congr 1; field_simp; try ring
+  · congr 1; field_simp; ring
 
 /-- The two moments differ whenever there is a charge and a spin: the loop moment is not the
 Gordon magnetization. -/

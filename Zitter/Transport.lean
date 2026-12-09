@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Eikonal
 
 /-!
@@ -393,7 +398,12 @@ theorem crossedL_P (m e κ : ℝ) :
     Pγ0 (reverse (crossedL m e κ 0) * ∑ μ, γup μ * fderiv ℝ (crossedL m e κ) 0 (basis μ)) =
       (2 * (e / m) - 4 * κ) • (γ 0 * (γ 1 * γ 3)) := by
   simp only [crossedL_fderiv, Fin.sum_univ_four, γup, η, basis, crossedL, Pγ0]
-  simp
+  simp only [one_div, Pi.zero_apply, sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, mul_zero, zero_div, add_zero, neg_zero, Fin.isValue, zero_smul, mul_one, map_smul,
+      reverse.map_one, Matrix.cons_val_zero, one_smul, Pi.single_eq_same, Fin.reduceEq,
+      Pi.single_eq_of_ne, sub_zero, neg_smul, Matrix.cons_val_one, zero_ne_one, Matrix.cons_val,
+      zero_sub, mul_neg, neg_neg, Algebra.mul_smul_comm, neg_mul, smul_neg, Algebra.smul_mul_assoc,
+      one_mul, smul_add, inv_smul_smul₀]
   sta_norm
   module
 

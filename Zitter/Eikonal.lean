@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Takabayasi
 
 /-!
@@ -296,7 +301,8 @@ theorem crossedS_contDiff (m e : ℝ) : ContDiff ℝ 2 (crossedS m e) := by
 theorem crossedA_differentiable : Differentiable ℝ crossedA := by
   rw [differentiable_pi]
   intro i
-  fin_cases i <;> simp [crossedA]
+  fin_cases i <;> simp only [crossedA, Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero,
+      differentiable_const, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val]
   fun_prop
 
 theorem line_coord (y c : Spacetime) (i : Fin 4) :
@@ -344,7 +350,10 @@ theorem crossed_field (y : Spacetime) :
     · simpa [crossedA] using hasDerivAt_const (0 : ℝ) (0 : ℝ)
     · simpa [crossedA] using hasDerivAt_const (0 : ℝ) (0 : ℝ)
   · simp only [curl, Fin.sum_univ_four, γup, wedge, vec_eq, η, basis]
-    simp
+    simp only [Fin.isValue, one_div, Matrix.cons_val_zero, one_smul, Pi.single_eq_same, ne_eq,
+        Fin.reduceEq, not_false_eq_true, Pi.single_eq_of_ne, sub_zero, zero_smul,
+        Matrix.cons_val_one, zero_add, Matrix.cons_val, add_zero, neg_smul, zero_ne_one, sub_self,
+        mul_zero, mul_neg, zero_mul, neg_zero, smul_zero, zero_sub, neg_mul, neg_neg]
     sta_norm
     module
   · intro h

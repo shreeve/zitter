@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Kinematics
 
 /-!
@@ -142,7 +147,8 @@ theorem nabla_planeWave (p : Spacetime) {ħ : ℝ} (hħ : ħ ≠ 0) (w : STA) :
   simp only [η, mul_neg, smul_neg, add_mul, smul_mul_assoc, smul_add, smul_smul]
   match_scalars <;> simp <;> field_simp
 
-/-- **Sufficiency.** A plane wave with even `ψ₀` and `p ψ₀ = m ψ₀ γ₀` solves the Dirac–Hestenes equation. -/
+/-- **Sufficiency.** A plane wave with even `ψ₀` and `p ψ₀ = m ψ₀ γ₀` solves the Dirac–Hestenes
+equation. -/
 theorem planeWave_solves {m ħ : ℝ} (hħ : ħ ≠ 0) {ψ₀ : STA} {p : Spacetime} (hψ : ψ₀ ∈ even Q)
     (h : vec p * ψ₀ = m • (ψ₀ * γ 0)) : DiracHestenes m ħ (planeWave ψ₀ p ħ) := by
   refine ⟨fun x => mul_mem hψ (rotor_mem_even _), fun x => ?_⟩

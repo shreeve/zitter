@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Tetrode
 
 /-!
@@ -59,13 +64,15 @@ theorem spatialRotor_mem_even (d : Fin 4 → ℝ) : spatialRotor d ∈ even Q :=
     exact Subalgebra.smul_mem _ (by first | exact one_mem _ | exact vec_mul_vec_mem_even _ _) _
 
 theorem spatialRotor_mul_reverse (d : Fin 4 → ℝ) :
-    spatialRotor d * reverse (spatialRotor d) = (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
+    spatialRotor d * reverse (spatialRotor d) =
+      (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
   simp only [spatialRotor, map_add, map_smul, reverse.map_one, reverse.map_mul, reverse_γ]
   sta_norm
   match_scalars <;> ring
 
 theorem reverse_spatialRotor_mul (d : Fin 4 → ℝ) :
-    reverse (spatialRotor d) * spatialRotor d = (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
+    reverse (spatialRotor d) * spatialRotor d =
+      (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2) • (1 : STA) := by
   simp only [spatialRotor, map_add, map_smul, reverse.map_one, reverse.map_mul, reverse_γ]
   sta_norm
   match_scalars <;> ring
@@ -165,7 +172,8 @@ theorem singular_cayley {c : Fin 8 → ℝ} (h0 : spinorOf c * reverse (spinorOf
   have hj := spinorOf_current c
   have e1 : ψ * (γ 0 * reverse ψ * γ 0 * ψ) = (ψ * γ 0 * reverse ψ) * γ 0 * ψ := by
     simp only [mul_assoc]
-  have e2 : vec (currentOf c) * γ 0 = (2 * currentOf c 0) • (1 : STA) - γ 0 * vec (currentOf c) := by
+  have e2 : vec (currentOf c) * γ 0 =
+      (2 * currentOf c 0) • (1 : STA) - γ 0 * vec (currentOf c) := by
     rw [← vec_γ0_anticomm]; abel
   have e3 : γ 0 * (ψ * γ 0 * reverse ψ) * ψ = γ 0 * ψ * γ 0 * (reverse ψ * ψ) := by
     simp only [mul_assoc]
@@ -283,10 +291,14 @@ theorem singular_factor {ψ : STA} (hψ : ψ ∈ even Q) :
     set D := d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2 + d 3 ^ 2
     by_cases hD : D = 0
     · have hd : d = 0 := by
-        have h0' : d 0 = 0 := by nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h1' : d 1 = 0 := by nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h2' : d 2 = 0 := by nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
-        have h3' : d 3 = 0 := by nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
+        have h0' : d 0 = 0 := by
+          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
+        have h1' : d 1 = 0 := by
+          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
+        have h2' : d 2 = 0 := by
+          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
+        have h3' : d 3 = 0 := by
+          nlinarith [sq_nonneg (d 0), sq_nonneg (d 1), sq_nonneg (d 2), sq_nonneg (d 3)]
         ext i; fin_cases i <;> simp [h0', h1', h2', h3']
       refine ⟨0, ![1, 0, 0, 0], b, le_rfl, by simp, hb, ?_⟩
       rw [hψd, hd, zero_smul]

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.SpinGroup
 
 /-!
@@ -185,7 +190,8 @@ theorem boost3_mem_spin : boost3 ∈ spinGroup Q := by
 
 theorem boost3_momentum (m : ℝ) : vec (boost3Mom m) * boost3 = m • (boost3 * γ 0) := by
   simp only [boost3Mom, boost3, vec_eq]
-  simp
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Pi.smul_apply, Matrix.cons_val_zero,
+      smul_eq_mul, Matrix.cons_val_one, mul_zero, zero_smul, add_zero, Matrix.cons_val]
   sta_norm
   match_scalars <;> ring
 
@@ -193,7 +199,9 @@ theorem boost3_momentum (m : ℝ) : vec (boost3Mom m) * boost3 = m • (boost3 *
 momentum with `p⁰ = 17m/8 > 0` on the mass shell. -/
 theorem boost3Mom_positive {m : ℝ} (hm : 0 < m) :
     0 < boost3Mom m 0 ∧ Q (boost3Mom m) = m ^ 2 := by
-  refine ⟨by simp [boost3Mom]; positivity, ?_⟩
+  refine ⟨by simp only [boost3Mom, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Pi.smul_apply,
+      Matrix.cons_val_zero, smul_eq_mul, Nat.ofNat_pos, div_pos_iff_of_pos_left,
+      mul_pos_iff_of_pos_right]; positivity, ?_⟩
   simp [boost3Mom, Q_apply]
   ring
 

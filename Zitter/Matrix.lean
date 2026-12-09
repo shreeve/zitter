@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Gauge
 import Zitter.Finite
 
@@ -14,12 +19,13 @@ This file proves it is the Dirac–Hestenes equation in another notation.
 * `diracRep` — the matrices `γ̂_μ` satisfy the Clifford relations (`gammaMap_sq`), so
   `γ_μ ↦ γ̂_μ` extends to a representation `ρ : STA → M₄(ℂ)`.
 * `toSTA : ℂ⁴ → STA⁺` — an explicit real-linear bijection onto the even subalgebra
-  (`toSTA_mem_even`, `fromSTA_toSTA`, `toSTA_fromSTA`; `spinorEquiv`), under which the matrix operations become
-  algebra operations: `γ̂_μ Ψ ↔ γ_μ ψ γ₀` (`toSTA_γhat`) and `iΨ ↔ ψ iσ₃` (`toSTA_I`).
+  (`toSTA_mem_even`, `fromSTA_toSTA`, `toSTA_fromSTA`; `spinorEquiv`), under which the matrix
+  operations become algebra operations: `γ̂_μ Ψ ↔ γ_μ ψ γ₀` (`toSTA_γhat`) and `iΨ ↔ ψ iσ₃`
+  (`toSTA_I`).
 * `diracMatrix_iff` — `Ψ` solves the matrix Dirac equation exactly when `toSTA ∘ Ψ` solves the
   Dirac–Hestenes equation; `diracHestenes_iff_matrix` — every Dirac–Hestenes solution arises so.
-* `fromSTA_restWave`, `matrix_restSolution`, `matrix_wrongEnergy` — the rest spinor `(e^{−imt/ħ}, 0, 0, 0)` solves
-  the matrix equation and the wrong energy does not.
+* `fromSTA_restWave`, `matrix_restSolution`, `matrix_wrongEnergy` — the rest spinor
+  `(e^{−imt/ħ}, 0, 0, 0)` solves the matrix equation and the wrong energy does not.
 
 The lower two components enter with the sign that makes the standard matrices match
 (`ψ = φ − η σ₃` in Pauli-spinor terms); the overall convention is otherwise Doran–Lasenby's.
@@ -49,7 +55,19 @@ theorem gammaMap_sq (v : Spacetime) :
   rw [Algebra.algebraMap_eq_smul_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gammaMap, γhat, Matrix.mul_apply, Fin.sum_univ_four, Q_apply, Complex.ext_iff, pow_two] <;> (first | ring1 | (constructor <;> ring1))
+    simp only [gammaMap, Fin.isValue, γhat, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val, LinearMap.add_apply, LinearMap.coe_smulRight, LinearMap.coe_proj,
+        Function.eval, Matrix.smul_of, Matrix.smul_cons, Complex.real_smul, mul_one, smul_zero,
+        Matrix.smul_empty, smul_neg, Matrix.of_add_of, Matrix.add_cons, Matrix.head_cons, add_zero,
+        Matrix.tail_cons, zero_add, Matrix.empty_add_empty, Fin.zero_eta, Matrix.mul_apply,
+        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_four, mul_zero,
+        mul_neg, Q_apply, pow_two, Matrix.smul_apply, Matrix.one_apply_eq, Complex.ofReal_sub,
+        Complex.ofReal_mul, Complex.ext_iff, Complex.add_re, Complex.mul_re, Complex.ofReal_re,
+        Complex.ofReal_im, sub_zero, Complex.neg_re, Complex.I_re, Complex.I_im, sub_self, neg_zero,
+        Complex.add_im, Complex.neg_im, Complex.mul_im, neg_mul, neg_neg, Complex.sub_re, zero_mul,
+        Complex.sub_im, Fin.mk_one, Nat.reduceAdd, ne_eq, zero_ne_one, not_false_eq_true,
+        Matrix.one_apply_ne, Complex.zero_re, Complex.zero_im, Fin.reduceFinMk, Fin.reduceEq,
+        and_true, one_ne_zero] <;> (first | ring1 | (constructor <;> ring1))
 
 
 /-- The Dirac representation `ρ : STA → M₄(ℂ)`, with `ρ(γ_μ) = γ̂_μ`. -/
@@ -132,26 +150,39 @@ theorem toSTA_mem_even (Ψ : Fin 4 → ℂ) : toSTA Ψ ∈ even Q := by
 
 theorem toSTA_γhat0 (Ψ : Fin 4 → ℂ) : toSTA ((γhat 0).mulVec Ψ) = γ 0 * toSTA Ψ * γ 0 := by
   simp only [toSTA_apply]
-  simp [γhat, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  simp only [Matrix.mulVec, dotProduct, γhat, Fin.isValue, Matrix.cons_val_zero, Matrix.of_apply,
+      Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_four, one_mul, Matrix.cons_val_one,
+      zero_mul, add_zero, Matrix.cons_val, zero_add, neg_mul, Complex.neg_re, neg_smul,
+      Complex.neg_im]
   sta_norm
 
 theorem toSTA_γhat1 (Ψ : Fin 4 → ℂ) : toSTA ((γhat 1).mulVec Ψ) = γ 1 * toSTA Ψ * γ 0 := by
   simp only [toSTA_apply]
-  simp [γhat, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  simp only [Matrix.mulVec, dotProduct, γhat, Fin.isValue, Matrix.cons_val_one,
+      Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+      Fin.sum_univ_four, zero_mul, add_zero, Matrix.cons_val, one_mul, zero_add, neg_mul,
+      Complex.neg_re, neg_smul, Complex.neg_im]
   sta_norm
-  try (match_scalars <;> ring)
+  match_scalars <;> ring
 
 theorem toSTA_γhat2 (Ψ : Fin 4 → ℂ) : toSTA ((γhat 2).mulVec Ψ) = γ 2 * toSTA Ψ * γ 0 := by
   simp only [toSTA_apply]
-  simp [γhat, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  simp only [Matrix.mulVec, dotProduct, γhat, Fin.isValue, Matrix.cons_val, Matrix.of_apply,
+      Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero, Fin.sum_univ_four, zero_mul,
+      Matrix.cons_val_one, add_zero, neg_mul, zero_add, Complex.neg_re, Complex.mul_re,
+      Complex.I_re, Complex.I_im, one_mul, zero_sub, neg_neg, Complex.neg_im, Complex.mul_im,
+      neg_smul]
   sta_norm
-  try (match_scalars <;> ring)
+  match_scalars <;> ring
 
 theorem toSTA_γhat3 (Ψ : Fin 4 → ℂ) : toSTA ((γhat 3).mulVec Ψ) = γ 3 * toSTA Ψ * γ 0 := by
   simp only [toSTA_apply]
-  simp [γhat, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  simp only [Matrix.mulVec, dotProduct, γhat, Fin.isValue, Matrix.cons_val, Matrix.of_apply,
+      Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero, Fin.sum_univ_four, zero_mul,
+      Matrix.cons_val_one, add_zero, one_mul, zero_add, neg_mul, Complex.neg_im, neg_smul,
+      Complex.neg_re]
   sta_norm
-  try (match_scalars <;> ring)
+  match_scalars <;> ring
 
 /-- `γ̂_μ Ψ ↔ γ_μ ψ γ₀`. -/
 theorem toSTA_γhat (μ : Fin 4) (Ψ : Fin 4 → ℂ) :
@@ -162,9 +193,10 @@ theorem toSTA_γhat (μ : Fin 4) (Ψ : Fin 4 → ℂ) :
 /-- `iΨ ↔ ψ iσ₃`. -/
 theorem toSTA_I (Ψ : Fin 4 → ℂ) : toSTA (Complex.I • Ψ) = toSTA Ψ * B := by
   simp only [toSTA_apply, B]
-  simp
+  simp only [Fin.isValue, Pi.smul_apply, smul_eq_mul, Complex.mul_re, Complex.I_re, zero_mul,
+      Complex.I_im, one_mul, zero_sub, neg_smul, Complex.mul_im, zero_add]
   sta_norm
-  try (match_scalars <;> ring)
+  match_scalars <;> ring
 
 /-! ## `toSTA` is onto the even subalgebra -/
 
@@ -216,10 +248,22 @@ theorem mem_spinors_of_mem_even {y : STA} (hy : y ∈ even Q) : y ∈ Spinors :=
       have e5 : mono 5 = spinorElt 7 := rfl
       have e6 : mono 6 = spinorElt 6 := rfl
       have e7 : mono 7 = spinorElt 4 := rfl
-      have e8 : mono 8 = -spinorElt 1 := by simp only [mono, spinorElt]; simp; sta_norm
-      have e9 : mono 9 = -spinorElt 3 := by simp only [mono, spinorElt]; simp; sta_norm
-      have e10 : mono 10 = -spinorElt 2 := by simp only [mono, spinorElt]; simp; sta_norm
-      have e15 : mono 15 = -spinorElt 5 := by simp only [mono, spinorElt]; simp; sta_norm
+      have e8 : mono 8 = -spinorElt 1 := by
+        simp only [mono, spinorElt]
+        simp only [Fin.isValue, Matrix.cons_val, Matrix.cons_val_one, Matrix.cons_val_zero]
+        sta_norm
+      have e9 : mono 9 = -spinorElt 3 := by
+        simp only [mono, spinorElt]
+        simp only [Fin.isValue, Matrix.cons_val]
+        sta_norm
+      have e10 : mono 10 = -spinorElt 2 := by
+        simp only [mono, spinorElt]
+        simp only [Fin.isValue, Matrix.cons_val]
+        sta_norm
+      have e15 : mono 15 = -spinorElt 5 := by
+        simp only [mono, spinorElt]
+        simp only [Fin.isValue, Matrix.cons_val]
+        sta_norm
       have e0 : mono 0 = spinorElt 0 := rfl
       rw [hev, e0, e5, e6, e7, e8, e9, e10, e15]
       repeat' apply add_mem
@@ -256,7 +300,7 @@ def spinorEquiv : (Fin 4 → ℂ) ≃ₗ[ℝ] even Q where
   map_smul' r a := Subtype.ext (map_smul toSTA r a)
   invFun y := fromSTA y
   left_inv Ψ := fromSTA_toSTA Ψ
-  right_inv y := Subtype.ext (toSTA_fromSTA y.2)
+  right_inv y := Subtype.ext (toSTA_fromSTA y.property)
 
 /-! ## Derivatives -/
 
@@ -277,7 +321,8 @@ theorem hasPartial_toSTA {Ψ : Spacetime → (Fin 4 → ℂ)} {μ : Fin 4} {x : 
 theorem hasDerivAt_of_hasPartial {Ψ : Spacetime → (Fin 4 → ℂ)} {μ : Fin 4} {x : Spacetime}
     {D : STA} (h : HasPartial (fun y => toSTA (Ψ y)) μ x D) :
     HasDerivAt (fun t : ℝ => Ψ (x + t • basis μ)) (fromSTA D) 0 :=
-  hasDerivAt_of_dual fun ℓ => by simpa only [LinearMap.comp_apply, fromSTA_toSTA] using h (ℓ ∘ₗ fromSTA)
+  hasDerivAt_of_dual fun ℓ => by
+    simpa only [LinearMap.comp_apply, fromSTA_toSTA] using h (ℓ ∘ₗ fromSTA)
 
 /-! ## The two equations -/
 

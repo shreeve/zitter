@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
 import Zitter.Gordon
 
 /-!
@@ -180,7 +185,10 @@ theorem hasCurl_magnetic (b : ℝ) (x : Spacetime) : HasCurl (magneticPotential 
       (magneticPotential b x)
   · simp only [curl, Fin.sum_univ_four, magneticPotential, basis, γup, vec_eq, wedge, η, B,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.single_apply]
-    simp
+    simp only [Fin.isValue, one_div, one_smul, zero_smul, Fin.reduceEq, ↓reduceIte, mul_zero,
+        add_zero, one_ne_zero, zero_mul, sub_self, smul_zero, neg_smul, mul_one, zero_add,
+        Algebra.mul_smul_comm, neg_mul, smul_neg, mul_neg, Algebra.smul_mul_assoc, sub_neg_eq_add,
+        smul_add, neg_neg, neg_zero]
     sta_norm
     match_scalars
     ring
