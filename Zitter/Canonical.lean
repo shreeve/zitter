@@ -104,9 +104,7 @@ theorem even_selfReverse {y : STA} (hy : y ∈ even Q) (hr : reverse y = y) :
   linear_combination (norm := module) (1 / 2 : ℝ) • h
 
 theorem reverse_mem_even {y : STA} (hy : y ∈ even Q) : reverse y ∈ even Q := by
-  change _ ∈ Subalgebra.toSubmodule (even Q)
-  rw [even_toSubmodule, reverse_mem_evenOdd_iff, ← even_toSubmodule]
-  exact hy
+  exact (reverse_mem_evenOdd_iff _).mpr hy
 
 /-- For a spinor `ψ`, `ψψ̃ = α + Iβ'`. -/
 theorem mul_reverse_eq {ψ : STA} (hψ : ψ ∈ even Q) :
@@ -192,66 +190,28 @@ theorem canonical_unique {ρ ρ' β β' : ℝ} {R R' : STA} (hρ : 0 < ρ) (hρ'
 
 /-! ## `R` is a Lorentz transformation; the current -/
 
-theorem reverse_mul_eq_one {R : STA} (hR : R * reverse R = 1) : reverse R * R = 1 := by
-  have hinj : Function.Injective (LinearMap.mulLeft ℝ R) := by
-    rw [LinearMap.injective_iff_surjective]
-    intro y; exact ⟨reverse R * y, by simp [← mul_assoc, hR]⟩
-  apply hinj
-  simp only [LinearMap.mulLeft_apply, ← mul_assoc, hR, one_mul, mul_one]
-
 /-- An odd, self-reverse element is a vector. -/
 theorem odd_selfReverse {y : STA} (hy : y ∈ evenOdd Q 1) (hr : reverse y = y) :
     ∃ w, y = vec w := by
-  have hy' : y ∈ V := V_eq_top ▸ Submodule.mem_top
-  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hy'
-  have hsplit : ∑ i, c i • mono i =
-      (c 0 • mono 0 + c 5 • mono 5 + c 6 • mono 6 + c 7 • mono 7 + c 8 • mono 8 +
-        c 9 • mono 9 + c 10 • mono 10 + c 15 • mono 15) +
-      (c 1 • mono 1 + c 2 • mono 2 + c 3 • mono 3 + c 4 • mono 4 + c 11 • mono 11 +
-        c 12 • mono 12 + c 13 • mono 13 + c 14 • mono 14) := by
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.reduceSucc]
-    abel
-  have hev : c 0 • mono 0 + c 5 • mono 5 + c 6 • mono 6 + c 7 • mono 7 + c 8 • mono 8 +
-      c 9 • mono 9 + c 10 • mono 10 + c 15 • mono 15 ∈ evenOdd Q 0 := by
-    rw [← even_toSubmodule]
-    have h2 : ∀ a b : Fin 4, γ a * γ b ∈ even Q := fun a b => vec_mul_vec_mem_even _ _
-    have h4 : γ 0 * (γ 1 * (γ 2 * γ 3)) ∈ even Q := by
-      rw [← mul_assoc]; exact mul_mem (h2 _ _) (h2 _ _)
-    repeat' apply add_mem
-    all_goals apply Subalgebra.smul_mem
-    exacts [one_mem _, h2 _ _, h2 _ _, h2 _ _, h2 _ _, h2 _ _, h2 _ _, h4]
-  have hod : c 1 • mono 1 + c 2 • mono 2 + c 3 • mono 3 + c 4 • mono 4 + c 11 • mono 11 +
-      c 12 • mono 12 + c 13 • mono 13 + c 14 • mono 14 ∈ evenOdd Q 1 := by
-    repeat' apply add_mem
-    all_goals exact Submodule.smul_mem _ _ (mono_odd_mem _ (by decide))
-  have hev0 : c 0 • mono 0 + c 5 • mono 5 + c 6 • mono 6 + c 7 • mono 7 + c 8 • mono 8 +
-      c 9 • mono 9 + c 10 • mono 10 + c 15 • mono 15 = 0 := by
-    refine Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ hev ?_
-    have := sub_mem hy hod
-    rwa [hsplit, add_sub_cancel_right] at this
-  rw [hsplit, hev0, zero_add] at hr ⊢
-  refine ⟨![c 1, c 2, c 3, c 4], ?_⟩
-  have hsum : ∀ x : STA, x = c 1 • mono 1 + c 2 • mono 2 + c 3 • mono 3 + c 4 • mono 4 +
-      c 11 • mono 11 + c 12 • mono 12 + c 13 • mono 13 + c 14 • mono 14 →
-      x + reverse x = (2 : ℝ) • vec ![c 1, c 2, c 3, c 4] := by
-    rintro x rfl
-    rw [vec_eq]
-    simp only [map_add, map_smul, mono, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, reverse.map_mul, reverse_γ]
-    sta_norm
-    match_scalars <;> ring
-  have h := hsum _ rfl
-  rw [hr] at h
-  linear_combination (norm := module) (1 / 2 : ℝ) • h
+  obtain ⟨e, he, w, t, ht, hrt, rfl⟩ := exists_split y
+  have he0 : e = 0 := by
+    refine Submodule.disjoint_def.mp (evenOdd_isCompl Q).disjoint _ (spinors_le_even he) ?_
+    have := sub_mem hy (add_mem (ι_mem_evenOdd_one Q w) ht)
+    rwa [add_assoc, add_sub_cancel_right] at this
+  subst he0
+  simp only [zero_add, map_add, reverse_ι, hrt] at hr
+  have : t = 0 := by
+    linear_combination (norm := module) (-1 / 2 : ℝ) • add_left_cancel hr
+  exact ⟨w, by simp [this]⟩
 
 /-- An even `R` with `RR̃ = 1` maps every vector to a vector of the same square: `a ↦ RaR̃` is a
 Lorentz transformation. -/
 theorem canonical_rotor {R : STA} (hRe : R ∈ even Q) (hR : R * reverse R = 1) (v : Spacetime) :
     ∃ w, R * vec v * reverse R = vec w ∧ Q w = Q v := by
-  have hRe' : R ∈ evenOdd Q 0 := by rw [← even_toSubmodule]; exact hRe
+  have hRe' : R ∈ evenOdd Q 0 := hRe
   have hodd : R * vec v * reverse R ∈ evenOdd Q 1 := by
     have := SetLike.mul_mem_graded (SetLike.mul_mem_graded hRe' (ι_mem_evenOdd_one Q v))
-      (show reverse R ∈ evenOdd Q 0 by rw [← even_toSubmodule]; exact reverse_mem_even hRe)
+      (reverse_mem_even hRe)
     simpa using this
   obtain ⟨w, hw⟩ := odd_selfReverse hodd (by
     rw [reverse.map_mul, reverse.map_mul, reverse_reverse, reverse_ι, mul_assoc])
@@ -259,7 +219,7 @@ theorem canonical_rotor {R : STA} (hRe : R ∈ even Q) (hR : R * reverse R = 1) 
   have hsq : vec w * vec w = R * (vec v * vec v) * reverse R := by
     rw [← hw]
     simp only [mul_assoc]
-    rw [← mul_assoc (reverse R) R, reverse_mul_eq_one hR, one_mul]
+    rw [← mul_assoc (reverse R) R, mul_eq_one_comm.mp hR, one_mul]
   rw [vec_mul_self, vec_mul_self, mul_smul_comm, mul_one, smul_mul_assoc, hR] at hsq
   exact smul_left_injective ℝ one_ne_zero hsq
 

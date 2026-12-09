@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "zitter: a machine-checked audit of Hestenes' zitter model of the electron"
+authors:
+  - family-names: Shreeve
+    given-names: Steve
+    affiliation: "Independent researcher, North Logan, Utah, USA"
+version: 1.0.0
+date-released: 2026-12-09
+license: Apache-2.0
+repository-code: "https://github.com/shreeve/zitter"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Dirac equation
+  - spacetime algebra
+  - zitterbewegung
+  - formal verification

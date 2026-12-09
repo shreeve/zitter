@@ -187,8 +187,7 @@ theorem transport_field {m e : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ} {A : 
       fderiv ℝ L x (basis μ) = fderiv ℝ L x (basis μ) * γ 0 := by
     intro μ
     have hp := hasDerivAt_kinMom (e := e) hS hA (hasDerivAt_line x μ)
-    have hl : HasDerivAt (fun t : ℝ => L (x + t • basis μ)) (fderiv ℝ L x (basis μ)) 0 :=
-      (hL x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_line x μ) (by simp)
+    have hl := hasDerivAt_partial (hL x) μ
     simp only [zero_smul, add_zero] at hp
     have hlhs := HasDerivAt.sta_mul (HasDerivAt.sta_vec hp) hl
     have hrhs := (HasDerivAt.sta_mul hl (hasDerivAt_const (0 : ℝ) (γ 0))).const_smul m
@@ -209,8 +208,7 @@ theorem transport_field {m e : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ} {A : 
       curl_smul, curl_sub, curl_smul, curl_grad H hsymm]
     module
   rw [hcurl] at hcore
-  refine ⟨curl dA, ⟨dA, fun μ => (hA x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ)
-    (hasDerivAt_line x μ) (by simp), rfl⟩, ?_⟩
+  refine ⟨curl dA, ⟨dA, fun μ => hasDerivAt_partial (hA x) μ, rfl⟩, ?_⟩
   have hd := (hL x).hasFDerivAt.comp_hasDerivAt τ hX
   refine hd.congr_deriv ?_
   have hsum : fderiv ℝ L x ((1 / m) • kinMom e S A x) =
@@ -257,7 +255,11 @@ Take any curve through that point tangent to `v = (∇S − eA)/m`, in a gauge w
 there. Then the normalized spinor `R = ψ/√ρ` obeys **P4 exactly**, with `g = 2` and
 `ω = 2m/ħ`:
 
-  `Ṙ = (e/2m) F R − (ω/2) R iσ₃`,  `F = ∇∧A`. -/
+  `Ṙ = (e/2m) F R − (ω/2) R iσ₃`,  `F = ∇∧A`.
+
+The statement has no hypothesis `ħ ≠ 0`. At `ħ = 0` Lean's `x/0 = 0` makes the frequency term
+vanish, so the result is then only the statement with `ω = 0`; for `ħ ≠ 0` it is P4 with
+`ω = 2m/ħ`. -/
 theorem semiclassical_P4 {m e ħ : ℝ} (hm : m ≠ 0) {S : Spacetime → ℝ}
     {A : Spacetime → Spacetime} {L : Spacetime → STA} {ρ : Spacetime → ℝ}
     (hS : ContDiff ℝ 2 S) (hA : Differentiable ℝ A) (hL : Differentiable ℝ L)
@@ -334,6 +336,7 @@ def crossedL (m e κ : ℝ) (y : Spacetime) : STA :=
       (e ^ 2 * (y 0 - y 3) ^ 2 / (2 * m ^ 2)) • (γ 3 * γ 0)) *
     ((1 : STA) + (κ * y 0) • (γ 3 * γ 1))
 
+/-- The norm `LL̃ = ρ` of `crossedL`. -/
 def crossedρ (m e κ : ℝ) (y : Spacetime) : ℝ :=
   2 * (2 + e ^ 2 * (y 0 - y 3) ^ 2 / (2 * m ^ 2)) * (1 + (κ * y 0) ^ 2)
 
@@ -382,7 +385,7 @@ theorem crossedL_line (m e κ : ℝ) (c : Spacetime) :
   · funext t
     simp only [crossedL, Pi.smul_apply, smul_eq_mul]
     congr 2
-    · congr 1; ring
+    · congr 1; module
   · simp
     module
 

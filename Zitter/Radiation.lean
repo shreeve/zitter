@@ -87,7 +87,7 @@ def circlePower (e r v : ℝ) : ℝ := (2 / 3) * e ^ 2 * v ^ 4 / (r ^ 2 * (1 - v
 
 /-- **Liénard's power on a circle.** With speed `v = rω`, `β ⊥ a`, `|a| = v²/r`, and the power is
 `(2/3) e² v⁴ / (r² (1 − v²)²)`. -/
-theorem circle_lienard (e r ω t : ℝ) (hr : r ≠ 0) (hv : (r * ω) ^ 2 ≠ 1) :
+theorem circle_lienard (e r ω t : ℝ) (hv : (r * ω) ^ 2 ≠ 1) :
     lienard e (circleVel r ω t) (circleAcc r ω t) = circlePower e r (r * ω) := by
   have h1 := sin_sq_add_cos_sq (ω * t)
   have hvv : circleVel r ω t ⬝ᵥ circleVel r ω t = (r * ω) ^ 2 := by
@@ -99,16 +99,16 @@ theorem circle_lienard (e r ω t : ℝ) (hr : r ≠ 0) (hv : (r * ω) ^ 2 ≠ 1)
     simp [circleVel, circleAcc, cross_apply, dotProduct, Fin.sum_univ_three]
     linear_combination (r ^ 4 * ω ^ 6 * (sin (ω * t) ^ 2 + cos (ω * t) ^ 2 + 1)) * h1
   rw [lienard, hvv, haa, hx, circlePower]
+  by_cases hr : r = 0
+  · simp [hr]
   have h2 : (1 : ℝ) - (r * ω) ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hv)
   field_simp
 
-/-- **The power is unbounded as the speed approaches `c`.** -/
-theorem circlePower_tendsto {e r : ℝ} (he : e ≠ 0) (hr : r ≠ 0) :
-    Tendsto (circlePower e r) (𝓝[<] 1) atTop := by
-  have hc : 0 < (2 / 3) * e ^ 2 / r ^ 2 := by positivity
-  have hnum : Tendsto (fun v : ℝ => (2 / 3) * e ^ 2 / r ^ 2 * v ^ 4) (𝓝[<] 1)
-      (𝓝 ((2 / 3) * e ^ 2 / r ^ 2 * 1 ^ 4)) :=
-    ((continuous_const.mul (continuous_pow 4)).tendsto 1).mono_left nhdsWithin_le_nhds
+/-- The shared limit behind both blow-up theorems: `c vⁿ / (1 − v²)² → ∞` as `v → 1⁻`. -/
+theorem tendsto_pow_div_one_sub_sq_sq {c : ℝ} (hc : 0 < c) (n : ℕ) :
+    Tendsto (fun v : ℝ => c * v ^ n / (1 - v ^ 2) ^ 2) (𝓝[<] 1) atTop := by
+  have hnum : Tendsto (fun v : ℝ => c * v ^ n) (𝓝[<] 1) (𝓝 (c * 1 ^ n)) :=
+    ((continuous_const.mul (continuous_pow n)).tendsto 1).mono_left nhdsWithin_le_nhds
   have hden : Tendsto (fun v : ℝ => (1 - v ^ 2) ^ 2) (𝓝[<] 1) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
     · have : Tendsto (fun v : ℝ => (1 - v ^ 2) ^ 2) (𝓝 1) (𝓝 ((1 - 1 ^ 2) ^ 2)) :=
@@ -117,11 +117,17 @@ theorem circlePower_tendsto {e r : ℝ} (he : e ≠ 0) (hr : r ≠ 0) :
     · filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with v hv
       have : 0 < 1 - v ^ 2 := by nlinarith [hv.1, hv.2]
       exact pow_pos this 2
-  have h := (tendsto_inv_nhdsGT_zero.comp hden)
-  have := Tendsto.pos_mul_atTop (by simpa using hc) hnum h
+  have := Tendsto.pos_mul_atTop (by simpa using hc) hnum (tendsto_inv_nhdsGT_zero.comp hden)
   refine this.congr' ?_
   filter_upwards with v
-  simp only [Function.comp, circlePower]
+  simp only [Function.comp, div_eq_mul_inv]
+
+/-- **The power is unbounded as the speed approaches `c`.** -/
+theorem circlePower_tendsto {e r : ℝ} (he : e ≠ 0) (hr : r ≠ 0) :
+    Tendsto (circlePower e r) (𝓝[<] 1) atTop := by
+  have hc : 0 < (2 / 3) * e ^ 2 / r ^ 2 := by positivity
+  refine (tendsto_pow_div_one_sub_sq_sq hc 4).congr fun v => ?_
+  simp only [circlePower]
   field_simp
 
 /-! ## On P1's circle -/
@@ -152,23 +158,9 @@ theorem zitter_radiates_rest_energy {α m : ℝ} (hα : 1 / 138 ≤ α) (hm : 0 
 
 /-- And it grows without bound as `v → 1`. -/
 theorem zitterTurnEnergy_tendsto {α m : ℝ} (hα : 0 < α) (hm : 0 < m) :
-    Tendsto (zitterTurnEnergy α m) (𝓝[<] 1) atTop := by
-  have hc : 0 < (8 * π / 3) * α * m := by positivity
-  have hnum : Tendsto (fun v : ℝ => (8 * π / 3) * α * m * v ^ 3) (𝓝[<] 1)
-      (𝓝 ((8 * π / 3) * α * m * 1 ^ 3)) :=
-    ((continuous_const.mul (continuous_pow 3)).tendsto 1).mono_left nhdsWithin_le_nhds
-  have hden : Tendsto (fun v : ℝ => (1 - v ^ 2) ^ 2) (𝓝[<] 1) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
-    · have : Tendsto (fun v : ℝ => (1 - v ^ 2) ^ 2) (𝓝 1) (𝓝 ((1 - 1 ^ 2) ^ 2)) :=
-        ((continuous_const.sub (continuous_pow 2)).pow 2).tendsto 1
-      simpa using this.mono_left nhdsWithin_le_nhds
-    · filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with v hv
-      have : 0 < 1 - v ^ 2 := by nlinarith [hv.1, hv.2]
-      exact pow_pos this 2
-  have := Tendsto.pos_mul_atTop (by simpa using hc) hnum (tendsto_inv_nhdsGT_zero.comp hden)
-  refine this.congr' ?_
-  filter_upwards with v
-  simp only [Function.comp, zitterTurnEnergy, div_eq_mul_inv]
+    Tendsto (zitterTurnEnergy α m) (𝓝[<] 1) atTop :=
+  (tendsto_pow_div_one_sub_sq_sq (by positivity : 0 < (8 * π / 3) * α * m) 3).congr fun v => by
+    simp only [zitterTurnEnergy]
 
 /-- Non-vacuity of `lienard`: a charge at rest with no acceleration does not radiate, an
 accelerated one does. -/

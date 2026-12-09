@@ -60,12 +60,12 @@ theorem reverse_pauli (q : Fin 4 → ℝ) :
   sta_norm
   match_scalars <;> ring
 
-/-- Pauli spinors commute with `γ₀`. -/
+/-- Pauli spinors commute with `γ₀` (certifies the definition of `pauli`; not used below). -/
 theorem pauli_comm_γ0 (q : Fin 4 → ℝ) : pauli q * γ 0 = γ 0 * pauli q := by
   simp only [pauli]
   sta_norm
 
-/-- Their current `ψγ₀ψ̃` is `ρ γ₀`: at rest. -/
+/-- Their current `ψγ₀ψ̃` is `ρ γ₀`: at rest (certifies the module doc; not used below). -/
 theorem pauli_current (q : Fin 4 → ℝ) :
     pauli q * γ 0 * reverse (pauli q) = (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2 + q 3 ^ 2) • γ 0 := by
   rw [reverse_pauli]
@@ -73,7 +73,8 @@ theorem pauli_current (q : Fin 4 → ℝ) :
   sta_norm
   match_scalars <;> ring
 
-/-- Their `ψψ̃` is the scalar `ρ`: Takabayasi angle `0`. -/
+/-- Their `ψψ̃` is the scalar `ρ`: Takabayasi angle `0` (certifies the module doc; not used
+below). -/
 theorem pauli_takabayasi (q : Fin 4 → ℝ) :
     pauli q * reverse (pauli q) = (q 0 ^ 2 + q 1 ^ 2 + q 2 ^ 2 + q 3 ^ 2) • (1 : STA) := by
   rw [reverse_pauli]
@@ -152,7 +153,8 @@ theorem spinDensity_div {q : Spacetime → Fin 4 → ℝ} (hq : ∀ i, Different
 /-- **The magnetization current is twice the Belinfante momentum.** For a differentiable Pauli
 field, at every point, the divergence `∇·S` of the spin density (Gordon's spin term) is twice the
 momentum density `½∇×s` that the Belinfante tensor adds to Tetrode's. So the spin part of the
-charge current, `(e/m)∇·S`, is `2(e/m)` times the spin part of the momentum flow. -/
+charge current, `(e/m)∇·S`, is `2(e/m)` times the spin part of the momentum flow. For `m ≠ 0`; at
+`m = 0` both sides are `0` (`e/0 = 0`), and the content is `∇·S = ∇×s` (`spinDensity_div`). -/
 theorem gordon_twice_belinfante {q : Spacetime → Fin 4 → ℝ}
     (hq : ∀ i, Differentiable ℝ fun z => q z i) (ħ e m : ℝ) (a x : Spacetime) :
     let ψx := pauli (q x)
@@ -197,7 +199,8 @@ theorem comoving_charge_g1 {s : Space → Space} (hs : ∀ i, ContDiff ℝ 1 fun
       (e / (2 * m)) * ∫ x, s x i := by
   rw [moment_of_flow hs hc]; congr 1; ring
 
-/-- The two moments differ whenever there is a charge and a spin. -/
+/-- The two moments `(e/2m) L` and `(2e/2m) L` differ whenever `e, m, L ≠ 0`. This is real
+arithmetic in `e, m, L`; `comoving_ne_gordon_flow` states it for the flows of `moment_of_flow`. -/
 theorem comoving_ne_gordon {e m : ℝ} (he : e ≠ 0) (hm : m ≠ 0) {L : ℝ} (hL : L ≠ 0) :
     (e / m / 2) * L ≠ (2 * e / m / 2) * L := by
   intro h
@@ -205,6 +208,16 @@ theorem comoving_ne_gordon {e m : ℝ} (he : e ≠ 0) (hm : m ≠ 0) {L : ℝ} (
   rcases mul_eq_zero.mp this with h1 | h1
   · field_simp at h1; exact he (by linarith)
   · exact hL h1
+
+/-- **The two flows have different moments.** For a spin field `s` with `∫sᵢ ≠ 0`, the moment of
+the current `(e/m)·½∇×s` (charge with the momentum) differs from that of `(2e/m)·½∇×s` (Gordon). -/
+theorem comoving_ne_gordon_flow {s : Space → Space} (hs : ∀ i, ContDiff ℝ 1 fun x => s x i)
+    (hc : ∀ i, HasCompactSupport fun x => s x i) {e m : ℝ} (he : e ≠ 0) (hm : m ≠ 0) (i : Fin 3)
+    (hL : ∫ x, s x i ≠ 0) :
+    (1 / 2 : ℝ) * ∫ x, (x ⨯₃ ((e / m) • ((1 / 2 : ℝ) • curl3 s x))) i ≠
+      (1 / 2 : ℝ) * ∫ x, (x ⨯₃ ((2 * e / m) • ((1 / 2 : ℝ) • curl3 s x))) i := by
+  rw [moment_of_flow hs hc, moment_of_flow hs hc]
+  exact comoving_ne_gordon he hm hL
 
 /-! ## Non-vacuity -/
 

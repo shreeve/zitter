@@ -50,6 +50,26 @@ theorem reverse_mul_rotor (θ : ℝ) : reverse (rotor θ) * rotor θ = 1 := by
   sta_norm
   match_scalars <;> nlinarith [sin_sq_add_cos_sq (θ / 2)]
 
+theorem rotor_zero : rotor 0 = 1 := by simp [rotor]
+
+theorem rotor_add (a b : ℝ) : rotor a * rotor b = rotor (a + b) := by
+  simp only [rotor, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, B_mul_B,
+    smul_neg]
+  rw [add_div, cos_add, sin_add]
+  match_scalars <;> ring
+
+theorem B_comm_γ0 : B * γ 0 = γ 0 * B := by simp only [B]; sta_norm
+theorem B_comm_γ3 : B * γ 3 = γ 3 * B := by simp only [B]; sta_norm
+
+theorem rotor_comm_B (θ : ℝ) : B * rotor θ = rotor θ * B := by
+  simp only [rotor, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+
+theorem rotor_comm_γ0 (θ : ℝ) : rotor θ * γ 0 = γ 0 * rotor θ := by
+  simp only [rotor, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, B_comm_γ0]
+
+theorem rotor_comm_γ3 (θ : ℝ) : rotor θ * γ 3 = γ 3 * rotor θ := by
+  simp only [rotor, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, B_comm_γ3]
+
 /-- Double-angle bookkeeping used by the frame-rotation theorems. -/
 private theorem half_angle (θ : ℝ) :
     cos θ = cos (θ / 2) * cos (θ / 2) - sin (θ / 2) * sin (θ / 2) ∧
@@ -64,8 +84,7 @@ private theorem half_angle (θ : ℝ) :
 /-! ## The rotor rotates the frame in the spin plane -/
 
 theorem rotor_γ0 (θ : ℝ) : rotor θ * γ 0 * reverse (rotor θ) = γ 0 := by
-  rw [reverse_rotor]; simp only [rotor, B]; sta_norm
-  match_scalars <;> nlinarith [sin_sq_add_cos_sq (θ / 2)]
+  rw [rotor_comm_γ0, mul_assoc, rotor_mul_reverse, mul_one]
 
 theorem rotor_γ1 (θ : ℝ) :
     rotor θ * γ 1 * reverse (rotor θ) = cos θ • γ 1 + sin θ • γ 2 := by
@@ -80,12 +99,10 @@ theorem rotor_γ2 (θ : ℝ) :
   match_scalars <;> ring
 
 theorem rotor_γ3 (θ : ℝ) : rotor θ * γ 3 * reverse (rotor θ) = γ 3 := by
-  rw [reverse_rotor]; simp only [rotor, B]; sta_norm
-  match_scalars <;> nlinarith [sin_sq_add_cos_sq (θ / 2)]
+  rw [rotor_comm_γ3, mul_assoc, rotor_mul_reverse, mul_one]
 
 /-- The spin plane itself is invariant under its own rotation. -/
 theorem rotor_B (θ : ℝ) : rotor θ * B * reverse (rotor θ) = B := by
-  rw [reverse_rotor]; simp only [rotor, B]; sta_norm
-  match_scalars <;> nlinarith [sin_sq_add_cos_sq (θ / 2)]
+  rw [← rotor_comm_B, mul_assoc, rotor_mul_reverse, mul_one]
 
 end Zitter

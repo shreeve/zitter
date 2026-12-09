@@ -8,8 +8,8 @@ import Zitter.Transport
 /-!
 # The Belinfante term, derived from the Dirac equation
 
-`Tetrode.lean` took the Belinfante momentum `½∇×s` from standard theory. Here it is derived from
-the Tetrode tensor `T_ν` and the coupled Dirac–Hestenes equation, at every point.
+The Belinfante momentum `½∇×s` is derived from the Tetrode tensor `T_ν` and the coupled
+Dirac–Hestenes equation, at every point.
 
 **The antisymmetric part is the curl of the spin** (`tetrode_skew`). For a solution,
 `Σ γ^ν ∧ T_ν = I(∇∧s)`, with `s = (ħ/2)ψγ₃ψ̃` the spin vector. For a vector-valued tensor this
@@ -35,7 +35,7 @@ momentum is `∫ s⃗`.
 positive energy, has `∇×s = (0, 0, 75m/32, 0)` at a point; there the Tetrode tensor is not
 symmetric and the Belinfante flow is not zero.
 
-One input is still taken from standard theory: that `tetrode` is Dirac's canonical tensor.
+The input from standard theory is that `tetrode` is Dirac's canonical tensor.
 -/
 
 noncomputable section
@@ -267,14 +267,45 @@ def dotT (a S : STA) : STA := (1 / 2 : ℝ) • (a * S + S * a)
 /-- The Belinfante superpotential `K(a, b) = −½ (a·S)·b` of the spin trivector `S = Is`. -/
 def superpot (S a b : STA) : STA := -(1 / 2 : ℝ) • dotV (dotT a S) b
 
-set_option maxHeartbeats 400000 in
--- `sta_norm` expands two nested products of four general vectors into many basis monomials.
+theorem superpot_add_left (S a a' b : STA) :
+    superpot S (a + a') b = superpot S a b + superpot S a' b := by
+  simp only [superpot, dotT, dotV, mul_add, add_mul, smul_add, smul_sub]
+  module
+
+theorem superpot_smul_left (S : STA) (c : ℝ) (a b : STA) :
+    superpot S (c • a) b = c • superpot S a b := by
+  simp only [superpot, dotT, dotV, smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_add,
+    smul_sub]
+  module
+
+theorem superpot_add_right (S a b b' : STA) :
+    superpot S a (b + b') = superpot S a b + superpot S a b' := by
+  simp only [superpot, dotV, mul_add, add_mul, smul_add, smul_sub]
+  module
+
+theorem superpot_smul_right (S : STA) (c : ℝ) (a b : STA) :
+    superpot S a (c • b) = c • superpot S a b := by
+  simp only [superpot, dotV, smul_mul_assoc, mul_smul_comm, smul_sub]
+  module
+
 /-- The superpotential is antisymmetric in its two vector slots. -/
 theorem superpot_antisymm (s a b : Spacetime) :
     superpot (I * vec s) (vec a) (vec b) = -superpot (I * vec s) (vec b) (vec a) := by
-  simp only [superpot, dotT, dotV, vec_eq, I]
-  sta_norm
-  match_scalars <;> ring
+  have basis_case : ∀ i j : Fin 4, superpot (I * vec s) (γ i) (γ j) =
+      -superpot (I * vec s) (γ j) (γ i) := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp only [superpot, dotT, dotV, vec_eq, I] <;>
+      simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue] <;> sta_norm <;>
+      match_scalars <;> ring
+  have key : ∀ (a : Spacetime) (j : Fin 4), superpot (I * vec s) (vec a) (γ j) =
+      -superpot (I * vec s) (γ j) (vec a) := by
+    intro a j
+    rw [vec_eq a]
+    simp only [superpot_add_left, superpot_smul_left, superpot_add_right, superpot_smul_right,
+      basis_case _ j, neg_add, smul_neg]
+  rw [vec_eq b]
+  simp only [superpot_add_right, superpot_smul_right, superpot_add_left, superpot_smul_left,
+    key a, neg_add, smul_neg]
 
 /-- **The improvement is a divergence.** `M_ν = Σ_λ ∂_λ K(γ^λ, γ_ν)` with `K` the superpotential
 of `S = Is`, since `∂_λ (Is) = I ∂_λ s`. -/

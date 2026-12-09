@@ -85,23 +85,19 @@ theorem quaternion_of_comm_γ0 {ψ : STA} (hψ : ψ ∈ even Q) (h : ψ * γ 0 =
     rw [sub_eq_zero.mpr h] at e
     have e2 := congrArg (· * γ 0) e.symm
     simp only [smul_mul_assoc, mul_assoc, γ0_mul_γ0, mul_one, zero_mul] at e2
-    rcases smul_eq_zero.mp e2 with h2 | h2
-    · norm_num at h2
-    · exact h2
+    exact (smul_eq_zero.mp e2).resolve_left two_ne_zero
   have hc' : currentOf c' 0 = 0 := by
     have := spinorOf_current c'
     rw [h0, zero_mul, zero_mul] at this
     have := congrFun (vec_injective (this.symm.trans (map_zero vec).symm)) 0
     simpa using this
   simp only [currentOf, c', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hc'
-  have h4 : c 4 = 0 := by
-    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h5 : c 5 = 0 := by
-    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h6 : c 6 = 0 := by
-    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
-  have h7 : c 7 = 0 := by
-    nlinarith [sq_nonneg (c 4), sq_nonneg (c 5), sq_nonneg (c 6), sq_nonneg (c 7)]
+  have hz := (Finset.sum_sq_eq_zero_iff Finset.univ c').mp
+    (by simpa [c', Fin.sum_univ_eight] using hc')
+  have h4 : c 4 = 0 := by simpa [c'] using hz 4 (Finset.mem_univ _)
+  have h5 : c 5 = 0 := by simpa [c'] using hz 5 (Finset.mem_univ _)
+  have h6 : c 6 = 0 := by simpa [c'] using hz 6 (Finset.mem_univ _)
+  have h7 : c 7 = 0 := by simpa [c'] using hz 7 (Finset.mem_univ _)
   refine ⟨![c 0, c 1, c 2, c 3], ?_⟩
   simp only [spinorOf, Fin.sum_univ_eight, spinorElt, spatialRotor, h4, h5, h6, h7,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, zero_smul, add_zero]
@@ -206,19 +202,14 @@ theorem canonical_form_spin {ψ : STA} (hψ : ψ ∈ even Q) (h : ψ * reverse �
 theorem singular_factor_spin {ψ : STA} (hψ : ψ ∈ even Q) :
     ψ * reverse ψ = 0 ↔
       ∃ (l : ℝ) (V W : STA), 0 ≤ l ∧ V ∈ spinGroup Q ∧ W ∈ spinGroup Q ∧
-        V * γ 0 = γ 0 * V ∧ W * γ 0 = γ 0 * W ∧ ψ = l • (V * P3 * reverse W) := by
+        V * γ 0 = γ 0 * V ∧ W * γ 0 = γ 0 * W ∧ ψ = l • (V * Pplus * reverse W) := by
   constructor
   · intro h0
     obtain ⟨l, a, b, hl, ha, hb, rfl⟩ := (singular_factor hψ).mp h0
     exact ⟨l, _, _, hl, spatialRotor_mem_spin ha, spatialRotor_mem_spin hb,
       spatialRotor_comm_γ0 a, spatialRotor_comm_γ0 b, rfl⟩
   · rintro ⟨l, V, W, -, hV, hW, -, -, rfl⟩
-    have hWW := spin_reverse_mul hW
-    have : V * P3 * reverse W * reverse (V * P3 * reverse W) =
-        V * (P3 * (reverse W * W) * reverse P3) * reverse V := by
-      simp only [reverse.map_mul, reverse_reverse, mul_assoc]
-    rw [map_smul, smul_mul_smul_comm, this, hWW, mul_one, P3_mul_reverse, mul_zero, zero_mul,
-      smul_zero]
+    rw [map_smul, smul_mul_smul_comm, factor_mul_reverse _ _ (spin_reverse_mul hW), smul_zero]
 
 /-- Not every element with `R R̃ = ±1` is a rotor: `I` is even with `I Ĩ = −1`, and `γ₀` has
 `γ₀ γ̃₀ = 1` but is odd. Neither is in the spin group. -/
@@ -227,11 +218,7 @@ theorem I_not_spin : I ∉ spinGroup Q := fun h => by
     simp only [I, reverse.map_mul, reverse_γ]
     sta_norm
   have h1 : (-1 : STA) = 1 := e.symm.trans (spin_mul_reverse h)
-  have h2 : (2 : ℝ) • (1 : STA) = 0 := by
-    rw [two_smul]; nth_rewrite 1 [← h1]; exact neg_add_cancel 1
-  rcases smul_eq_zero.mp h2 with h3 | h3
-  · norm_num at h3
-  · exact one_ne_zero h3
+  exact one_ne_zero (eq_zero_of_eq_neg h1.symm)
 
 theorem γ0_not_spin : γ 0 ∉ spinGroup Q := fun h =>
   vec_not_mem_even (v := basis 0) (by simp [basis]) (spinGroup.mem_even h)
