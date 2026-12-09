@@ -23,7 +23,7 @@ external = {"CliffordAlgebra", "spinGroup", "HasDerivAt", "lake", "propext", "Qu
 cited = {}
 for doc in ("README.md", "THEOREMS.md"):
     for tok in re.findall(r"`([^`\n]+)`", open(doc, encoding="utf-8").read()):
-        if len(tok) > 4 and re.fullmatch(r"[A-Za-zα-ωΑ-Ωₐ-ₜ₀-₉'.]+(_[A-Za-zα-ωΑ-Ω0-9₀-₉'.]+)+|[a-z][a-z0-9]*[A-Z][A-Za-z0-9_'.]*", tok):
+        if len(tok) > 4 and re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωₐ-ₜ₀-₉'.]+(_[A-Za-zα-ωΑ-Ω0-9₀-₉'.]+)+|[a-z][a-z0-9]*[A-Z][A-Za-z0-9_'.]*", tok):
             cited.setdefault(tok, doc)
 for tok in re.findall(r"\\lean\{([^}]*)\}", open("paper/zitter.tex", encoding="utf-8").read()):
     if tok != r"\urlstyle{tt":
