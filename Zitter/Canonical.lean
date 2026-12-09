@@ -104,9 +104,7 @@ theorem even_selfReverse {y : STA} (hy : y ∈ even Q) (hr : reverse y = y) :
   linear_combination (norm := module) (1 / 2 : ℝ) • h
 
 theorem reverse_mem_even {y : STA} (hy : y ∈ even Q) : reverse y ∈ even Q := by
-  change _ ∈ Subalgebra.toSubmodule (even Q)
-  rw [even_toSubmodule, reverse_mem_evenOdd_iff, ← even_toSubmodule]
-  exact hy
+  exact (reverse_mem_evenOdd_iff _).mpr hy
 
 /-- For a spinor `ψ`, `ψψ̃ = α + Iβ'`. -/
 theorem mul_reverse_eq {ψ : STA} (hψ : ψ ∈ even Q) :
@@ -210,10 +208,10 @@ theorem odd_selfReverse {y : STA} (hy : y ∈ evenOdd Q 1) (hr : reverse y = y) 
 Lorentz transformation. -/
 theorem canonical_rotor {R : STA} (hRe : R ∈ even Q) (hR : R * reverse R = 1) (v : Spacetime) :
     ∃ w, R * vec v * reverse R = vec w ∧ Q w = Q v := by
-  have hRe' : R ∈ evenOdd Q 0 := by rw [← even_toSubmodule]; exact hRe
+  have hRe' : R ∈ evenOdd Q 0 := hRe
   have hodd : R * vec v * reverse R ∈ evenOdd Q 1 := by
     have := SetLike.mul_mem_graded (SetLike.mul_mem_graded hRe' (ι_mem_evenOdd_one Q v))
-      (show reverse R ∈ evenOdd Q 0 by rw [← even_toSubmodule]; exact reverse_mem_even hRe)
+      (reverse_mem_even hRe)
     simpa using this
   obtain ⟨w, hw⟩ := odd_selfReverse hodd (by
     rw [reverse.map_mul, reverse.map_mul, reverse_reverse, reverse_ι, mul_assoc])
