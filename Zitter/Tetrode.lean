@@ -22,10 +22,13 @@ wave: there the spin enters Dirac's angular momentum only as the separate spin t
 **The Belinfante term** (`integral_cross_curl`). The symmetric (Belinfante) tensor adds to the
 momentum density the circulating flow `½∇×s`, with `s` the spin density. For a compactly
 supported `C¹` field `s`, `∫ x × (∇×s) = 2 ∫ s`, so this flow carries orbital angular momentum
-`∫ s`: exactly the spin (`belinfante_angular_momentum`). The magnetization current `∇×M` of the
-Gordon magnetization `M = (e/m) s` is `2e/m` times the same flow, so its moment `½∫x × ∇×M` is
-`(e/m)∫s`: `g = 2` (`belinfante_moment`). A point charge carries current `e/m` times its momentum
-and gives `g = 1` (`no_orbit_gives_g2`).
+`∫ s`: exactly the spin (`belinfante_angular_momentum`). The `g = 2` reading of
+`belinfante_moment` rests on two inputs that are not proved here. From classical electrodynamics:
+the magnetic moment of a current `j` is `½∫x × j`. From Dirac theory (the Gordon decomposition,
+`gordon_charge`): the magnetization current of `M = (e/m) s` is `(e/m)∇×s`. Given both, this
+current is `2e/m` times the Belinfante flow and its moment is `(e/m)∫s`. So the `g = 2` conclusion
+is conditional on these inputs. A point charge carries current `e/m` times its momentum and gives
+`g = 1` (`no_orbit_gives_g2`, itself conditional on the classical loop moment).
 
 **What this says about P5.** The spin is orbital angular momentum, but of the wave's circulating
 momentum `½∇×s`, which vanishes wherever `s` is uniform (inside a plane wave) and lives where the
@@ -69,7 +72,9 @@ theorem η_mul_self (ν : Fin 4) : η ν * η ν = 1 := by
   fin_cases ν <;> simp [η]
 
 /-- **The Tetrode tensor is gauge invariant**: under `ψ ↦ ψ R(χ)`, `A ↦ A + (ħ/2e)∇χ` (with the
-derivatives of `ψ R(χ)` given by the product rule) it does not change. -/
+derivatives of `ψ R(χ)` given by the product rule) it does not change. The statement carries the
+product-rule derivatives as an explicit formula, not as `HasPartial` hypotheses on `ψ R(χ)`; the
+link to the partials of that product is by shape (`Coupling.lean`). -/
 theorem tetrode_gauge {ħ e : ℝ} (he : e ≠ 0) (a : Spacetime) (w : STA) (D : Fin 4 → STA)
     (θ : ℝ) (d : Fin 4 → ℝ) (ν : Fin 4) :
     tetrode ħ e (a + (ħ / (2 * e)) • grad d) (w * rotor θ)
@@ -204,7 +209,7 @@ theorem integral_coord_mul_pd {f : Space → ℝ} (hf : ContDiff ℝ 1 f) (hc : 
   rw [show (∫ x, x i * pd f j x) = ∫ x, x i * fderiv ℝ f x (Pi.single j 1) from rfl, key]
   split_ifs <;> simp
 
-/-- **`∫ x × (∇×s) = 2 ∫ s`** for a compactly supported `C¹` field `s`, component by component. -/
+/-- The `a`-component of `∫ x × (∇×s) = 2 ∫ s`, written for any `b, c` distinct from `a`. -/
 theorem integral_cross_curl_aux {s : Space → Space} (hs : ∀ i, ContDiff ℝ 1 fun x => s x i)
     (hc : ∀ i, HasCompactSupport fun x => s x i) {a b c : Fin 3} (hab : a ≠ b) (hac : a ≠ c) :
     ∫ x, (((x b * pd (fun y => s y b) a x - x b * pd (fun y => s y a) b x) -
@@ -246,9 +251,11 @@ theorem belinfante_angular_momentum {s : Space → Space} (hs : ∀ i, ContDiff 
   rw [integral_const_mul, integral_cross_curl hs hc]
   ring
 
-/-- **`g = 2` from the circulating flow.** The magnetization current `(e/m)∇×s`, `2e/m` times the
-Belinfante momentum `½∇×s`, has magnetic moment `½∫ x × j = (e/m) ∫ s`: the moment is `e/m` times
-the angular momentum of `belinfante_angular_momentum`. -/
+/-- **`g = 2` from the circulating flow, conditional on two inputs.** Taking the current to be the
+Gordon magnetization current `j = (e/m)∇×s` (an input from Dirac theory, `gordon_charge`) and the
+moment to be `½∫ x × j` (an input from classical electrodynamics), the moment is `(e/m) ∫ s`: `e/m`
+times the angular momentum of `belinfante_angular_momentum`. The identification of `j` with the
+magnetization current is not proved in Lean. -/
 theorem belinfante_moment {s : Space → Space} (hs : ∀ i, ContDiff ℝ 1 fun x => s x i)
     (hc : ∀ i, HasCompactSupport fun x => s x i) (e m : ℝ) (i : Fin 3) :
     (1 / 2 : ℝ) * ∫ x, (x ⨯₃ ((e / m) • curl3 s x)) i = (e / m) * ∫ x, s x i := by

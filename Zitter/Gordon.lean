@@ -13,21 +13,27 @@ current `J = ψγ₀ψ̃` splits as
 
   `m J = J_conv + ∇·S`,  `S = (ħ/2) ψ iσ₃ ψ̃`,
 
-a convective part built from `∂_μψ iσ₃ ψ̃ + (∂_μψ iσ₃ ψ̃)~` (a scalar plus a pseudoscalar, so the
-convective part is a vector: `convective_vec`) and the divergence of the spin density `S`. The
+a convective part built from `∂_μψ iσ₃ ψ̃ + (∂_μψ iσ₃ ψ̃)~` and the divergence of the spin
+density `S`. When `Y_μ` is a scalar plus a pseudoscalar (even and self-reverse),
+`γ^μ Y_μ + Y_μ γ^μ` is a multiple of `γ^μ` (`convective_vec`); that `Y_μ` has this form and the
+`A`-term `AΩ + ΩA` are not analysed here. The
 electric current `eJ` therefore carries the magnetization `M = (e/m) S` (`gordon_charge`): a
-gyromagnetic ratio `e/m`, that is **`g = 2`**. For plane waves the magnetization term vanishes and
-`m J = α (p − eA)` (`gordon_planeWave`).
+gyromagnetic ratio `e/m`, that is **`g = 2`**. For plane waves in a constant
+potential `m J = α (p − eA₀)` (`gordon_planeWave`).
 
-**The circulating charge** (`loop_moment`). A point charge `e` on P1's helix has the classical
-loop moment `μ = (e/2) r ∧ ṙ` (relative vectors). With P3 this is `(eħ/4m) iσ₃ = (e/2m) S`: a
+**The circulating charge** (`loop_moment`). The classical loop moment `μ = (e/2) r ∧ ṙ` of a
+point charge is an input from classical electrodynamics, not one of P1–P5; every result below that
+mentions a moment is conditional on it. For a charge `e` on P1's helix it gives (relative vectors)
+`μ = (e/2) r ∧ ṙ`. With P3 this is `(eħ/4m) iσ₃ = (e/2m) S`: a
 gyromagnetic ratio `e/2m`, **`g = 1`**, half the moment the Gordon magnetization assigns to the
 same spin (`loop_moment_half`). So the classical moment of P1's charge does not reproduce Dirac's
 magnetic moment; P4, which encodes `g = 2` (`bmt_iff_g_eq_two`, `zeeman_shift`), is not the
 magnetic moment of a circulating point charge.
 
 **Every orbit** (`orbital_moment`, `no_orbit_gives_g2`). The ratio `e/2m` holds for any radius
-and speed, so no circulation of a charge that carries the spin as `m r ∧ ṙ` gives `g = 2`.
+and speed, so no circulation of a charge that carries the spin as `m r ∧ ṙ` gives `g = 2`. The
+Gordon magnetization `(e/m) S` it is compared with comes from Dirac theory (`gordon_charge`), not
+from P4.
 Hestenes (*Gyromagnetics of the electron clock*, 2025, §VI.F, after eq. 231) identifies the
 Gordon term `∇·(ρS)` with the flow of the circulating charge; by `no_orbit_gives_g2`, that
 identification needs P5 or the classical moment of the charge to be given up.
@@ -142,8 +148,8 @@ theorem gordon_charge {m ħ e : ℝ} (hm : m ≠ 0) {A : Spacetime → Spacetime
     simp only [Fin.sum_univ_four, mul_smul_comm, smul_mul_assoc, smul_sub, smul_add, smul_smul]
     module
 
-/-- For a plane wave in a constant potential the spin density is constant, the magnetization term
-vanishes, and `m J = α (p − eA₀)` with `α` the scalar part of `ψ₀ψ̃₀`. -/
+/-- For a plane wave in a constant potential, `m J = α (p − eA₀)` with `α` the scalar part of
+`ψ₀ψ̃₀`. (The statement concerns `m J` only; it does not compute `∇·S`.) -/
 theorem gordon_planeWave {m ħ e : ℝ} (hħ : ħ ≠ 0) {ψ₀ : STA} {p A₀ : Spacetime} {α : ℝ}
     (h : DiracHestenesA m ħ e (fun _ => A₀) (planeWave ψ₀ p ħ))
     (hα : ψ₀ * reverse ψ₀ = α • (1 : STA)) :
@@ -154,8 +160,9 @@ theorem gordon_planeWave {m ħ e : ℝ} (hħ : ħ ≠ 0) {ψ₀ : STA} {p A₀ :
 
 /-! ## The circulating charge -/
 
-/-- **The loop moment of P1's charge.** The classical moment `(e/2) r ∧ ṙ` of a charge `e` on the
-helix is `(eħ/4m) iσ₃ = (e/2m) S`: a gyromagnetic ratio `e/2m`, `g = 1`. -/
+/-- **The loop moment of P1's charge.** Taking the classical loop moment `(e/2) r ∧ ṙ` (an input
+from classical electrodynamics) of a charge `e` on the helix, it is
+`(eħ/4m) iσ₃ = (e/2m) S`: a gyromagnetic ratio `e/2m`, `g = 1`. -/
 theorem loop_moment {m ħ ω e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (hP3 : ω = 2 * m / ħ) (τ : ℝ) :
     (e / 2) • wedge (vec (radial ω τ) * γ 0) (vec (zitterVel ω τ - basis 0) * γ 0) =
       (e / (2 * m)) • ((ħ / 2) • (I * (γ 3 * γ 0))) := by
@@ -193,7 +200,8 @@ theorem loop_ne_gordon {m ħ e : ℝ} (hm : m ≠ 0) (hħ : ħ ≠ 0) (he : e �
 /-! ## Every orbit has `g = 1` -/
 
 /-- **The orbital gyromagnetic ratio is `e/2m` for every orbit.** For any relative position `r`
-and velocity `ṙ` — any radius, any speed — the classical moment `(e/2) r ∧ ṙ` of a point charge is
+and velocity `ṙ` — any radius, any speed — the classical moment `(e/2) r ∧ ṙ` (an input from
+classical electrodynamics) of a point charge is
 `(e/2m)` times its angular momentum `m r ∧ ṙ`. -/
 theorem orbital_moment {m : ℝ} (hm : m ≠ 0) (e : ℝ) (r v : STA) :
     (e / 2) • wedge r v = (e / (2 * m)) • (m • wedge r v) := by
@@ -201,9 +209,9 @@ theorem orbital_moment {m : ℝ} (hm : m ≠ 0) (e : ℝ) (r v : STA) :
 
 /-- **No orbit gives `g = 2`.** If a charge `e` of mass `m` carries the spin `S ≠ 0` as orbital
 angular momentum `m r ∧ ṙ` (P5), its classical moment `(e/2) r ∧ ṙ` cannot be the Gordon
-magnetization `(e/m) S`, whatever the radius and speed. So reading the magnetization current
-`∇·S` as the flow of P1's circulating charge requires giving up P5 or the classical moment
-formula for that charge. -/
+magnetization `(e/m) S` (from Dirac theory), whatever the radius and speed. So reading the
+magnetization current `∇·S` as the flow of P1's circulating charge requires giving up P5 or the
+classical moment formula for that charge. -/
 theorem no_orbit_gives_g2 {m e : ℝ} (hm : m ≠ 0) (he : e ≠ 0) {S : STA} (hS : S ≠ 0) :
     ¬ ∃ r v : STA, m • wedge r v = S ∧ (e / 2) • wedge r v = (e / m) • S := by
   rintro ⟨r, v, hL, hM⟩
