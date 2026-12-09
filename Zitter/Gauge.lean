@@ -21,8 +21,6 @@ circle around the same centre, `φ` further round (`gauge_radial`). The helix's 
 plane and frequency are gauge invariant; only the charge's phase on it is not. Reading a definite
 instantaneous position off Dirac's observables therefore needs a gauge choice — part of what P1
 adds.
-
-This answers finding 2 of the first external review.
 -/
 
 noncomputable section
@@ -30,17 +28,6 @@ noncomputable section
 namespace Zitter
 
 open CliffordAlgebra Real
-
-/-! ## Rotor algebra -/
-
-theorem rotor_add (a b : ℝ) : rotor a * rotor b = rotor (a + b) := by
-  simp only [rotor, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, B_mul_B,
-    smul_neg]
-  rw [add_div, cos_add, sin_add]
-  match_scalars <;> ring
-
-theorem rotor_comm_γ3 (θ : ℝ) : rotor θ * γ 3 = γ 3 * rotor θ := by
-  simp only [rotor, B]; sta_norm
 
 /-! ## The equation is gauge invariant -/
 

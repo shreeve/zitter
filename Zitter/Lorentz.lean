@@ -28,20 +28,14 @@ open CliffordAlgebra Real
 theorem vec_mul_self (a : Spacetime) : vec a * vec a = Q a • (1 : STA) := by
   rw [ι_sq_scalar, Algebra.algebraMap_eq_smul_one]
 
-/-- A vector `a` with `Q a ≠ 0` is a unit, with inverse `a / Q a`. -/
-def vecUnit (a : Spacetime) (ha : Q a ≠ 0) : STAˣ where
-  val := vec a
-  inv := (Q a)⁻¹ • vec a
-  val_inv := by rw [mul_smul_comm, vec_mul_self, smul_smul, inv_mul_cancel₀ ha, one_smul]
-  inv_val := by rw [smul_mul_assoc, vec_mul_self, smul_smul, inv_mul_cancel₀ ha, one_smul]
-
 /-- A product of two vectors `a b` with `Q a · Q b = 1` is a Lorentz rotor. -/
 theorem vec_mul_vec_mem_spin {a b : Spacetime} (h : Q a * Q b = 1) :
     vec a * vec b ∈ spinGroup Q := by
   have ha : Q a ≠ 0 := left_ne_zero_of_mul_eq_one h
   have hb : Q b ≠ 0 := right_ne_zero_of_mul_eq_one h
   refine ⟨⟨?_, ?_⟩, ?_⟩
-  · refine ⟨vecUnit a ha * vecUnit b hb, ?_, rfl⟩
+  · refine ⟨(isUnit_ι_of_isUnit Q (isUnit_iff_ne_zero.mpr ha)).unit *
+      (isUnit_ι_of_isUnit Q (isUnit_iff_ne_zero.mpr hb)).unit, ?_, rfl⟩
     exact Subgroup.mul_mem _ (Subgroup.subset_closure ⟨a, rfl⟩)
       (Subgroup.subset_closure ⟨b, rfl⟩)
   · rw [SetLike.mem_coe, Unitary.mem_iff, star_mul, star_ι, star_ι, neg_mul_neg]
@@ -50,9 +44,7 @@ theorem vec_mul_vec_mem_spin {a b : Spacetime} (h : Q a * Q b = 1) :
         vec_mul_self, smul_smul, h, one_smul]
     · rw [mul_assoc, ← mul_assoc (vec b), vec_mul_self, smul_mul_assoc, one_mul, mul_smul_comm,
         vec_mul_self, smul_smul, mul_comm (Q b), h, one_smul]
-  · change _ ∈ Subalgebra.toSubmodule (even Q)
-    rw [even_toSubmodule]
-    exact ι_mul_ι_mem_evenOdd_zero Q a b
+  · exact vec_mul_vec_mem_even a b
 
 /-! ## Rotors -/
 
@@ -72,9 +64,6 @@ theorem conj_mul (hR : R ∈ spinGroup Q) (a b : STA) :
     R * a * reverse R * (R * b * reverse R) = R * (a * b) * reverse R := by
   simp only [mul_assoc]
   rw [← mul_assoc (reverse R) R, spin_reverse_mul hR, one_mul]
-
-theorem spin_mul_mem (hR : R ∈ spinGroup Q) {S : STA} (hS : S ∈ spinGroup Q) :
-    R * S ∈ spinGroup Q := Submonoid.mul_mem _ hR hS
 
 /-- Rotors map vectors to vectors. -/
 theorem exists_conj_vec (hR : R ∈ spinGroup Q) (v : Spacetime) :
@@ -101,17 +90,13 @@ theorem vec_lorentz (hR : R ∈ spinGroup Q) (v : Spacetime) :
 
 /-- Lorentz transformations preserve the Minkowski form. -/
 theorem Q_lorentz (hR : R ∈ spinGroup Q) (v : Spacetime) : Q (lorentz hR v) = Q v := by
-  apply algebraMap_injective
+  apply (algebraMap ℝ STA).injective
   rw [← ι_sq_scalar, vec_lorentz, conj_mul hR, ι_sq_scalar, ← Algebra.commutes, mul_assoc,
     spin_mul_reverse hR, mul_one]
 
+/-- `2 p · x` is the polar form `Q (p + x) − Q p − Q x`. -/
 theorem two_mdot (p x : Spacetime) : 2 * mdot p x = Q (p + x) - Q p - Q x := by
   simp [mdot, Q_apply]; ring
-
-theorem mdot_self (p : Spacetime) : mdot p p = Q p := by simp [mdot, Q_apply]; ring
-
-theorem mdot_smul_right (p x : Spacetime) (t : ℝ) : mdot p (t • x) = t * mdot p x := by
-  simp [mdot]; ring
 
 /-- Lorentz transformations preserve the Minkowski inner product. -/
 theorem mdot_lorentz (hR : R ∈ spinGroup Q) (p x : Spacetime) :
