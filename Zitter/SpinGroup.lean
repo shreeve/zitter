@@ -206,7 +206,7 @@ theorem canonical_form_spin {ψ : STA} (hψ : ψ ∈ even Q) (h : ψ * reverse �
 theorem singular_factor_spin {ψ : STA} (hψ : ψ ∈ even Q) :
     ψ * reverse ψ = 0 ↔
       ∃ (l : ℝ) (V W : STA), 0 ≤ l ∧ V ∈ spinGroup Q ∧ W ∈ spinGroup Q ∧
-        V * γ 0 = γ 0 * V ∧ W * γ 0 = γ 0 * W ∧ ψ = l • (V * P3 * reverse W) := by
+        V * γ 0 = γ 0 * V ∧ W * γ 0 = γ 0 * W ∧ ψ = l • (V * Pplus * reverse W) := by
   constructor
   · intro h0
     obtain ⟨l, a, b, hl, ha, hb, rfl⟩ := (singular_factor hψ).mp h0
@@ -214,10 +214,10 @@ theorem singular_factor_spin {ψ : STA} (hψ : ψ ∈ even Q) :
       spatialRotor_comm_γ0 a, spatialRotor_comm_γ0 b, rfl⟩
   · rintro ⟨l, V, W, -, hV, hW, -, -, rfl⟩
     have hWW := spin_reverse_mul hW
-    have : V * P3 * reverse W * reverse (V * P3 * reverse W) =
-        V * (P3 * (reverse W * W) * reverse P3) * reverse V := by
+    have : V * Pplus * reverse W * reverse (V * Pplus * reverse W) =
+        V * (Pplus * (reverse W * W) * reverse Pplus) * reverse V := by
       simp only [reverse.map_mul, reverse_reverse, mul_assoc]
-    rw [map_smul, smul_mul_smul_comm, this, hWW, mul_one, P3_mul_reverse, mul_zero, zero_mul,
+    rw [map_smul, smul_mul_smul_comm, this, hWW, mul_one, Pplus_mul_reverse, mul_zero, zero_mul,
       smul_zero]
 
 /-- Not every element with `R R̃ = ±1` is a rotor: `I` is even with `I Ĩ = −1`, and `γ₀` has
