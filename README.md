@@ -70,7 +70,39 @@ uses just the upper two components. A constant shift in electric
 potential offsets the mass change while the electric and magnetic
 fields stay the same. Fixing the potential and the full complex
 wave restores uniqueness. See [the inverse calculation](paper/self-field.pdf#page=16)
-and [the external examples](paper/self-field.pdf#page=24).
+and [the external examples](paper/self-field.pdf#page=28).
+
+**What changes if the wave must generate its own field?**
+The same local matrix D can reveal both the mass and the magnitude
+of the charge, without a separate measurement of the field. On a
+patch where the scalar density σ is nonzero, two equations have
+the form K = q²j + mC. The three vectors K, j and C all come from
+D in calibrated coordinates. Whenever two components give independent
+equations, solve them for q² and m. These equations contain q², so they leave the sign of the charge open.
+
+Here is a test of how much information that takes. Imagine a sheet
+that looks the same along its whole surface. Move a probe straight
+through it. Two sheets can agree at the center in the wave, its
+slope and its curvature, even with different masses and charges.
+In a family of exact solutions the next derivative separates them.
+The ordinary local test using just first derivatives is silent
+throughout a neighborhood.
+
+If the probe records only the **number density**, even the fifth
+derivative can miss a factor of four in mass. These two sheets have
+zero electric and magnetic fields at the center. The numbers are
+ordinary spatial derivatives in the example's units.
+
+| (mass, charge) | Density | 1st | 2nd | 3rd | 4th | 5th | 6th |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| (1, 2) | 1 | 1 | 1 | 1 | −15 | −79 | −191 |
+| (4, 1) | 1 | 1 | 1 | 1 | −15 | −79 | −251 |
+
+The equations admit both sheets on all of space. Each extends
+forever sideways, with infinite total number. This tests what a
+given wave can tell us about its parameters. The measurement needs
+a ruler. The coupled equations still leave the absolute mass of
+the electron open. See [the coupled calculation](paper/self-field.pdf#page=17).
 
 Even when the wave never returns, a normalized charged wave cannot
 assign one constant kinetic time rate to each of those two halves.
@@ -494,6 +526,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Inverse mass measurements** | The calibrated pairing uses the time derivative and scalar potential in fixed units, ħ = 1, known coupling, unit charge and finite spatial action over positive time. The aggregate measurements are the signed energy, mean field energy, rms kinetic time momentum and, without a return, mean scalar. | Exact pairing uses only the Dirac equation. The strict intervals and signed rate comparison use the coupled inputs, q ≠ 0 and the indicated return where required. The interval tests are necessary conditions. |
 | **Relative rate test** | For C² coupled fields, q ≠ 0 and any real mass, test p₀ψ = cψ + dβψ at all spatial points on an open time interval of positive length. Only d ≠ 0 is constant. A real c can be chosen separately at each event. | Integrable density on any one slice, including an endpoint, forces the wave to vanish on the whole slab. A nonzero finite charge integral excludes the law. No stress decay, recurrence, frequency spectrum, finite field energy or spatial moment is required. The optional energy comparison uses the usual stress and return inputs. |
 | **Local inverse problem** | A commuting spinor solves the minimally coupled matrix equation in calibrated units ℏ = c = 1. Use the unnormalized density matrix and its four coordinate derivatives. The target potentials are unrestricted real functions and the target charge is nonzero. | No Maxwell condition. The formula is valid on data from solutions. If a competing potential needs to be smooth, the construction preserves regularity off the nodes, with no general claim across them. Comparing identical complex waves is a separate test. |
+| **Local self-field data** | In ℏ = c = 1 take a C² commuting solution of the real minimally coupled Dirac equation. Use σ = ψ†βψ ≠ 0, a nonzero component on the patch and D = ψψ† in calibrated coordinates. The field measurement uses a differentiable prescribed potential. For the sourced test impose Lorenz gauge and □A = qj with a C² potential and no external source. Check the indicated coefficient or determinant before division. |
+| **Stationary sheets** | Use the same minimal coupling and Maxwell source with q ≠ 0, a wave (f,0,0,ig) and potential (A⁰,0,A²,0) depending only on x¹, f and g real. For scalar recovery take m > 0, nonzero upper amplitude, zero lower amplitude and zero field strength at the center. Require nonzero density slope or vanishing second derivative. Examples choose calibrated initial values. No finite number or field energy assumption. |
 | **Static inverse examples** | Take a real lower-to-upper amplitude ratio r in the time-independent Loss–Yau pair at unit field length. The charge parameter q is nonzero. | Normalization is proved. One optional measurement uses the central magnetic field. The finite-energy test assumes integrability of the field energy density on one slice. The constant-coefficient examples fail Gauss's law. |
 | **Clock in a prescribed field** | Use the minimally coupled matrix Dirac equation with a real four-potential and a C² spinor. Assume integrable density on any one slice of the closed interval, a rigid nonzero relative rate on the open slab and both β sectors present together at least once there. | Then d = m. The equivalent full density-matrix test requires a nonzero commutator somewhere. Neither Maxwell's equation nor a value of the potential is needed to use this test. No single spectral peak implies this law. |
 | **Prescribed magnetic example** | Use the explicit Loss–Yau potential, q ≠ 0, zero scalar potential and equal amplitudes of its two rest sectors. At scale ℓ > 0 the current dipole is q/2 times the axial integral of x × j. Use E_B = ∫ B²/2 and H = ∫ A·B in the displayed gauge. | These are definitions for a classical comparison. Lean checks Dirac, the curl, the integrals and the failure of Gauss. The weak-coupling example uses m > 0 and q²/(4π) ≤ 1/137. No identification with the measured static moment. |
@@ -593,6 +627,9 @@ out every choice in a stated class.
 | One fixed probe and the first period resolve all candidates. In the unit-speed example at strength magnitude seven it reads speeds zero and one a quarter lap later. | `scaled_flash_speed`, `delayed_mass`, `quarter_lap_test`, `twin_circle` | Theorem | matched detectors and first field-line period |
 | A local density matrix with first derivatives fixes the mass at any lightlike event of positive density. Its entire history allows either one mass or all masses. | `coherenceMass_dirac`, `flash_coherence_mass`, `density_mass_spectrum` | Theorem | Local inverse inputs |
 | The same unit-charge spinor solves Dirac at every mass with a scalar potential offset. The field tensor stays fixed. | `one_spinor_all_masses`, `mass_difference_shell`, `asymptotic_mass_unique`, `mass_offset_external` | Theorem | Real prescribed potentials, nonzero charge for the example |
+| In a known field one component can fix m. With the wave as sole source, two independent components computed from D yield m and q² together. | `chartPotential_dirac`, `field_component_mass`, `density_source_identity`, `mass_and_charge`, `unequal_mass_vacuum` | Theorem | Local self-field data |
+| Global sheets realize the simultaneous reading even at zero field. The wave and all first and second derivatives can agree for different masses and charges. | `planar_global`, `planar_perturbed_global`, `exists_planar_reading`, `planar_two_jet_alias` | Theorem | Stationary sheets, no normalization |
+| In the scalar sheet test, three derivatives generically determine m. Six recover both parameters on the stated domain, and five can fail. | `sheet_third`, `sheet_read_correct`, `sheet_sixth_sharp`, `sheet_five_solution`, `sheet_symmetric_control` | Theorem | Stationary sheets, calibrated density |
 | In the static pair the central magnetic field determines m when r ≠ 0. Finite field energy then forces m = 0. | `tiltWave_inverse`, `tilt_field_mass`, `tilt_field_escape`, `finite_tilt_mass` | Theorem | Static inverse examples |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
@@ -690,6 +727,10 @@ periods, axial crossings, physical charge integrals, equal four-currents
 at different masses and the fixed probe that separates them.
 Run `python3 -B scripts/check_inverse.py` with NumPy for the local
 density matrix, potential fit and the static wave and field derivatives.
+Run `python3 -B scripts/check_sheets.py` with NumPy and SciPy for the
+coupled inverse formulas. It computes the scalar derivatives with exact
+fractions in the original components, tests the local phase formulas
+and reconstructs parameters from sampled solutions.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -792,6 +833,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `MassFrame`, `DiracInverse`, `MassResolution` | Real Clifford projections, all compatible potentials of one wave and the minimum residual |
 | `DensityJet`, `CoherenceMass`, `MassOffset`, `InverseExamples` | Potential-independent reading from local derivatives, the mass spectrum and a normalized counterexample to uniqueness |
 | `TiltWave`, `TiltPotential`, `TiltEnergy` | Static family at the lightlike limit, central field test and a finite-energy obstruction |
+| `PhaseGradient`, `PotentialData`, `FieldInverse`, `SourceInverse` | Local phase, fields and simultaneous recovery of mass and squared charge |
+| `CompactContinuation`, `PlanarComparison`, `PlanarWeight`, `PlanarGlobal` | Continuation on compact sets and global bounds for stationary sheets |
+| `PlanarNeighborhood`, `PlanarSlope`, `PlanarWave`, `PlanarMaxwell` | Small initial fields, matrix Dirac equation and Maxwell source |
+| `PlanarJet`, `PlanarResponse`, `PlanarReading`, `PlanarSpinorJet`, `PlanarSharp` | Independent readings and the limits of second derivatives |
+| `PlanarSeries`, `PlanarDerivatives`, `SheetRead`, `SheetSharp`, `SheetExample` | Density derivatives, scalar recovery and the order-six example |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

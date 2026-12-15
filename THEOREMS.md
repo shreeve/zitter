@@ -1023,6 +1023,45 @@ regularity or specified track enters the general readout.
 | `strength_offset`, `upper_mass_offset`, `one_spinor_all_masses`, `one_sector_history`, `mass_offset_external` | A normalized upper mode with positive density everywhere admits every mass with a constant scalar potential offset. With fixed potential a change of phase keeps D identical at all masses. The magnetic field is nonzero and Gauss fails. |
 | `coherenceMass_examples`, `mixed_mass_reading` | A nonzero null example, a reading with both invariants nonzero, a silent upper mode and a node. |
 
+## Two parameters from the wave's own field
+
+Here D = ψψ†, σ = ψ†βψ and U = j/σ. Work at a point where σ ≠ 0
+and choose any nonzero component k. All partial derivatives are in
+calibrated coordinates. F is the electromagnetic tensor and M the
+Maxwell operator with the output index raised. The density formula
+for the effective potential V uses just D and its first derivatives.
+Set C = M(U), K = M(V).
+
+| Name | Result |
+| --- | --- |
+| `phaseGradient_diff`, `phaseGradient_closed`, `phaseGradient_examples` | The raised logarithmic phase derivative of a nonzero C² component is differentiable and has zero field strength. |
+| `densityOperator_action`, `density_current`, `density_direction`, `projectedPotential_column`, `chartPotential_dirac` | In matrix Dirac, V = qA + mU + the phase gradient of component k. No global phase choice. |
+| `chart_field`, `field_component_mass`, `same_matrix_field` | F(V) = qF(A) + mF(U). One nonzero coefficient and the corresponding effective field component fix the mass. |
+| `MaxwellSource.fieldCurrent_eq`, `fieldCurrent_linear`, `fieldCurrent_combination`, `chart_current` | Lorenz Maxwell implies M(A) = qj. Local equality of field tensors suffices to take the next derivative. |
+| `density_source_identity`, `self_field_mass`, `mass_and_charge` | For C² self-consistent solutions K = q²j + mC. A nonzero C component gives m for known q². A nonzero two-row determinant gives both m and q². |
+| `same_matrix_source`, `unequal_mass_vacuum` | Two solutions with the same D satisfy (q'² − q²)j = (m − m')C. At fixed charge magnitude different masses require σ ≠ 0, P = 0 and C = 0 wherever j⁰ ≠ 0. |
+| `density_data_zero`, `fieldCurrent_zero`, `density_data_nonzero` | Zero controls and a massive sourced example with nonzero projection, effective potential and response. |
+
+## Exact stationary sheets
+
+The profile depends on x¹ only. Write ψ = (f,0,0,ig), qA = (B,0,H,0),
+a = f+g, b = f−g, h = −B−H and k = −B+H. There is no transverse
+decay. The scalar experiment observes just j⁰ = (a²+b²)/2.
+
+| Name | Result |
+| --- | --- |
+| `global_of_compact_endpoints` | A C¹ autonomous system extends to all real times if solution endpoints admit uniform compact bounds up to every finite time. |
+| `planar_floor`, `planar_exp_bound`, `planar_pair_bound`, `planar_weight_bound` | Convexity and the cancellation in (a²/k + b²/h)' give a uniform bound on each finite interval. |
+| `planar_global_control`, `planar_global`, `near_planar_seed`, `planar_perturbed_global` | Global solutions for h,k positive initially with vanishing slopes, and for a parameter box with nonzero slopes allowed. |
+| `planar_system_examples`, `planar_weight_examples`, `planar_data_examples`, `planar_current`, `planar_scalar`, `planar_blind` | Test data and bilinears. The pseudoscalar vanishes throughout. |
+| `planar_dirac`, `planar_maxwell`, `planar_regular`, `planar_no_field`, `planar_not_integrable` | The full C² matrix and sourced Maxwell equations hold. Zero initial potential slopes give zero central field. Nonzero central density prevents finite number. |
+| `planar_amplitude_jet`, `planar_direction_jet`, `planar_response`, `planar_reading`, `exists_planar_reading` | For every m > 0 and q ≠ 0 there is a sheet with zero central field, no first-order reading nearby and central values K² = −m, K⁰ − K² = q². Here superscripts label components. |
+| `planar_spinor_jet`, `densityJet_second`, `density_two_jet`, `planar_two_jet_alias` | A rectangle of parameter pairs shares the complete central wave and density through second order. The two response measurements still determine both parameters. |
+| `planar_regular_all`, `leibnizPair_examples`, `planar_recurrence`, `sheet_derivatives` | Smooth profiles and exact spatial derivatives through order six at a = b ≠ 0 with zero central field. The identities also cover zero amplitude. |
+| `sheet_third`, `sheet_read_correct` | With m > 0, q ≠ 0 and nonzero central amplitude, three derivatives give m off the indicated degeneracies. Six give (m,q²) if the slope is nonzero or the second derivative vanishes. |
+| `sheet_five`, `sheet_sixth_sharp`, `normalDensity_planar`, `sheet_five_solution` | At m ≥ 1 and mq² = 4, global coupled solutions have central density derivatives 1,1,1,1,−15,−79 through order five. The next is −255 + 4q⁴. |
+| `sheet_zero`, `normalDensity_zero`, `sheet_symmetric_control` | Zero input and a nonzero sheet with zero slope and nonzero curvature give no result from this scalar test. |
+
 ## Static normalized family with real amplitude ratio
 
 Use the above inverse problem at fixed nonzero q. Set r to

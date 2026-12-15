@@ -854,6 +854,26 @@ field fails Gauss's law. In a related static family with both
 sectors present, the ambiguity can cost infinite magnetic
 energy (\lean{finite_tilt_mass}).
 
+For a coupled solution, Maxwell's equation can restore information
+missing from the first derivatives. On a patch with
+$\sigma=\Psi^\dagger\beta\Psi\ne0$ let $\mathcal M$ be the Maxwell
+operator on potentials. The companion paper constructs a potential
+$V$ from $D$ and its first derivatives. It satisfies
+$\mathcal M(V)=q^2 j+m\mathcal M(j/\sigma)$. Two independent rows
+give $m$ and $q^2$ without a separate field measurement
+(\lean{density_source_identity}, \lean{mass_and_charge}).
+
+Global stationary sheets realize this measurement at zero central
+field. Even the complex waves can agree through second order at
+the center for a continuum of different masses and charges
+(\lean{exists_planar_reading}, \lean{planar_two_jet_alias}).
+For sheets initially at rest with zero field there, a scalar
+number density probe can need six spatial derivatives. For example,
+a factor of four in mass can be invisible through order five
+(\lean{sheet_read_correct}, \lean{sheet_five_solution},
+\lean{sheet_sixth_sharp}). These sheets have infinite total number.
+All the inverse measurements use calibrated coordinates.
+
 The stationary comparison uses the repulsive electric sign,
 a smooth rapidly decreasing spinor of time dependence
 $e^{-i\omega t}$ and static potentials vanishing at infinity. It derives

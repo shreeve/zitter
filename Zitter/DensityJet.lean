@@ -100,18 +100,18 @@ theorem density_column (u : Col) (L : M) (i : Fin 4) :
 def densityOperator (Z : Fin 4 → M) : M :=
   ∑ i, currentMatrix i * centeredSlope (Z i)
 
-/-- A Dirac solution provides the first derivatives. Once the data
-matrix is formed, neither the charge nor the potential is needed
-to evaluate the left side on a representative column. -/
-theorem densityOperator_source (eq : DiracMatrixA m 1 q a ψ) (x : Spacetime) :
-    ∃ w : Spacetime,
-      (densityOperator (densityJet (densityMatrix ∘ ψ) x)).mulVec (ψ x) =
-        columnSource (waveCurrent (ψ x) 0 * m) w (ψ x) := by
-  obtain ⟨D, h, e⟩ := dirac_column_iff.mp eq x
+/-- The coefficient of each current matrix contains both the
+potential and a derivative of the otherwise arbitrary phase. -/
+theorem densityOperator_action {D : Fin 4 → Col}
+    (h : ∀ i, HasDerivAt (fun t : ℝ => ψ (x + t • basis i)) (D i) 0)
+    (e : ∑ i, (currentMatrix i).mulVec (Complex.I • D i) = columnSource m (q • a x) (ψ x)) :
+    (densityOperator (densityJet (densityMatrix ∘ ψ) x)).mulVec (ψ x) =
+      columnSource (waveCurrent (ψ x) 0 * m)
+        (fun i => waveCurrent (ψ x) 0 * (q • a x) i + η i * (star (ψ x) ⬝ᵥ D i).im) (ψ x) := by
   let ρ := waveCurrent (ψ x) 0
   let r := fun i => (star (ψ x) ⬝ᵥ D i).im
   let w : Spacetime := fun i => ρ * (q • a x) i + η i * r i
-  refine ⟨w, ?_⟩
+  change _ = columnSource (ρ * m) w (ψ x)
   have c (i) : η i * w i = ρ * (η i * (q • a x) i) + r i := by
     unfold w
     rw [mul_add, ← mul_assoc (η i) (η i), η_mul_self, one_mul, mul_left_comm]
@@ -123,6 +123,16 @@ theorem densityOperator_source (eq : DiracMatrixA m 1 q a ψ) (x : Spacetime) :
   rw [columnSource_expand]
   simp only [c, add_smul, Finset.sum_add_distrib, ← add_assoc]
   exact congrArg (fun z : Col => z + ∑ i, r i • (currentMatrix i).mulVec (ψ x)) g
+
+/-- A Dirac solution provides the first derivatives. Once the data
+matrix is formed, neither the charge nor the potential is needed
+to evaluate the left side on a representative column. -/
+theorem densityOperator_source (eq : DiracMatrixA m 1 q a ψ) (x : Spacetime) :
+    ∃ w : Spacetime,
+      (densityOperator (densityJet (densityMatrix ∘ ψ) x)).mulVec (ψ x) =
+        columnSource (waveCurrent (ψ x) 0 * m) w (ψ x) := by
+  obtain ⟨D, h, e⟩ := dirac_column_iff.mp eq x
+  exact ⟨_, densityOperator_action (a := a) (q := q) h e⟩
 
 theorem zero_density_operator :
     densityMatrix 0 = 0 ∧ densityJet (fun _ => 0) = 0 ∧

@@ -53,7 +53,12 @@ density-matrix readings suffice to reject all such rates.
 With unrestricted real external potentials, a complete
 density-matrix history admits one mass or every mass.
 At a nonzero lightlike current the matrix and its first
-derivatives determine the mass.
+derivatives determine the mass. For a wave sourcing its own
+field, two independent components of a local identity determine
+the mass and squared charge together. We construct global
+stationary sheets for which second derivatives of the wave
+cannot suffice. With only the number density, even fifth
+derivatives can miss a factor of four in mass.
 In a prescribed field a visible rigid rate difference instead
 fixes the mass. For an explicit family of magnetic fields we
 recover the zero-mode amplitudes by phase closure and give a
@@ -77,7 +82,7 @@ magnitude at most $1/2$, the current moment in units $|q|/(2m)$
 has magnitude below $1+a^2/2$. On the axial branch through the
 nodeless Choquard profile the quadratic correction cancels and
 the quartic correction is strictly negative. We give Lean proofs
-from explicit inputs, a written continuation argument and two
+from explicit inputs, a written continuation argument and
 numerical checks.
 \end{abstract}
 
@@ -94,13 +99,17 @@ ask what energy a time-dependent wave can carry if all its current
 is lightlike.
 
 We use a commuting four-component spinor, minimal electromagnetic
-coupling and a fixed unit of number charge. The self-field
+coupling and, for the localized problem, unit number charge.
+The local inverse calculations do not assume normalization.
+The self-field
 problem has no external field. Sections~\ref{localinverse}
 and~\ref{externalclock} consider real external potentials
 separately.
 The coupled problem has repulsive electric self-interaction. The
 matter is an extended wave. No point orbit or additional binding
-force is imposed. Our moment comparison uses the static current
+force is imposed. Sections~\ref{sheet} and~\ref{scalarprobe}
+use nonlocalized solutions to test identifiability.
+Our moment comparison uses the static current
 dipole. Identifying this with the spin moment observed in an
 external-field experiment is an additional physical hypothesis.
 
@@ -1302,6 +1311,291 @@ generally gives two different spinors in temporal gauge.
 Section~\ref{tilt} gives a normalized example, with the same
 electromagnetic tensor as well. This issue is distinct from
 recovering a potential at a specified mass.
+
+\subsection{Measuring two parameters from the self-field}\label{sourceinverse}
+
+Can the source equation supply information missing from the first
+derivatives of $D$? Work on a patch with $\sigma\ne0$, using a
+component $\Psi_k$ that is nonzero there. Write $\eta_\mu$ for
+the diagonal entries of the metric, in order $+1,-1,-1,-1$.
+All indices on the four-vectors below are upper unless displayed
+otherwise. Put
+\[
+ U^\mu=\frac{j^\mu}{\sigma},\qquad
+ V^\mu=\frac{(T_0/\sigma)j^\mu-\widehat T_\mu}{\rho^2}
+   +\frac{\eta_\mu\,\operatorname{Im}
+              ((\partial_\mu D)D)_{kk}}{\rho D_{kk}},
+ \qquad \widehat T=(0,T_1,T_2,T_3).
+\]
+There is no sum over $\mu$ here. Both vectors are computed from
+the density data of Section~\ref{localinverse}. In particular
+$j^\mu=\operatorname{tr}(H_\mu D)$ and
+$\sigma=\operatorname{tr}(\beta D)$.
+
+For a four-potential $X$ write $F_{\mu\nu}(X)=
+\partial_\mu X_\nu-\partial_\nu X_\mu$ and
+$\mathcal M(X)^\nu=\partial_\mu F^{\mu\nu}(X)$. Define
+$C=\mathcal M(U)$ and $K=\mathcal M(V)$. The vector $C$ in this
+subsection is distinct from the matrices $C_i$ above.
+
+\begin{theorem}\label{sourcepair}
+Suppose the wave and potential are $C^2$ and satisfy the coupled
+equations. Then
+\[
+ F(V)=qF(A)+mF(U),\qquad K=q^2j+mC.
+\]
+If $\Delta=j^i C^l-j^l C^i\ne0$ for two components $i,l$, then
+\[
+ \boxed{\displaystyle
+ m=\frac{j^i K^l-j^l K^i}{\Delta},\qquad
+ q^2=\frac{K^i C^l-K^l C^i}{\Delta}.}
+\]
+Thus neither parameter need be supplied. The sign of $q$ remains
+free, since changing both $q$ and $A$ to their negatives preserves
+the equations and the wave.
+\end{theorem}
+
+\begin{proof}
+The real projection in Section~\ref{localinverse} gives the first
+term of $V^\mu$ as
+\[
+ qA^\mu+mU^\mu+
+ \frac{\eta_\mu}{\rho}
+    \operatorname{Im}(\Psi^\dagger\partial_\mu\Psi).
+\]
+Expand the final term of $V^\mu$ using $D=\Psi\Psi^\dagger$.
+The inner product cancels, leaving
+\[
+ V^\mu=qA^\mu+mU^\mu+
+ \eta_\mu\operatorname{Im}\frac{\partial_\mu\Psi_k}{\Psi_k}
+\]
+(\lean{densityOperator_action}, \lean{projectedPotential_column},
+\lean{chartPotential_dirac}). After lowering the index, the last
+term has zero curl by commutation of mixed derivatives
+(\lean{phaseGradient_closed}). The field identity follows even
+for a prescribed differentiable potential. A known component of
+$qF(A)$ gives $m$ wherever the matching component of $F(U)$ is
+nonzero (\lean{chart_field}, \lean{field_component_mass}).
+
+Taking the divergence and using the Lorenz-gauge source equation
+gives the second identity (\lean{density_source_identity}). This
+step differentiates the field identity on a neighborhood, so $C^2$
+suffices. For smooth waves $K$ is a differential expression in $D$
+of order at most three. We make no assumption that generic $C^2$
+data have three derivatives. For known $q^2$ a single nonzero
+component of $C$ suffices. Otherwise invert the two displayed
+rows (\lean{self_field_mass}, \lean{mass_and_charge}).
+\end{proof}
+
+The use of bilinears to eliminate the potential has a precedent.
+Inglis and Jarvis \cite[eqs.~(46)--(48)]{IJ} write the coupled
+equations using Fierz bilinears and derivatives through third order.
+Their potential formula contains a mass term proportional to
+$\sigma j^\mu/j^2$. In the first-order ambiguity of
+Section~\ref{localinverse}, $j^2=\sigma^2$, so this vector is
+$j^\mu/\sigma$. Our component construction uses a local reference
+phase and isolates the two unknown coefficients. In particular,
+if two coupled solutions share all of $D$, then
+\[
+ (q'^2-q^2)j=(m-m')C .
+\]
+At fixed charge magnitude, unequal masses require $\sigma\ne0$,
+$P=0$ and $\mathcal M(j/\sigma)=0$ at every point of positive
+density (\lean{same_matrix_source}, \lean{unequal_mass_vacuum}).
+These are necessary conditions. No smooth extension of $j/\sigma$
+across nodes is assumed.
+
+\subsection{A sheet where the derivative order matters}\label{sheet}
+
+To test Theorem~\ref{sourcepair}, we want a solution where the
+first-derivative reading is silent on a whole neighborhood, yet
+$\Delta\ne0$. We relax the normalization assumption in this
+subsection and the next. Our examples are constant on infinite
+planes. They solve the full field equations and have infinite
+total number. They are not candidates for a localized electron.
+
+Use the spatial coordinate $s=x^1$ and real profiles
+\[
+ \Psi=(f,0,0,\ii g)^T,\qquad q A=(B,0,H,0),\qquad q\ne0 .
+\]
+In our matrix convention
+$j=(f^2+g^2,0,-2fg,0)$, $\sigma=f^2-g^2$ and $P=0$.
+Put $a=f+g$, $b=f-g$, $h=-B-H$ and $k=-B+H$.
+The equations reduce to
+\begin{equation}\label{sheetode}
+ a'=ma-kb,\qquad b'=ha-mb,\qquad h''=q^2 b^2,\qquad k''=q^2 a^2.
+\end{equation}
+Indeed $f'=(m-B)g-Hf$, $g'=(m+B)f+Hg$, $B''=-q^2(f^2+g^2)$
+and $H''=2q^2fg$. The Lorenz condition holds identically.
+Lean checks the substitution into all four complex rows of Dirac
+and all four real Maxwell equations (\lean{planar_dirac},
+\lean{planar_maxwell}). A nonzero central amplitude and continuity
+give a slab of infinite transverse area with density bounded below
+(\lean{planar_not_integrable}).
+
+\begin{lemma}\label{sheetglobal}
+Let $m\geq0$ and take $h(0),k(0)>0$. Arbitrary initial amplitudes
+and zero initial slopes $h'(0)=k'(0)=0$ admit a smooth global
+solution of~\eqref{sheetode}. Global solutions also exist for
+\begin{equation}\label{sheetseed}
+ (a,b,h,k,h',k')(0)=(1,1,m,m+1,w,-w)
+\end{equation}
+when $1\leq m\leq2$, $1\leq |q|\leq 2$ and $|w|\leq 1/8192$.
+\end{lemma}
+
+\begin{proof}
+With zero initial slopes both potentials have their minima at
+zero by convexity. A weighted sum cancels the two cross terms,
+\[
+ W=\frac{a^2}{k}+\frac{b^2}{h},\qquad
+ W'=2m\left(\frac{a^2}{k}-\frac{b^2}{h}\right)
+        -\frac{a^2k'}{k^2}-\frac{b^2h'}{h^2}.
+\]
+On $|s|\leq T$ this gives $W\leq D=W(0)e^{2mT}$. Thus
+$0\leq h''\leq q^2Dh$, and $k$ obeys the same bound.
+The derivative of $h^2+(h')^2$ has magnitude at most
+$(1+q^2D)(h^2+(h')^2)$. Bound $k$ similarly. All six variables
+stay bounded on finite intervals (\lean{planar_weight_bound},
+\lean{planar_pair_bound}). Uniform local existence on each
+compact set of possible endpoints and uniqueness give a global
+solution (\lean{global_of_compact_endpoints},
+\lean{planar_global}). The polynomial system then gives smoothness.
+
+For the small nonzero initial slopes, let $S$ be the sum of the
+six squared deviations from the initial state. While $S\leq1/4$
+the six derivatives have magnitude at most $64$, so $|S'|\leq384$.
+Comparison with $512|s|$ keeps $S\leq1/4$ up to $|s|=1/2048$
+on either side of zero (\lean{near_planar_seed}). On that interval
+$h,k\geq1/2$ and $h'',k''\geq1/4$. By its endpoints the slopes
+point outwards and convexity keeps them so. Throughout, the
+inward part of each slope is at most the corresponding potential.
+The previous estimate works with $2m+1$ in place of $2m$
+(\lean{planar_global_control}, \lean{planar_perturbed_global}).
+\end{proof}
+
+\begin{theorem}\label{sheetsharp}
+At each $m>0$ and $q\ne0$ there is a global sheet with zero field
+at the center, no first-order mass reading in a neighborhood, and
+$\Delta=-1$ for components $0,2$. Allowing the initial field to
+vary, there is even a rectangle of parameter pairs for which the
+complex wave and all its derivatives through order two agree at
+the center, with the same nonzero determinant.
+\end{theorem}
+
+\begin{proof}
+Use~\eqref{sheetseed} with $w=0$ in the first assertion and
+$w=m-1$, $1\leq m\leq 1+1/8192$, $1\leq|q|\leq2$ in the second.
+The numerical constants specify units and initial data. At zero
+\[
+ (a',b')=(-1,0),\qquad a''=b''=w-m,\qquad j=(1,0,0,0).
+\]
+The second choice therefore fixes every first and second derivative
+of the wave and of $D$ (\lean{planar_spinor_jet},
+\lean{density_two_jet}, \lean{planar_two_jet_alias}).
+Since $P=0$ everywhere and $\sigma=ab=1$ at zero,
+the first-order criterion fails nearby. However
+\[
+ U^0=\tfrac12(a/b+b/a),\qquad U^2=\tfrac12(b/a-a/b).
+\]
+At zero the first derivatives of these two entries are $0,1$
+and both second derivatives are $1$. Thus $F_{12}(U)=-1$,
+$C=(-1,0,-1,0)$ and
+\[
+ \Delta=-1,\qquad K^2=-m,\qquad K^0-K^2=q^2 ,
+\]
+where superscripts on $K$ denote components (\lean{planar_response},
+\lean{planar_reading}, \lean{exists_planar_reading}). The wave
+alone through order two cannot replace the higher derivative
+in this measurement. The examples with differing $w$ need not
+have matching field strengths.
+\end{proof}
+
+\subsection{What if the probe records just the number density?}\label{scalarprobe}
+
+Keep~\eqref{sheetode}, with $a(0)=b(0)=r\ne0$ and
+$h'(0)=k'(0)=0$. The current is at rest and the electromagnetic
+field vanishes at the center. For this test the probe only observes
+\[
+ N_n=\left.\frac{\dd^n}{\dd s^n}j^0\right|_{s=0},\qquad
+ y_n=N_n/N_0 .
+\]
+The length unit in $s$ is supplied externally. We do not specify
+the central values of the potentials. Here $N_n$ denotes the
+actual derivative, without division by $n!$.
+
+\begin{theorem}\label{scalarread}
+Take $m>0$ and $q\ne0$. If $N_1\ne0$, put
+\[
+ d=y_1,\qquad B_*=\frac{N_3}{N_1},\qquad
+ W=2y_2-d^2-B_* .
+\]
+Then $W\geq0$. Whenever $W>0$ the number density through order
+three determines the mass by
+\[
+ \boxed{\displaystyle m=\frac{|d^2-y_2|}{2\sqrt W}.}
+\]
+If $N_1\ne0$ or $N_2=0$, the number density through order six
+determines both $m$ and $q^2$. Order five is insufficient in
+general, even for global solutions with $N_1\ne0$.
+\end{theorem}
+
+\begin{proof}
+Temporarily let $h,k$ denote the values at zero and put
+$v=h+k-2m$, $Q_*=q^2 r^2$. Direct differentiation gives
+\begin{align*}
+ N_0&=r^2,& d&=h-k,& y_2&=d^2-2mv,\\
+ y_3&=4(m^2-hk)d,&
+ 4(m^2-hk)&=d^2-4mv-v^2 .
+\end{align*}
+In particular $W=v^2$, proving the mass formula
+(\lean{sheet_third}). If $d=y_2=0$ then $v=0$ and $h=k=m$.
+In this case define $B_*=0$, so $B_*=4(m^2-hk)$ still holds
+without division by $d$.
+
+For $R_n=y_n-B_*y_{n-2}$ the higher derivatives give
+\begin{align*}
+ R_4&=2Q_*(v-2m),\\
+ R_5&=4d Q_*(v-5m),\\
+ R_6&=4Q_*^2-60d^2mQ_*\qquad (v=0).
+\end{align*}
+To check these identities one may use $a_n=a^{(n)}(0)$ and
+similarly for the other profiles. For instance
+\[
+ a_{n+1}=ma_n-\sum_{i=0}^n {n\choose i}k_i b_{n-i},\qquad
+ h_{n+2}=q^2\sum_{i=0}^n {n\choose i}b_i b_{n-i}.
+\]
+The Leibniz rule and polynomial expansion suffice
+(\lean{planar_regular_all}, \lean{planar_recurrence},
+\lean{sheet_derivatives}). If $v\ne0$ then $d\ne0$ on the stated
+domain. Use $mQ_*=(2R_4-R_5/d)/12$ and divide by $mN_0$ to
+obtain $q^2$. This works even when $R_4=0$. If $v=0$, put
+$P_*=-R_4/4=mQ_*$ and recover
+\[
+ Q_*=\sqrt{(R_6+60d^2 P_*)/4},\qquad
+ m=P_*/Q_*,\qquad q^2=Q_*/N_0 .
+\]
+The positive root is forced by the hypotheses
+(\lean{sheet_read_correct}). The test makes no statement about
+uniqueness for $N_1=0$, $N_2\ne0$. Such sheets exist
+(\lean{sheet_symmetric_control}).
+
+For sharpness take $m\geq1$, $mq^2=4$, $r=1$, $h=m+1/2$,
+$k=m-1/2$. Lemma~\ref{sheetglobal} applies and $v=0$. Now
+\[
+ (N_0,\ldots,N_5)=(1,1,1,1,-15,-79),\qquad
+ N_6=-255+4q^4 .
+\]
+In particular $(m,q)=(1,2)$ and $(4,1)$ give $-191$ and $-251$
+at sixth order (\lean{sheet_five_solution}, \lean{sheet_sixth_sharp}).
+The lower bound concerns this one scalar observable. A probe
+measuring all of $D$ receives different information.
+\end{proof}
+
+These are exact inverse formulas for ideal data. Differentiation
+can amplify errors. No stability estimate or experimental resolution
+is claimed. Under the dilation of the coupled equations the ratios
+$y_n$ scale as the $n$th power of inverse length. The mass formula
+uses that length scale, so it does not predict a preferred mass.
 
 \subsection{Why two constant rates fail}
 
@@ -4853,6 +5147,12 @@ model. The Lean development separates the following levels of proof.
  a limit point, the sphere and harmonic classifications and
  the sharp external energy bound. All of these use a prescribed
  field.
+ \item The local field identities and the stationary sheets in
+ Sections~\ref{sourceinverse}--\ref{scalarprobe} use the
+ four-component equation and Maxwell source directly. Lean checks
+ global existence for the stated initial data, the substitution
+ and the exact density derivatives. The checks do not include
+ robustness to measurement noise.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -4901,11 +5201,18 @@ run \texttt{python3 -B scripts/check\_response.py}.
 
 Run \texttt{python3 -B scripts/check\_inverse.py} with NumPy for
 direct numerical tests of the mass formula and the static examples.
+The script \texttt{scripts/check\_sheets.py} uses NumPy and SciPy
+to test the local formulas and recover both parameters from samples.
+It also computes the scalar derivatives independently in
+$(f,g,B,H)$ with exact fractions.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{BLJ} H. S. Booth, G. Legg and P. D. Jarvis,
 Algebraic solution for the vector potential in the Dirac equation,
 \href{https://arxiv.org/abs/hep-th/0104216}{hep-th/0104216} (2001).
+\bibitem{IJ} S. M. Inglis and P. D. Jarvis,
+Fierz bilinear formulation of the Maxwell--Dirac equations and symmetry reductions,
+\href{https://arxiv.org/abs/1405.6762}{arXiv:1405.6762} (2014).
 \bibitem{KTDT} A. I. Kechriniotis, C. A. Tsonos, K. K. Delibasis
 and G. N. Tsigaridas, On the connection between the solutions to
 the Dirac and Weyl equations and the corresponding electromagnetic
