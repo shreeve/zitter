@@ -34,7 +34,17 @@ proved on paper. All wave currents here are bilinears of commuting columns.
 on that circle?** [*Energy, size and magnetic moment of classical Maxwell–Dirac
 waves*](paper/self-field.pdf) ([source](paper/self-field.tex)) studies this
 question without P1–P5. The coupled equations preserve the normalized charge under
-a rescaling to any positive mass.
+a rescaling to any positive mass. Even the entire history of both fields, measured
+in the wave's own mass units, is the same along this family.
+
+**What would distinguish the sizes?** Doubling the mass doubles the signed
+total energy and halves the current dipole at the corresponding time. Spin,
+angular momentum and the moment in either choice of magneton stay fixed.
+Choosing the absolute total energy as the reference scale gives the same
+freedom. A ruler of independently known length changes the question. For a
+given shape, counting the charge with weight 1/(1 + k²|x|²) at fixed k > 0
+selects one size from a single reading strictly between zero and one. Using
+a ruler that shrinks with the wave gives the same reading at every size.
 
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
@@ -112,6 +122,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Probability estimates** | Normalized position and momentum laws, finite mean energy and the scalar Plancherel identity. For tube residence use a temporal Fourier estimate below the spectral split and spatial norm conservation above it. | Explicit hypotheses in Lean, with the Fourier arguments in the companion draft. |
 | **Classical comparisons** | Same-sign normalized charge, bounded speed, integrable moments and Fourier components. Spin projection 1/2 and isotropic potential averaging for the static test. The trial ring has energy 1/(2R) + κR for R > 0 and neutral, spinless support. | Conditional models in ħ = c = 1. The frequency test requires the same distribution and velocity for both transfers. |
 | **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, no external field or fixed boundary scale. Normalization means ∫ψ†ψ = 1 on every slice. | The dilation uses the full time-dependent equations at fixed ħ and q. Energy and stationary tests use rationalized units ħ = c = 1 and a = q²/(4π). |
+| **Scale tests** | Compare corresponding times in one frame with a common origin. Use finite slice integrals for the observed moments. The energy scale uses the regularity and decay below, nonzero absolute energy and fixed ratio of bare mass to absolute energy. | The separate calibration test prescribes k in external inverse length units and a weighted charge at time zero. It assumes a given normalized shape. No such measurement is assumed in the field equations. |
 | **Time-dependent energy** | C² spinor and potential. The total tensor adds the real gauge-covariant canonical matter tensor to the Maxwell tensor. Components are C¹, spatially integrable with first spatial derivatives, and integrable with time derivatives on every finite forward slab. | `Decaying` permits Coulomb tails. The local conservation and trace laws are proved. Total energy is signed and need not be pointwise positive. |
 | **Return** | Total momentum density T⁰ⁱ at each point agrees at times 0 and τ > 0. | No harmonic time dependence or coupling bound. Normalization is used for the speed and strict energy bounds. The latter needs m > 0 and q ≠ 0. |
 | **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
@@ -141,6 +152,8 @@ out every choice in a stated class.
 | A continuum of positive energies gives a null circular current with positive local energy density | `shell_solution`, `match_ring`, `spectrum`, `packet_trace`, `packet_helix` | Construction | Reduced integrals, prescribed radius and cutoff |
 | Probability-weighted mean squared speed is below one, and long-time average probability in a fixed tube goes to zero | `mean_speed_bound`, `residence_bound` | Conditional estimates | Probability and Fourier inputs above |
 | The sourced Maxwell–Dirac equations and charge normalization cannot select one positive mass | `coupled_change_mass`, `coupled_mass_not_unique` | Impossibility | Maxwell–Dirac inputs above |
+| Fixing both complete histories in mass or energy units cannot select the scale, even with the rest condition and both moment ratios | `profile_mass_not_unique`, `dilate_magnetons`, `change_energy`, `energy_scale_not_unique` | Impossibility | Maxwell–Dirac and scale tests above |
+| A fixed external ruler and one weighted charge reading select one dilation of a given shape | `one_ruler_selects_scale`, `matched_ruler`, `ruler_controls` | Theorem | unit charge at time zero, k > 0 and reading in (0,1) |
 | The two stress exchanges cancel and the total trace is mψ̄ψ | `matter_exchange`, `radiation_exchange`, `coupled_conserved`, `coupled_trace` | Theorem | smooth coupled equations |
 | One return gives zero energy at zero bare mass or with a null current almost everywhere | `recurrent_stress`, `recurrent_energy`, `massless_recurrent`, `null_recurrent` | Conditional | time-dependent energy and return, any coupling |
 | Absolute energy is strictly less than m for a charged returning wave | `recurrent_split`, `recurrent_speed`, `recurrent_strict` | Conditional | same inputs, normalization, m > 0 and q ≠ 0 |
@@ -257,6 +270,8 @@ the free matrix derivation and the main spacetime-algebra development.
 | `BoostedPair`, `PairTensor` | A helical solution, its vanishing tensor, the general tensor factorization and a counterexample |
 | `PositiveRing`, `RingTrace`, `MeanSpeed` | Positive shell modes, reduced packet on the ring and probability bounds |
 | `MaxwellScaling`, `InteractionScaling`, `DilationTest` | Space-time dilation, pair interaction and the stationary compression test |
+| `ScaleOrbit`, `ScaleStress`, `ScaleDecay`, `ScaleDynamics` | Classification by the rescaled fields, stress and time-integrated tests |
+| `ScaleObservables`, `AbsoluteRuler`, `ScaleSelection`, `ScaleExamples` | Spin, dipole, angular momentum and the effect of an independent length |
 | `MaxwellStress`, `MatterStress`, `TotalStress` | Pointwise stress exchange, trace, total conservation and energy on return |
 | `Recurrent`, `RecurrentSpeed`, `StrictEnergy` | Virial theorem for integrable stresses, charge-weighted speed and strict bound |
 | `FiniteVirial`, `StressEscape`, `TravellingStress`, `ConfinedMotion`, `StressEnvelope` | Nonperiodic bounds on stress and motion, travelling pulse and a sufficient localization test |

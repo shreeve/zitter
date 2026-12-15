@@ -565,15 +565,27 @@ $\lambda>0$, the replacements
 \]
 preserve both field equations and unit spatial normalization
 (\lean{coupled_mass_not_unique}). This works even for time-dependent
-fields. A localized solution at one positive mass would give one at
-each positive mass.
+fields. Even specifying the complete history of both fields in
+units of $m$ leaves either no solution or a solution at every
+positive mass (\lean{profile_mass_not_unique}).
 
 The companion study \emph{Energy, size and magnetic moment of classical
 Maxwell--Dirac waves} derives the conservation law and trace of the
 total stress-energy directly from the two coupled equations
 (\lean{coupled_conserved}, \lean{coupled_trace}). Take $C^2$ fields
 with integrable stress-energy and derivatives as specified there.
-Write $\mathcal E$ for the conserved signed total energy.
+Write $\mathcal E$ for the conserved signed total energy. Under
+dilation it acquires a factor $\lambda$ and the current dipole a
+factor $1/\lambda$. Spin and both moment ratios in magnetons are
+unchanged (\lean{dilate_spin_integral}, \lean{dilate_magnetons}).
+Using $|\mathcal E|>0$ as the mass scale leaves the same freedom,
+even at fixed $m/|\mathcal E|$ (\lean{energy_scale_not_unique}).
+Given one normalized shape and an independently specified inverse
+length $k>0$, a single weighted charge reading
+$\int\psi^\dagger\psi/(1+k^2|\mathbf x|^2)\,\dd^3x$ at time zero
+strictly between zero and one fixes the dilation
+(\lean{one_ruler_selects_scale}).
+
 If the total momentum density returns once, zero bare mass or a
 current lightlike almost everywhere forces zero signed total energy
 (\lean{massless_recurrent}, \lean{null_recurrent}). For nonzero

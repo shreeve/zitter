@@ -33,8 +33,10 @@
 
 \begin{abstract}
 Can a classical Dirac wave acquire rest energy from its own Maxwell
-field? A dilation preserves charge and relates every positive mass
-parameter to every other one. Under explicit regularity and decay
+field? A dilation preserves charge and the current moment in either
+choice of magneton while changing every nonzero energy scale. One
+external length and a weighted charge reading select a unique
+dilation of a given profile. Under explicit regularity and decay
 conditions, one return of the total momentum density forces the
 signed energy to vanish at zero bare mass. At positive bare mass
 $m$, a normalized charged wave with such a return has energy of
@@ -107,6 +109,106 @@ boundary or new interactions. Lean checks \eqref{full} directly with
 the matrix equation, including the derivatives and volume integral
 (\lean{dilate_dirac}, \lean{MaxwellSource.dilate}, \lean{dilate_charge},
 \lean{coupled_mass_not_unique}). No existence assertion is needed.
+
+\subsection{Does the total energy set the scale?}\label{scale-tests}
+
+Theorem~\ref{scaling} allows an extension to any test of the two
+fields in their own mass units. Write
+\[
+ \mathcal P_s(\Psi,A)(X)=
+    \big(s^{-3/2}\Psi(X/s),\,s^{-1}A(X/s)\big),\qquad s>0 .
+\]
+The pair $\mathcal P_{\lambda s}(\Psi_\lambda,A_\lambda)$ is
+identically $\mathcal P_s(\Psi,A)$, including all time dependence.
+Conversely, equality of the pairs at scales $s$ and $s'$ implies
+that the histories differ by precisely the dilation $s'/s$.
+For $s=m>0$ the normalized equations are those at mass one.
+An additional condition is invariant under dilation if and only if
+its value at mass one on $\mathcal P_m$ recovers it at every positive
+mass (\lean{same_profiles_iff}, \lean{dilation_criterion},
+\lean{mass_one_iff}). Even after fixing the entire dimensionless
+history, the admissible set of positive masses is empty or the
+whole half-line (\lean{profile_mass_not_unique}).
+
+Consider the total stress $T$ and decay conditions of
+Section~\ref{dynamic}. On a slice write $\calE=\int T^{00}\,\dd x$,
+$M=\int(\mathbf x\times\bj)_3\,\dd x$ and
+\[
+ J_{\rm tot}=\int\left(x_1 T^{02}-x_2 T^{01}
+              +\tfrac12\Psi^\dagger\Sigma_3\Psi\right)\dd x .
+\]
+Here $\Sigma_3=-\ii\alpha_1\alpha_2$ and the last term supplies
+the spin for the unsymmetrized matter stress.
+We use a common origin and the indicated frame, with finite
+integrals. These are slice formulas. No constancy of $M$ is assumed.
+At corresponding times the scale factors are
+\[
+\begin{array}{lccccccc}
+ \text{Quantity}&j^\mu&F_{\mu\nu}&T^{\mu\nu}&\int T^{0\nu}\,\dd x&M&
+    \int\Psi^\dagger\Sigma_3\Psi\,\dd x &J_{\rm tot}\\ \midrule
+ \text{Factor}&\lambda^3&\lambda^2&\lambda^4&\lambda&\lambda^{-1}&1&1
+\end{array}
+\]
+Each covariant derivative of the wave acquires $\lambda^{5/2}$.
+Each term of $T$ then acquires $\lambda^4$, including the field
+terms. The volume element contributes $\lambda^{-3}$ and each
+coordinate arm another $\lambda^{-1}$. Integrability is preserved
+in both directions. Thus $m|M|$ and $|\calE||M|$ stay fixed
+together, as does the rest condition $\int T^{0i}\,\dd x=0$.
+The respective magnetons require $q\ne 0$ and a positive mass
+or energy magnitude in the denominator.
+The charge in a window $w(m\mathbf x)$ at $t=u/m$ is unchanged
+for any fixed $u,w$ for which it exists. Lean checks these
+transformations and the decay hypotheses
+(\lean{dilate_stress_integral}, \lean{dilate_magnetons},
+\lean{dilate_angular}, \lean{mass_window}, \lean{dilate_decay}).
+The action bound in units of $m^2$ and the accumulated trace gap
+below also match over the corresponding time intervals
+(\lean{dilate_action_bound}, \lean{dilate_traceGap}).
+
+Now take $s=|\calE|>0$ and fix $b=m/s$, allowing $b=0$.
+If one normalized solution with the stated regularity exists at
+$s$, the dilation $s'/s$ gives one of absolute energy $s'$ for
+every $s'>0$, passing exactly the same tests on $\mathcal P_s$
+in its new units (\lean{change_energy},
+\lean{energy_scale_not_unique}). This rules out selection of a
+unique nonzero energy by such tests even in the zero bare mass
+sector. It does not imply that any sector contains a solution.
+
+\subsection{What one external length adds}\label{ruler}
+
+Fix one profile at time zero. An independently specified nonzero
+$|M|$ selects one dilation when the original moment is nonzero
+(\lean{absolute_dipole_selects_scale}). The experimental ratio
+$|\mu_e|/\mu_B$ alone cannot do this. The Bohr magneton
+$\mu_B=|e|\hbar/(2m_e)$ already contains the mass in question
+\cite{CODATA}. An absolute measurement used for calibration would
+have to supply independent dimensional information.
+
+There is a test even for
+waves with zero moment or with no finite first moment. For a
+prescribed inverse length $k>0$ use the weighted charge
+\[
+ U_\rho(k)=\int_{\R^3}\frac{\rho(x)}{1+k^2|x|^2}\,\dd x,\qquad
+ \rho=\Psi^\dagger\Psi,\qquad \int\rho\,\dd x=1.
+\]
+The weight is one at the origin and one half at radius $1/k$.
+A sharp ball could give the same reading over a gap in the support.
+Here $U_\rho$ decreases strictly from one to zero as $k$ runs
+from zero to infinity. The integrand is bounded by $\rho$ and
+decreases strictly wherever $x\ne0$ and $\rho(x)>0$. The exceptional
+point carries no charge. Dominated convergence gives continuity
+and the limit. Therefore
+\[
+ U_{\rho_\lambda}(k)=U_\rho(k/\lambda),\qquad
+ U_{\rho_\lambda}(\lambda k)=U_\rho(k).
+\]
+At fixed $k$, every reading strictly between zero and one occurs
+for exactly one $\lambda>0$ (\lean{one_ruler_selects_scale},
+\lean{matched_ruler}). A ruler that shrinks with the wave supplies
+no information about $\lambda$. The uniqueness with a fixed ruler
+is only within one dilation family. Neither the profile nor the
+absolute ruler is provided by this argument.
 
 \subsection{Relation to earlier work}
 

@@ -109,6 +109,18 @@ def radiationStress (A : Potential) (i j : Fin 4) (x : Spacetime) : ℝ :=
   η j * ((if i = j then invariant A x / 4 else 0) -
     ∑ k, (η i * η k) * (strength A i k x * strength A j k x))
 
+/-- The electromagnetic stress is quadratic in the field strength. -/
+theorem radiationStress_homogeneous {B : Potential} {x y : Spacetime} {c : ℝ}
+    (h : ∀ i j, strength A i j x = c * strength B i j y) (i j : Fin 4) :
+    radiationStress A i j x = c^2 * radiationStress B i j y := by
+  have prod (i j k : Fin 4) :
+      (η i * η k) * (strength A i k x * strength A j k x) =
+      c^2 * ((η i * η k) * (strength B i k y * strength B j k y)) := by
+    rw [h, h]
+    ring
+  simp only [radiationStress, invariant, prod, ← Finset.mul_sum]
+  split <;> ring
+
 theorem radiation_trace (A : Potential) (x : Spacetime) :
     ∑ i, η i * radiationStress A i i x = 0 := by
   simp only [radiationStress, ite_true, ← mul_assoc (η _) (η _), η_mul_self,

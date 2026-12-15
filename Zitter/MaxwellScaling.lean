@@ -68,7 +68,8 @@ theorem dilate_charge {r : ℝ} (hr : 0 < r) (ψ : Wave) (t : ℝ) :
     Module.finrank_pi, Fintype.card_fin, smul_eq_mul]
   field_simp
 
-private theorem scale_partial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Restrict a scaled field to a coordinate line and differentiate. -/
+theorem scale_partial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : Spacetime → E} {x : Spacetime} {i : Fin 4} {d : E} (a r : ℝ)
     (h : HasDerivAt (fun s : ℝ => f (r • x + s • basis i)) d 0) :
     HasDerivAt (fun s : ℝ => a • f (r • (x + s • basis i))) ((a*r) • d) 0 := by
