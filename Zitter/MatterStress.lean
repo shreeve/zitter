@@ -264,4 +264,27 @@ theorem pure_spatial_stress (hψ : Differentiable ℝ ψ) (q : ℝ) (a : Pot)
   have b0 : b ≠ 0 := by rcases hb with rfl | rfl <;> norm_num
   rw [matterStress, same_block b0 i (h x) p, Complex.zero_re, mul_zero]
 
+
+theorem smooth_kineticColumn (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (q : ℝ)
+    (j : Fin 4) : ContDiff ℝ 1 (kineticColumn q a ψ j) := by
+  have h : ContDiff ℝ 1 (firstD ψ j) :=
+    (hψ.fderiv_right (by decide : (1 : WithTop ℕ∞) + 1 ≤ 2)).clm_apply contDiff_const
+  have c : ContDiff ℝ 1 (fun _ : Spacetime => Complex.I) := contDiff_const
+  have d : ContDiff ℝ 1 (fun _ : Spacetime => q * η j) := contDiff_const
+  have e : ContDiff ℝ 1 ψ := hψ.of_le (by decide)
+  exact (c.smul h).sub ((d.mul (contDiff_pi.mp ha j)).smul e)
+
+/-- The commutator of two covariant momenta on any C² spinor.
+No field equation enters. -/
+theorem kinetic_commutator (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (q : ℝ)
+    (x : Spacetime) (i j : Fin 4) :
+    kineticColumn q a (kineticColumn q a ψ j) i x =
+      kineticColumn q a (kineticColumn q a ψ i) j x +
+        Complex.I • (q * strength a j i x) • ψ x := by
+  have e (k l : Fin 4) : kineticColumn q a (kineticColumn q a ψ l) k x = twice q a ψ k l x := by
+    have h := (first_line ((smooth_kineticColumn ha hψ q l).differentiable one_ne_zero) x k).unique
+      (kinetic_line (ha.differentiable one_ne_zero) hψ q x k l)
+    rw [kineticColumn, h, twice]
+  rw [e, e, commutator hψ q a x i j]
+
 end Zitter.SelfField

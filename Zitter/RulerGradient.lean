@@ -52,17 +52,24 @@ theorem radialWeight_gradient (k : ℝ) (x : Space) :
     ← Finset.mul_sum, ← radius3_sq]
   ring
 
+/-- The Euclidean slope bound, sharp at k |x| = 1/√3. -/
+theorem radialWeight_slope_sharp (hk : 0 < k) (x : Space) :
+    ∑ i, pd (radialWeight k) i x ^ 2 ≤ (3 * √3 * k / 8)^2 := by
+  rw [radialWeight_gradient, div_pow, mul_pow, mul_pow, sq_sqrt (by norm_num)]
+  have f (y : ℝ) (hy : 0 ≤ y) : 256 * y ≤ 27 * (1 + y)^4 := by
+    linarith only [mul_nonneg (sq_nonneg (3*y-1)) (show 0 ≤ 3*y^2+14*y+27 by positivity)]
+  rw [div_le_iff₀ (by positivity)]
+  linarith only [mul_le_mul_of_nonneg_left
+    (f (k^2 * radius3 x ^ 2) (by positivity)) (sq_nonneg k)]
+
+theorem slope_rational (hk : 0 < k) : 3 * √3 * k / 8 ≤ 2*k/3 := by
+  have h : √3 ≤ 16/9 := sqrt_le_iff.mpr (by norm_num)
+  linarith only [mul_le_mul_of_nonneg_right h hk.le]
+
 /-- A convenient rational upper bound on the sharp 3√3/8. -/
 theorem radialWeight_slope (hk : 0 < k) (x : Space) :
-    ∑ i, pd (radialWeight k) i x ^ 2 ≤ (2*k/3)^2 := by
-  rw [radialWeight_gradient]
-  have h : 0 ≤ radius3 x := norm_nonneg _
-  have p (z : ℝ) : 3*z ≤ (1+z^2)^2 := by
-    linarith only [sq_nonneg (z^2 - 1/3), sq_nonneg (z-9/16)]
-  have j := pow_le_pow_left₀ (by positivity) (p (k*radius3 x)) 2
-  rw [mul_pow k] at j
-  field_simp
-  nlinarith only [j]
+    ∑ i, pd (radialWeight k) i x ^ 2 ≤ (2*k/3)^2 :=
+  (radialWeight_slope_sharp hk x).trans (pow_le_pow_left₀ (by positivity) (slope_rational hk) _)
 
 private theorem ruler_gradient_one :
     (∫ x, ∑ i, pd (radialWeight 1) i x ^ 2) = π^2/2 := by

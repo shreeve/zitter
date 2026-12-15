@@ -44,16 +44,16 @@ theorem ruler_crosses_half {t : ℝ} (hn : chargeAt ψ t = 1) :
 
 /-- A detector cannot lose more charge than its slope times the
 total travel, even if the wave has no finite first moment. -/
-theorem ruler_transport (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+theorem ruler_transport_sharp (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
     (charge : ∀ t, chargeAt ψ t = 1) (hp : 0 < P) (hq : 0 ≤ Q) (le : Q ≤ P)
     (hk : 0 < k) :
-    |rulerReading ψ Q k - rulerReading ψ 0 k| ≤ 2*k/3 * travel ψ P := by
+    |rulerReading ψ Q k - rulerReading ψ 0 k| ≤ 3 * Real.sqrt 3 * k / 8 * travel ψ P := by
   by_contra! h
-  obtain ⟨ε, he, bad⟩ : ∃ ε : ℝ, 0 < ε ∧ 2*k/3 * travel ψ P + ε <
+  obtain ⟨ε, he, bad⟩ : ∃ ε : ℝ, 0 < ε ∧ 3 * Real.sqrt 3 * k / 8 * travel ψ P + ε <
       |rulerReading ψ Q k - rulerReading ψ 0 k| := by
     obtain ⟨v, hv, hv'⟩ := exists_between h
     exact ⟨_, sub_pos.mpr hv, by rwa [add_sub_cancel]⟩
-  obtain ⟨f, hf, cp, test, grad, _⟩ := radialWeight_tests hk he
+  obtain ⟨f, hf, cp, test, grad, _⟩ := radialWeight_tests_sharp hk he
   have j := abs_le.mp (transport_euclidean eq hψ charge hp hq le hf cp (by positivity) grad)
   have b (t : ℝ) := weight_test_bounds ((profile_charge ψ t).trans (charge t))
     (fun _ => density_nonneg _) hf.continuous test
@@ -62,6 +62,13 @@ theorem ruler_transport (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
   rw [abs_le]
   constructor <;> linarith only [b Q, b 0, j]
 
+
+theorem ruler_transport (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+    (charge : ∀ t, chargeAt ψ t = 1) (hp : 0 < P) (hq : 0 ≤ Q) (le : Q ≤ P)
+    (hk : 0 < k) :
+    |rulerReading ψ Q k - rulerReading ψ 0 k| ≤ 2*k/3 * travel ψ P := by
+  exact (ruler_transport_sharp eq hψ charge hp hq le hk).trans
+    (mul_le_mul_of_nonneg_right (slope_rational hk) (travel_nonneg ψ P))
 
 /-- Cost over a subinterval from just one initial reading. The
 lower bound u includes a possible loss from transport. -/

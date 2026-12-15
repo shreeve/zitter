@@ -632,6 +632,27 @@ and includes the change of the spatial moment of momentum when
 there is no exact return (\lean{ruler_growth},
 \lean{ruler_virial_bound}, \lean{recurrent_log_gap}).
 
+A separate bound measures the cost of a narrow wave even when
+a magnetic field reduces its spatial Dirac action. Let $R$ bound
+the time average of the rms charge radius about freely chosen
+centers. Write $\Omega^2$ for the time average of
+$\int |p_0\psi|^2$ with the covariant momentum. At $a\leq1/137$
+a return requires $R^2(\Omega^2-m^2)>1.1966$. Thus $R\leq1/(2m)$
+would require $\Omega>2.405m$, with no assumed upper bound on the
+spatial action (\lean{kinetic_time_square},
+\lean{recurrent_time_radius}, \lean{recurrent_size_cost},
+\lean{recurrent_zitter_rate}). Without return, the same size and
+$\Omega\leq2m$ imply $\mathcal E>1.94m$
+(\lean{compact_clock_floor}). The rate $\Omega$ need not equal
+the frequency of an oscillating current. With the preceding
+action ceiling and deadline $m\tau\leq\pi$, a return at
+$a\leq1/137$ and an initial half-reading at $k=2m$ give a
+fractional energy deficit over $1/400$. An initial rms radius
+at most $1/(2m)$ gives over $23/1000$
+(\lean{slice_uncertainty}, \lean{slice_moment},
+\lean{recurrent_uncertainty}, \lean{initial_half_cost},
+\lean{initial_radius_cost}).
+
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope

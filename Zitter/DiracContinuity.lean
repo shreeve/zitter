@@ -58,7 +58,7 @@ private theorem current_line (hψ : Differentiable ℝ ψ) (x : Spacetime) (i : 
   simp only [zero_smul, add_zero, Complex.add_re, s, ← two_mul, current_entry] at w
   exact w
 
-private theorem smooth_current (i : Fin 4) : ContDiff ℝ 1 (fun v : Col => waveCurrent v i) := by
+theorem smooth_current (i : Fin 4) : ContDiff ℝ 1 (fun v : Col => waveCurrent v i) := by
   simp only [← current_entry]
   apply Complex.reCLM.contDiff.comp (f := fun v : Col => star v ⬝ᵥ (currentMatrix i).mulVec v)
   unfold Matrix.mulVec dotProduct

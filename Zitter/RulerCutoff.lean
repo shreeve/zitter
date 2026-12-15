@@ -75,10 +75,10 @@ private theorem weight_compact {F : ℝ → ℝ} (hk : 0 < k) (he : 0 < ε)
 
 /-- Compact C¹ tests approximate the radial weight uniformly. They
 satisfy its same bounds on both gradient norms without taking limits. -/
-theorem radialWeight_tests (hk : 0 < k) (he : 0 < ε) :
+theorem radialWeight_tests_sharp (hk : 0 < k) (he : 0 < ε) :
     ∃ f : Space → ℝ, ContDiff ℝ 1 f ∧ HasCompactSupport f ∧
       (∀ x, 0 ≤ f x ∧ f x ≤ radialWeight k x ∧ radialWeight k x - ε ≤ f x) ∧
-      (∀ x, ∑ i, pd f i x ^ 2 ≤ (2*k/3)^2) ∧
+      (∀ x, ∑ i, pd f i x ^ 2 ≤ (3 * √3 * k / 8)^2) ∧
       (∑ i, ∫ x, pd f i x ^ 2) ≤ π^2/(2*k) := by
   obtain ⟨F, G, hf, der, range, flat, tests⟩ := cutoff he
   let f := F ∘ radialWeight k
@@ -95,9 +95,18 @@ theorem radialWeight_tests (hk : 0 < k) (he : 0 < ε) :
     rw [e, mul_pow]
     exact mul_le_of_le_one_left (sq_nonneg _) (pow_le_one₀ (range _).1 (range _).2)
   refine ⟨f, c, cp, fun x => tests _ (radialWeight_range k x).1.le,
-    fun x => (d x).trans (radialWeight_slope hk x), ?_⟩
+    fun x => (d x).trans (radialWeight_slope_sharp hk x), ?_⟩
   obtain ⟨i, e⟩ := radialWeight_energy hk
   rw [← e, ← integral_finsetSum _ (fun j _ => grad_square c cp j)]
   exact integral_mono (integrable_finsetSum _ (fun j _ => grad_square c cp j)) i d
+
+theorem radialWeight_tests (hk : 0 < k) (he : 0 < ε) :
+    ∃ f : Space → ℝ, ContDiff ℝ 1 f ∧ HasCompactSupport f ∧
+      (∀ x, 0 ≤ f x ∧ f x ≤ radialWeight k x ∧ radialWeight k x - ε ≤ f x) ∧
+      (∀ x, ∑ i, pd f i x ^ 2 ≤ (2*k/3)^2) ∧
+      (∑ i, ∫ x, pd f i x ^ 2) ≤ π^2/(2*k) := by
+  obtain ⟨f, hf, cp, test, d, cost⟩ := radialWeight_tests_sharp hk he
+  exact ⟨f, hf, cp, test, fun x => (d x).trans
+    (pow_le_pow_left₀ (by positivity) (slope_rational hk) _), cost⟩
 
 end Zitter.SelfField

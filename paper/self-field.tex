@@ -42,7 +42,10 @@ signed energy to vanish at zero bare mass. At positive bare mass
 $m$, a normalized charged wave with such a return has energy of
 magnitude strictly less than $m$. A single initial charge
 measurement gives a quantitative gap under a bound on the spatial
-action. At equality the accumulated
+action. For coupling at most $1/137$, a return with time-averaged
+rms charge radius at most $1/(2m)$ requires rms kinetic time
+momentum above $2.405m$, regardless of the return time.
+At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
 bound if the virial change and mean action are bounded along two
@@ -907,6 +910,220 @@ gives $W_\tau=\tau\calE$ (\lean{travelling_virial}).
 Logarithmic growth is consistent with $D_\tau/\tau\to0$.
 The strict bounds require separate information about the signed
 moment in \eqref{virialdef}.
+
+\section{How much can a magnetic field offset localization?}\label{magneticcost}
+
+The field has two competing effects. It can reduce the spatial
+Dirac action of a narrow wave. Producing that reduction requires
+field energy. The second cost matters even if the charge density
+is completely stationary. For background on the Pauli operator
+with field energy and on zero modes see
+\cite{LLS,FrankLoss}. We give an elementary estimate with explicit
+constants. We make no claim of optimal constants.
+
+\subsection{A test independent of the bare mass}
+
+Use the dynamical assumptions of Section~\ref{dynamic} and unit
+normalization. Define the rms kinetic time momentum by
+\[
+ \Omega^2=\tau^{-1}\int_\tau |p_0\Psi|^2,\qquad \Omega\geq0 .
+\]
+In temporal gauge this gives the rms norm of the time derivative.
+In other gauges the potential term is essential. A beat frequency
+in a current does not determine $\Omega$.
+For almost every $t$ choose a center $y_t$ and a bound
+\[
+ r_t=\left(\int |x-y_t|^2\rho(t,x)\,\dd x\right)^{1/2}
+ \leq J(t),\qquad \tau^{-1}\int_0^\tau J(t)\,\dd t\leq R .
+\]
+Require finite slice moments, integrable $J$ and $R>0$. The center
+can move arbitrarily fast. A space-time mean square distance at
+most $R^2$ suffices by Cauchy--Schwarz. Write
+\[
+ C=\sqrt{32/27},\qquad D=q^2\sqrt{256/27}.
+\]
+
+\begin{theorem}\label{timecost}
+Let $\Omega$ or $\mathcal A_\tau$ be finite. Then both are finite,
+and
+\begin{align}
+ \Omega^2&=m^2+\mathcal A_\tau,\qquad
+ \mathcal F_\tau\leq\calE+\Omega,\label{timedisp}\\
+ 3/2&\leq R(C\sqrt{\mathcal A_\tau}+D\mathcal F_\tau).\label{rmstest}
+\end{align}
+If $m>0$ and the total momentum density returns, then
+\begin{equation}\label{massfree}
+ \mathcal F_\tau\leq\Omega-|\calE|,\qquad
+ \frac32\leq R\left(C\sqrt{\Omega^2-\calE^2}
+                  +D(\Omega-|\calE|)\right).
+\end{equation}
+No upper bound on the action or the duration is required.
+\end{theorem}
+
+At $a=q^2/(4\pi)\leq1/137$, one has $C\leq1.0887$ and
+$D\leq0.2825$. On return $\mathcal F_\tau\leq\sqrt{\mathcal A_\tau}$
+by \eqref{varineq}. Thus $R^2(\Omega^2-m^2)>1.1966$. In particular
+\[
+ R\leq 1/(2m)\quad\Longrightarrow\quad\Omega>2.405m .
+\]
+Even without a return, at this radius $\Omega\leq2m$ would imply
+$\calE>1.94m$. The stronger premise $\mathcal A_\tau\leq m^2$
+would imply $\calE>5.35m$. These last two statements follow by
+substituting in \eqref{timedisp}--\eqref{rmstest}. The radius is a
+test on the whole charge distribution. No claim is made that a
+point orbit represents that distribution.
+
+\subsection{The spatial estimate}
+
+First work on a single time slice with a real $C^1$ potential
+and a $C^2$ spinor compactly supported on that slice. Write
+\[
+ d=\sum_{i=1}^3 |p_i\Psi|^2,\quad L^2=\int d,\quad
+ A_*=\int |H_s\Psi|^2,\quad F_*=\int M^{00} .
+\]
+Take $L\geq0$, $\int\rho\leq1$ and $F_*<\infty$. No field
+equations enter this step. The potential cancels from
+$\partial_i\rho=2\operatorname{Re}((\ii\Psi)^\dagger p_i\Psi)$.
+Hence $|\nabla\rho|^2\leq4\rho d$.
+
+For clarity we derive the density estimate used in the proof.
+Put $g_i=\rho|\partial_i\rho|$ and $N=\int\rho^3$. On each line
+parallel to axis $i$, integration of the derivative of $\rho^2$
+on both sides of the point gives $\rho^2\leq\int g_i\,\dd x_i$.
+Multiply the three bounds, take the square root and integrate.
+Cauchy--Schwarz first in $x_1$, then in $x_2$ and $x_3$, gives
+the three-dimensional Loomis--Whitney estimate
+\[
+ N^2\leq\prod_i\int g_i\leq
+ \left(\frac13\int\sum_i g_i\right)^3,\qquad
+ \left(\int\sum_i g_i\right)^2\leq 12 N L^2 .
+\]
+The last bound uses $(\sum_i g_i)^2\leq12\rho^3 d$.
+Consequently $(\int\rho^2)^2\leq N\leq (64/27)L^6$,
+including $N=0$. Keeping the three derivatives separate gains a
+factor $3\sqrt3$ in the bound for $\int\rho^2$ compared with
+using the full gradient on every line.
+
+With $S_{ij}=\operatorname{Re}(\Psi^\dagger\ii\alpha^i\alpha^j\Psi)$
+and the cyclic pairs $(2,3),(3,1),(1,2)$, integration by parts gives
+\[
+ A_*=L^2+\int \mathcal C,\qquad
+ \mathcal C=q\sum_{\rm cyc} F_{ji} S_{ij}.
+\]
+Indeed the two mixed terms for each pair give
+$\alpha^i\alpha^j[p_i,p_j]$. This fixes the sign of the spin term
+in our lower-index convention. In the chosen basis with components
+numbered from zero,
+\[
+ \sum_{\rm cyc}S_{ij}^2
+  =\rho^2-4|\Psi_0\Psi_3-\Psi_1\Psi_2|^2 .
+\]
+Thus $\mathcal C^2\leq2q^2 M^{00}\rho^2$. Either sign occurs
+for a linear vector potential with opposite spins. Applying
+Cauchy--Schwarz gives
+\[
+ L^2\leq A_*+bL^{3/2},\qquad b=\sqrt{DF_*}.
+\]
+It follows that $L\leq C\sqrt{A_*}+DF_*$. To check this put
+$X=\sqrt L$. For $X\leq b$ the field term suffices. For $X>b$
+use $X^3(X-b)\leq A_*$ and
+\[
+ 32X^3-27(X-b)(X+b)^2=(X-3b)^2(5X+3b).
+\]
+
+Two divergence tests now give
+\begin{equation}\label{slicestests}
+ \frac32\int\rho\leq r_t L,\qquad
+ k\left(U_t(k)+2U_t(k)^2\right)\leq L .
+\end{equation}
+The test $x-y_t$ has divergence three. The test $xw$, with
+$w=(1+k^2|x|^2)^{-1}$, has divergence $w+2w^2$ and length at
+most $1/(2k)$. Use $|\nabla\rho|^2\leq4\rho d$ in both
+integrations by parts and $\int w^2\rho\geq(\int w\rho)^2$ in the
+second. Only the first test needs a spatial moment.
+
+For the general normalized wave replace $L$ on the right of both
+inequalities by $C\sqrt{A_*}+DF_*$. Apply the resulting bounds
+to $\chi_n\Psi$ with smooth spatial cutoffs between zero and one,
+equal to one locally for all large $n$, with uniformly bounded
+gradients. The new moment is bounded by the original one, and
+\[
+ |H_s(\chi_n\Psi)|^2\leq 2|H_s\Psi|^2+2|\nabla\chi_n|^2\rho .
+\]
+Dominated convergence removes the cutoff without any integrability
+assumption on $d$ for the original wave. Lean checks
+\lean{perpendicular_lines}, \lean{density_sobolev_sum},
+\lean{density_gradient}, \lean{kinetic_commutator},
+\lean{kinetic_parts}, \lean{planeSpin_identity},
+\lean{pauliCorrection_bound}, \lean{pauli_integral},
+\lean{magnetic_momentum}, \lean{density_moment},
+\lean{density_uncertainty}, \lean{action_cutoff},
+\lean{slice_moment} and \lean{slice_uncertainty}.
+
+\begin{proof}[Proof of Theorem~\ref{timecost}]
+The first estimate in \eqref{slicestests} now gives
+$3/(2J(t))\leq C\sqrt{A_*}+DF_*$. Use the tangent to $3/(2J)$
+at $R$ and average. Cauchy--Schwarz on $\sqrt{A_*}$ proves
+\eqref{rmstest}.
+
+Since $p_0\Psi=m\beta\Psi+H_s\Psi$, either square integrability
+condition implies the other by normalization. The mixed term in
+the squared norm integrates to zero by \eqref{fluxid}. This proves
+the first part of \eqref{timedisp}. By \eqref{varineq},
+\[
+ \mathcal F_\tau-\calE
+ \leq -ms_\tau+\sqrt{1-s_\tau^2}\sqrt{\mathcal A_\tau}
+ \leq \sqrt{m^2+\mathcal A_\tau}.
+\]
+On return $s_\tau=\calE/m$, so instead
+$\mathcal F_\tau+|\calE|\leq
+\sqrt{1-s_\tau^2}\sqrt{\mathcal A_\tau}+m|s_\tau|\leq\Omega$.
+Using $|\calE|\leq m$ gives \eqref{massfree}.
+\end{proof}
+
+Lean checks \lean{mean_radius}, \lean{slab_radius},
+\lean{time_to_action}, \lean{kinetic_time_square},
+\lean{field_energy_ceiling}, \lean{radius_energy},
+\lean{recurrent_radius}, \lean{recurrent_time_budget},
+\lean{recurrent_time_radius}, \lean{magnetic_constants},
+\lean{recurrent_size_cost}, \lean{recurrent_zitter_rate},
+\lean{compact_energy_floor} and \lean{compact_clock_floor}.
+
+\subsection{What if the wave starts small and spreads?}
+
+Suppose the rms current speed on the slab is at most $u$.
+With $J_t=\int_0^t\int|\bj|$, Fubini and Cauchy--Schwarz give
+\[
+ \tau^{-1}\int_0^\tau J_t\,\dd t
+ =\tau^{-1}\int_\tau(\tau-t)|\bj|
+ \leq \tau u/\sqrt3 .
+\]
+The sharp slope of $w$ is $3\sqrt3 k/8$, by
+$27(1+z)^4-256z=(3z-1)^2(3z^2+14z+27)$ for $z=k^2|x|^2$.
+The continuity test therefore bounds the mean loss of the
+initial reading by $3k\tau u/8$. Use the tangent to $v+2v^2$
+at any $b\geq0$ with $b+3k\tau u/8\leq U_0(k)$. The second
+estimate in \eqref{slicestests} gives
+\[
+ k(b+2b^2)\leq C\sqrt{\mathcal A_\tau}+D\mathcal F_\tau .
+\]
+On return one can take $u=\sqrt{1-(\calE/m)^2}$ and replace the
+right side by $(C+Du)\sqrt{\mathcal A_\tau}$.
+
+For $m>0$, $m\tau\leq\pi$, $a\leq1/137$ and
+$\mathcal A_\tau\leq m^2$, this has two consequences on return.
+If $U_0(2m)\geq1/2$, then $1-|\calE|/m>1/400$.
+Indeed, a deficit at most $1/400$ would permit taking
+$u=0.0707$, $b=0.3334$, violating the inequality at $k=2m$.
+If the initial rms radius about the origin is at most $1/(2m)$,
+then $U_0(m)\geq4/5$ by $(1+z)^{-1}\geq(24-16z)/25$.
+Here the deficit exceeds $23/1000$, using $u=0.2133$,
+$b=0.5487$ and $k=m$ in the same argument. No later radius is
+prescribed. Lean checks \lean{radialWeight_slope_sharp},
+\lean{radialWeight_tests_sharp}, \lean{ruler_transport_sharp},
+\lean{mean_travel}, \lean{travel_budget}, \lean{mean_uncertainty},
+\lean{recurrent_uncertainty}, \lean{initial_half_cost},
+\lean{initial_moment_reading} and \lean{initial_radius_cost}.
 
 \section{Stationary data and main estimates}\label{setup}
 
@@ -2063,6 +2280,13 @@ The energy-momentum tensor(s) in classical gauge theories,
 \bibitem{Gaite} J. Gaite, The relativistic virial theorem and scale
 invariance, Phys.-Usp. \textbf{56}, 919 (2013),
 \href{https://arxiv.org/abs/1306.0722}{arXiv:1306.0722}.
+\bibitem{LLS} E. H. Lieb, M. Loss and J. P. Solovej, Stability of
+matter in magnetic fields, \href{https://arxiv.org/abs/cond-mat/9506047}
+{arXiv:cond-mat/9506047}.
+\bibitem{FrankLoss} R. L. Frank and M. Loss, Which magnetic fields
+support a zero mode?, \href{https://arxiv.org/abs/2012.13646}
+{arXiv:2012.13646}.
+
 \bibitem{Dain} S. Dain, Bekenstein bounds and inequalities between
 size, charge, angular momentum and energy for bodies,
 \href{https://arxiv.org/abs/1506.04159}{arXiv:1506.04159}.

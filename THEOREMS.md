@@ -751,3 +751,28 @@ estimate alone needs no Dirac equation. The return tests use m > 0.
 | `energyDefect_virial`, `energyDefect_return`, `field_defect_increment` | G(P) = (m²−E²)P + 2EW(P) with signed virial change W. On return the correction vanishes. The square of m times the field integral on any late interval is bounded by the increase in G times the integral of m²ρ plus spatial action density. |
 | `scale_costs`, `ruler_growth` | With U₀(k) ≥ 1/2 and 4ⁿr ≤ P, (mη ∑wᵢ)² ≤ (2m²/(k²r) + 64G(P)) G(P) for the n interval weights above. Only finite action on the observed slab is needed. |
 | `ruler_block_bound`, `ruler_virial_bound`, `recurrent_log_gap` | If the mean squared action on each of these n intervals is at most L, then mηn·m/√(m²+L) ≤ 8G(P) + m²/(8k²r). This gives a finite-time energy test with either the signed correction or an exact return. |
+
+## Magnetic uncertainty and the kinetic time momentum
+
+Write A and F for the mean squared spatial action and mean field energy,
+Ω for the rms kinetic time momentum and R for an upper bound on the
+time average of the rms charge radii. Centers are chosen on each slice.
+Use C = √(32/27) and D = q²√(256/27). The slice estimates use the
+corresponding instantaneous integrals. All radii and time spans in
+denominators are positive.
+
+| Theorem | Meaning |
+| --- | --- |
+| `perpendicular_lines`, `density_sobolev`, `density_sobolev_sum` | Separate line integrals control density concentration. If the squared gradient of ρ is at most 4ρd and the total charge at most one, (∫ρ²)² ≤ (64/27)(∫d)³ on a compact slice. |
+| `density_gradient`, `momentumSquare_examples`, `density_moment`, `density_uncertainty` | The sum of the three squared kinetic momentum norms supplies d. Position uncertainty and the smooth charge test both apply to compact densities. |
+| `kinetic_commutator`, `kinetic_parts`, `planeSpin_identity`, `pauliCorrection_bound`, `pauli_integral` | The squared spatial action integrates to the covariant momentum square plus a signed field term. Its square pointwise is at most 2q² times the field energy density times ρ². |
+| `planeSpin_examples`, `pauliCorrection_examples` | Spin reversal changes the sign at fixed field. A nonzero column can have zero polarization. A zero field gives zero correction. |
+| `magnetic_momentum`, `compact_uncertainty`, `action_cutoff`, `spacetime_cutoffs`, `slice_uncertainty`, `slice_moment` | For unit charge, both k(U + 2U²) and 3/(2R) are at most C√A + DF on a slice, the second for finite rms radius. The full momentum integral need not be assumed finite. |
+| `mean_radius`, `slab_radius` | 3/2 ≤ R(C√A + DF) over the slab. A budget on the full space-time second moment also suffices. No condition on the center's speed. |
+| `field_energy_ceiling`, `radius_energy`, `recurrent_radius` | F ≤ E + √(m² + A). With a momentum-density return, F ≤ √(1−(E/m)²)√A. Both bounds give radius tests. |
+| `time_to_action`, `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius` | Ω² = m² + A. On return, F + abs(E) ≤ Ω, hence 3/2 ≤ R[C√(Ω²−E²) + D(Ω−abs(E))]. |
+| `magnetic_constants`, `recurrent_size_cost`, `recurrent_zitter_rate` | At a ≤ 1/137, return requires R²A > 1.1966. At R ≤ 1/(2m), Ω > 2.405m. No action ceiling. |
+| `compact_energy_floor`, `compact_clock_floor` | At that size and coupling, A ≤ m² forces E > 5.35m, and Ω ≤ 2m forces E > 1.94m. No return needed. |
+| `radialWeight_slope_sharp`, `radialWeight_tests_sharp`, `ruler_transport_sharp`, `mean_travel`, `travel_budget` | The sharper slope 3√3 k/8 combines with a mean travel bound Pu/√3 for rms speed ≤ u on (0,P]. |
+| `mean_uncertainty`, `recurrent_uncertainty` | For b ≥ 0 and b + 3kPu/8 ≤ U₀(k), k(b+2b²) ≤ C√A + DF. A return allows u = √(1−(E/m)²). |
+| `initial_moment_reading`, `initial_half_cost`, `initial_radius_cost` | For mP ≤ π, a ≤ 1/137, A ≤ m² and return, U₀(2m) ≥ 1/2 gives a fractional gap over 1/400. Initial rms radius ≤ 1/(2m) gives U₀(m) ≥ 4/5 and a gap over 23/1000. |

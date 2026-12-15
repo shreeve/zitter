@@ -80,6 +80,26 @@ below m under the same assumptions. The initial reading weights the whole
 wave. A charge at radius 1/k contributes half its value. No continuing
 localization, orbit or periodic motion is assumed.
 
+**What would it take to stay that small?** A magnetic field can reduce
+the spatial Dirac action. The field itself costs energy. Let R be the
+time average of the charge's root-mean-square distance from a center
+chosen separately at each time. Let Ω be the root-mean-square kinetic
+time momentum, including the electric potential. For a returning wave
+at a ≤ 1/137 we obtain
+
+$$R^2(\Omega^2-m^2)>1.1966.$$
+
+If R ≤ 1/(2m), this requires Ω > 2.405m, whatever the return time.
+Even without a return, at this size Ω ≤ 2m would require total energy
+above 1.94m. A current oscillating at 2m need not satisfy that bound on
+Ω. The size condition concerns the whole wave. It would be a separate
+physical assumption to apply it to a proposed orbit of a point charge.
+
+At a ≤ 1/137 the initial measurement test above can also use this
+magnetic estimate. With the same return deadline and action ceiling,
+the half-reading forces a deficit over 0.25%. An initial rms radius at
+most 1/(2m) forces over 2.3%, with no later radius restriction.
+
 **Two sparse observations suffice.** Suppose the signed spatial moment of
 the momentum change stays bounded along a sequence of times tending to infinity.
 Suppose also that the mean squared spatial Dirac action stays bounded along
@@ -147,6 +167,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
 | **Moving charge** | Measurable space-time region inside a ball of radius R on every slice, with arbitrary centers. Use a normalized wave for time averages and finite field energy on the slab. | The Gauss estimate uses a same-sign portion of charge, with no symmetry or support assumption on the rest. The radius 1/(2m) is a chosen test scale. |
 | **Spatial action** | The squared Euclidean column norm of Hₛψ = −∑ᵢ αⁱpᵢψ is integrable on the slabs considered. The uniform bound means its integral is at most L times the duration for fixed finite L > 0. | pᵢ is the covariant momentum. This is extra regularity. The weighted growth estimate needs only integrability on finite slabs. The logarithmic growth and moving-ball limit use the uniform bound. The half-charge and single-reading comparisons explicitly impose a mean at most m². |
+| **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
+| **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
 | **Signed virial change** | At test times xᵢ times the change of total momentum density T⁰ⁱ from its initial value is integrable for each i. The magnitude of the sum of these integrals divided by log(time / reference time) tends to zero on a sequence going to infinity, with a uniform action bound. | With the sum itself bounded along such a sequence, it suffices to have a bounded action average along another sequence or an average at most L(n+1)² at times 4ⁿ⁺¹r for fixed r,L > 0. Each version uses m > 0, nonzero charge, normalization, the time-dependent energy inputs and finite action on finite slabs. No recurrence or separate stress-tail condition. |
 | **Stationary states** | Phase exp(−iωt), smooth rapidly decreasing spatial spinor and derivatives, static potentials regular and zero at infinity, repulsive electric sign. Energy includes half the interaction expectation. | Real Hilbert-space equation, anticommutation, positive gradient norm, symmetric differentiable dilation tests, Coulomb representation, weak Poisson and integration-by-parts identities. The paper derives these inputs. |
@@ -185,6 +207,10 @@ out every choice in a stated class.
 | At full energy the mean charge in every fixed-size moving region vanishes | `confined_trace`, `field_energy_vanishes`, `confined_charge_vanishes` | Conditional | normalization, stress confinement, m > 0, q ≠ 0, uniform action bound |
 | A single weighted reading U forces field energy at least kq²U²/π² on its slice | `radialWeight_energy`, `weighted_gauss`, `ruler_transport` | Theorem | Gauss, C² potential, unit charge, integrable field energy, k > 0. The transport estimate uses the Dirac equation |
 | One initial reading and one return give a lower bound on m² and a conditional nine ppm test | `return_limits`, `recurrent_ruler_gap`, `ruler_mass_lower`, `half_reading_gap` | Conditional | initial reading and elapsed time above |
+| Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
+| A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
+| Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
+| Initial half-reading or initial rms radius gives a gap over 0.25% or 2.3% | `ruler_transport_sharp`, `travel_budget`, `mean_uncertainty`, `recurrent_uncertainty`, `initial_half_cost`, `initial_radius_cost` | Conditional | one-instant comparisons above |
 | Explicit finite-time bound at all signed energies, including incomplete returns | `energyDefect_virial`, `field_defect_increment`, `ruler_growth`, `ruler_virial_bound`, `recurrent_log_gap` | Conditional | initial reading, finite action, indicated interval bounds for the linear forms and integrable weighted differences for the virial form |
 | At full energy the accumulated trace error grows at least logarithmically | `dirac_continuity`, `travel_increment`, `transport_field`, `field_increment`, `weighted_growth`, `traceGap_log_lower` | Conditional | normalization, m > 0, q ≠ 0, uniform action bound, no return |
 | Sublogarithmic virial change on a sequence with uniformly bounded mean squared action implies −m < E < m | `coupled_virial`, `virial_diverges`, `sublog_virial_strict`, `travelling_virial` | Conditional and example | signed virial change and spatial action above |
@@ -304,6 +330,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `DiracContinuity`, `CurrentTravel`, `TransportRadius`, `GapGrowth`, `MomentumVirial`, `ChargeExamples` | Charge transport over disjoint intervals and strict energy test at arbitrarily late times |
 | `RulerIntegral`, `RulerGradient`, `RulerCutoff`, `RulerGauss` | Energy and slope of the radial test, compact approximation and one-slice field bound |
 | `RulerTransport`, `RulerReturn`, `ScaleCosts`, `RulerGrowth` | Initial reading, mass and energy, finite-time bounds including the virial correction |
+| `ThreeLines`, `SliceSobolev`, `DensityUncertainty`, `DensityMoment` | Three-direction integral estimate and two spatial uncertainty bounds |
+| `SpatialMomentum`, `SpinorParts`, `SpinCurvature`, `PauliIntegral` | Density gradients, magnetic spin term and integrated Pauli identity |
+| `MagneticUncertainty`, `ActionCutoff`, `SliceUncertainty`, `SliceMoment` | Magnetic screening bound and cutoff removal |
+| `MeanTravel`, `MeanUncertainty`, `MeanRadius` | Averaging with a single initial observation or freely moving centers |
+| `RadiusEnergy`, `TimeMomentum`, `ClockUncertainty`, `RadiusCost`, `InitialCost` | Energy, size, kinetic time momentum and numerical tests |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |
