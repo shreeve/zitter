@@ -70,7 +70,7 @@ uses just the upper two components. A constant shift in electric
 potential offsets the mass change while the electric and magnetic
 fields stay the same. Fixing the potential and the full complex
 wave restores uniqueness. See [the inverse calculation](paper/self-field.pdf#page=16)
-and [the external examples](paper/self-field.pdf#page=28).
+and [the external examples](paper/self-field.pdf#page=30).
 
 **What changes if the wave must generate its own field?**
 The same local matrix D can reveal both the mass and the magnitude
@@ -79,6 +79,32 @@ patch where the scalar density σ is nonzero, two equations have
 the form K = q²j + mC. The three vectors K, j and C all come from
 D in calibrated coordinates. Whenever two components give independent
 equations, solve them for q² and m. These equations contain q², so they leave the sign of the charge open.
+
+**Can a finite cloud hide the mass everywhere?**
+Consider a wave that generates its own field, with nonzero charge,
+steady number density and steady flow. Assume the density is
+positive everywhere and has a finite integral. The phase, spin and
+electromagnetic potential can still depend on time.
+
+For any such smooth solution, **at most two small spacetime
+neighborhoods determine the mass**, even if the charge is unknown.
+Each patch records the full matrix D, including relative phases.
+Either the first derivatives already work somewhere, or we can
+start at any location and find a second independent equation on
+the same time slice. In that second case the two equations give
+the charge magnitude too. More generally the same two patches
+can determine the magnitude whenever σ is nonzero somewhere.
+
+Think of two unknown prices on a receipt. If every basket has
+the same proportions, the totals give only one equation. The
+field equations and finite total number rule out that fixed
+proportion when the first test is silent.
+
+Multiplying every entry of D by the same positive number leaves
+the inferred mass unchanged. Changing the length and time units
+does change it. This is a uniqueness theorem given a wave.
+Existence of a finite coupled wave meeting all these hypotheses
+is a separate question. See [the proof](paper/self-field.pdf#page=21).
 
 Here is a test of how much information that takes. Imagine a sheet
 that looks the same along its whole surface. Move a probe straight
@@ -527,6 +553,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Relative rate test** | For C² coupled fields, q ≠ 0 and any real mass, test p₀ψ = cψ + dβψ at all spatial points on an open time interval of positive length. Only d ≠ 0 is constant. A real c can be chosen separately at each event. | Integrable density on any one slice, including an endpoint, forces the wave to vanish on the whole slab. A nonzero finite charge integral excludes the law. No stress decay, recurrence, frequency spectrum, finite field energy or spatial moment is required. The optional energy comparison uses the usual stress and return inputs. |
 | **Local inverse problem** | A commuting spinor solves the minimally coupled matrix equation in calibrated units ℏ = c = 1. Use the unnormalized density matrix and its four coordinate derivatives. The target potentials are unrestricted real functions and the target charge is nonzero. | No Maxwell condition. The formula is valid on data from solutions. If a competing potential needs to be smooth, the construction preserves regularity off the nodes, with no general claim across them. Comparing identical complex waves is a separate test. |
 | **Local self-field data** | In ℏ = c = 1 take a C² commuting solution of the real minimally coupled Dirac equation. Use σ = ψ†βψ ≠ 0, a nonzero component on the patch and D = ψψ† in calibrated coordinates. The field measurement uses a differentiable prescribed potential. For the sourced test impose Lorenz gauge and □A = qj with a C² potential and no external source. Check the indicated coefficient or determinant before division. |
+| **Stationary current inverse problem** | Use the C² coupled equations above in ℏ = c = 1. The reference solution has q ≠ 0, an everywhere-positive, integrable number density on a slice and time-independent four-current on spacetime. The compared solution is C² and coupled. It may have any real charge. | Observe D on open spacetime neighborhoods in calibrated coordinates. To infer q² as well, require σ ≠ 0 somewhere. In the calibration test compare D′(x) = g D(rx), with common g,r > 0. No spatial symmetry, boundary values, stationarity of D or finite field energy required. |
 | **Stationary sheets** | Use the same minimal coupling and Maxwell source with q ≠ 0, a wave (f,0,0,ig) and potential (A⁰,0,A²,0) depending only on x¹, f and g real. For scalar recovery take m > 0, nonzero upper amplitude, zero lower amplitude and zero field strength at the center. Require nonzero density slope or vanishing second derivative. Examples choose calibrated initial values. No finite number or field energy assumption. |
 | **Static inverse examples** | Take a real lower-to-upper amplitude ratio r in the time-independent Loss–Yau pair at unit field length. The charge parameter q is nonzero. | Normalization is proved. One optional measurement uses the central magnetic field. The finite-energy test assumes integrability of the field energy density on one slice. The constant-coefficient examples fail Gauss's law. |
 | **Clock in a prescribed field** | Use the minimally coupled matrix Dirac equation with a real four-potential and a C² spinor. Assume integrable density on any one slice of the closed interval, a rigid nonzero relative rate on the open slab and both β sectors present together at least once there. | Then d = m. The equivalent full density-matrix test requires a nonzero commutator somewhere. Neither Maxwell's equation nor a value of the potential is needed to use this test. No single spectral peak implies this law. |
@@ -628,6 +655,8 @@ out every choice in a stated class.
 | A local density matrix with first derivatives fixes the mass at any lightlike event of positive density. Its entire history allows either one mass or all masses. | `coherenceMass_dirac`, `flash_coherence_mass`, `density_mass_spectrum` | Theorem | Local inverse inputs |
 | The same unit-charge spinor solves Dirac at every mass with a scalar potential offset. The field tensor stays fixed. | `one_spinor_all_masses`, `mass_difference_shell`, `asymptotic_mass_unique`, `mass_offset_external` | Theorem | Real prescribed potentials, nonzero charge for the example |
 | In a known field one component can fix m. With the wave as sole source, two independent components computed from D yield m and q² together. | `chartPotential_dirac`, `field_component_mass`, `density_source_identity`, `mass_and_charge`, `unequal_mass_vacuum` | Theorem | Local self-field data |
+| A finite steady current with positive density everywhere has a mass identifiable from at most two spacetime neighborhoods of D, even at unknown charge. | `stationary_source_rank`, `stationary_density_readout`, `stationary_two_neighborhoods`, `stationary_density_mass_unique` | Theorem | Stationary current inverse problem, conditional on a solution |
+| A common gain on D leaves m fixed. For D′(x) = g D(rx) the exact alternatives are m′ = rm and q′²g = q²r³ if σ ≠ 0 somewhere. | `coupled_gain`, `coupled_sign`, `stationary_gain_comparison`, `stationary_calibration_iff` | Theorem | Stationary current inverse problem |
 | Global sheets realize the simultaneous reading even at zero field. The wave and all first and second derivatives can agree for different masses and charges. | `planar_global`, `planar_perturbed_global`, `exists_planar_reading`, `planar_two_jet_alias` | Theorem | Stationary sheets, no normalization |
 | In the scalar sheet test, three derivatives generically determine m. Six recover both parameters on the stated domain, and five can fail. | `sheet_third`, `sheet_read_correct`, `sheet_sixth_sharp`, `sheet_five_solution`, `sheet_symmetric_control` | Theorem | Stationary sheets, calibrated density |
 | In the static pair the central magnetic field determines m when r ≠ 0. Finite field energy then forces m = 0. | `tiltWave_inverse`, `tilt_field_mass`, `tilt_field_escape`, `finite_tilt_mass` | Theorem | Static inverse examples |
@@ -731,6 +760,10 @@ Run `python3 -B scripts/check_sheets.py` with NumPy and SciPy for the
 coupled inverse formulas. It computes the scalar derivatives with exact
 fractions in the original components, tests the local phase formulas
 and reconstructs parameters from sampled solutions.
+Run `python3 -B scripts/check_stationary.py` with NumPy for the signed
+spatial Maxwell comparison. It integrates a rotating Gaussian flow
+at two positions, varying the width and adding a gradient. This tests
+the flow lemma independently of any spinor.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -838,6 +871,12 @@ the free matrix derivation and the main spacetime-algebra development.
 | `PlanarNeighborhood`, `PlanarSlope`, `PlanarWave`, `PlanarMaxwell` | Small initial fields, matrix Dirac equation and Maxwell source |
 | `PlanarJet`, `PlanarResponse`, `PlanarReading`, `PlanarSpinorJet`, `PlanarSharp` | Independent readings and the limits of second derivatives |
 | `PlanarSeries`, `PlanarDerivatives`, `SheetRead`, `SheetSharp`, `SheetExample` | Density derivatives, scalar recovery and the order-six example |
+| `FluxMonotonicity`, `StaticExpansion`, `StaticFlux` | A monotone observable of a finite flow and the derivative of the expansion |
+| `RadialMeanTest`, `SpatialMean`, `StaticEnvelope` | Bounds for nonnegative subharmonic functions with integrable Laplacian |
+| `SpatialGaussian`, `GaussianPair`, `GaussianScale`, `GaussianLimits` | Gaussian pairing, scale differentiation and its two limits |
+| `SpatialCorrelation`, `AmpereTest`, `LaplacianCutoff`, `GaussianAmpere`, `AmpereSign` | Testing the spatial Maxwell equation using translated fields |
+| `StaticRigidity`, `StaticMaxwell`, `StationaryDirection`, `StationarySource` | Normalized steady current and exclusion of a constant source ratio |
+| `LocalSource`, `StationaryReadout`, `StationaryControls`, `CoupledGain`, `StationaryCalibration` | Local parameter comparison, examples and the role of calibration |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

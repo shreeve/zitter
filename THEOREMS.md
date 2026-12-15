@@ -1042,6 +1042,43 @@ Set C = M(U), K = M(V).
 | `same_matrix_source`, `unequal_mass_vacuum` | Two solutions with the same D satisfy (q'² − q²)j = (m − m')C. At fixed charge magnitude different masses require σ ≠ 0, P = 0 and C = 0 wherever j⁰ ≠ 0. |
 | `density_data_zero`, `fieldCurrent_zero`, `density_data_nonzero` | Zero controls and a massive sourced example with nonzero projection, effective potential and response. |
 
+## Finite stationary currents and local identification
+
+Assume C² fields in the coupled equations, q ≠ 0, time-independent
+four-current j, everywhere positive j⁰ and finite total number.
+No assumption on the phase, spin, field energy or spatial symmetry
+is used. Compare with arbitrary C² coupled solutions. Measurements
+record D = ψψ† on open spacetime neighborhoods.
+
+| Name | Result |
+| --- | --- |
+| `densityJet_congr_at`, `chartPotential_congr_at`, `fieldCurrent_congr_at`, `local_matrix_source` | The comparison (q′² − q²)j = (m − m′)C holds at the center of any patch where the two matrices agree and σ ≠ 0. |
+| `stationary_direction`, `stationary_solenoidal`, `stationary_must_flow` | With a silent first-order test, j/abs(σ) is a steady future unit vector, the spatial current is conserved and some spatial component is nonzero on each slice. |
+| `stationary_source_not_proportional`, `stationary_source_rank` | In that case C cannot equal d j for any constant d on a slice. Fix any reference location and the time component there. A second independent row exists on the same slice. |
+| `two_event_mass_charge`, `stationary_density_readout` | The two rows can use different local phase references. Either a first-order reading gives m or the two rows give both m and q². |
+| `stationary_two_neighborhoods`, `stationary_density_mass_unique` | At most two spacetime neighborhoods determine m among all competitors. If σ ≠ 0 somewhere, the same pair also determines q². |
+| `densityMatrix_smul_real`, `densityMatrix_dilate`, `coupled_gain`, `coupled_sign`, `coupled_zoom_gain` | Exact gain, charge sign and dilation symmetries including the physical potential. The sign reversal leaves even the spinor unchanged. |
+| `stationary_gain_comparison`, `stationary_calibration_iff` | D′(x) = g D(rx) requires m′ = rm even on the two patches. With σ ≠ 0 somewhere it also requires q′²g = q²r³. For r,g > 0 these conditions suffice for a global realization. |
+| `stationary_prescribed_control` | Without the Maxwell condition the normalized external example has steady current, meets the wave hypotheses and fits every mass. |
+
+### Rigidity used in the stationary inverse theorem
+
+Write the future unit vector as (f,V) and j = S(f,V), S > 0.
+The spatial equations under the rejected proportionality are
+∆f = cSf and ∆V − ∇div V = cSV for a signed constant c.
+
+| Name | Result |
+| --- | --- |
+| `tested_divergence_limit`, `nonnegative_divergence_zero`, `flow_no_decrease` | One-sided divergence of an integrable flux vanishes. A monotone observable of a conserved finite flow is constant along it, with no bound required on the observable. |
+| `unit_tangent`, `unit_gradient_bound`, `unit_curvature`, `static_expansion`, `static_no_expansion`, `static_focusing` | V·∇div V = cS − (‖∇V‖² − ‖∇f‖²). The subtracted term is nonnegative, with equality only at zero derivative. The sign c ≤ 0 forces c = 0 and V = 0. |
+| `radial_mean_tests`, `radial_difference`, `subharmonic_envelope` | A nonnegative entire C² function on three-space with nonnegative integrable Laplacian is bounded. |
+| `spatialGaussian_integrable`, `spatialGaussian_zero_not_integrable`, `gaussian_overlap`, `gaussian_pair_nonneg` | A positive Gaussian coefficient gives an integrable test and a nonnegative quadratic form on signed L¹ data. Zero coefficient fails integrability. |
+| `correlation_nonzero`, `spatialCorrelation_bounded`, `spatialCorrelation_test`, `spatialCorrelation_swap` | A translated bounded continuous field against an integrable input gives a bounded continuous correlation. The two integration orders agree. |
+| `translated_divergence`, `translated_ampere_test`, `ampere_correlation`, `cutoff_laplacian_continuous`, `ampere_gaussian` | The divergence term cancels against the conserved current. Passing to Gaussian tests preserves the exact scalar identity. |
+| `gaussianIntegral_examples`, `gaussianIntegral_derivative`, `gaussian_fine_limit`, `gaussian_coarse_limit` | Differentiating the Gaussian integral by inverse length moves the Laplacian onto the test. The two limits are a multiple of the central value and, for zero-mean input, zero. |
+| `ampere_correlation_antitone`, `ampere_pairing_nonpos`, `static_current_rigidity` | For c ≥ 0 the integral of J·V is nonpositive, where J is the spatial current. Both signs therefore force c = 0, f = 1 and V = 0. |
+| `static_field_gauss`, `static_field_ampere`, `static_gaussian_control`, `static_uniform_control` | Exact reduction to space of the operator on a stationary vector. A finite rest profile meets the spatial assumptions. A uniform moving profile violates integrability and the conclusion. |
+
 ## Exact stationary sheets
 
 The profile depends on x¹ only. Write ψ = (f,0,0,ig), qA = (B,0,H,0),

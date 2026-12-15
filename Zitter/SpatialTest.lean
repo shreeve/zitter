@@ -70,13 +70,12 @@ theorem bump_limit (χ : ContDiffBump (0 : Space)) (hg : Integrable g) :
       (χ.continuous.comp (continuous_id.smul continuous_const)).mul continuous_const
     simpa only [zero_smul, one, one_mul] using h.continuousAt.tendsto (x := 0)
 
-/-- An integrable flux with integrable divergence has zero total
-divergence. Use expanding cutoffs and integrate by parts before taking
-the limit, so only the sum of the three derivatives needs control. -/
-theorem spatial_divergence_zero (hf : ∀ k, ContDiff ℝ 1 (F k))
-    (hi : ∀ k, Integrable (F k)) (hg : Integrable g)
-    (div : ∀ x, ∑ k, pd (F k) k x = g x) : (∫ x, g x) = 0 := by
-  let χ : ContDiffBump (0 : Space) := ⟨1, 2, one_pos, one_lt_two⟩
+/-- Compactly tested divergence tends to zero for any integrable flux.
+The divergence itself need not be absolutely integrable. -/
+theorem tested_divergence_limit (hf : ∀ k, ContDiff ℝ 1 (F k))
+    (hi : ∀ k, Integrable (F k)) (div : ∀ x, ∑ k, pd (F k) k x = g x)
+    (χ : ContDiffBump (0 : Space)) :
+    Tendsto (fun n : ℕ => ∫ x, χ ((n + 1 : ℝ)⁻¹ • x) * g x) atTop (𝓝 0) := by
   let a := fun n : ℕ => (n + 1 : ℝ)⁻¹
   have ha (n) : 0 < a n := by unfold a; positivity
   have az : Tendsto a atTop (𝓝 0) :=
@@ -84,8 +83,6 @@ theorem spatial_divergence_zero (hf : ∀ k, ContDiff ℝ 1 (F k))
   let f := fun n (x : Space) => χ (a n • x)
   have cf (n) : ContDiff ℝ 1 (f n) :=
     χ.contDiff.comp (by fun_prop : ContDiff ℝ 1 (fun x : Space => a n • x))
-  have lhs : Tendsto (fun n => ∫ x, f n x * g x) atTop (𝓝 (∫ x, g x)) :=
-    (bump_limit χ hg).comp az
   have grad (n : ℕ) (k : Fin 3) (x : Space) :
       pd (f n) k x = a n * pd χ k (a n • x) := by
     simpa only [sub_zero] using scaled_pd χ.contDiff (a n) 0 x k
@@ -118,8 +115,46 @@ theorem spatial_divergence_zero (hf : ∀ k, ContDiff ℝ 1 (F k))
   simp only [Finset.sum_const_zero] at rhs
   have h := rhs.neg
   rw [neg_zero] at h
-  apply tendsto_nhds_unique lhs
   refine h.congr' (Eventually.of_forall fun n => ?_)
   exact (test_divergence hf (cf n) (χ.hasCompactSupport.comp_smul (ha n).ne') div).symm
+
+/-- An integrable flux with integrable divergence has zero total
+divergence. Use expanding cutoffs and integrate by parts before taking
+the limit, so only the sum of the three derivatives needs control. -/
+theorem spatial_divergence_zero (hf : ∀ k, ContDiff ℝ 1 (F k))
+    (hi : ∀ k, Integrable (F k)) (hg : Integrable g)
+    (div : ∀ x, ∑ k, pd (F k) k x = g x) : (∫ x, g x) = 0 := by
+  let χ : ContDiffBump (0 : Space) := ⟨1, 2, one_pos, one_lt_two⟩
+  have az : Tendsto (fun n : ℕ => (n + 1 : ℝ)⁻¹) atTop (𝓝 0) :=
+    (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+  exact tendsto_nhds_unique ((bump_limit χ hg).comp az) (tested_divergence_limit hf hi div χ)
+
+/-- A one-sided divergence of an integrable flux vanishes pointwise.
+Compare with any compactly localized portion of that divergence. -/
+theorem nonnegative_divergence_zero (hf : ∀ k, ContDiff ℝ 1 (F k))
+    (hi : ∀ k, Integrable (F k)) (div : ∀ x, ∑ k, pd (F k) k x = g x)
+    (hn : ∀ x, 0 ≤ g x) (u : Space) : g u = 0 := by
+  let χ : ContDiffBump (0 : Space) := ⟨1,2,one_pos,one_lt_two⟩
+  let b : ContDiffBump u := ⟨1,2,one_pos,one_lt_two⟩
+  have cg : Continuous g := by
+    rw [← funext div]
+    exact continuous_finsetSum _ fun k _ => continuous_pd (hf k) k
+  have ci : Integrable (fun x => b x * g x) :=
+    (b.continuous.mul cg).integrable_of_hasCompactSupport b.hasCompactSupport.mul_right
+  have az : Tendsto (fun n : ℕ => (n + 1 : ℝ)⁻¹) atTop (𝓝 0) :=
+    (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop).inv_tendsto_atTop
+  have e : (∫ x, b x * g x) ≤ 0 := by
+    apply le_of_tendsto_of_tendsto ((bump_limit χ ci).comp az)
+      (tested_divergence_limit hf hi div χ)
+    filter_upwards with n
+    have h := χ.hasCompactSupport.comp_smul (by positivity : (n + 1 : ℝ)⁻¹ ≠ 0)
+    have c : Continuous (fun x : Space => χ ((n + 1 : ℝ)⁻¹ • x)) :=
+      χ.continuous.comp (continuous_const_smul _)
+    exact integral_mono ((c.mul (b.continuous.mul cg)).integrable_of_hasCompactSupport h.mul_right)
+      ((c.mul cg).integrable_of_hasCompactSupport h.mul_right)
+      (fun x => mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (hn x) b.le_one) χ.nonneg)
+  by_contra h
+  exact e.not_gt (integral_pos_of_integrable_nonneg_ne_zero (x := u) (b.continuous.mul cg) ci
+    (fun y => mul_nonneg b.nonneg (hn y)) (by simpa [b.eventuallyEq_one.eq_of_nhds] using h))
 
 end Zitter.SelfField

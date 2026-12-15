@@ -55,7 +55,11 @@ density-matrix history admits one mass or every mass.
 At a nonzero lightlike current the matrix and its first
 derivatives determine the mass. For a wave sourcing its own
 field, two independent components of a local identity determine
-the mass and squared charge together. We construct global
+the mass and squared charge together. With steady four-current,
+finite total number, positive density everywhere and nonzero
+charge, two arbitrarily small spacetime neighborhoods of the
+matrix suffice to identify the mass. A common detector gain
+leaves that mass unchanged. We construct global
 stationary sheets for which second derivatives of the wave
 cannot suffice. With only the number density, even fifth
 derivatives can miss a factor of four in mass.
@@ -101,6 +105,7 @@ is lightlike.
 We use a commuting four-component spinor, minimal electromagnetic
 coupling and, for the localized problem, unit number charge.
 The local inverse calculations do not assume normalization.
+Section~\ref{steadymass} needs only finite total number.
 The self-field
 problem has no external field. Sections~\ref{localinverse}
 and~\ref{externalclock} consider real external potentials
@@ -1596,6 +1601,190 @@ can amplify errors. No stability estimate or experimental resolution
 is claimed. Under the dilation of the coupled equations the ratios
 $y_n$ scale as the $n$th power of inverse length. The mass formula
 uses that length scale, so it does not predict a preferred mass.
+
+\subsection{Two neighborhoods of a finite steady current}\label{steadymass}
+
+We can guarantee enough independent equations in an entire class
+of solutions. Only the four-current must be stationary. The
+density matrix, phase and physical potential may depend on time.
+
+\begin{theorem}\label{twohoods}
+Let $(\Psi,A)$ be a $C^2$ solution of \eqref{full} with $q\ne0$,
+time-independent $j$, $\rho>0$ everywhere and
+$\int_{\R^3}\rho<\infty$. With calibrated spacetime coordinates,
+the full density matrix on at most two arbitrarily small spacetime
+neighborhoods determines $m$ among all $C^2$ coupled solutions.
+If $\sigma$ is nonzero somewhere, the same neighborhoods can
+also determine $q^2$. Their centers depend on the reference solution.
+
+Either the first derivatives suffice for $m$ at some event or,
+given any point $x$ on any time slice, the time component of
+$K=q^2j+mC$ at $x$ and one component at a point $y$ on that same
+slice have nonzero determinant. In the latter case put
+$\Delta=j^0(x)C^i(y)-j^i(y)C^0(x)$. Then
+\[
+ m=\frac{j^0(x)K^i(y)-j^i(y)K^0(x)}{\Delta},
+ \qquad
+ q^2=\frac{K^0(x)C^i(y)-K^i(y)C^0(x)}{\Delta}.
+\]
+The local reference components may be chosen independently.
+\end{theorem}
+
+The neighborhoods include time variation even when the centers
+are simultaneous. The theorem does not say that two values of
+$\rho$ suffice. We first prove the spatial fact that prevents all
+rows from being proportional.
+
+\begin{lemma}\label{flowrigidity}
+Let $f\ge0$ and $\bv$ be $C^2$ on $\R^3$ with
+$f^2=1+|\bv|^2$. Let $S>0$ with $\rho=Sf$ integrable and
+$\bj=S\bv$ a $C^1$ divergence-free current. If a real constant $c$
+satisfies
+\begin{equation}\label{staticoperator}
+ \Delta f=c\rho,\qquad \Delta\bv-\nabla(\nabla\cdot\bv)=c\bj ,
+\end{equation}
+then $c=0$, $f=1$ and $\bv=0$. No boundary value or integrability
+of the field derivatives is required.
+\end{lemma}
+
+\begin{proof}
+Every component of $\bj$ is integrable. Write
+$\theta=\nabla\cdot\bv$. Differentiating the unit identity twice
+and using \eqref{staticoperator} gives
+\[
+ \bv\cdot\nabla\theta=cS-L,\qquad
+ L=\sum_k\big(|\partial_k\bv|^2-|\partial_k f|^2\big)\ge0 .
+\]
+Indeed $f\partial_k f=\bv\cdot\partial_k\bv$, so each difference
+is at least $|\partial_k\bv|^2/f^2$
+(\lean{unit_gradient_bound}, \lean{static_expansion}).
+
+For $c\le0$, the integrable vector $-\bj\arctan\theta$ has
+nonnegative divergence $S(L-cS)/(1+\theta^2)$. This divergence
+vanishes everywhere. To see this, test against expanding
+nonnegative cutoffs equal to one on any fixed ball. Integration
+by parts bounds the integral by a constant times
+$\|\bj\|_1/R$ at cutoff radius $R$
+(\lean{nonnegative_divergence_zero}, \lean{flow_no_decrease}).
+Thus $c=L=0$ and $\bv$ is constant. Each component of $\bj$
+has integral zero, by testing its divergence with
+$\sin(kx_i)/k$ and taking $k\to0$ (\lean{mean_flux_zero}).
+Since $S>0$, the constant must be zero (\lean{static_focusing}).
+
+For $c\ge0$, first bound $f$ using only $\Delta f\ge0$ and
+$\Delta f\in L^1$. Take compact tests $\chi\ge0$,
+$\phi\le0$ with $\chi=1$ near zero and $\nabla\phi(y)=y\chi(y)$.
+For $H_x(r)=\int\chi(y)f(x+ry)\,\dd y$, integration by parts gives
+\[
+ H'_x(r)=-r\int\phi(y)\Delta f(x+ry)\,\dd y,\qquad
+ 0\le H'_x(r)\le r^{-2}\|\phi\|_\infty\|\Delta f\|_1\quad(r>0).
+\]
+In particular $H_0$ is bounded above for $r\ge1$. The tests in
+Lean have $0\le\chi\le1$, support in the cube of radius $2$ and
+value one on the cube of radius $1/2$. For $r\ge1+\|x\|_\infty$,
+\[
+ f(x)\int\chi=H_x(0)\le H_x(r)\le 6^3 H_0(6r).
+\]
+Hence $f$ and $\bv$ are bounded
+(\lean{radial_mean_tests}, \lean{radial_difference},
+\lean{subharmonic_envelope}).
+
+Consider the bounded continuous correlation
+$B(z)=\int\bj(x)\cdot\bv(x+z)\,\dd x$. For every compact $C^2$ test
+$w$, the second equation in \eqref{staticoperator} implies
+\begin{equation}\label{correlationidentity}
+ \int\Delta w(z)B(z)\,\dd z
+   =c\iint w(y-x)\,\bj(x)\cdot\bj(y)\,\dd x\,\dd y .
+\end{equation}
+Move both derivatives onto $w$. The mixed term vanishes because
+$\int\bj(x)\cdot\nabla\partial_k w(y-x)\,\dd x=0$ for every
+$y,k$. These integrations use bounded $\bv$ and integrable
+$\bj$ (\lean{ampere_correlation}). The same identity holds for
+$G_a(z)=\exp(-a^2|z|^2)$, $a>0$, by compact truncation. All test
+derivatives through order two are integrable
+(\lean{cutoff_laplacian_continuous}, \lean{ampere_gaussian}).
+The right side is now nonnegative. In fact $G_a(y-x)$ is a
+positive multiple of $\int G_{\sqrt2 a}(z-x)G_{\sqrt2 a}(z-y)\,\dd z$,
+so Fubini gives a sum of integrated squares
+(\lean{gaussian_overlap}, \lean{gaussian_pair_nonneg}).
+
+Define $W(a)=\int a^3G_a(z)B(z)\,\dd z$.
+Differentiation gives
+\[
+ W'(a)=-\tfrac12\int \Delta G_a(z)B(z)\,\dd z\le0 .
+\]
+As $a\to\infty$, $W(a)\to B(0)\int G_1$. As $a\downarrow0$,
+$W(a)\to0$ by zero mean of $\bj$. Indeed, after rescaling and
+subtracting a term independent of $x$, the inner integral against
+$\bj(x)$ is bounded in norm by
+$\|\bv\|_\infty\|G_1(\cdot-ax)-G_1\|_1$.
+This tends to zero for every $x$ and has a uniform bound
+(\lean{gaussianIntegral_derivative}, \lean{gaussian_fine_limit},
+\lean{gaussian_coarse_limit}). Thus
+$0\ge B(0)=\int S|\bv|^2$, forcing $\bv=0$. Now $f=1$ and
+the first equation forces $c=0$ (\lean{ampere_pairing_nonpos},
+\lean{static_current_rigidity}).
+\end{proof}
+
+The spatial hypotheses admit $f=1$, $\bv=0$ and $S=\exp(-|x|^2)$.
+Without integrability one could take $f=2$, $\bv=(1,1,1)$, $S=1$
+and $c=0$ (\lean{static_gaussian_control},
+\lean{static_uniform_control}). These are tests of the lemma alone.
+
+\begin{proof}[Proof of Theorem~\ref{twohoods}]
+If the first test is silent everywhere, Theorem~\ref{inversemass}
+gives $\sigma\ne0$ and $j^2=\sigma^2$ everywhere.
+Thus $\sigma$ has constant sign, and $S=|\sigma|=\sqrt{j^2}$ is
+stationary. Write $j=S(f,\bv)$. The Dirac continuity equation
+gives $\nabla\cdot\bj=0$. If the claimed determinant vanished for
+all $y,i$ on the given slice, we would have
+$C=dj$ there with $d=C^0(x)/j^0(x)$. As $U=j/\sigma$ is stationary,
+the Maxwell operator on $U$ gives exactly \eqref{staticoperator}
+with $c=-d\,\operatorname{sgn}\sigma$
+(\lean{stationary_direction}, \lean{static_field_gauss},
+\lean{static_field_ampere}). Lemma~\ref{flowrigidity} gives
+$\bj=0$ there, hence everywhere. Then $\rho^2=\sigma^2$,
+so one of the two rest projections vanishes at each event.
+The local exclusion \lean{pure_patch_zero} for charged coupled
+solutions forces $\Psi=0$, a contradiction
+(\lean{stationary_must_flow}, \lean{stationary_source_not_proportional}).
+
+Two independent rows give the displayed quotients
+(\lean{stationary_source_rank}, \lean{two_event_mass_charge},
+\lean{stationary_density_readout}).
+If the first test works somewhere, a second point with
+$\sigma\ne0$, when available, gives $q^2$ from the time component
+since $j^0>0$. Equality of $D$ on neighborhoods preserves all
+the required derivatives, including those of the chart field
+(\lean{local_matrix_source}, \lean{stationary_two_neighborhoods},
+\lean{stationary_density_mass_unique}).
+\end{proof}
+
+No existence theorem with all the hypotheses is asserted here.
+For instance the small-amplitude existence result of
+\cite[Thm.~1.1]{Comech} is separate from the requirement of no
+nodes. Without the Maxwell source equation a single normalized
+wave meets the remaining wave hypotheses at every mass
+(\lean{stationary_prescribed_control}).
+
+\paragraph{Detector gain and spacetime units.}
+Let another solution have $D'(x)=gD(rx)$, with $r,g>0$.
+Then necessarily $m'=rm$. If $\sigma\ne0$ somewhere, the exact
+compatibility conditions are
+\[
+ \boxed{m'=rm,\qquad q'^2g=q^2r^3.}
+\]
+Indeed multiplying $\Psi$ and $A$ by $k\ne0$ replaces $q$ by
+$q/k$ at fixed mass. Compose with Theorem~\ref{scaling}, choosing
+$k^2=g/r^3$. Reversing these transformations and applying
+Theorem~\ref{twohoods} proves necessity even if the comparison
+holds only on the two corresponding patches. Forward transformation
+gives global sufficiency. The sign change $(q,A)\mapsto(-q,-A)$
+can even leave $\Psi$ fixed (\lean{coupled_gain}, \lean{coupled_sign},
+\lean{coupled_zoom_gain}, \lean{stationary_gain_comparison},
+\lean{stationary_calibration_iff}). Thus even a common unknown
+intensity gain leaves the mass identifiable when spacetime
+units are fixed. The calculation supplies no absolute mass scale.
 
 \subsection{Why two constant rates fail}
 
