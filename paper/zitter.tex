@@ -722,6 +722,16 @@ $0<q^2/(4\pi)\leq1/137$ (\lean{hopf_dipole},
 The oscillating dipole averages to zero. These calculations
 supply no absolute mass scale.
 
+More generally, scale the same potential by $g/3$.
+Phase closure on a field line and a bound on the spatial
+derivatives give the known list $|g|=3+2k$, $k=0,1,\ldots$.
+Each value admits finite spatial zero modes at every mass
+(\lean{hopf_slice_spectrum}, \lean{hopf_spectrum}).
+For normalized Dirac solutions of this type the absolute axial
+dipole integral in current units times field energy is at most
+the helicity, with equality precisely for equal or opposite
+halves throughout the slice (\lean{hopf_helicity_sharp}).
+
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope
@@ -864,7 +874,7 @@ proof is checked by the Lean kernel; the author reviewed the statements and the 
 full responsibility for them.
 
 \begin{thebibliography}{99}\small\raggedright
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen

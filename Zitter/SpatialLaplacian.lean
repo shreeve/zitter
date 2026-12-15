@@ -109,42 +109,57 @@ theorem scaled_laplacian (hg : ContDiff ℝ 2 g) (r : ℝ) (y : Space) :
   rw [e (hg.of_le (by decide)), pd_scalar h, e (pd_smooth hg i)]
   ring
 
-private theorem laplacian_limit (hf : ContDiff ℝ 2 f) (hi : Integrable f)
-    (χ : ContDiffBump (0 : Space)) :
+private theorem laplacian_limit (hf : ContDiff ℝ 2 f) (hi : Integrable g)
+    (hb : ∀ x, ‖f x‖ ≤ (1 + ‖x‖ ^ 2) * g x) (χ : ContDiffBump (0 : Space)) :
     Tendsto (fun r : ℝ => ∫ x, χ (r • x) * spatialLaplacian f x) (𝓝[>] 0) (𝓝 0) := by
-  obtain ⟨C,hC⟩ := (support_laplacian χ.hasCompactSupport).exists_bound_of_continuous
-    (laplacian_continuous χ.contDiff)
-  let U (r : ℝ) (x : Space) := spatialLaplacian χ (r • x) * f x
-  have h : Tendsto (fun r => ∫ x, U r x) (𝓝 (0 : ℝ))
-      (𝓝 (∫ x, spatialLaplacian χ 0 * f x)) := by
-    have c := laplacian_continuous (f := χ) χ.contDiff
-    apply tendsto_integral_filter_of_dominated_convergence (F := U) (fun x => C * ‖f x‖)
+  have c := laplacian_continuous (f := χ) χ.contDiff
+  have u : Continuous (fun x : Space => 1 + ‖x‖ ^ 2) := by fun_prop
+  obtain ⟨C,hC⟩ := ((support_laplacian χ.hasCompactSupport).mul_right
+    (f' := fun x => 1 + ‖x‖ ^ 2)).exists_bound_of_continuous (c.mul u)
+  let U (r : ℝ) (x : Space) := r^2 * spatialLaplacian χ (r • x) * f x
+  have h : Tendsto (fun r => ∫ x, U r x) (𝓝 (0 : ℝ)) (𝓝 0) := by
+    nth_rw 2 [← integral_zero Space ℝ]
+    apply tendsto_integral_filter_of_dominated_convergence (F := U) (fun x => C * ‖g x‖)
     · filter_upwards with r
       have t : Continuous (fun x : Space => r • x) := by fun_prop
-      exact ((c.comp t).mul hf.continuous).aestronglyMeasurable
-    · filter_upwards with r
+      exact ((continuous_const.mul (c.comp t)).mul hf.continuous).aestronglyMeasurable
+    · have small : ∀ᶠ r in 𝓝 (0 : ℝ), r^2 < 1 :=
+        (continuous_id.pow 2).continuousAt.eventually (gt_mem_nhds (by norm_num))
+      filter_upwards [small] with r hr
+      have h1 : r^2 ≤ 1 := hr.le
       filter_upwards with x
+      have b : r^2 * (1 + ‖x‖ ^ 2) ≤ 1 + ‖r • x‖^2 := by
+        rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+        linarith
+      have e := hC (r • x)
+      rw [Pi.mul_apply, norm_mul, Real.norm_eq_abs (1 + _),
+        abs_of_nonneg (by positivity : 0 ≤ 1 + ‖r • x‖^2)] at e
+      have a : r^2 * ‖spatialLaplacian χ (r • x)‖ * (1 + ‖x‖ ^ 2) ≤ C := by
+        rw [mul_comm (r^2), mul_assoc]
+        exact (mul_le_mul_of_nonneg_left b (norm_nonneg _)).trans e
       unfold U
-      rw [norm_mul]
-      exact mul_le_mul_of_nonneg_right (hC _) (norm_nonneg _)
+      rw [norm_mul, norm_mul, Real.norm_of_nonneg (sq_nonneg r)]
+      have w := (hb x).trans (mul_le_mul_of_nonneg_left (Real.le_norm_self _) (by positivity))
+      exact (mul_le_mul_of_nonneg_left w (by positivity)).trans
+        (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right a (norm_nonneg _))
     · exact hi.norm.const_mul _
     · filter_upwards with x
-      have hx : Tendsto (fun r : ℝ => r • x) (𝓝 0) (𝓝 0) := by
-        simpa using (show Continuous (fun r : ℝ => r • x) by fun_prop).tendsto (0 : ℝ)
-      exact (c.continuousAt.tendsto.comp hx).mul_const (f x)
-  have h' := (tendsto_id.pow 2).mul h
-  simp only [zero_pow (by decide : 2 ≠ 0), zero_mul] at h'
-  apply (h'.mono_left (nhdsWithin_le_nhds (s := Ioi 0))).congr'
+      have k : Continuous (fun r : ℝ => U r x) :=
+        ((continuous_id.pow 2).mul (c.comp (by fun_prop : Continuous (fun r : ℝ => r • x)))).mul
+          continuous_const
+      simpa [U] using k.tendsto 0
+  apply (h.mono_left (nhdsWithin_le_nhds (s := Ioi 0))).congr'
   filter_upwards [self_mem_nhdsWithin] with r hr
   have hc : ContDiff ℝ 2 (fun x : Space => χ (r • x)) :=
     χ.contDiff.comp (by fun_prop : ContDiff ℝ 2 (fun x : Space => r • x))
   have cp := χ.hasCompactSupport.comp_smul (ne_of_gt (show 0 < r from hr))
   rw [test_laplacian hf hc cp]
-  simp only [U, scaled_laplacian χ.contDiff, mul_assoc, integral_const_mul, id_eq]
+  simp only [U, scaled_laplacian χ.contDiff]
 
-/-- An integrable C² function with nonnegative Laplacian is
-harmonic. Only f itself is assumed integrable. -/
-theorem laplacian_zero (hf : ContDiff ℝ 2 f) (hi : Integrable f)
+/-- A C² subharmonic function is harmonic even if it grows by a
+quadratic factor relative to an integrable envelope. -/
+theorem weighted_laplacian_zero (hf : ContDiff ℝ 2 f) (hi : Integrable g)
+    (hb : ∀ x, ‖f x‖ ≤ (1 + ‖x‖ ^ 2) * g x)
     (hn : ∀ x, 0 ≤ spatialLaplacian f x) (u : Space) :
     spatialLaplacian f u = 0 := by
   let χ : ContDiffBump (0 : Space) := ⟨1,2,one_pos,one_lt_two⟩
@@ -155,7 +170,7 @@ theorem laplacian_zero (hf : ContDiff ℝ 2 f) (hi : Integrable f)
   have ng : 0 ≤ G := fun x => mul_nonneg b.nonneg (hn x)
   have z : (∫ x, G x) ≤ 0 := by
     apply le_of_tendsto_of_tendsto ((bump_limit χ ig).mono_left nhdsWithin_le_nhds)
-      (laplacian_limit hf hi χ)
+      (laplacian_limit hf hi hb χ)
     filter_upwards [self_mem_nhdsWithin] with r hr
     have hp := χ.hasCompactSupport.comp_smul (ne_of_gt (show 0 < r from hr))
     have cp : Continuous (fun x : Space => χ (r • x)) :=
@@ -168,6 +183,15 @@ theorem laplacian_zero (hf : ContDiff ℝ 2 f) (hi : Integrable f)
   have e := congrFun (Measure.eq_of_ae_eq ze cg continuous_zero) u
   have one : b u = 1 := b.eventuallyEq_one.eq_of_nhds
   simpa only [G, one, one_mul, Pi.zero_apply] using e
+
+/-- An integrable C² function with nonnegative Laplacian is
+harmonic. Only f itself is assumed integrable. -/
+theorem laplacian_zero (hf : ContDiff ℝ 2 f) (hi : Integrable f)
+    (hn : ∀ x, 0 ≤ spatialLaplacian f x) (u : Space) :
+    spatialLaplacian f u = 0 := by
+  apply weighted_laplacian_zero hf hi.norm _ hn u
+  intro x
+  exact le_mul_of_one_le_left (norm_nonneg _) (le_add_of_nonneg_right (sq_nonneg _))
 
 theorem zero_of_integrable_flat (hf : Differentiable ℝ f) (hi : Integrable f)
     (h : ∀ u i, pd f i u = 0) (u : Space) : f u = 0 := by

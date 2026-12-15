@@ -51,7 +51,9 @@ varying phase rate, no nonzero constant difference is possible
 over any open time interval at finite nonzero charge. Two local
 density-matrix readings suffice to reject all such rates.
 In a prescribed field a visible rigid rate difference instead
-fixes the mass. A magnetic zero mode gives an exact example.
+fixes the mass. For an explicit family of magnetic fields we
+recover the zero-mode amplitudes by phase closure and give a
+sharp bound on the oscillating dipole in terms of helicity.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -1754,6 +1756,222 @@ prescribed background. It is neither a universal bound on magnetic
 traps nor an electron mass prediction. No fixed length or energy
 is selected by $N_{\rm CS}$.
 
+\subsection{Which field strengths support a clock?}\label{hopfspectrum}
+
+The field in \eqref{magneticintegrals} has an exact selection rule.
+It constrains the dimensionless amplitude $g$ while leaving both the
+mass and the length free. The positive sequence and its helicities
+are known \cite{AMN,DunneMin}. For the general geometric construction
+and the spectral analysis via the three-sphere see
+Erd\H{o}s and Solovej \cite{ES}. We give a direct proof on $\R^3$
+so that the finite-slice hypotheses can be checked in Lean.
+
+\begin{theorem}\label{allowedg}
+Fix $q\ne0$ and take $A^0=0$, $q\bA=gN/R^2$ at unit length.
+The following conditions are equivalent.
+\begin{enumerate}
+\item On a single time slice some $C^2$ column satisfies
+$H_s\Psi=0$ and $0<\int\rho\,\dd^3x<\infty$.
+\item $|g|=3+2k$ for an integer $k\geq0$.
+\item For every real $m$ there is a $C^2$ solution of the Dirac
+equation in this potential, normalized at each time, with
+$H_s\Psi=0$ everywhere.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take one time slice. Each two-component half $\chi$ satisfies
+$\bs\cdot p\,\chi=0$, with $p_i=\ii\partial_i+q A^i$.
+If $q\mathbf B=0$, squaring gives $\sum_i p_i^2\chi=0$.
+For any scalar component $v$ the real potential gives
+\begin{equation}\label{componentlaplace}
+ \tfrac12\Delta |v|^2
+ =\sum_i|p_i v|^2-\operatorname{Re}
+  \left(\bar v\sum_i p_i^2 v\right).
+\end{equation}
+A nonnegative Laplacian on the left must then vanish by the
+integrable cutoff argument below. All $p_i v$ vanish, so $|v|^2$
+is constant and integrability forces zero. This argument works for
+any $C^1$ potential with zero magnetic curvature on the slice
+(\lean{component_laplacian}, \lean{magnetic_flat_vacuum}).
+It excludes $g=0$. The antilinear flip exchanging the sectors and
+reversing spin changes $g$ to $-g$ and preserves the norm and
+the pure mass time equation (\lean{hopf_flip_zero},
+\lean{flip_mass_rate}). Take $g>0$.
+
+\paragraph{Spin alignment.}
+For each half use the unnormalized frame
+$T=1-\ii\bs\cdot\mathbf x$ and put $\Phi=T\chi$. Direct matrix
+multiplication gives
+\[
+ T^\dagger T=R,\qquad T(\bs\cdot N)=R\sigma_3 T,\qquad
+ p_i(T\chi)=T p_i\chi+\sigma_i\chi .
+\]
+Squaring the spatial equation produces the magnetic term
+$\sum_i p_i^2\chi=(4g/R^3)(\bs\cdot N)\chi$.
+Upon differentiating the frame twice the extra terms sum to
+$2\bs\cdot p\,\chi=0$. Hence
+\begin{equation}\label{diagonalsquare}
+ \sum_i p_i^2\Phi=\frac{4g}{R^2}\sigma_3\Phi .
+\end{equation}
+For a spin-down component $v$ of $\Phi$,
+\eqref{componentlaplace} now gives
+$\tfrac12\Delta |v|^2\geq4g|v|^2/R^2$.
+
+Here $|v|^2\leq R\rho$. If $|f|\leq R\rho$ and $\Delta f\geq0$,
+test with a nonnegative cutoff equal to one on the ball of radius
+$L$ and zero beyond $2L$. Two integrations by parts put the
+Laplacian on the cutoff. Its size is $O(L^{-2})$ on the annulus,
+where $R=O(L^2)$ for $L\geq1$. The resulting bound tends to zero
+with the charge in the annulus. Thus $\Delta f=0$ everywhere by
+continuity. Both spin-down components vanish. No spatial moment
+or derivative bound at infinity was needed
+(\lean{frame_square}, \lean{weighted_laplacian_zero},
+\lean{hopf_spin_alignment}).
+
+\paragraph{The lower bound.}
+Write $\Phi=(v,0)^{\mathsf T}$. Contract the first derivative
+formula with $T\sigma_i T^\dagger$ and sum. Since
+$\sum_i\sigma_i T^\dagger\sigma_i=2+T$ and
+$(T\sigma_i T^\dagger)_{11}=N_i$ in one-based indexing, the
+surviving row obeys
+\begin{equation}\label{parallelspin}
+ N\cdot p\,v=(3-\ii Z)v .
+\end{equation}
+Consequently $R^2\sum_i|p_i v|^2\geq9|v|^2$.
+If $4g<9$, equations \eqref{componentlaplace}
+and \eqref{diagonalsquare} force
+$\tfrac12\Delta|v|^2\geq(9-4g)|v|^2/R^2$.
+The same cutoff would kill both remaining components. Hence
+$4g\geq9$ (\lean{hopf_parallel}, \lean{hopf_lower_bound}).
+
+\paragraph{One trip around the field line.}
+The two complex coordinates
+\begin{equation}\label{hopfcoordinates}
+ \xi=\frac{2(X+\ii Y)}{R},\qquad
+ \eta=\frac{2-R+2\ii Z}{R},\qquad
+ |\xi|^2+|\eta|^2=1
+\end{equation}
+both rotate by $e^{2\ii s}$ under $\dd\mathbf x/\dd s=N$.
+Indeed for the rotated pair $(u,w)$ the curve is
+\[
+ \mathbf x(s)=
+ \frac{(\operatorname{Re}u,\operatorname{Im}u,\operatorname{Im}w)}
+      {1+\operatorname{Re}w}.
+\]
+For $\xi\ne0$ the denominator stays positive. Differentiation
+gives $N$ and the curve returns after $\pi$
+(\lean{hopfOrbit_line}, \lean{hopfOrbit_periodic}).
+Continuity and nonzero charge give such a line on which a component
+is nonzero. Along it $q\bA\cdot N=g$ and $\dd R/\dd s=2ZR$.
+Equation \eqref{parallelspin} becomes
+\[
+ \frac{\dd}{\dd s}\big(\sqrt R\,v\big)
+   =\ii(g-3)\sqrt R\,v .
+\]
+Single-valuedness gives $e^{\ii(g-3)\pi}=1$. Thus $g-3$ is
+an even integer, nonnegative by the lower bound
+(\lean{hopf_transport_line}, \lean{hopf_positive_amplitude}).
+The variable $s$ parametrizes a spatial curve at fixed time.
+
+\paragraph{Construction.}
+For any constants $a,b\in\mathbb C$ put $f=a\xi+b\eta$.
+The product rule on a spin-aligned solution gives
+\[
+ \bs\cdot p_{g+2}(f\chi)
+ = f\,\bs\cdot p_g\chi+
+   \left(\ii\bs\cdot\nabla f + 2f\,\bs\cdot N/R^2\right)\chi .
+\]
+The term in parentheses kills $U$ from \eqref{losswave} by
+substitution in \eqref{hopfcoordinates}. Every aligned spinor is
+a multiple of $U$. This raises $g$ by two without division by $f$,
+including at a node (\lean{hopf_increment}, \lean{hopf_raise}).
+
+Multiply \eqref{losswave} by a product $F$ of $k$ such factors.
+They are bounded and time independent. If no coefficient pair
+is zero, the product is nonzero somewhere. In fact on the positive
+$X$ axis sufficiently close to the origin the factors with $b\ne0$
+are close to $b$, and the remaining factors are nonzero multiples
+of $\xi$. The integral $W=\int |F|^2R^{-2}\,\dd^3x$ is positive
+and finite. Equal coefficients $a_+=a_-=(2W)^{-1/2}$ normalize
+the pair. The phases in \eqref{losswave} still solve the time
+equation at any mass. The flip supplies the negative amplitudes.
+This proves sufficiency, and restriction to a slice gives the
+remaining implication (\lean{hopfMode_dirac},
+\lean{hopfWeight_pos_iff}, \lean{hopf_slice_spectrum},
+\lean{hopf_spectrum}).
+\end{proof}
+
+Since $\mathbf E=0$, Gauss's law fails wherever the density is
+positive (\lean{hopf_not_self}). Spatial nodes do not change
+the conclusion for any state of nonzero total charge.
+
+\subsection{From local rotation to an integrated signal}\label{hopfsignal}
+
+For a normalized Dirac solution write the two halves as
+$\chi_+,\chi_-$ and set
+\[
+ C(t)=2\int \chi_+^\dagger\chi_-\,\dd^3x .
+\]
+For every $|c|=1$,
+\begin{equation}\label{overlapdefect}
+ 1-\operatorname{Re}(\bar c C)
+   =\int |\chi_- - c\chi_+|^2\,\dd^3x .
+\end{equation}
+In particular $|C|\leq1$. If $C=c$ the two halves agree up to
+that single phase everywhere, by continuity. The converse follows
+from normalization (\lean{integratedOverlap_eq_iff}).
+
+\begin{theorem}\label{sharphelicity}
+In the fields of Theorem~\ref{allowedg}, take any normalized
+$C^2$ Dirac wave with zero spatial action. At unit length,
+\begin{equation}\label{dipoletrace}
+ D_z(t)=-\operatorname{sgn}(g)\operatorname{Re}
+       \big(e^{2\ii mt}C(0)\big).
+\end{equation}
+After dilation to length $\ell>0$ the absolute dipole integral
+satisfies
+\begin{equation}\label{helicityceiling}
+ |D_z(t)|\leq\ell,\qquad |D_z(t)| E_B\leq H,\qquad
+ \frac{q^2H}{16\pi^2}=\frac{(3+2k)^2}{16}.
+\end{equation}
+Equality in either inequality at a given time holds exactly when
+$\chi_-=\chi_+$ everywhere on that slice or $\chi_-=-\chi_+$
+everywhere there.
+\end{theorem}
+
+\begin{proof}
+At unit length spin alignment gives
+$\bj=-2\operatorname{sgn}(g)\operatorname{Re}
+(\chi_+^\dagger\chi_-)\bn$ pointwise, using the flip for $g<0$.
+The coefficient can vary across space. The time equation gives
+$\partial_t\rho=0$ and
+$C(t)=e^{2\ii mt}C(0)$ by integration of the pointwise law.
+Use $(\mathbf x\times\bn)_3=1-n_3$ and $\int j^3=0$ as in
+\eqref{directionaldipole} to obtain \eqref{dipoletrace}.
+The equality case follows from \eqref{overlapdefect} with
+$c=\pm1$. The unit-length bound and equality test need zero
+spatial action only at the instant in question.
+Finally apply \eqref{magneticintegrals} and scale $D_z$ by
+$\ell$ (\lean{hopf_dipole_overlap}, \lean{hopf_dipole_sharp},
+\lean{hopf_dipole_time}, \lean{hopf_helicity_spectrum},
+\lean{hopf_helicity_sharp}).
+\end{proof}
+
+The normalized equal pairs constructed above attain equality
+at $t=0$ for every positive allowed amplitude. At final mass
+$m>0$ the fields, initial waves and lengths can be held fixed
+while varying $m$. Their peak in bare magnetons is $M=m\ell$.
+For $0<q^2/(4\pi)\leq1/137$ this gives
+\[
+ M\,E_B/m=\frac{(3+2k)^2\pi^2}{q^2}
+    >968\left(\frac{3+2k}{3}\right)^2 .
+\]
+This lower bound on the product concerns the balanced examples
+(\lean{hopfClock_scaled}, \lean{hopfClock_cost}).
+The upper bound \eqref{helicityceiling} allows cancellation
+for general pairs.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -2863,7 +3081,9 @@ model. The Lean development separates the following levels of proof.
  alone. Lean checks the prescribed magnetic potential, spinor,
  derivatives, normalization, magnetic field, moment, helicity
  and energy, and the failure of Gauss's law. The magnetic zero
- mode and the helicity formula are known examples.
+ mode, amplitude sequence and helicity formula are known.
+ The finite-slice necessity proof, product construction and
+ sharp dipole estimate are checked without a spectral assumption.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -2933,6 +3153,10 @@ with magnetic fields. III. Zero energy bound states of the Pauli operator,
 modes of the Dirac operator in three dimensions,
 \href{https://arxiv.org/abs/hep-th/9910139}{Phys. Lett. B
 \textbf{485}, 314--318 (2000)}.
+\bibitem{ES} L. Erd\H{o}s and J. P. Solovej, The kernel of Dirac
+operators on $S^3$ and $\R^3$,
+\href{https://arxiv.org/abs/math-ph/0001036}{Rev. Math. Phys.
+\textbf{13}, 1247--1280 (2001)}.
 \bibitem{DunneMin} G. V. Dunne and H. Min, Abelian zero modes in odd
 dimensions, \href{https://arxiv.org/abs/0808.2991}{Phys. Rev. D
 \textbf{78}, 067701 (2008)}.

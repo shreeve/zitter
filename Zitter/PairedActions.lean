@@ -79,6 +79,15 @@ theorem flip_action (hψ : ContDiff ℝ 2 ψ) (q : ℝ) (a : Pot) (x : Spacetime
   simp only [spatialAction, flip_neg, Fin.sum_univ_three, flip_add, flip_alpha,
     flip_kinetic hψ, Matrix.mulVec_neg, neg_neg]
 
+/-- The sector flip preserves the pure mass time equation while
+reversing the charge. This is independent of the spatial equation. -/
+theorem flip_mass_rate (hψ : ContDiff ℝ 2 ψ)
+    (e : kineticColumn q a ψ 0 x = m • β₀.mulVec (ψ x)) :
+    kineticColumn (-q) a (fun z => sectorFlip (ψ z)) 0 x = m • β₀.mulVec (sectorFlip (ψ x)) := by
+  have h := flip_kinetic hψ q a 0 x
+  rw [e, flip_real, flip_beta, smul_neg, neg_inj] at h
+  exact h.symm
+
 private theorem alpha_plus (i : Fin 3) :
     currentMatrix i.succ * plus = minus * currentMatrix i.succ := by
   have h : currentMatrix i.succ = A i := by rw [current_entries]; fin_cases i <;> rfl

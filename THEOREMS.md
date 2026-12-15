@@ -866,3 +866,31 @@ A⁰ = 0 and qA = 3N/R². The normalized pair has equal amplitudes
 | `dilate_helicity`, `dilate_magnetic_energy`, `hopf_scaled_integrals`, `hopf_dipole_energy` | Helicity is invariant under dilation and field energy scales as inverse length. D times energy equals bH under the stated geometry and normalization. |
 | `resizedClock_examples`, `resizedClock_dirac`, `resizedClock_charge`, `resizedClock_rate`, `resizedClock_initial`, `resizedClock_reading`, `resizedClock_dipole` | Length ℓ and mass m can be chosen independently. The initial reading at inverse length 1/ℓ is 1/4. The peak absolute dipole integral is ℓ. |
 | `loss_clock_helicity`, `loss_peak_magnetons`, `loss_peak_cost` | For g = 3, q²H/(16π²) = 9/16. At positive mass and coupling at most 1/137, a peak of one bare magneton costs over 968 rest energies in the prescribed field. |
+
+## Which field amplitudes admit a localized zero mode?
+
+At unit length write R = 1 + ‖x‖² and N for the polynomial
+Hopf direction with ‖N‖ = R. The prescribed potential has A⁰ = 0
+and q𝐀 = gN/R² for q ≠ 0. The classification concerns the spatial
+operator in this potential. Its zero modes need not solve the
+coupled Maxwell equation. No spin ansatz enters the necessity proof.
+
+| Theorem | Meaning |
+| --- | --- |
+| `spinFrame_neg`, `spinFrame_inv`, `spinFrame_density`, `spinFrame_shift`, `frame_direction`, `frame_contraction` | The affine frame T diagonalizes spin along N and multiplies density by R. |
+| `spatial_pauli_iff`, `zero_mode_square`, `hopf_zero_square`, `frame_momentum`, `frame_square` | The spatial equation on a single slice gives a second-order equation. The cross terms from differentiating T cancel. |
+| `kinetic_component_slope`, `slice_secondD`, `component_laplacian`, `weighted_laplacian_zero` | Compute the Laplacian of each squared component. A nonnegative Laplacian vanishes if the function is bounded by an integrable envelope times one plus radius squared. |
+| `frame_component_flat`, `frame_component_laplacian`, `hopf_spin_alignment` | For g > 0 both spin-down components in the rotating frame vanish everywhere on any finite slice satisfying the spatial equation. |
+| `hopf_parallel`, `parallel_bound`, `hopf_lower_bound`, `hopf_nonzero_component` | A surviving component forces 4g ≥ 9 and is nonzero somewhere off the axis. |
+| `hopf_coordinates`, `hopfPoint_inverse`, `hopfOrbit_periodic`, `hopfOrbit_line` | The two sphere coordinates rotate together. The orbit through a point off the axis follows N and closes after π. |
+| `hopf_potential_along`, `hopf_velocity`, `orbit_radius`, `hopf_transport_line`, `periodic_phase_integer`, `hopf_positive_amplitude` | A nonzero component multiplied by √R in the moving frame rotates at rate g − 3. Its period and the gap force g = 3 + 2k for k ≥ 0. |
+| `magnetic_flat_vacuum`, `nonzero_magnetic_slice` | In any C¹ potential a finite C² spatial zero mode vanishes when the magnetic curvature times the charge vanishes on the slice. |
+| `flip_mass_rate`, `hopf_flip_zero`, `flip_charge`, `hopf_amplitude` | The sector flip relates opposite field amplitudes and preserves the charge integral. Necessity includes g ≤ 0 and the degenerate q = 0 case. |
+| `hopfLinear_slope`, `hopf_increment`, `lossSeed_iff`, `hopf_raise`, `hopfProduct_bounded` | Multiplying an aligned mode by a linear form in the two sphere coordinates raises g by two, including at nodes. |
+| `hopfMode_zero`, `hopfMode_rate`, `hopfMode_dirac`, `hopfMode_density`, `hopfMode_charge`, `hopfMode_integrable` | Each product of k factors gives a finite four-component wave at g = 3 + 2k, for any mass and arbitrary constant sector coefficients. |
+| `hopfProduct_near_origin`, `hopfWeight_pos_iff`, `hopfClock_charge_iff`, `hopfClock_nil`, `hopfClock_examples` | Normalization of the equal pair works exactly when no coefficient pair is zero. The empty product recovers the original clock. |
+| `hopf_slice_spectrum`, `hopf_spectrum`, `hopf_spectrum_examples`, `hopf_not_self` | Nonzero finite spatial zero modes exist precisely at q ≠ 0 and ∣g∣ = 3, 5, 7, … . The same list gives normalized full Dirac solutions with zero spatial action for every mass. Gauss rules out a self-field. |
+| `integratedOverlap_bound`, `overlap_defect`, `integratedOverlap_eq_iff`, `integratedOverlap_examples`, `integratedOverlap_time` | Twice the integrated sector overlap has modulus at most one on a unit slice. Equality needs one common phase throughout space. The pure mass time law rotates it at 2m. |
+| `hopf_moment_identity`, `hopf_dipole_overlap`, `hopf_dipole_sharp`, `hopf_dipole_time` | For any normalized spatial zero mode solving Dirac the signed axial dipole integral equals minus the field orientation times the real part of the integrated overlap. Its absolute value is at most one at unit length. |
+| `hopf_helicity_spectrum`, `hopf_helicity_sharp` | The dimensionless helicity is (3 + 2k)²/16. At every scale the absolute axial dipole integral times field energy is bounded by H. Equality at an instant requires equal or opposite sectors throughout that slice. |
+| `hopfClock_dirac`, `hopfClock_initial`, `hopfClock_flow`, `hopfClock_dipole`, `hopfClock_scaled`, `hopfClock_cost` | Equal pairs reach the bound at time zero for all lengths. Their peak in magnetons times field energy in rest units exceeds 968((3 + 2k)/3)² at positive mass and coupling at most 1/137. |

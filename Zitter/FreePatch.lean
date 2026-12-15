@@ -83,7 +83,7 @@ private theorem second_density (hψ : ContDiff ℝ 2 ψ) (x : Spacetime) (j : Fi
   simp only [zero_smul, add_zero, Complex.add_re] at b
   exact a.unique b
 
-private theorem second_slice {f : Spacetime → ℝ} (hf : ContDiff ℝ 2 f)
+theorem slice_secondD {f : Spacetime → ℝ} (hf : ContDiff ℝ 2 f)
     (t : ℝ) (y : Space) (i : Fin 3) :
     pd (pd (fun z => f (slice t z)) i) i y = secondD f i.succ i.succ (slice t y) := by
   have h : pd (fun z => f (slice t z)) i = fun z => firstD f i.succ (slice t z) :=
@@ -101,7 +101,7 @@ theorem free_density_laplacian (hψ : ContDiff ℝ 2 ψ)
   have hd : ContDiff ℝ 2 (fun z => waveCurrent (ψ z) 0) := (smooth_current_order 2 0).comp hψ
   have p := congrArg (fun v => columnPair (ψ (slice t y)) v) (free_harmonic hψ h)
   simp only [columnPair, dotProduct_sum, Complex.re_sum, dotProduct_zero, Complex.zero_re] at p
-  simp only [spatialLaplacian, second_slice hd, second_density hψ, ← Finset.mul_sum,
+  simp only [spatialLaplacian, slice_secondD hd, second_density hψ, ← Finset.mul_sum,
     Finset.sum_add_distrib, columnPair, p, add_zero]
 
 end Zitter.SelfField

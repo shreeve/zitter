@@ -32,7 +32,7 @@ private abbrev plus := CorrelationCircle.P
 private abbrev minus : M := 1 - CorrelationCircle.P
 open Real
 
-private theorem slice_two (t : ℝ) : ContDiff ℝ 2 (slice t) := by
+theorem slice_two (t : ℝ) : ContDiff ℝ 2 (slice t) := by
   rw [contDiff_pi]
   intro i
   fin_cases i

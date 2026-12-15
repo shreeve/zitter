@@ -26,7 +26,7 @@ variable {ψ : Spinor} {a : Pot} {q m P : ℝ}
 private abbrev β₀ := CorrelationCircle.B
 variable {x : Spacetime} {z w : ℂ}
 
-private theorem seed_density (z w : ℂ) (x : Spacetime) :
+theorem lossSeed_density (z w : ℂ) (x : Spacetime) :
     waveCurrent (lossSeed z w x) 0 =
       (Complex.normSq z + Complex.normSq w) * lossDen x := by
   simp only [waveCurrent, lossSeed, Matrix.cons_val_zero, dotProduct, Fin.sum_univ_four]
@@ -39,14 +39,14 @@ private theorem seed_density (z w : ℂ) (x : Spacetime) :
     Complex.sub_re, zero_sub, Complex.sub_im, sub_zero, Complex.normSq_apply, lossDen]
   ring
 
-private theorem seed_overlap (z w : ℂ) (x : Spacetime) :
+theorem lossSeed_overlap (z w : ℂ) (x : Spacetime) :
     sectorOverlap (lossSeed z w x) = star z * w * (lossDen x : ℂ) := by
   apply Complex.ext <;>
     simp [sectorOverlap, lossSeed, lossDen, sq, Complex.mul_re, Complex.mul_im] <;> ring
 
 set_option maxHeartbeats 1000000 in
 -- Compute the three real quartic expressions in the spatial current.
-private theorem seed_current (z w : ℂ) (x : Spacetime) (i : Fin 3) :
+theorem lossSeed_current (z w : ℂ) (x : Spacetime) (i : Fin 3) :
     waveCurrent (lossSeed z w x) i.succ = -2 * (star z * w).re * lossAxis x i.succ := by
   fin_cases i <;>
     simp [waveCurrent, lossSeed, lossAxis, A, standardCoeffs, Matrix.mulVec, dotProduct,
@@ -65,7 +65,7 @@ private theorem phase_pair (m t : ℝ) (z w : ℂ) :
 /-- The density is positive everywhere for any nonzero pair of amplitudes. -/
 theorem loss_density (m : ℝ) (z w : ℂ) (x : Spacetime) :
     waveCurrent (lossWave m z w x) 0 = (‖z‖^2 + ‖w‖^2) * (lossDen x)⁻¹ ^ 2 := by
-  rw [lossWave, current_smul, Pi.smul_apply, smul_eq_mul, seed_density, lossFactor_sq]
+  rw [lossWave, current_smul, Pi.smul_apply, smul_eq_mul, lossSeed_density, lossFactor_sq]
   simp only [Complex.normSq_eq_norm_sq, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
   have p := lossDen_pos x
   field_simp
@@ -74,8 +74,8 @@ theorem loss_current (m : ℝ) (z w : ℂ) (x : Spacetime) (i : Fin 3) :
     waveCurrent (lossWave m z w x) i.succ = -2 *
       (star z * w * Complex.exp (↑(2*m*x 0) * Complex.I)).re *
       lossAxis x i.succ * (lossDen x)⁻¹ ^ 3 := by
-  rw [lossWave, current_smul, Pi.smul_apply, smul_eq_mul, seed_current, phase_pair, lossFactor_sq,
-    mul_comm]
+  rw [lossWave, current_smul, Pi.smul_apply, smul_eq_mul, lossSeed_current, phase_pair,
+    lossFactor_sq, mul_comm]
 
 theorem loss_overlap (m : ℝ) (z w : ℂ) (x : Spacetime) :
     sectorOverlap (lossWave m z w x) =
@@ -83,7 +83,8 @@ theorem loss_overlap (m : ℝ) (z w : ℂ) (x : Spacetime) :
   have e (u : Col) (c : ℝ) : sectorOverlap (c • u) = c^2 • sectorOverlap u := by
     simp [sectorOverlap, Complex.real_smul]
     ring
-  rw [lossWave, e, seed_overlap, phase_pair, lossFactor_sq, Complex.real_smul, Complex.real_smul]
+  rw [lossWave, e, lossSeed_overlap, phase_pair, lossFactor_sq, Complex.real_smul,
+    Complex.real_smul]
   have p : (lossDen x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (lossDen_pos x).ne'
   push_cast
   field_simp
