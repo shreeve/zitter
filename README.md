@@ -149,6 +149,23 @@ us choose a short interval and prove a sharp error bound.
 The time unit comes from the observer. The strength of the prescribed
 field still leaves the mass free.
 
+**How much of that result depends on guessing a wave?** The field
+and the spatial zero-mode equation narrow the possibilities. At
+strength 3 + 2k every finite solution comes from two homogeneous
+polynomials of degree k. The proof includes solutions with zeros.
+
+Suppose the density is constant on the unit sphere at a single
+time and the total charge is one. Then the density everywhere is
+the same round profile, and only strengths of magnitude 3 and 5
+work. Three gives identical signed speeds everywhere. Five forces
+the three-reading clock above, even if the field is reversed.
+Adding a fourth reading at (1,0,0) separates the two possibilities
+at a single instant. The distance from any constant record is at
+least 1/√2 in the second case. Below √2/8 error per reading the
+same data cannot fit both. At that cutoff two waves of the same mass
+can give identical noisy data. All positions here use the known
+length of the field as one unit.
+
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
 normalized wave with such a return has absolute energy strictly below m. Even without
@@ -277,6 +294,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Prescribed magnetic example** | Use the explicit Loss–Yau potential, q ≠ 0, zero scalar potential and equal amplitudes of its two rest sectors. At scale ℓ > 0 the current dipole is q/2 times the axial integral of x × j. Use E_B = ∫ B²/2 and H = ∫ A·B in the displayed gauge. | These are definitions for a classical comparison. Lean checks Dirac, the curl, the integrals and the failure of Gauss. The weak-coupling example uses m > 0 and q²/(4π) ≤ 1/137. No identification with the measured static moment. |
 | **Prescribed Hopf family** | In units with c = ħ = 1 use A⁰ = 0 and q𝐀 = gN/R² at unit length, with R = 1 + ‖x‖² and N as in the companion paper. For necessity assume a C² four-component column, zero spatial Dirac action on one slice and nonzero finite charge integral there. | The potential is defined explicitly, including the totalized q = 0 case. No time equation, spin alignment, decay rate or angular ansatz is assumed for necessity. The sharp dipole test adds Dirac and unit normalization. Use the same moment and field conventions as above. |
 | **Linear Hopf pairs and sampling** | For g = 5 take the two mass phases times independent linear forms in the sphere coordinates, with unitary coefficients for the round density. Read j·n/ρ at the center and at offsets (√2−1)ℓ along the first and second axes, using the known field length ℓ > 0. | The exact three-time test uses externally calibrated times 0, u, v with u ≠ 0 and v/u irrational, and nonnegative mass. Approximate aliases use any fixed finite list of times and any positive tolerance on signed speeds. The stability bound assumes a known positive gap τ and both candidate masses in [0, π/(2τ)]. |
+| **Round density test** | Use the prescribed Hopf family at unit length. On a fixed time slice require finite nonzero charge and constant density on the entire sphere of radius one about the field center. | For the current test impose the full Dirac equation and zero spatial action at all times, with unit charge on the test slice. Project onto n = N/R for either sign of g. Add a fourth position (1,0,0) to the three above. The sphere condition is a separate input to this test. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -335,6 +353,10 @@ out every choice in a stated class.
 | At g = 5 a round density permits an identically zero dipole and a locally visible clock. For unitary pairs the largest absolute dipole at unit length is 1/3. | `hopfMix_round_iff`, `hidden_clock`, `rotatedPair_examples`, `unitary_dipole_bound` | Theorem | linear Hopf pairs |
 | Three signed readings determine the whole current and yield a correlation cos(2mΔt) at any length | `unitary_spatial_current`, `unitary_correlation`, `lengthCorrelation_unitary`, `unitary_first_zero` | Theorem | unitary pairs, calibrated time |
 | Three exact snapshots at incommensurate gaps determine the nonnegative mass. Arbitrarily large aliases remain at finite precision. A half-turn prior gives a sharp stability bound. | `correlation_three_times`, `uniform_grid_alias`, `finite_speed_alias`, `correlation_stability`, `stability_attained` | Theorem | linear pairs and sampling inputs |
+| All finite spatial zero modes at positive g = 3 + 2k are pairs of degree-k homogeneous forms, with unique mass evolution | `hopf_slice_forms`, `hopf_time_unique`, `hopf_pair_classification` | Theorem | prescribed Hopf family |
+| Constant density on one sphere forces the whole profile. A nonzero round mode exists exactly at ∣g∣ = 3, 5 for nonzero q. | `radial_shell_iff`, `hopf_shell_density`, `hopf_round_spectrum`, `hopf_seven_nonradial` | Theorem | prescribed Hopf family |
+| Four signed speeds distinguish the two round strengths at one time with sharp Euclidean separation 1/√2 | `round_readings`, `hopf_three_uniform`, `round_scatter`, `scatter_distance`, `scatter_examples` | Theorem | round density test |
+| The same four numbers can fit both round strengths only at per-site error at least √2/8. Equal-mass examples reach the threshold. | `round_precision`, `round_precision_attained` | Theorem | round density test |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -485,6 +507,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `BalancePoint`, `LocalProbe`, `UnitaryMix`, `UnitarySpeed` | Cancellation, signed current at three locations and complex mixing |
 | `ThreeReadings`, `CorrelationTime`, `ThreeTimes`, `SamplingAlias` | Time correlation at any length, exact mass identification and finite precision |
 | `TripleGeometry`, `SampleStability`, `VelocityMap`, `LinearConverse` | Sharp error bound, spatial reconstruction and test for round density |
+| `HopfChart`, `HopfFibres`, `HopfScalar`, `FibreDensity`, `ShellDensity` | Coordinates along and across field lines, and the one-sphere density test |
+| `PauliRatio`, `PauliDirection`, `HopfQuotient`, `QuotientSymbol`, `HopfSection`, `HopfGrowth` | Holomorphic ratio on a chart and a polynomial growth bound |
+| `HopfForm`, `HopfFactors`, `HopfPair`, `HopfTime`, `HopfClassification` | Homogeneous polynomials, factorization and complete positive-field classification |
+| `PolynomialPolarization`, `PairRank`, `RoundAmplitude`, `RoundSpectrum`, `RoundShape` | Rank obstruction and characterization of the two round families |
+| `RoundReadings`, `RoundContrast`, `RoundGap`, `RoundPrecision` | Extension of the three-reading clock to either orientation and a sharp four-reading test |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

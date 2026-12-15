@@ -2141,6 +2141,166 @@ The time unit comes from the observer. The field alone still
 permits every positive mass, and the static magnetic example
 fails the electric source equation.
 
+\subsection{All finite modes in the prescribed field}\label{allpairs}
+
+How much of the preceding analysis depends on choosing the
+functions in the wave? We first remove that choice. The
+multiplicity $k+1$ per two-component sector is known
+\cite{ES,DunneMin}. We include the converse in the present
+coordinates because it controls the density and the four-current
+for arbitrary superpositions.
+
+\begin{theorem}\label{allforms}
+Let $q\ne0$, $g=3+2k$ with $k$ a nonnegative integer, and use
+the potential in Theorem~\ref{allowedg}. For a $C^2$ solution
+of Dirac with $H_s\Psi=0$ everywhere and integrable density at
+time zero there are unique polynomials $p_+,p_-$ of degree at
+most $k$ such that \eqref{losswave} holds with
+\begin{equation}\label{forms}
+ a_\pm=\sum_{j=0}^k (p_\pm)_j\,\xi^{k-j}\eta^j ,
+ \qquad p_\pm(z)=\sum_{j=0}^k(p_\pm)_j z^j .
+\end{equation}
+Each pair gives such a solution for any real $m$. Either or
+both polynomials may vanish.
+\end{theorem}
+
+\begin{proof}
+Fix the initial slice. By spin alignment, in each half the
+only remaining coefficient is $F=\sqrt R\,(T\chi)_1$ in
+one-based indexing. Thus $\chi=R^{-3/2}F U$.
+On $\xi\ne0$ set
+\[
+ w=\eta/\xi,\qquad H=F/\xi^k .
+\]
+Two points have the same $w$ precisely when their pairs
+$(\xi,\eta)$ differ by a common phase, by
+\eqref{hopfcoordinates}. Such a phase is realized by the orbit
+above. Since $F$ acquires $e^{2\ii ks}$, the ratio $H$ is
+constant along that orbit. Use the section $J$ given by the
+inverse sphere coordinates with
+\[
+ (\xi,\eta)=(1,z)/\sqrt{1+|z|^2},\qquad w\circ J(z)=z
+\]
+(\lean{hopfRatio_iff_orbit}, \lean{hopfScalar_weight},
+\lean{hopfRatio_chart}).
+
+To see that $H\circ J$ is entire, use the reference half
+$R^{-3/2}\xi^k U$, already constructed by raising.
+The product rule for the two spatial equations gives
+$(\bs\cdot\nabla H)U=0$. The same holds for $w$ by using
+$\eta,\xi$ at $g=5$. For either function $h$ the two rows give
+\[
+ \nabla h=\frac{\partial_X h-\ii\partial_Y h}{2}
+  (1-b^2,\ii(1+b^2),-2b),\qquad b=\frac{\ii X-Y}{1+\ii Z}.
+\]
+Both differentials are complex multiples of the same linear
+functional on real spatial tangents. Since $D(w\circ J)$ is the
+identity, $D(H\circ J)$ is complex linear
+(\lean{aligned_differentials}, \lean{hopfQuotient_symbol},
+\lean{hopfRatio_symbol}, \lean{hopfSection_entire}).
+
+Rotate each pair to $\operatorname{Re}\eta=0$. This puts its
+point on $R=2$, a compact sphere, without changing $|F|$.
+Hence $|H\circ J(z)|\leq C(1+|z|^2)^{k/2}$. The polynomial
+growth form of Liouville's theorem makes $H\circ J$ a polynomial
+of degree at most $k$. Returning to the original coordinates
+gives \eqref{forms} away from the axis. Continuity gives it on
+the axis as well. Evaluation on the section gives uniqueness
+(\lean{hopfOrbit_unit_sphere}, \lean{hopfSection_polynomial},
+\lean{hopfScalar_form}). The argument to this point works on
+any single slice with the spatial equation and integrable density.
+
+Conversely, factor a nonzero polynomial of degree $d$ over
+$\mathbb C$. Its homogeneous form is a constant times
+$\xi^{k-d}\prod_j(\eta-z_j\xi)$, with roots counted with
+multiplicity. The construction in Section~\ref{hopfspectrum}
+works independently on each half. Finally $H_s\Psi=0$ and
+$A^0=0$ give $\ii\partial_t\Psi=m\beta\Psi$, which uniquely
+fixes both phases (\lean{hopfForm_factors}, \lean{hopf_slice_forms},
+\lean{hopf_time_unique}, \lean{hopf_pair_classification}).
+\end{proof}
+
+\subsection{Which modes can have a round density?}\label{roundtest}
+
+\begin{theorem}\label{roundmodes}
+Use the field in Theorem~\ref{allowedg} with either sign of $g$.
+Suppose a $C^2$ spatial zero mode has finite nonzero charge on a
+slice and $\rho=P_0$ on the sphere $|\mathbf x|=1$ there.
+Then $\rho=4P_0/R^2$ on the whole slice and $|g|=3$ or $5$.
+Both strengths support normalized round solutions of the full
+Dirac equation at every real mass.
+\end{theorem}
+
+\begin{proof}
+Use the sector flip to take $g>0$. Along a field line
+$R^2\rho=|F_+|^2+|F_-|^2$ is constant. Every line off the axis
+meets the sphere. Extend by continuity to the axis and integrate
+to get total charge $4\pi^2P_0$, so $P_0>0$
+(\lean{hopf_density_orbit}, \lean{hopf_shell_density},
+\lean{hopf_shell_charge}). Apply the slice result in
+Theorem~\ref{allforms} on the section $J$. For
+$p=(p_+,p_-)^{\mathsf T}$ it gives
+\[
+ p(z)^\dagger p(z)=4P_0(1+|z|^2)^k .
+\]
+Writing $z=x+\ii y$, $\bar z=x-\ii y$ makes this a polynomial
+identity in two real variables. Extend first $x$ and then $y$
+to complex values by univariate polynomial uniqueness.
+Now $x-\ii y$ and $x+\ii y$ can be assigned independently.
+This yields $p(u)^\dagger p(v)=4P_0(1+\bar u v)^k$
+(\lean{polynomial_polarization}).
+
+For $k>0$ take $u,v=0,1,-1$. The three vectors live in
+$\mathbb C^2$. Their Gram matrix divided by $4P_0$ must thus
+have zero determinant, but
+\[
+ \det\begin{pmatrix}1&1&1\\1&2^k&0\\1&0&2^k\end{pmatrix}
+ =2^k(2^k-2).
+\]
+This forces $k=1$. Constants at $k=0$ and a unitary pair
+\eqref{linearpair} at $k=1$ realize the normalized cases.
+The flip supplies the other sign
+(\lean{polynomial_pair_degree}, \lean{hopf_round_spectrum},
+\lean{hopf_seven_nonradial}).
+\end{proof}
+
+\paragraph{A test at one time.}
+Assume now the full equation, $H_s\Psi=0$ for all time, unit
+charge and the sphere condition of Theorem~\ref{roundmodes}
+on one slice. The pure mass phases preserve density. Measure
+signed speeds along $\bn$ at $0,P,Q$ and $W=(1,0,0)$ at any one
+time. For $|g|=3$ the coefficients are constant in space and
+all four readings agree. For $g=5$ the profile forces the
+unitarity in \eqref{linearpair}. Hence all of
+Theorem~\ref{threereadings} applies. The flip negates the speeds
+and the dipole, preserving the identities for $g=-5$
+(\lean{hopf_three_uniform}, \lean{hopf_five_round},
+\lean{round_readings}). Since $L(W)=-L(0)$, the record is
+$(a,b,c,-a)$ with $a^2+b^2+c^2=1$.
+
+Write $\bar v$ for the mean of the four readings. In the second
+case
+\[
+ \frac12\leq\sum_{j=1}^4(v_j-\bar v)^2
+ =\frac12+\frac32 a^2+\frac14(b-c)^2\leq2 .
+\]
+The upper bound uses $(b-c)^2\leq2(b^2+c^2)$. The mean minimizes
+the sum of squares over all constant records
+(\lean{round_scatter}, \lean{scatter_distance},
+\lean{scatter_examples}). If the same data fit both strengths
+with absolute error at most $\epsilon$ per reading, the two
+predictions differ by at most $2\epsilon$ at each position.
+Thus $16\epsilon^2\geq1/2$, or $\epsilon\geq\sqrt2/8$.
+
+This threshold is attained even at the same mass and density.
+Set $m=1$, $t=\pi/8$. The identity matrix in \eqref{linearpair}
+gives $(0,-1/\sqrt2,-1/\sqrt2,0)$. At $g=3$ take
+$(a_+,a_-)=(\sin(\pi/12),\cos(\pi/12))/\pi$. Each reading
+equals $-\sqrt2/4$. Their coordinatewise midpoint gives the
+ambiguity (\lean{round_precision}, \lean{round_precision_attained}).
+The test presupposes the sphere condition. The four samples
+alone do not establish it.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
