@@ -129,6 +129,16 @@ import Zitter.TimeMomentum
 import Zitter.ClockUncertainty
 import Zitter.RadiusCost
 import Zitter.InitialCost
+import Zitter.GaussRigidity
+import Zitter.DisplacementProjection
+import Zitter.ClockCommutator
+import Zitter.NoFixedRates
+import Zitter.StrictSlab
+import Zitter.StrictVariance
+import Zitter.MassInterval
+import Zitter.KineticMass
+import Zitter.MassBounds
+import Zitter.SectorRates
 import Zitter.ChoquardSlope
 import Zitter.RadialShell
 import Zitter.RadialResponse

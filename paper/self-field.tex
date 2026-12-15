@@ -45,6 +45,9 @@ measurement gives a quantitative gap under a bound on the spatial
 action. For coupling at most $1/137$, a return with time-averaged
 rms charge radius at most $1/(2m)$ requires rms kinetic time
 momentum above $2.405m$, regardless of the return time.
+Gauss's law excludes two constant kinetic time rates in the
+rest projections. This makes the variance inequality strict
+and yields an open interval for the mass from three time averages.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -1124,6 +1127,171 @@ prescribed. Lean checks \lean{radialWeight_slope_sharp},
 \lean{mean_travel}, \lean{travel_budget}, \lean{mean_uncertainty},
 \lean{recurrent_uncertainty}, \lean{initial_half_cost},
 \lean{initial_moment_reading} and \lean{initial_radius_cost}.
+
+\section{What does a clock tell us about the mass?}\label{fixedrates}
+
+Three levels of time information lead to different conclusions.
+A calibrated wave history determines $m$ exactly. A few averages
+give bounds. A proposed exact time evolution can be tested against
+the local equations, even before measuring a size or an energy.
+
+\subsection{An exact inverse measurement}
+
+Keep unit normalization on a time slab of length $\tau>0$.
+Write $\langle U,V\rangle_\tau$ for the integral over the slab of
+$\operatorname{Re}(U^\dagger V)$ divided by $\tau$.
+For a $C^2$ Dirac wave in a real $C^1$ potential, assume finite
+$\mathcal A_\tau$ or equivalently finite $\Omega$. Then
+\begin{equation}\label{massreading}
+ m=\langle\beta\Psi,p_0\Psi\rangle_\tau .
+\end{equation}
+Indeed $p_0\Psi=m\beta\Psi+H_s\Psi$ and the cross term integrates
+to zero by \eqref{fluxid}. This holds for any sign of mass and
+requires neither Maxwell's equations nor return. It fixes the
+mass for a given history with fixed coupling and potential
+(\lean{kinetic_mass_reading}, \lean{same_history_same_mass}).
+The time derivative and scalar potential are in external units.
+Under dilation the right side changes in the same way as $m$.
+
+\subsection{Why two constant rates fail}
+
+Write $P_\pm=(1\pm\beta)/2$. Assigning constant kinetic time
+rates $c+d,c-d$ to the two projections means
+\begin{equation}\label{fixedlaw}
+ p_0\Psi=c\Psi+d\beta\Psi
+\end{equation}
+with real constants $c,d$. The scalar potential is included in
+$p_0$. Thus an ordinary stationary phase in a spatially varying
+electric potential need not obey \eqref{fixedlaw}.
+
+\begin{theorem}\label{nofixed}
+For a $C^2$ coupled wave with $q\ne0$, \eqref{fixedlaw} cannot
+hold locally about every point of a single normalized slice.
+No moment, stress decay, return or finite-energy assumption is
+needed. The only Maxwell input needed in the argument is Gauss's
+law on that slice.
+\end{theorem}
+
+\begin{proof}
+Set $V=H_s\Psi=c\Psi+(d-m)\beta\Psi$. Commuting $p_0$ past $H_s$
+and using anticommutation with $\beta$ gives
+\[
+ [p_0,H_s]\Psi=2d\beta V,\qquad
+ \sum_i q F_{i0}\mathsf K_i\Psi=2dV,\qquad
+ \mathsf K_i=-\ii\beta\alpha^i .
+\]
+For the second equality multiply the first by $\beta$ and use
+$[p_0,p_i]=\ii qF_{i0}$. The four columns $\beta\Psi$ and
+$\mathsf K_i\Psi$ are pairwise orthogonal for the real pairing,
+each of squared norm $\rho$. Put
+$L_i=\Psi^\dagger\mathsf K_i\Psi/2$.
+Projection onto these columns gives
+\[
+ 2d\operatorname{Re}((\beta\Psi)^\dagger V)=0,\qquad
+ q F_{i0}\rho=4dcL_i .
+\]
+With $B_i=-qF_{i0}$ (the electric force components), Gauss's law
+and \eqref{fluxid} now require
+\[
+ \nabla\cdot B=q^2\rho,\qquad
+ \nabla\cdot(\rho B)=0 .
+\]
+Moreover $\rho B$ is integrable since $|L_i|\leq\rho/2$.
+To see the contradiction without dividing by $\rho$, differentiate
+the bounded weight in the flux
+\[
+ \nabla\cdot\left(\frac{\rho B}{1+\rho}\right)
+  =q^2\left(\frac{\rho}{1+\rho}\right)^2\rho .
+\]
+Here $1$ may be any positive reference density in the chosen
+units. The flux is integrable. The divergence is nonnegative and
+bounded by $q^2\rho$. Its integral is zero by expanding spatial
+cutoffs, forcing $\rho=0$ almost everywhere. This contradicts
+normalization, including when $c$ or $d$ vanishes.
+\end{proof}
+
+Lean checks the differentiated equation and the commutator in
+\lean{dirac_transport} and \lean{clock_commutator}. The real
+pairings are \lean{displacement_orthogonal},
+\lean{displacement_pair}, \lean{commutator_projection} and
+\lean{rate_projection}. The flux argument is \lean{gauss_rigidity}
+and the conclusion is \lean{no_fixed_rates}.
+
+\subsection{Strict variance and a mass interval}
+
+On any normalized slab under the hypotheses of
+Theorem~\ref{nofixed}, $|s_\tau|<1$. Equality would place the
+wave in a single $\beta$ eigenspace throughout the open slab by
+continuity. The time momentum preserves that eigenspace and $H_s$
+maps it into the other one, so $H_s\Psi=0$ there. This would give
+\eqref{fixedlaw} with $c=0,d=m$.
+
+With finite $\mathcal A_\tau$, put $s=s_\tau$ and
+$K=\langle\Psi,H_s\Psi\rangle_\tau$. For every real $r$,
+\[
+ 0<\tau^{-1}\int_\tau |H_s\Psi-r(\Psi-s\beta\Psi)|^2
+ =\mathcal A_\tau-2rK+r^2(1-s^2).
+\]
+Equality would give \eqref{fixedlaw} on the interior with
+$c=r,d=m-rs$. At $r=K/(1-s^2)$ we conclude
+$K^2<(1-s^2)\mathcal A_\tau$ without any stress decay assumption.
+
+Now include the stress hypotheses of Section~\ref{dynamic}.
+Write $F=\mathcal F_\tau$ and $M=\calE-F$ in this subsection.
+One has $F>0$, since zero field energy would contradict Gauss's
+law on any interior slice. The identity $K=M-ms$ therefore gives
+the strict version of \eqref{varineq} and a finite-time mass test,
+\begin{equation}\label{strictvar}
+ (M-ms)^2<(1-s^2)(\Omega^2-m^2)
+ \quad\Longleftrightarrow\quad
+ (m-sM)^2<(1-s^2)(\Omega^2-M^2).
+\end{equation}
+
+For $m>0$ on return, $s=\calE/m$. Set $e=|\calE|$. Completing
+a different square in \eqref{strictvar} gives
+\[
+ \left(m-\frac{e\Omega}{m}\right)^2 < (\Omega-e)^2-F^2 .
+\]
+In particular $e+F<\Omega$ since $e<m\leq\Omega$. With
+$W_\pm=\sqrt{(\Omega\pm e)^2-F^2}$ this is equivalent to
+\begin{equation}\label{openmass}
+ \frac{W_+-W_-}{2}<m<\frac{W_++W_-}{2}.
+\end{equation}
+To check the endpoints use $W_+^2-W_-^2=4e\Omega$ and $m>0$.
+The width $W_-$ is strictly positive. Setting it equal to zero
+would give the tempting algebraic value $m^2=e\Omega$, but no
+charged wave satisfying our hypotheses can attain the zero-width case.
+The interval tests three aggregate data. For example, in common
+units $(e,F,\Omega)=(1,1,3)$ admits both $3/2$ and $2$ and
+excludes $1$ and $3$ in the algebraic test. This says nothing
+about existence of waves realizing those data.
+
+Lean checks \lean{pure_kinetic_time}, \lean{slab_local_zero},
+\lean{mean_scalar_strict}, \lean{column_residual},
+\lean{kinetic_residual}, \lean{kinetic_variance_strict},
+\lean{field_action_balance}, \lean{positive_field_mean},
+\lean{field_variance_strict}, \lean{time_variance_strict},
+\lean{finite_mass_interval}, \lean{mass_distance_iff},
+\lean{mass_interval_iff}, \lean{recurrent_mass_interval}
+and \lean{mass_interval_examples}.
+
+\subsection{The signed mean rates}
+
+Both weights $\langle P_\pm\Psi,P_\pm\Psi\rangle_\tau=(1\pm s)/2$
+are positive. The two real time pairings with $\Psi$ and
+$\beta\Psi$ are $\calE-F$ and $m$ respectively, so on return
+\[
+ r_\pm=\frac{\langle P_\pm\Psi,p_0\Psi\rangle_\tau}
+              {\langle P_\pm\Psi,P_\pm\Psi\rangle_\tau}
+      =\pm m-\frac{F}{1\pm s},\qquad
+ r_+-r_-=2m+\frac{2sF}{1-s^2}.
+\]
+Each rate is strictly below its signed rest value. Their signed
+difference is $2m$ precisely when $\calE=0$. These are means of
+kinetic time momentum in the fixed rest projections. They need
+not be frequencies of a periodic motion. Lean checks
+\lean{beta_sector_entries}, \lean{beta_sector_weights},
+\lean{kinetic_time_mean} and \lean{returning_beta_rates}.
 
 \section{Stationary data and main estimates}\label{setup}
 

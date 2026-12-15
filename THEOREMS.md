@@ -776,3 +776,24 @@ denominators are positive.
 | `radialWeight_slope_sharp`, `radialWeight_tests_sharp`, `ruler_transport_sharp`, `mean_travel`, `travel_budget` | The sharper slope 3√3 k/8 combines with a mean travel bound Pu/√3 for rms speed ≤ u on (0,P]. |
 | `mean_uncertainty`, `recurrent_uncertainty` | For b ≥ 0 and b + 3kPu/8 ≤ U₀(k), k(b+2b²) ≤ C√A + DF. A return allows u = √(1−(E/m)²). |
 | `initial_moment_reading`, `initial_half_cost`, `initial_radius_cost` | For mP ≤ π, a ≤ 1/137, A ≤ m² and return, U₀(2m) ≥ 1/2 gives a fractional gap over 1/400. Initial rms radius ≤ 1/(2m) gives U₀(m) ≥ 4/5 and a gap over 23/1000. |
+
+## Fixed rates and measuring a mass
+
+On a normalized time slab of positive duration write s for the mean scalar,
+F for mean field energy, M = E − F for mean matter energy and Ω for rms
+kinetic time momentum. The charged results take q ≠ 0. A return means a
+return of total momentum density. All measurements use common units.
+
+| Theorem | Meaning |
+| --- | --- |
+| `displacement_orthogonal`, `displacement_pair`, `commutator_projection` | βu and the three Kᵢu are real-orthogonal with equal squared length ρ. |
+| `dirac_transport`, `clock_commutator`, `rate_projection` | Locally p₀ψ = cψ + dβψ for constants c,d implies ∑ᵢ qFᵢ₀Kᵢψ = 2dHₛψ. Projection gives qFᵢ₀ρ = 4dc times the displacement flux, with vanishing divergence. |
+| `gauss_rigidity`, `no_fixed_rates` | The electric force B has divergence q²ρ. For integrable ρB the extra condition div(ρB) = 0 would force ρ = 0 by testing ρB/(1+ρ). No fixed rates about any normalized slice of a charged solution. |
+| `pure_kinetic_time`, `mean_scalar_strict` | A local β eigenstate has zero spatial action. On any charged slab, s² < 1. |
+| `slab_local_zero`, `column_residual`, `kinetic_residual`, `kinetic_variance_strict` | An integrated squared residual of zero would impose fixed rates throughout the interior. Thus the real projection bound is strict even without stress decay. |
+| `field_action_balance`, `field_variance_strict`, `positive_field_mean`, `time_variance_strict` | F > 0 and (M−ms)² < (1−s²)(Ω²−m²) for the coupled wave with the stress hypotheses. |
+| `kinetic_mass_reading`, `same_history_same_mass`, `kinetic_time_mean` | Pairing p₀ψ with βψ gives m after time averaging and spatial integration. Pairing with ψ gives M. The first equality works for arbitrary prescribed real potentials. |
+| `variance_mass_iff`, `finite_mass_interval` | Without return, (m−sM)² < (1−s²)(Ω²−M²). |
+| `mass_distance_iff`, `mass_interval_iff`, `recurrent_mass_interval` | On return at positive mass, e = abs(E) gives e+F < Ω and W₊−W₋ < 2m < W₊+W₋ with W± = √((Ω±e)²−F²). This inverts the necessary inequality. |
+| `mass_interval_examples` | In the algebraic test (e,F,Ω) = (1,1,3) admits 3/2 and 2, and excludes 1 and 3. No solution existence assumed. |
+| `beta_sector_entries`, `beta_sector_weights`, `returning_beta_rates` | Upper and lower weights (1±s)/2 are positive. On return their signed kinetic means are ±m − F/(1±s), with difference 2m + 2sF/(1−s²). |

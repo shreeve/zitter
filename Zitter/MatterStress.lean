@@ -274,6 +274,24 @@ theorem smooth_kineticColumn (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (
   have e : ContDiff ℝ 1 ψ := hψ.of_le (by decide)
   exact (c.smul h).sub ((d.mul (contDiff_pi.mp ha j)).smul e)
 
+private theorem kinetic_twice (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (q : ℝ)
+    (x : Spacetime) (k l : Fin 4) :
+    kineticColumn q a (kineticColumn q a ψ l) k x = twice q a ψ k l x := by
+  have h := (first_line ((smooth_kineticColumn ha hψ q l).differentiable one_ne_zero) x k).unique
+    (kinetic_line (ha.differentiable one_ne_zero) hψ q x k l)
+  rw [kineticColumn, h, twice]
+
+/-- Applying the Dirac operator to a covariant momentum of the
+wave gives a curvature source. This is the local identity behind
+the matter energy-momentum exchange. -/
+theorem dirac_transport (eq : DiracMatrixA m 1 q a ψ)
+    (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (x : Spacetime) (j : Fin 4) :
+    ∑ i, (currentMatrix i).mulVec (kineticColumn q a (kineticColumn q a ψ j) i x) =
+      m • CorrelationCircle.B.mulVec (kineticColumn q a ψ j x) +
+      Complex.I • ∑ i, (q * strength a j i x) • (currentMatrix i).mulVec (ψ x) := by
+  simp only [kinetic_twice ha hψ]
+  exact transported_equation eq (ha.differentiable one_ne_zero) hψ x j
+
 /-- The commutator of two covariant momenta on any C² spinor.
 No field equation enters. -/
 theorem kinetic_commutator (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (q : ℝ)
@@ -281,10 +299,6 @@ theorem kinetic_commutator (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ) (q 
     kineticColumn q a (kineticColumn q a ψ j) i x =
       kineticColumn q a (kineticColumn q a ψ i) j x +
         Complex.I • (q * strength a j i x) • ψ x := by
-  have e (k l : Fin 4) : kineticColumn q a (kineticColumn q a ψ l) k x = twice q a ψ k l x := by
-    have h := (first_line ((smooth_kineticColumn ha hψ q l).differentiable one_ne_zero) x k).unique
-      (kinetic_line (ha.differentiable one_ne_zero) hψ q x k l)
-    rw [kineticColumn, h, twice]
-  rw [e, e, commutator hψ q a x i j]
+  rw [kinetic_twice ha hψ, kinetic_twice ha hψ, commutator hψ q a x i j]
 
 end Zitter.SelfField

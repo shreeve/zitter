@@ -121,19 +121,18 @@ theorem kinetic_variance (ha : Continuous a) (hψ : ContDiff ℝ 2 ψ)
   unfold actionDensity
   field_simp
 
-/-- The energy left after subtracting the mass times the mean scalar
-and the mean field energy is controlled by the spatial action. Valid on
-every finite slab, with no return or uniform bound in time. -/
-theorem field_variance (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
+/-- Exact mean field energy split on a finite slab. -/
+theorem field_action_balance (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
     (ha : ContDiff ℝ 2 a) (hψ : ContDiff ℝ 2 ψ) (charge : ∀ t, chargeAt ψ t = 1)
     (hd : ∀ i j, Decaying (totalStress q a ψ i j)) (hp : 0 < P)
     (hv : Integrable (actionDensity q a ψ) (slab P)) {s E : ℝ}
     (sc : (∫ z, scalarDensity (profile ψ z) ∂slab P) / P = s)
     (energy : (∫ x, totalStress q a ψ 0 0 0 x) = E) :
     Integrable (fieldDensity a) (slab P) ∧
-    (E - m*s - (∫ z, fieldDensity a z ∂slab P) / P)^2 ≤
-      (1 - s^2) * ((∫ z, actionDensity q a ψ z ∂slab P) / P) := by
-  obtain ⟨hi, w⟩ := kinetic_variance ha.continuous hψ charge hp hv sc
+    E - m*s - (∫ z, fieldDensity a z ∂slab P) / P =
+      ((∫ z, columnPair (profile ψ z)
+      (profile (spatialAction q a ψ) z) ∂slab P) / P) := by
+  obtain ⟨hi, _⟩ := kinetic_variance ha.continuous hψ charge hp hv sc
   have hc := coupled_conserved eq src ha hψ fun i j => (hd i j).smooth
   have ht := (hd 0 0).bulk P hp.le
   have hs := scalar_integrable hψ.continuous charge hp
@@ -153,6 +152,21 @@ theorem field_variance (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a �
   rw [integral_sub h hi, integral_sub ht (hs.const_mul _), integral_const_mul, tot,
     sub_div, sub_div, mul_div_cancel_left₀ _ hp.ne', mul_div_assoc, sc,
     sub_sub_cancel]
-  exact w
+
+/-- The energy left after subtracting the mass times the mean scalar
+and the mean field energy is controlled by the spatial action. Valid on
+every finite slab, with no return or uniform bound in time. -/
+theorem field_variance (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
+    (ha : ContDiff ℝ 2 a) (hψ : ContDiff ℝ 2 ψ) (charge : ∀ t, chargeAt ψ t = 1)
+    (hd : ∀ i j, Decaying (totalStress q a ψ i j)) (hp : 0 < P)
+    (hv : Integrable (actionDensity q a ψ) (slab P)) {s E : ℝ}
+    (sc : (∫ z, scalarDensity (profile ψ z) ∂slab P) / P = s)
+    (energy : (∫ x, totalStress q a ψ 0 0 0 x) = E) :
+    Integrable (fieldDensity a) (slab P) ∧
+    (E - m*s - (∫ z, fieldDensity a z ∂slab P) / P)^2 ≤
+      (1 - s^2) * ((∫ z, actionDensity q a ψ z ∂slab P) / P) := by
+  obtain ⟨he, e⟩ := field_action_balance eq src ha hψ charge hd hp hv sc energy
+  rw [e]
+  exact ⟨he, (kinetic_variance ha.continuous hψ charge hp hv sc).2⟩
 
 end Zitter.SelfField

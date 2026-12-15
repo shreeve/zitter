@@ -46,6 +46,26 @@ given shape, counting the charge with weight 1/(1 + k²|x|²) at fixed k > 0
 selects one size from a single reading strictly between zero and one. Using
 a ruler that shrinks with the wave gives the same reading at every size.
 
+**Can a clock tell us the mass?** In calibrated units, take the real
+pairing of the spinor with its kinetic time momentum, giving opposite
+signs to its upper and lower halves. Its spatial integral averaged
+over any finite interval is exactly m. This uses external time data.
+
+Even when the wave never returns, a normalized charged wave cannot
+assign one constant kinetic time rate to each of those two halves.
+That would force the electric field times the density to have zero
+divergence, which contradicts Gauss's law. An ordinary stationary
+wave can have a varying kinetic rate because of the electric potential.
+
+For a returning charged wave with positive m, put e = abs(E), let F
+be the mean field energy, and let Ω be the rms kinetic time momentum.
+Then e + F < Ω. With W± = √((Ω ± e)² − F²) we get
+
+$$(W_+ - W_-)/2 < m < (W_+ + W_-)/2.$$
+
+The width W− is positive. Setting it to zero would give m² = eΩ.
+The field equations exclude that shortcut under these assumptions.
+
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
 normalized wave with such a return has absolute energy strictly below m. Even without
@@ -167,6 +187,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
 | **Moving charge** | Measurable space-time region inside a ball of radius R on every slice, with arbitrary centers. Use a normalized wave for time averages and finite field energy on the slab. | The Gauss estimate uses a same-sign portion of charge, with no symmetry or support assumption on the rest. The radius 1/(2m) is a chosen test scale. |
 | **Spatial action** | The squared Euclidean column norm of Hₛψ = −∑ᵢ αⁱpᵢψ is integrable on the slabs considered. The uniform bound means its integral is at most L times the duration for fixed finite L > 0. | pᵢ is the covariant momentum. This is extra regularity. The weighted growth estimate needs only integrability on finite slabs. The logarithmic growth and moving-ball limit use the uniform bound. The half-charge and single-reading comparisons explicitly impose a mean at most m². |
+| **Rate tests** | A fixed kinetic rate in each rest projection means p₀ψ = cψ + dβψ with real constants c,d locally about every point of one normalized slice. Use the C² Dirac and Maxwell inputs with q ≠ 0. | An excluded time law, with no energy, stress decay, duration or size assumption. The strict kinetic bound on a slab also takes finite action. The statements in terms of energy use the time-dependent stress hypotheses. |
+| **Inverse mass measurements** | The calibrated pairing uses the time derivative and scalar potential in fixed units, ħ = 1, known coupling, unit charge and finite spatial action over positive time. The aggregate measurements are the signed energy, mean field energy, rms kinetic time momentum and, without a return, mean scalar. | Exact pairing uses only the Dirac equation. The strict intervals and signed rate comparison use the coupled inputs, q ≠ 0 and the indicated return where required. The interval tests are necessary conditions. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -207,6 +229,10 @@ out every choice in a stated class.
 | At full energy the mean charge in every fixed-size moving region vanishes | `confined_trace`, `field_energy_vanishes`, `confined_charge_vanishes` | Conditional | normalization, stress confinement, m > 0, q ≠ 0, uniform action bound |
 | A single weighted reading U forces field energy at least kq²U²/π² on its slice | `radialWeight_energy`, `weighted_gauss`, `ruler_transport` | Theorem | Gauss, C² potential, unit charge, integrable field energy, k > 0. The transport estimate uses the Dirac equation |
 | One initial reading and one return give a lower bound on m² and a conditional nine ppm test | `return_limits`, `recurrent_ruler_gap`, `ruler_mass_lower`, `half_reading_gap` | Conditional | initial reading and elapsed time above |
+| Gauss excludes two constant kinetic time rates even on a short open interval | `dirac_transport`, `clock_commutator`, `rate_projection`, `gauss_rigidity`, `no_fixed_rates` | Theorem | rate tests, no return |
+| Strict scalar and variance bounds for charged waves | `pure_kinetic_time`, `mean_scalar_strict`, `kinetic_residual`, `kinetic_variance_strict`, `field_variance_strict` | Theorem | rate tests |
+| A calibrated wave determines m, while aggregate measurements give strict mass bounds | `kinetic_mass_reading`, `same_history_same_mass`, `finite_mass_interval`, `recurrent_mass_interval`, `mass_interval_examples` | Theorem | inverse mass measurements |
+| Both signed sector means fall below their rest values, with difference 2m exactly at E = 0 | `beta_sector_weights`, `kinetic_time_mean`, `returning_beta_rates` | Conditional | positive m and return of the momentum density, q ≠ 0 |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -335,6 +361,9 @@ the free matrix derivation and the main spacetime-algebra development.
 | `MagneticUncertainty`, `ActionCutoff`, `SliceUncertainty`, `SliceMoment` | Magnetic screening bound and cutoff removal |
 | `MeanTravel`, `MeanUncertainty`, `MeanRadius` | Averaging with a single initial observation or freely moving centers |
 | `RadiusEnergy`, `TimeMomentum`, `ClockUncertainty`, `RadiusCost`, `InitialCost` | Energy, size, kinetic time momentum and numerical tests |
+| `GaussRigidity`, `DisplacementProjection`, `ClockCommutator`, `NoFixedRates` | Gauss obstruction and fixed kinetic time rates |
+| `StrictSlab`, `StrictVariance`, `MassInterval` | Strict scalar, projected variance and algebraic mass intervals |
+| `KineticMass`, `MassBounds`, `SectorRates` | Mass from a calibrated history, aggregate bounds and signed sector means |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

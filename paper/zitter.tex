@@ -653,6 +653,25 @@ at most $1/(2m)$ gives over $23/1000$
 \lean{recurrent_uncertainty}, \lean{initial_half_cost},
 \lean{initial_radius_cost}).
 
+A calibrated history does determine the input mass. In the
+complex column formulation the time average of
+$\int\operatorname{Re}((\beta\psi)^\dagger p_0\psi)$ equals $m$
+by the displacement divergence (\lean{kinetic_mass_reading}).
+For a normalized charged wave, constant kinetic rates $c\pm d$
+in the two rest projections would force the density times the
+electric field to have zero divergence, incompatible with Gauss's
+law (\lean{clock_commutator}, \lean{gauss_rigidity},
+\lean{no_fixed_rates}). This makes the projected kinetic variance
+bound strict (\lean{mean_scalar_strict},
+\lean{field_variance_strict}). With the preceding return and
+regularity hypotheses, mean field energy $F$ and
+$W_\pm=\sqrt{(\Omega\pm|\mathcal E|)^2-F^2}$, one obtains
+$0<W_-$ and $W_+-W_-<2m<W_++W_-$
+(\lean{recurrent_mass_interval}). The signed gap of the two
+projected mean rates equals $2m$ only at zero total energy
+(\lean{returning_beta_rates}). No absolute scale is supplied by
+these relations.
+
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope
