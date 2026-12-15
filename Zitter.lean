@@ -324,6 +324,14 @@ import Zitter.FlashReturn
 import Zitter.HopfLabel
 import Zitter.LaunchBound
 import Zitter.LaunchSpectrum
+import Zitter.ProjectiveRoots
+import Zitter.RotatingRatio
+import Zitter.LocalFibre
+import Zitter.FibrePeriod
+import Zitter.LabelClock
+import Zitter.ReturnCircle
+import Zitter.WindingAlias
+import Zitter.ReturnMass
 import Zitter.ChoquardSlope
 import Zitter.RadialShell
 import Zitter.RadialResponse

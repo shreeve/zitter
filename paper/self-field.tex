@@ -3047,6 +3047,75 @@ A general track can take longer to return to the same position.
 A meridian reaches the opposite point after $\pi/m$
 (\lean{repeatingTrack_examples}).
 
+\begin{theorem}\label{labelfirst}
+For the prescribed Hopf field, suppose $m>0$, the wave is
+a $C^2$ Dirac solution with zero spatial action and finite
+nonzero charge on one slice, and a differentiable track of
+flashes exists for all real times. No condition on a shell
+is needed. Write $|g|=3+2k$. There is an integer $1\leq n\leq k$
+such that, from every starting time, the positive return times
+to the starting field line are precisely
+\[
+ T,2T,3T,\ldots,\qquad T=n\pi/m.
+\]
+At any prescribed $T>0$ and speed $V>0$, for fixed length,
+$q\ne0$ and $k\geq1$, the $k$ possible masses $n\pi/T$ all
+occur on one and the same circular track with identical
+current velocity there. Each wave has unit number charge.
+\end{theorem}
+
+\begin{proof}
+Reduce to unit length and the positive sign by dilation and
+the spinor involution. Let $P,Q$ be the homogeneous forms of
+degree $k$. At a flash $P\ne0$. On the track the ratio is
+\[
+ \frac{Q}{P}([\xi:\eta](t))=\epsilon e^{-2\ii mt},
+ \qquad \epsilon=\pm1
+\]
+with fixed sign (\lean{hopfPair_track_phase}). At any fixed
+value $a$ of the right side the labels solve $Q-aP=0$.
+This is a nonzero polynomial since the ratio varies. It has
+at most $k$ projective zeros, counting the axial label by
+the reversed chart (\lean{hopfForm_labels},
+\lean{rotating_ratio_labels}).
+
+If two differentiable lifts of this same rotating ratio
+have the same label at one time, they have the same label
+always. Indeed, in either regular chart the time derivative
+of the ratio is nonzero. By the chain rule its derivative
+with respect to the complex coordinate is nonzero, so the
+inverse function theorem gives local uniqueness. Coincidence
+is open, and closed by vanishing of the determinant of the
+two coordinate pairs. Use connectedness of the time axis
+(\lean{projective_local_unique}, \lean{projective_global_unique}).
+This argument concerns the label only.
+
+Among $k+1$ times spaced $\pi/m$ apart, two labels coincide.
+Translating time by their difference gives a second lift.
+Uniqueness makes the difference a period, and the same
+applies to any return in \eqref{returnlattice}. Division with
+remainder by the least positive period in cycles proves the
+claim (\lean{projective_period_bound}, \lean{least_label_period},
+\lean{scaled_fibre_clock}). In particular $|g|=5$ gives $m=\pi/T$
+without any hypothesis of round density (\lean{scaled_first_five}).
+
+For sharpness set $\omega=2\pi/T$. Use a horizontal circle of
+physical radius $V/\omega$ at height $\ell$, with angle
+$\omega t$. In the scaled coordinates put $\rho=V/(\ell\omega)$.
+Then $\eta/\xi=z_0e^{-\ii\omega t}$ with
+$z_0=-\rho/2+\ii/\rho\ne0$. Its first return takes $T$.
+Take
+\[
+ P=\xi^k,\qquad Q=z_0^{-n}\xi^{k-n}\eta^n,\qquad m=n\omega/2.
+\]
+On the entire path the two sectors agree after time evolution.
+Normalization leaves the current velocity unchanged. Its spatial
+part is $-\bn$ for positive $g$, and $\bn$ upon reversal,
+independently of $n$ (\lean{locked_loss_rate},
+\lean{scaled_circle_wave}, \lean{mass_from_fibre_time},
+\lean{common_track_masses}).
+\end{proof}
+
 \subsection{Spheres, meridians and crossing angles}\label{sphereclass}
 
 Return to unit field length and keep the round family of

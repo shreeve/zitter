@@ -67,12 +67,23 @@ theorem hopf_ring_necessary (hm : 0 < m)
     ((flip_charge ψ t).trans_ne charge) hω (s := s) (spots.mono fun _ w => NullAt_flip.mpr w)
   simpa only [neg_ne_zero, abs_neg] using h
 
-theorem positive_ring_example (hq : q ≠ 0) (hω : 0 < ω) (hne : z ≠ 0)
+theorem locked_loss_rate (hu : u ≠ 0) (lock : massTurn v m (x 0) = u) :
+    currentRate (lossWave m u v x) = basis 0 + (-1 : ℝ) • hopfUnit x := by
+  have b : ‖v‖ = ‖u‖ := by rw [← massTurn_norm v m (x 0),lock]
+  have d : ‖u‖^2 + ‖v‖^2 ≠ 0 := by rw [b]; positivity
+  have e : massTurn (-2 * star u * v / ↑(‖u‖^2 + ‖v‖^2)) m (x 0) = -1 := by
+    rw [massTurn,div_mul_eq_mul_div,div_eq_iff (Complex.ofReal_ne_zero.mpr d),
+      mul_assoc (-2 * star u),show v * Complex.exp (↑(2*m*x 0) * Complex.I) = u from lock,
+      b,Complex.ofReal_add,complex_sq_eq]
+    ring
+  rw [lossWave_rate d,e,Complex.neg_re,Complex.one_re]
+
+theorem positive_ring_rate (hq : q ≠ 0) (hω : 0 < ω) (hne : z ≠ 0)
     (path : ∀ t, γ t 0 = t ∧ hopfU (γ t) ≠ 0 ∧ hopfRatio (γ t) = ringPoint z ω t)
     (nk : n ≤ k) (e : 2 * m = n * ω) :
     ∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q (3 + 2*k)) ψ ∧
         (∀ x, spatialAction q (hopfPotential q (3 + 2*k)) ψ x = 0) ∧ (∀ t, chargeAt ψ t = 1) ∧
-        (∀ t, NullAt ψ (γ t)) := by
+        (∀ t, NullAt ψ (γ t) ∧ currentRate (ψ (γ t)) = basis 0 + (-1 : ℝ) • hopfUnit (γ t)) := by
   let r := C ((1:ℂ) / z ^ n) * (X ^ n * 1)
   have d : r.natDegree = n := by
     have w := ring_degree (p := 1) (p' := r) (n := n) (.inl rfl) hne one_ne_zero rfl
@@ -83,8 +94,27 @@ theorem positive_ring_example (hq : q ≠ 0) (hω : 0 < ω) (hne : z ≠ 0)
   obtain ⟨c,hc,h⟩ := hopfPair_normalize hp hr (b 0).1
   have a : (C c * (1:Polynomial ℂ)).natDegree ≤ k := by rwa [natDegree_C_mul hc]
   have f : (C c * r).natDegree ≤ k := by rwa [natDegree_C_mul hc]
-  exact ⟨_,hopfPair_smooth a f m,hopfPair_dirac hq a f m,hopfPair_zero hq a f m,
-    h,fun s => (hopfPair_scaled_spot hc).mpr (b s)⟩
+  refine ⟨_,hopfPair_smooth a f m,hopfPair_dirac hq a f m,hopfPair_zero hq a f m,
+    h,fun s => ⟨(hopfPair_scaled_spot hc).mpr (b s),?_⟩⟩
+  obtain ⟨t,u,w⟩ := path s
+  have j := (ring_polynomial_iff hω hne e 1 (p := 1) (p' := r)).mpr rfl s
+  rw [one_mul] at j
+  unfold hopfPair
+  apply locked_loss_rate
+  · rw [hopfForm_scale,hopfForm_apply hp u]
+    exact mul_ne_zero hc (mul_ne_zero (pow_ne_zero _ u) (by simp))
+  rw [hopfForm_scale k c r,hopfForm_scale k c 1,hopfForm_apply hp u,hopfForm_apply hr u,w,t]
+  change c * (hopfU (γ s)^k * r.eval (ringPoint z ω s)) * helixPhase (2*m) s = _
+  rw [mul_assoc,mul_assoc,j]
+
+theorem positive_ring_example (hq : q ≠ 0) (hω : 0 < ω) (hne : z ≠ 0)
+    (path : ∀ t, γ t 0 = t ∧ hopfU (γ t) ≠ 0 ∧ hopfRatio (γ t) = ringPoint z ω t)
+    (nk : n ≤ k) (e : 2 * m = n * ω) :
+    ∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q (3 + 2*k)) ψ ∧
+        (∀ x, spatialAction q (hopfPotential q (3 + 2*k)) ψ x = 0) ∧ (∀ t, chargeAt ψ t = 1) ∧
+        (∀ t, NullAt ψ (γ t)) := by
+  obtain ⟨ψ,h,d,w,c,a⟩ := positive_ring_rate hq hω hne path nk e
+  exact ⟨ψ,h,d,w,c,fun s => (a s).1⟩
 
 theorem hopf_ring_spectrum (hm : 0 < m) (q g : ℝ)
     (path : ∀ t, γ t 0 = t ∧ hopfU (γ t) ≠ 0 ∧ hopfRatio (γ t) = ringPoint z ω t) :

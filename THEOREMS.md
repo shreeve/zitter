@@ -974,3 +974,13 @@ coupled Maxwell equation. No spin ansatz enters the necessity proof.
 | `scaled_fibre_return`, `scaled_label_return`, `repeating_first_return` | No roundness needed. A continuous flash path takes nπ/m with positive integer n to revisit a fibre. The constructed tracks first return to both the same line and the same position at π/m. |
 | `scaled_launch_bound`, `scaled_window_bound`, `scaled_origin_example`, `scaled_launch_spectrum`, `scaled_window_spectrum`, `scaled_all_time_spectrum` | For the round family with q ≠ 0 and magnitude five, mℓ ≤ 2V permits a speed cap V at one event. A nonempty window requires and admits mℓ < 2V. A cap over the whole history requires and admits 2mℓ ≤ (1+√2)V. |
 | `launch_energy_speed`, `launch_energy_cost`, `launch_energy_attained` | Even a single speed reading at an accumulation of flashes requires 2q² E v ≥ 25π²m. The sharp bound is attained at the origin. For v ≤ 1 and q²/(4π) ≤ 1/137 the field costs more than 1,344.99 rest energies. |
+
+## First field-line period and possible masses
+
+| Lean name | Result |
+| --- | --- |
+| `hopfForm_reflect`, `hopfForm_labels`, `hopfPair_track_phase`, `rotating_ratio_labels` | Including the third axis, a nonzero degree-k homogeneous polynomial vanishes on at most k labels. Every reading one or more phase cycles later lies in a common such set with the initial label. |
+| `hopfForm_local_chart`, `projective_local_unique`, `projective_global_unique` | The ratio along a differentiable track has nonzero time derivative. It is locally invertible at every label visited. Two tracks lifting the same ratio that meet in label agree in label for all time. |
+| `projective_period_bound`, `hopfPair_label_period`, `least_label_period`, `scaled_fibre_clock`, `scaled_first_five` | The first return to a field line is nπ/m, with 1 ≤ n ≤ k, independent of starting time. Subsequent returns are exactly its positive multiples. For strength magnitude five n = 1 without any shell assumption. |
+| `positive_ring_rate`, `locked_loss_rate`, `ringPoint_first`, `scaled_circle_first`, `scaled_circle_wave`, `scaled_circle_speed` | Normalized waves of different winding and either field sign can lock to the same circular path with prescribed speed and first field-line period. |
+| `mass_from_fibre_time`, `common_track_masses` | For one fixed field with strength magnitude 3 + 2k and first period T the possible positive masses are nπ/T, 1 ≤ n ≤ k. Even the entire trajectory and current velocity can coincide for all k candidates. |
