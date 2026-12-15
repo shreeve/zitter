@@ -54,6 +54,8 @@ In a prescribed field a visible rigid rate difference instead
 fixes the mass. For an explicit family of magnetic fields we
 recover the zero-mode amplitudes by phase closure and give a
 sharp bound on the oscillating dipole in terms of helicity.
+We distinguish a rotating lightlike pattern from current
+transport and recover the mass locally from nearby speeds.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -2475,6 +2477,211 @@ These statements concern the spatial kernel of the prescribed
 field. They impose no restriction on the free packet constructed
 in the companion study of circular currents.
 
+\subsection{Tracking a moving lightlike pattern}\label{spotwinding}
+
+Imagine a lamp at each spatial point that flashes when
+$\rho>0$ and $J^2=\rho^2-|\bj|^2=0$. We will call this a
+\emph{null reading}. A path connecting flashes answers a
+different question from \eqref{followj}. There is no assumption
+on the velocity of that path. Keep the hypotheses of
+Theorem~\ref{motionresult} and the unit field length.
+
+\begin{theorem}\label{windtest}
+Let $m,\omega>0$ and prescribe any path with time coordinate $t$,
+$\xi\ne0$ and
+\[
+ w(t)=\eta/\xi=z\,e^{-\ii\omega t},\qquad z\in\mathbb C .
+\]
+If null readings along it accumulate at any finite time, then
+\begin{equation}\label{windrule}
+ z\ne0,\qquad |g|=3+2k,\qquad 2m=n\omega,\quad
+ 1\le n\le k,\qquad k,n\in\mathbb N.
+\end{equation}
+For $g>0$ the polynomials of Theorem~\ref{allforms} satisfy
+\begin{equation}\label{spotpolys}
+ p_-(X)=\epsilon(X/z)^n p_+(X),\qquad \epsilon=\pm1 .
+\end{equation}
+For $g<0$ use the flipped column. These conditions give a
+null reading at every time exactly when $p_+$ is nonzero
+on the test circle, with the zero polynomial excluded.
+For every choice in \eqref{windrule} and $q\ne0$ such a wave
+exists with charge one on every slice.
+\end{theorem}
+
+\begin{proof}
+Write $A=a_+$ and $B=e^{2\ii mt}a_-$ in \eqref{losswave}.
+The current square factors as
+\[
+ J^2=R^{-4}|A-B|^2|A+B|^2 .
+\]
+At positive density it vanishes precisely for $A\ne0$ and
+$B=\pm A$. Divide by $\xi^k$ in \eqref{forms}. One sign
+occurs along a sequence of distinct times with a finite limit.
+The two sides of
+\[
+ e^{2\ii mt}p_-(w(t))=\epsilon p_+(w(t))
+\]
+are real analytic, so the equality holds at every time
+(\lean{lossWave_null_square}, \lean{hopfPair_spot},
+\lean{ring_continuation}). This argument needs no regularity
+of the lift along the fibres. At a nonzero reading, $z=0$
+would require the mass phase to be constant. For $z\ne0$
+return after $2\pi/\omega$ to get $e^{4\pi\ii m/\omega}=1$.
+Thus $2m/\omega$ is a positive integer $n$. Substitution
+gives \eqref{spotpolys} on an infinite set, hence identically.
+The degree rises by exactly $n$ (\lean{ring_lock_winding},
+\lean{ring_polynomial_iff}, \lean{ring_degree}).
+
+A common zero is a node, so it cannot count as a flash.
+For the converse take $p_+=1$, use \eqref{spotpolys} and
+multiply both polynomials by the same positive constant to
+normalize the finite, nonzero charge. The flip preserves null
+readings. See \lean{hopfPair_orbit_iff}, \lean{hopfPair_normalize}
+and \lean{hopf_ring_spectrum}.
+\end{proof}
+
+\subsection{Two equators or a continuous range?}\label{spottorus}
+
+Now assume that the density is constant on the unit sphere
+at one time. Even without specifying its magnitude,
+Theorem~\ref{roundmodes} allows only $|g|=3,5$.
+Equation~\eqref{windrule} leaves $|g|=5$ and $\omega=2m$.
+At this strength, even without roundness, \eqref{spotpolys}
+forces $a_+=u\xi$, $a_-=\epsilon u\eta/z$ with $u\ne0$.
+The total axial dipole vanishes identically. The density at
+$(1,0,0)$ divided by that at $(0,0,1)$ is $|z|^2$. These are
+two points on the same sphere, hence $|z|=1$ in the round
+case. Conversely this modulus makes the density round.
+The complete locus of null readings at time $t$ is
+\[
+  \eta/\xi=\pm z e^{-2\ii mt}
+\]
+with the axis excluded (\lean{ring_five}, \lean{round_shell_ring}).
+These are two fibres at any one time.
+
+For a horizontal circle centered on the field axis write
+\[
+ (X,Y,Z)=(r\cos\theta,r\sin\theta,h),\qquad
+ \theta=\omega t+\phi,\quad r>0 .
+\]
+The chart gives
+\begin{equation}\label{spotprojection}
+ z=\frac{1-r^2-h^2+2\ii h}{2r}\,e^{-\ii\phi},
+ \qquad 1+|z|^2=\left(\frac{1+r^2+h^2}{2r}\right)^2 .
+\end{equation}
+Thus $z=0$ only at $r=1,h=0$, and $|z|=1$ precisely on
+\begin{equation}\label{toruscondition}
+ (r-\sqrt2)^2+h^2=1.
+\end{equation}
+This describes the torus swept out by the pattern. The identity
+matrix in \eqref{linearpair} supplies every level of this torus
+in the \emph{same} normalized solution at each fixed $m>0$.
+Take $\phi=\arg(1-r^2-h^2+2\ii h)$ to get $z=1$.
+For a prescribed starting angle one may instead adjust the
+relative phase of the two diagonal entries
+(\lean{round_level_spectrum}, \lean{rotated_zero_torus}).
+
+Impose the additional requirement that the tracked point
+itself move at light speed. Then $r\omega=1$.
+At $h=0$ the radii are $\sqrt2\pm1$ and are reciprocal to one
+another. Allowing $h$ to vary fills the closed interval
+\begin{equation}\label{spotinterval}
+ \frac{\sqrt2-1}{2}\le m\le\frac{\sqrt2+1}{2}.
+\end{equation}
+Only the endpoints occur at zero height
+(\lean{round_zitter_spectrum}, \lean{round_mass_interval},
+\lean{rotated_zero_interval}). Dropping roundness permits every
+positive $m$ already at $k=n=1$ by choosing $h\ne0$ and using
+\eqref{spotpolys}. Restoring dimensions replaces $m$ in
+\eqref{spotinterval} by $m_{\rm phys}c\ell/\hbar$,
+where $\ell$ is the prescribed field length.
+
+At a flash the unit current direction is $\pm\bn$. Its
+projection onto the azimuthal unit vector is
+$\pm 2r/(1+r^2+h^2)$. By \eqref{spotprojection} the squared
+cosine is $1/(1+|z|^2)$, equal to $1/2$ on the torus.
+The two possible angles are $45^\circ$ and $135^\circ$.
+Even without roundness, tangency of a unit-speed label would
+require $z=0$, excluded by \eqref{windrule}
+(\lean{levelRing_never_tangent}, \lean{round_level_angle}).
+The different circles rotate at a common angular speed. A
+large linear speed of the pattern carries no implication of
+superluminal charge transport.
+
+\subsection{A local speed test at a crossing}\label{coneclock}
+
+The separation can be made local and independent of any guess
+about a circle. In the same prescribed family, at positive
+density put
+\[
+ C=\frac{2u^\dagger v}{\rho},\qquad
+ \Psi=\binom{u}{v}.
+\]
+Common phase and amplitude cancel. We have $|C|\le1$.
+A null reading is equivalent to $C=\pm1$ by the common
+Pauli direction in \eqref{losswave}. This equivalence needs
+the restriction on the column. The general column
+$(1,0,0,1)^T$ has lightlike current and $C=0$
+(\lean{contrast_crossed}, \lean{hopf_contrast_light}).
+
+The phase on each fibre cancels from $C$ by \eqref{forms}.
+Consequently $\bn\cdot\nabla C=0$ and
+$\partial_t C=2\ii m C$. Along any path tangent to the
+current at a single point we obtain $C'=2\ii mC$ at that point.
+This gives a mass measurement wherever $C\ne0$
+(\lean{hopf_contrast_transport}, \lean{current_contrast_mass}).
+For $m\ne0$ the derivative cannot vanish at $C=\pm1$.
+Continuity and the definition of derivative imply that a
+punctured neighborhood is free of null readings. Thus even
+an accumulation of flashes rules out current tangency at
+its limit (\lean{hopf_spots_cross}).
+
+\begin{theorem}\label{crossingclock}
+Use the hypotheses of Theorem~\ref{motionresult}. At a null
+reading on a path $(t,\mathbf x(t))$ suppose only that
+$\dot{\mathbf x}(t)$ exists and is parallel to $\bn$, allowing
+zero velocity. Write $V=|\bj|/\rho$ along the path. Then
+\[
+  \lim_{s\to t}\frac{\sqrt{1-V(s)^2}}{2|s-t|}=|m|.
+\]
+In particular, both a fixed spatial probe and one instantaneously
+moving with the current give this limit.
+\end{theorem}
+
+\begin{proof}
+The Fierz identity writes $J^2$ as a sum of two squares,
+$\sigma^2+(2\operatorname{Im}u^\dagger v)^2$. Both terms
+vanish at the event. For any differentiable spinor the
+limit of $(1-V(s)^2)/(s-t)^2$ therefore exists and depends
+only on the point and tangent. It is the sum of the squared
+directional derivatives of the two unsquared quantities
+divided by $\rho(t)^2$ (\lean{current_cone_limit}).
+Compute it on the reference path with the given constant
+arclength speed along the field line. By \eqref{travelrate},
+the signed speed on that line starts at $\pm1$, so
+$1-V(s)^2=\sin^2(2m(s-t))$. This gives the coefficient $4m^2$.
+With time derivative $a$ in a different parameter it would be
+$4m^2a^2$ (\lean{hopf_reference_path}, \lean{hopf_cone_limit},
+\lean{light_speed_mass}).
+\end{proof}
+
+Near $V=1$ direct subtraction loses precision. With
+$\bv=\bj/\rho$ and any real vector $\mathbf b$, the Clifford
+relations give
+\[
+ \frac{\|(1-\ba\cdot\mathbf b)\Psi\|^2}{\rho}
+  =1-V^2+|\mathbf b-\bv|^2 .
+\]
+At the unique minimizer $\mathbf b=\bv$ this gives the desired
+deficit without subtracting two numbers near one
+(\lean{velocity_least_squares}, \lean{velocity_residual}).
+The script \texttt{scripts/check\_spots.py} uses the original
+current matrices, tests windings one through six and compares
+the two probes with a third following the pattern. The third
+keeps $V=1$ and returns zero. The speed test requires a
+calibrated clock and cannot fix an absolute mass from the
+equations alone.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -3587,6 +3794,9 @@ model. The Lean development separates the following levels of proof.
  mode, amplitude sequence and helicity formula are known.
  The finite-slice necessity proof, product construction and
  sharp dipole estimate are checked without a spectral assumption.
+ The same applies to the polynomial classification, the angular
+ and spatial tests, and the local measurement at a lightlike
+ event. All of these use a prescribed field.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
