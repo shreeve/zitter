@@ -19,6 +19,32 @@ open MeasureTheory Set Filter Topology CorrelationCircle Real
 private abbrev Spinor := Spacetime → Fin 4 → ℂ
 variable {ψ : Spinor} {q m g t ρ ω : ℝ} {γ : ℝ → Spacetime}
 
+theorem rotated_track_exists (hq : q ≠ 0) (hg : |g| = 5) {θ : ℝ}
+    (path : NullTrack (rotatedPair m θ) γ) :
+    ∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q g) ψ ∧
+      (∀ x, spatialAction q (hopfPotential q g) ψ x = 0) ∧
+      (∀ t, chargeAt ψ t = 1 ∧ RadialDensity ψ t) ∧ NullTrack ψ γ := by
+  have h := rotatedPair_smooth m θ
+  have b (t) : chargeAt (rotatedPair m θ) t = 1 ∧ RadialDensity (rotatedPair m θ) t := by
+    refine ⟨rotatedPair_charge m θ t,fun x w hx hw y => ?_⟩
+    rw [rotatedPair_density,rotatedPair_density]
+    exact radial_lossClock m t x w hx hw y
+  rcases le_total 0 g with z|z
+  · rw [abs_of_nonneg z] at hg
+    rw [hg]
+    exact ⟨_,h,rotatedPair_dirac hq m θ,rotatedPair_zero hq m θ,b,path⟩
+  rw [abs_of_nonpos z] at hg
+  have n := neg_ne_zero.mpr hq
+  obtain ⟨f,w⟩ := hopf_flip_full (rotatedPair_dirac n m θ) h (rotatedPair_zero n m θ)
+  rw [neg_neg,← hg,neg_neg] at f w
+  exact ⟨_,flip_smooth h,f,w,fun t => ⟨(flip_charge _ t).trans (b t).1,flip_radial (b t).2⟩,
+    nullTrack_flip.mpr path⟩
+
+theorem round_zero_shell (h : RadialDensity ψ 0) :
+    ∀ w : Spacetime, w 0 = 0 → lossDen w = 2 →
+      waveCurrent (ψ w) 0 = waveCurrent (ψ (basis 1)) 0 :=
+  fun w t p => h w (basis 1) t (by simp [basis]) (by rw [p];norm_num [lossDen,basis])
+
 theorem round_track_spectrum (hm : 0 < m) (q g V : ℝ) :
     (∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q g) ψ ∧
       (∀ x, spatialAction q (hopfPotential q g) ψ x = 0) ∧
@@ -27,30 +53,14 @@ theorem round_track_spectrum (hm : 0 < m) (q g V : ℝ) :
       q ≠ 0 ∧ |g| = 5 ∧ 2*m ≤ (1+√2)*V := by
   constructor
   · rintro ⟨ψ,hψ,eq,zero,r,γ,k,v⟩
-    have y : ∀ w : Spacetime, w 0 = 0 → lossDen w = 2 →
-        waveCurrent (ψ w) 0 = waveCurrent (ψ (basis 1)) 0 := by
-      intro w t p
-      exact (r 0).2 w (basis 1) t (by simp [basis]) (by rw [p];norm_num [lossDen,basis])
+    have y := round_zero_shell (r 0).2
     obtain ⟨a,b,e,_⟩ := round_track_bound hm eq hψ zero
       ((r 0).1.trans_ne one_ne_zero) y k (fun s => (v s).le)
     exact ⟨a,b,e⟩
   rintro ⟨hq,hg,e⟩
   obtain ⟨γ,path,v⟩ := rotated_zero_all_speeds hm ((track_cap_iff m V).mp e)
-  have h := rotatedPair_smooth m 0
-  have b (t) : chargeAt (rotatedPair m 0) t = 1 ∧ RadialDensity (rotatedPair m 0) t := by
-    refine ⟨rotatedPair_charge m 0 t,fun x w hx hw y => ?_⟩
-    rw [rotatedPair_density,rotatedPair_density]
-    exact radial_lossClock m t x w hx hw y
-  rcases le_total 0 g with z|z
-  · rw [abs_of_nonneg z] at hg
-    rw [hg]
-    exact ⟨_,h,rotatedPair_dirac hq m 0,rotatedPair_zero hq m 0,b,γ,path,v⟩
-  rw [abs_of_nonpos z] at hg
-  have n := neg_ne_zero.mpr hq
-  obtain ⟨f,w⟩ := hopf_flip_full (rotatedPair_dirac n m 0) h (rotatedPair_zero n m 0)
-  rw [neg_neg,← hg,neg_neg] at f w
-  exact ⟨_,flip_smooth h,f,w,fun t => ⟨(flip_charge _ t).trans (b t).1,flip_radial (b t).2⟩,
-    γ,nullTrack_flip.mpr path,v⟩
+  obtain ⟨ψ,w,u,z,c,d⟩ := rotated_track_exists hq hg path
+  exact ⟨ψ,w,u,z,c,γ,d,v⟩
 
 theorem round_track_light (hm : 0 < m) (q g : ℝ) :
     (∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q g) ψ ∧
@@ -93,9 +103,9 @@ theorem nullTrack_moving (hm : m ≠ 0)
   obtain ⟨r,k⟩ := (hopf_aligned_isolated hm eq hψ zero charge (path.2 s).2.1 d).exists
   exact k (path.2 r).2
 
-theorem levelRing_speed (hr : 0 < ρ) (h φ : ℝ) (p : 0 < ω) :
+theorem levelRing_signed_speed (ρ h ω φ : ℝ) :
     Differentiable ℝ (levelRing ρ h ω φ) ∧
-    ∀ s, pathSpeed (levelRing ρ h ω φ) s = ρ*ω := by
+    ∀ s, pathSpeed (levelRing ρ h ω φ) s = |ρ*ω| := by
   have d (t) : HasDerivAt (levelRing ρ h ω φ)
       ![1, -ρ*ω*sin (ω*t+φ),ρ*ω*cos (ω*t+φ),0] t := by
     have e := ((hasDerivAt_id' t).const_mul ω).add_const φ
@@ -114,10 +124,15 @@ theorem levelRing_speed (hr : 0 < ρ) (h φ : ℝ) (p : 0 < ω) :
     exact hasDerivAt_const t h
   refine ⟨fun t => (d t).differentiableAt,fun t => ?_⟩
   apply (sq_eq_sq₀ (show 0 ≤ pathSpeed (levelRing ρ h ω φ) t from norm_nonneg _)
-    (mul_pos hr p).le).mp
-  rw [pathSpeed,(d t).deriv,radius3_sq,Fin.sum_univ_three]
+    (abs_nonneg _)).mp
+  rw [sq_abs,pathSpeed,(d t).deriv,radius3_sq,Fin.sum_univ_three]
   simp only [Fin.reduceSucc,Matrix.cons_val]
   linear_combination (ρ*ω)^2 * sin_sq_add_cos_sq (ω*t+φ)
+
+theorem levelRing_speed (hr : 0 < ρ) (h φ : ℝ) (p : 0 < ω) :
+    Differentiable ℝ (levelRing ρ h ω φ) ∧
+    ∀ s, pathSpeed (levelRing ρ h ω φ) s = ρ*ω := by
+  simpa only [abs_of_pos (mul_pos hr p)] using levelRing_signed_speed ρ h ω φ
 
 theorem hopf_track_spectrum (hm : 0 < m) (q g V : ℝ) :
     (∃ ψ : Spinor, ContDiff ℝ 2 ψ ∧ DiracMatrixA m 1 q (hopfPotential q g) ψ ∧

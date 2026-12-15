@@ -60,6 +60,40 @@ theorem hopf_metric (h : DifferentiableAt ℝ γ s) :
   simp only [Fin.reduceSucc, Complex.sq_norm,Complex.normSq_apply,← sq]
   exact metric_algebra _ _ _ _ _ _ _ _ (lossDen_pos (γ s)) rfl rfl
 
+/-!
+## The component along the Hopf fibre
+
+The imaginary part of the Hermitian product measures the
+component of velocity along the local unit field. The chart
+contributes precisely the length scale in the metric above.
+-/
+
+private theorem vertical_algebra (x y z a b c R T : ℝ) (hr : 0 < R)
+    (e : R = 1 + (x ^ 2 + y ^ 2 + z ^ 2)) (k : T = 2 * (x * a + y * b + z * c)) :
+    ((2*a*R - 2*x*T)/R^2 * (-(2*y/R)) + (2*b*R - 2*y*T)/R^2 * (2*x/R)) +
+      ((-T*R - (2-R)*T)/R^2 * (-(2*z/R)) + (2*c*R - 2*z*T)/R^2 * ((2-R)/R)) =
+      2/R * (R⁻¹*(2*x*z-2*y)*a + R⁻¹*(2*y*z+2*x)*b + R⁻¹*(1-x^2-y^2+z^2)*c) := by
+  field_simp
+  rw [k,e]
+  ring
+
+theorem hopf_vertical_rate
+    (d : DifferentiableAt ℝ γ s)
+    (p : HasDerivAt (fun r => hopfU (γ r)) u s)
+    (q : HasDerivAt (fun r => hopfV (γ r)) v s) :
+    (u * star (hopfU (γ s)) + v * star (hopfV (γ s))).im =
+      2 / lossDen (γ s) *
+        (∑ i : Fin 3, hopfUnit (γ s) i.succ * deriv γ s i.succ) := by
+  have h := (lossDen_pos (γ s)).ne'
+  have e := denominator_deriv d.hasDerivAt
+  have a := hasDerivAt_pi.mp d.hasDerivAt
+  have k i := ((a i).const_mul (2:ℝ)).div e h
+  rw [p.unique (mk_deriv (k 1) (k 2)),q.unique (mk_deriv ((e.const_sub 2).div e h) (k 3)),
+    Fin.sum_univ_three]
+  simp only [Complex.add_im,Complex.mul_im,Complex.star_def,Complex.conj_re,Complex.conj_im,
+    hopfU,hopfV]
+  exact vertical_algebra _ _ _ _ _ _ _ _ (lossDen_pos (γ s)) rfl rfl
+
 theorem unitary_metric (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)
     (h : DifferentiableAt ℝ γ s) :
     ∃ u v : ℂ, HasDerivAt (fun r => hopfLinear a b (γ r)) u s ∧
@@ -77,15 +111,22 @@ on this path. Their relative phase advances at precisely the
 mass frequency. The sign cannot change by continuity.
 -/
 
+theorem unitary_null_iff (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)
+    (m : ℝ) (x : Spacetime) :
+    NullAt (hopfMix m a b c d) x ↔
+      massTurn (hopfLinear c d x) m (x 0) = hopfLinear a b x ∨
+      massTurn (hopfLinear c d x) m (x 0) = -hopfLinear a b x := by
+  have p := Complex.ofReal_ne_zero.mpr pi_pos.ne'
+  rw [NullAt,unitary_density mix,and_iff_right (lossClock_density_pos m x),
+    hopfMix_apply,lossWave_null_iff]
+  simp only [massTurn,div_mul_eq_mul_div,← neg_div,div_left_inj₀ p]
+
 theorem unitary_null_values (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)
     (h : NullAt (hopfMix m a b c d) x) :
     ‖hopfLinear a b x‖ ^ 2 = 1/2 ∧ ‖hopfLinear c d x‖ ^ 2 = 1/2 ∧
     (massTurn (hopfLinear c d x) m (x 0) = hopfLinear a b x ∨
       massTurn (hopfLinear c d x) m (x 0) = -hopfLinear a b x) := by
-  have p : (π:ℂ) ≠ 0 := by exact_mod_cast pi_pos.ne'
-  rw [NullAt,hopfMix_apply] at h
-  have e := ((lossWave_NullAt m (hopfLinear a b x / π) (hopfLinear c d x / π) x).mp h).2
-  simp only [massTurn,div_mul_eq_mul_div,← neg_div,div_left_inj₀ p] at e
+  have e := (unitary_null_iff mix m x).mp h
   have k := (unitary_preserves_pair mix (hopfU x) (hopfV x)).trans (hopf_coordinates x)
   change ‖hopfLinear a b x‖ ^ 2 + ‖hopfLinear c d x‖ ^ 2 = 1 at k
   have y : ‖hopfLinear c d x‖ = ‖hopfLinear a b x‖ := by
@@ -139,38 +180,91 @@ squared rates give the full speed in the stereographic chart,
 including any sliding along the fibres.
 -/
 
-theorem half_norm_phase (e : ∀ t, ‖U t‖ ^ 2 = 1 / 2) (h : HasDerivAt U u s) :
-    ∃ l : ℝ, u = ↑l * Complex.I * U s := by
-  have w := h.norm_sq
-  simp only [e,Complex.inner,← Complex.star_def] at w
-  have y : (u * star (U s)).re = 0 := by
-    linarith [w.unique (hasDerivAt_const s (1 / 2:ℝ))]
+theorem frequent_constant_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : ℝ → E} {w y : E} (d : HasDerivAt f w s)
+    (e : ∃ᶠ t in 𝓝[≠] s, f t = y) : f s = y ∧ w = 0 := by
+  have h : f s = y := by
+    by_contra p
+    exact e ((d.continuousAt.eventually_ne p).filter_mono nhdsWithin_le_nhds)
+  refine ⟨h,?_⟩
+  by_contra p
+  rw [← h] at e
+  exact e (d.eventually_ne p)
+
+private theorem half_norm_frequent (h : HasDerivAt U u s)
+    (e : ∃ᶠ t in 𝓝[≠] s, ‖U t‖ ^ 2 = 1 / 2) :
+    ‖U s‖ ^ 2 = 1/2 ∧ ∃ l : ℝ, u = ↑l * Complex.I * U s := by
+  obtain ⟨r,w⟩ := frequent_constant_deriv h.norm_sq e
+  simp only [Complex.inner,← Complex.star_def] at w
+  have y : (u * star (U s)).re = 0 := by linarith
   have a := Complex.re_add_im (u * star (U s))
   rw [y,Complex.ofReal_zero,zero_add] at a
   have p := complex_sq_eq (U s)
-  rw [e] at p
-  refine ⟨2*(u * star (U s)).im,?_⟩
+  change ‖U s‖ ^ 2 = 1/2 at r
+  rw [r] at p
+  refine ⟨r,2*(u * star (U s)).im,?_⟩
   push_cast at p ⊢
   linear_combination 2*u*p - 2*U s*a
 
+theorem half_norm_phase (e : ∀ t, ‖U t‖ ^ 2 = 1 / 2) (h : HasDerivAt U u s) :
+    ∃ l : ℝ, u = ↑l * Complex.I * U s :=
+  (half_norm_frequent h (Eventually.of_forall e).frequently).2
+
 private theorem second_phase {l : ℝ} (h : HasDerivAt U (↑l * Complex.I * U s) s)
-    (k : HasDerivAt W v s) (phase : ∀ t, massTurn (W t) m t = z * U t) :
-    v = ↑(l-2*m) * Complex.I * W s := by
-  have e (t) : W t * massTurn 1 m t = z * U t := by
-    simpa only [massTurn,one_mul] using phase t
-  have b := k.mul (massTurn_diff 1 m s)
-  change HasDerivAt (fun t => W t * massTurn 1 m t) _ s at b
-  simp only [e] at b
-  have d := b.unique (h.const_mul z)
+    (k : HasDerivAt W v s) (phase : ∃ᶠ t in 𝓝[≠] s, massTurn (W t) m t = z * U t) :
+    massTurn (W s) m s = z * U s ∧ v = ↑(l-2*m) * Complex.I * W s := by
+  have b := (k.mul (massTurn_diff 1 m s)).sub (h.const_mul z)
+  have e : ∃ᶠ t in 𝓝[≠] s, W t * massTurn 1 m t - z * U t = 0 :=
+    phase.mono fun r p => sub_eq_zero.mpr (by simpa only [massTurn,one_mul] using p)
+  obtain ⟨r,d⟩ := frequent_constant_deriv b e
+  change W s * massTurn 1 m s - z * U s = 0 at r
+  refine ⟨by simpa only [massTurn,one_mul] using sub_eq_zero.mp r,?_⟩
   apply mul_right_cancel₀ (show massTurn 1 m s ≠ 0 by
     rw [massTurn,one_mul]; exact Complex.exp_ne_zero _)
   rw [Complex.ofReal_sub]
-  linear_combination d - (↑l * Complex.I) * e s
+  linear_combination d - (↑l * Complex.I) * r
 
 private theorem phase_norm {l : ℝ} (h : ‖z‖ ^ 2 = 1 / 2) :
     ‖↑l * Complex.I * z‖ ^ 2 = l^2/2 := by
   rw [norm_mul,norm_mul,Complex.norm_I,mul_one,mul_pow,h,Complex.norm_real,
     Real.norm_eq_abs,sq_abs,mul_one_div]
+
+theorem unitary_spot_motion (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)
+    (h : DifferentiableAt ℝ γ s)
+    (spots : ∃ᶠ r in 𝓝[≠] s, γ r 0 = r ∧ NullAt (hopfMix m a b c d) (γ r)) :
+    NullAt (hopfMix m a b c d) (γ s) ∧
+    ∃ l : ℝ,
+      HasDerivAt (fun r => hopfLinear a b (γ r))
+        (↑l * Complex.I * hopfLinear a b (γ s)) s ∧
+      HasDerivAt (fun r => hopfLinear c d (γ r))
+        (↑(l-2*m) * Complex.I * hopfLinear c d (γ s)) s ∧
+      l^2/2 + (l-2*m)^2/2 = (1+(hopfV (γ s)).re)^2 * pathSpeed γ s ^ 2 := by
+  obtain ⟨u,v,f,g,e⟩ := unitary_metric mix h
+  have p := spots.mono fun r k => unitary_null_values mix k.2
+  obtain ⟨r,l,y⟩ := half_norm_frequent f (p.mono fun _ k => k.1)
+  have w := (half_norm_frequent g (p.mono fun _ k => k.2.1)).1
+  have k : ∃ᶠ r in 𝓝[≠] s,
+      massTurn (hopfLinear c d (γ r)) m r = hopfLinear a b (γ r) ∨
+      massTurn (hopfLinear c d (γ r)) m r = -hopfLinear a b (γ r) := by
+    refine spots.mono fun r a => ?_
+    simpa only [a.1] using (unitary_null_values mix a.2).2.2
+  have time : γ s 0 = s := by
+    have a := (hasDerivAt_pi.mp h.hasDerivAt 0).sub (hasDerivAt_id' s)
+    exact sub_eq_zero.mp (frequent_constant_deriv a
+      (spots.mono fun _ b => sub_eq_zero.mpr b.1)).1
+  rw [y] at f e
+  rw [unitary_null_iff mix,time]
+  rcases frequently_or_distrib.mp k with b|b
+  · obtain ⟨t,d⟩ := second_phase (z := 1) f g (b.mono fun _ k => k.trans (one_mul _).symm)
+    rw [one_mul] at t
+    rw [d] at g e
+    rw [phase_norm r,phase_norm w] at e
+    exact ⟨.inl t,l,f,g,e⟩
+  obtain ⟨t,d⟩ := second_phase (z := -1) f g (b.mono fun _ k => k.trans (neg_one_mul _).symm)
+  rw [neg_one_mul] at t
+  rw [d] at g e
+  rw [phase_norm r,phase_norm w] at e
+  exact ⟨.inr t,l,f,g,e⟩
 
 theorem unitary_track_motion (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)
     (path : NullTrack (hopfMix m a b c d) γ) (s : ℝ) :
@@ -180,15 +274,7 @@ theorem unitary_track_motion (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 
       HasDerivAt (fun r => hopfLinear c d (γ r))
         (↑(l-2*m) * Complex.I * hopfLinear c d (γ s)) s ∧
       l^2/2 + (l-2*m)^2/2 = (1+(hopfV (γ s)).re)^2 * pathSpeed γ s ^ 2 := by
-  obtain ⟨u,v,f,g,e⟩ := unitary_metric mix (path.1 s)
-  obtain ⟨ε,_,w⟩ := unitary_track_sign mix path
-  have p (r) := unitary_null_values mix (path.2 r).2
-  obtain ⟨l,h⟩ := half_norm_phase (fun r => (p r).1) f
-  rw [h] at f e
-  have d := second_phase f g w
-  rw [d] at g e
-  rw [phase_norm (p s).1,phase_norm (p s).2.1] at e
-  exact ⟨l,f,g,e⟩
+  exact (unitary_spot_motion mix (path.1 s) (Eventually.of_forall path.2).frequently).2
 
 /-!
 ## A dipole measurement from the position of a single flash

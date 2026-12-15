@@ -94,44 +94,71 @@ theorem round_rescale
   · rw [current_smul,Pi.smul_apply,smul_eq_mul,shell x u v]
   rw [smul_column_dipole,b,div_eq_inv_mul]
 
-theorem lossWave_no_track (hm : m ≠ 0) (a b : ℂ) (γ : ℝ → Spacetime) :
-    ¬NullTrack (lossWave m a b) γ := by
+theorem lossWave_isolated {s : ℝ} (hm : m ≠ 0) (a b : ℂ) (γ : ℝ → Spacetime) :
+    ¬∃ᶠ r in 𝓝[≠] s, γ r 0 = r ∧ NullAt (lossWave m a b) (γ r) := by
   intro p
-  have e s := (lossWave_NullAt m a b (γ s)).mp (p.2 s).2
-  have u := (e 0).1
-  have d := (e 0).2
-  have w := (e (0+π/(4*m))).2
-  rw [(p.2 _).1] at d w
-  rw [massTurn_quarter hm] at w
-  apply u
-  rcases d with h|h <;> rw [h] at w
-  · rcases w with y|y
-    · linear_combination -(Complex.I+1)*y/2 + a*Complex.I_mul_I/2
-    linear_combination -(Complex.I-1)*y/2 + a*Complex.I_mul_I/2
-  rcases w with y|y
-  · linear_combination (Complex.I-1)*y/2 + a*Complex.I_mul_I/2
-  linear_combination (Complex.I+1)*y/2 + a*Complex.I_mul_I/2
+  have e : ∃ᶠ r in 𝓝[≠] s, a ≠ 0 ∧ (massTurn b m r = a ∨ massTurn b m r = -a) :=
+    p.mono fun r y => by simpa only [lossWave_NullAt,y.1] using y.2
+  have k := e.exists.choose_spec.1
+  have h (z : ℂ) (w : ∃ᶠ r in 𝓝[≠] s, massTurn b m r = z) : z = 0 := by
+    obtain ⟨u,d⟩ := frequent_constant_deriv (massTurn_diff b m s) w
+    rw [u] at d
+    exact (mul_eq_zero.mp d).resolve_left
+      (mul_ne_zero (Complex.ofReal_ne_zero.mpr (mul_ne_zero two_ne_zero hm)) Complex.I_ne_zero)
+  rcases frequently_or_distrib.mp (e.mono fun _ y => y.2) with r|r
+  · exact k (h _ r)
+  exact neg_ne_zero.mpr k (h _ r)
+
+theorem lossWave_no_track (hm : m ≠ 0) (a b : ℂ) (γ : ℝ → Spacetime) :
+    ¬NullTrack (lossWave m a b) γ :=
+  fun p => lossWave_isolated (s := 0) hm a b γ (Eventually.of_forall p.2).frequently
+
+theorem three_null_events (hg : |g| = 3)
+    (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
+    (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
+    (charge : chargeAt ψ t ≠ 0) :
+    ∃ a b : ℂ, ∀ x, NullAt (lossWave m a b) x ↔ NullAt ψ x := by
+  have hq := (hopf_amplitude hψ (fun _ => zero _) charge).1
+  rcases le_total 0 g with p|p
+  · rw [abs_of_nonneg p] at hg
+    rw [hg] at eq zero
+    obtain ⟨a,b,rfl⟩ := hopf_three_shape hq eq hψ zero charge
+    exact ⟨a,b,fun _ => Iff.rfl⟩
+  rw [abs_of_nonpos p] at hg
+  obtain ⟨e,z⟩ := hopf_flip_full eq hψ zero
+  rw [hg] at e z
+  obtain ⟨a,b,u⟩ := hopf_three_shape (neg_ne_zero.mpr hq) e (flip_smooth hψ) z
+    ((flip_charge ψ t).trans_ne charge)
+  exact ⟨a,b,fun x => by rw [← u, NullAt_flip]⟩
+
+theorem spots_not_three {s : ℝ} (hm : m ≠ 0)
+    (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
+    (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
+    (charge : chargeAt ψ t ≠ 0)
+    (spots : ∃ᶠ r in 𝓝[≠] s, γ r 0 = r ∧ NullAt ψ (γ r)) : |g| ≠ 3 := by
+  intro h
+  obtain ⟨a,b,l⟩ := three_null_events h eq hψ zero charge
+  exact lossWave_isolated hm a b γ (spots.mono fun _ k => ⟨k.1,(l _).mpr k.2⟩)
 
 theorem track_not_three (hm : m ≠ 0)
     (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
     (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
     (charge : chargeAt ψ t ≠ 0)
-    (path : NullTrack ψ γ) : |g| ≠ 3 := by
-  have hq := (hopf_amplitude hψ (fun _ => zero _) charge).1
-  intro h
-  rcases le_total 0 g with p|p
-  · rw [abs_of_nonneg p] at h
-    rw [h] at eq zero
-    obtain ⟨a,b,rfl⟩ := hopf_three_shape hq eq hψ zero charge
-    exact lossWave_no_track hm a b γ path
-  rw [abs_of_nonpos p] at h
-  obtain ⟨e,z⟩ := hopf_flip_full eq hψ zero
-  rw [h] at e z
-  obtain ⟨a,b,u⟩ := hopf_three_shape (neg_ne_zero.mpr hq) e (flip_smooth hψ) z
-    ((flip_charge ψ t).trans_ne charge)
-  have d := nullTrack_flip.mpr path
-  rw [u] at d
-  exact lossWave_no_track hm a b γ d
+    (path : NullTrack ψ γ) : |g| ≠ 3 :=
+  spots_not_three hm eq hψ zero charge (s := 0) (Eventually.of_forall path.2).frequently
+
+theorem round_shell_strength
+    (hψ : ContDiff ℝ 2 ψ)
+    (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
+    (charge : chargeAt ψ t ≠ 0)
+(shell : ∀ w : Spacetime, w 0 = t → lossDen w = 2 → waveCurrent (ψ w) 0 = P) :
+    q ≠ 0 ∧ (|g| = 3 ∨ |g| = 5) := by
+  have w (y) := zero (slice t y)
+  obtain ⟨hq,k,b⟩ := hopf_amplitude hψ w charge
+  have hg : g ≠ 0 := abs_pos.mp (by rw [b]; positivity)
+  have i := Integrable.of_integral_ne_zero ((profile_charge ψ t).trans_ne charge)
+  have r := (radial_shell_iff hq hg hψ w i).mpr ⟨P,shell⟩
+  exact ⟨hq,(hopf_round_amplitude hψ w charge r).2⟩
 
 theorem round_track_strength (hm : m ≠ 0)
     (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
@@ -140,12 +167,7 @@ theorem round_track_strength (hm : m ≠ 0)
     (shell : ∀ w : Spacetime, w 0 = t → lossDen w = 2 → waveCurrent (ψ w) 0 = P)
     (path : NullTrack ψ γ) :
     q ≠ 0 ∧ |g| = 5 := by
-  have w (y) := zero (slice t y)
-  obtain ⟨hq,k,b⟩ := hopf_amplitude hψ w charge
-  have hg : g ≠ 0 := abs_pos.mp (by rw [b]; positivity)
-  have i := Integrable.of_integral_ne_zero ((profile_charge ψ t).trans_ne charge)
-  have r := (radial_shell_iff hq hg hψ w i).mpr ⟨P,shell⟩
-  exact ⟨hq,(hopf_round_amplitude hψ w charge r).2.resolve_left
-    (track_not_three hm eq hψ zero charge path)⟩
+  obtain ⟨hq,e⟩ := round_shell_strength hψ zero charge shell
+  exact ⟨hq,e.resolve_left (track_not_three hm eq hψ zero charge path)⟩
 
 end Zitter.SelfField

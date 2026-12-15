@@ -40,6 +40,32 @@ theorem unitary_dipole_pair (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2
   unfold D
   nlinarith [congrArg (fun t : ℝ => t ^ 2) a,congrArg (fun t : ℝ => t ^ 2) e]
 
+theorem round_five_data (hg : |g| = 5)
+    (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
+    (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
+    (charge : chargeAt ψ t ≠ 0)
+    (shell : ∀ w : Spacetime, w 0 = t → lossDen w = 2 → waveCurrent (ψ w) 0 = P) :
+    ∃ a b c d : ℂ, !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
+      (∀ x, NullAt (hopfMix m a b c d) x ↔ NullAt ψ x) ∧ ∀ s,
+      ((∫ y, dipoleDensity ψ s y) / chargeAt ψ t)^2 =
+        (∫ y, dipoleDensity (hopfMix m a b c d) s y)^2 := by
+  obtain ⟨φ,p,e,u,w,v,k,n,_,l⟩ := round_rescale eq hψ zero charge shell
+  rcases le_total 0 g with y|y
+  · rw [abs_of_nonneg y] at hg
+    rw [hg] at e w
+    obtain ⟨a,b,c,d,h,z⟩ := hopf_five_round e u w v k
+    rw [z] at n l
+    exact ⟨a,b,c,d,h,n,fun s => by rw [l]⟩
+  rw [abs_of_nonpos y] at hg
+  obtain ⟨f,b⟩ := hopf_flip_full e u w
+  rw [hg] at f b
+  obtain ⟨a,b,c,d,h,z⟩ := hopf_five_round f (flip_smooth u) b ((flip_charge φ t).trans v)
+    (P := p) (fun x hx j => (flip_density _).trans (k x hx j))
+  refine ⟨a,b,c,d,h,fun x => ?_,fun s => ?_⟩
+  · rw [← z,NullAt_flip]
+    exact n x
+  rw [← z,flip_dipole_integral,l,neg_sq]
+
 theorem round_track_mix (hm : m ≠ 0)
     (eq : DiracMatrixA m 1 q (hopfPotential q g) ψ) (hψ : ContDiff ℝ 2 ψ)
     (zero : ∀ x, spatialAction q (hopfPotential q g) ψ x = 0)
@@ -51,23 +77,8 @@ theorem round_track_mix (hm : m ≠ 0)
       ((∫ y, dipoleDensity ψ s y) / chargeAt ψ t)^2 =
         (∫ y, dipoleDensity (hopfMix m a b c d) s y)^2 := by
   have hg := (round_track_strength hm eq hψ zero charge shell path).2
-  obtain ⟨φ,p,e,u,w,v,k,n,_,l⟩ := round_rescale eq hψ zero charge shell
-  have r : NullTrack φ γ := ⟨path.1,fun s => ⟨(path.2 s).1,(n _).mpr (path.2 s).2⟩⟩
-  rcases le_total 0 g with y|y
-  · rw [abs_of_nonneg y] at hg
-    rw [hg] at e w
-    obtain ⟨a,b,c,d,h,z⟩ := hopf_five_round e u w v k
-    rw [z] at r l
-    exact ⟨a,b,c,d,h,r,fun s => by rw [l]⟩
-  rw [abs_of_nonpos y] at hg
-  obtain ⟨f,b⟩ := hopf_flip_full e u w
-  rw [hg] at f b
-  obtain ⟨a,b,c,d,h,z⟩ := hopf_five_round f (flip_smooth u) b ((flip_charge φ t).trans v)
-    (P := p) (fun x hx j => (flip_density _).trans (k x hx j))
-  refine ⟨a,b,c,d,h,?_,fun s => ?_⟩
-  · rw [← z,nullTrack_flip]
-    exact r
-  rw [← z,flip_dipole_integral,l,neg_sq]
+  obtain ⟨a,b,c,d,h,n,p⟩ := round_five_data hg eq hψ zero charge shell
+  exact ⟨a,b,c,d,h,⟨path.1,fun s => ⟨(path.2 s).1,(n _).mpr (path.2 s).2⟩⟩,p⟩
 
 /-!
 ## Sharp speed cap for tracking a flash

@@ -237,6 +237,44 @@ may come from different curves. For longer gaps the result can
 fold back on itself. This is a mass measurement in an external
 field and requires a calibrated time gap.
 
+**Does an oval work?** Imagine moving a sensor around a tilted
+oval at one frequency. Its two axes and center can be chosen
+freely. In the round family at positive mass, a cluster of
+flashes at a finite time already forces a circle. A horizontal
+circle turns at twice the mass frequency. A pole-to-pole
+circle on the unit sphere turns at the mass frequency. The
+same two shapes exhaust paths of constant speed at fixed
+distance from the field center.
+
+For a circular track at light speed, setting the distance
+from the **field center** to 1/(2m) leaves only the two
+equators. Setting the radius from the **orbit center** to
+1/(2m) allows every mass between those endpoints. The orbit
+can move above or below the equator.
+
+**How fast does the spot cross the magnetic field?** Picture
+the field lines as stripes. Sliding along a stripe changes the
+spot's velocity. Its speed across the stripes gives
+
+$$|q\mathbf B|\,v_\perp^2=5m^2.$$
+
+This local test needs a path with a velocity at the observation
+time and flashes accumulating there. One snapshot can give
+the same entire wave at different masses. The formula works
+at any field length, with the calibrated field supplying the
+scale. In units with ℏ = c = 1 the critical field is
+`m²/|q|`. For a light-speed spot the local field must be at
+least 5 times that strength. If its strength stays constant,
+only 5 or 10 times the critical field can occur.
+
+There is a cost even when we allow the spot to slow down.
+For 0 < q²/(4π) ≤ 1/137, keeping it at or below light speed
+for all time takes **more than 2,228 rest energies** in the
+prescribed magnetic field. The exact minimum is attained on
+the inner equator. This is a test of the supplied field.
+The spot does not carry the current, and we still have no
+absolute electron mass prediction.
+
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
 normalized wave with such a return has absolute energy strictly below m. Even without
@@ -369,6 +407,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Prescribed current curves** | Take a C² Dirac wave in the prescribed Hopf family at unit length, with zero spatial action everywhere and finite nonzero charge on one slice. At positive density define a curve by dx/dt = j/ρ in coordinate time. This definition carries no particle postulate. | A length reading uses known spatial units and an identified lightlike event. Count the full trace to the first spatial stop, including repeated laps. A change of parameter has continuous positive derivative. Endpoint inversion off the axis assumes at most half a turn before the stop. Matching the loop radius to 1/(2m) is an additional test. |
 | **Prescribed rotating patterns** | Use the prescribed current-curve inputs. A lightlike reading has positive density and zero current square. Test a path off the axis whose Hopf ratio is a constant times exp(−iωt), with m and ω positive. Necessity uses readings accumulating at a finite time. The converse for a specified pair excludes nodes along the path. | Roundness requires constant density on one unit sphere at one time. Horizontal circles are centered on the field axis. The optional constraint rω = 1 fixes the speed of the label. No transport law is imposed on that label. The local speed limit instead uses positive density, a lightlike event and a tangent along the field in coordinate time. |
 | **Prescribed flash paths** | Use the prescribed current-curve inputs. A track is differentiable for all real times with time component t and a lightlike reading everywhere. The speed cap uses the Euclidean spatial norm in this field frame. The round case needs constant density on one unit sphere at one time. | No prescribed shape, speed or tangency is part of the track definition. The spectrum tests a separate constant speed at positive m. The two-position clock uses magnitude 5, unit charge, known field geometry, identified lightlike events and a calibrated positive gap with phase advance at most π/2. |
+| **Magnetic crossing and orbit tests** | Use the prescribed flash paths with a round shell and m > 0. The local test only needs a path differentiable at the limit of a sequence of distinct flash times. Use the spatial curl of the supplied potential and the path velocity in the field frame. In scaled results the round shell has radius ℓ = 1/r. | Constant speed, constant magnitude of the field, a single harmonic, antipodal points and the choice of center for the radius are separate tests. Unit-length spectra use m in field units. Measuring an absolute mass requires calibrated qB. The energy bound integrates the supplied magnetic field over space and assumes a speed cap at all times. Its numerical form uses q²/(4π) ≤ 1/137. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -442,6 +481,10 @@ out every choice in a stated class.
 | At strength magnitude 5 one flash with its current direction gives the instantaneous velocity field. Two positions alone give a folded cosine of the mass phase. | `round_flash_map`, `round_flash_dipole`, `round_flash_correlation`, `two_flash_mass` | Theorem | prescribed flash paths |
 | With one round shell a path at speed at most V requires 2m ≤ (1+√2)V. A dipole term strengthens the bound. Equality forces uniform motion on the inner equator. | `round_track_bound`, `round_track_dipole_bound` | Theorem | prescribed flash paths |
 | Every allowed constant speed occurs. Without the round shell every positive speed occurs at each positive m and every allowed strength magnitude above three. | `round_track_spectrum`, `round_track_light`, `hopf_track_spectrum` | Theorem | prescribed flash paths |
+| The spot's speed perpendicular to the field determines the mass from local qB at any prescribed field length. A single snapshot is insufficient. | `round_spot_transverse`, `mass_from_local_field`, `meridian_wrong_mass` | Theorem | magnetic crossing and orbit tests |
+| Constant speed and distance from the center force a horizontal circle or a meridian. A harmonic ellipse with accumulating flashes must be one of these circles. | `round_spherical_tracks`, `round_ellipse_tracks`, `round_ellipse_spectrum` | Theorem | magnetic crossing and orbit tests |
+| At light speed the distance 1/(2m) from the field center selects two masses. Measuring from the orbit center permits the whole interval. | `round_zitter_radius`, `round_orbit_center`, `round_orbit_radius` | Theorem | magnetic crossing and orbit tests |
+| A constant field magnitude along a unit-speed track is 5 or 10 critical fields. The energy cost has a sharp lower bound, above 2,228 rest energies at the stated coupling. | `scaled_light_field_spectrum`, `track_energy_speed`, `track_energy_cost`, `track_energy_attained` | Theorem | magnetic crossing and orbit tests |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -620,6 +663,10 @@ the free matrix derivation and the main spacetime-algebra development.
 | `HopfMetric`, `FlashClock` | Angular speeds, instantaneous field from a flash, mass from two locations |
 | `TrackArgument`, `TrackPenalty`, `InnerCircle` | Bounded angle, averaging over four phases, sharp speed bound and its equality case |
 | `ColumnScale`, `TrackBound`, `TrackSpectrum` | Normalization, dipole correction and constant-speed existence with and without roundness |
+| `CrossingMass`, `MagneticCrossing`, `MagneticScale` | Velocity across the local magnetic field, measured mass and arbitrary field length |
+| `PhaseRigidity`, `SphereRates`, `Meridian`, `SphericalTracks`, `SphereSpectrum` | Classification at fixed distance and speed, examples and the two equators |
+| `PolynomialTrack`, `Ellipse`, `EllipseTracks`, `EllipseSpectrum` | Analytic continuation, the outer Fourier coefficients, allowed axes, frequencies and centers |
+| `MagneticSpectrum`, `TrackEnergy` | Constant field levels, sharp energy cost and the wrong-mass control |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

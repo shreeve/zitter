@@ -2,7 +2,8 @@
 
 Run python3 -B scripts/check_tracks.py with NumPy. The dipole and number
 charge come from integration of the actual four-component current over
-space. Units have c, hbar and the prescribed length equal to one.
+space. Units have c = hbar = 1. The magnetic tests vary the prescribed
+length, with scale denoting its reciprocal.
 """
 
 import numpy as np
@@ -169,7 +170,105 @@ def check_tracer():
         raise ArithmeticError("Simultaneous launch failed")
 
 
+def magnetic(scale, g, position):
+    """q B from complex-step spatial derivatives of q A, without a curl formula."""
+    def potential(point):
+        local = scale*point
+        return g*scale*direction(local)/(1+(local*local).sum(axis=0))
+
+    delta = np.eye(3).reshape((3, 3) + (1,)*(position.ndim-1))
+    h = 1.e-20/scale
+    dx, dy, dz = [potential(position+1j*h*e).imag/h for e in delta]
+    return np.array([dy[2]-dz[1], dz[0]-dx[2], dx[1]-dy[0]])
+
+
+def derivative(path, time, h):
+    return (path(time-2*h)-8*path(time-h)+8*path(time+h)-path(time+2*h))/(12*h)
+
+
+def check_local_field():
+    rng = np.random.default_rng(71531)
+    errors = []
+    for g in (-5., 5.):
+        for _ in range(120):
+            matrix, _ = np.linalg.qr(rng.normal(size=(2, 2))+1j*rng.normal(size=(2, 2)))
+            mass, scale = np.exp(rng.uniform(-2., 2., 2))
+            sign = rng.choice([-1, 1])
+            phase, drift, wobble = rng.uniform(-2., 2., 3)
+
+            def path(t):
+                angle = phase + drift*mass*t + wobble*np.sin(mass*t)
+                return flash(matrix, mass, t, sign, angle)/scale
+
+            t = rng.normal()/mass
+            x = path(t)
+            tangent = derivative(path, t, 3.e-5/mass)
+            wave = scale**1.5*mixed_wave(matrix, mass, t, scale*x)
+            if g < 0:
+                wave = wave[::-1].conj()*[1, -1, 1, -1]
+            current = velocity(wave)
+            field = magnetic(scale, g, x)
+            mag = np.linalg.norm(field)
+            inferred = np.linalg.norm(np.cross(field, tangent))/np.sqrt(5*mag)
+            errors.extend([speed_deficit_root(wave), abs(inferred/mass-1),
+                           abs(abs(current @ field)/mag-1)])
+            # Two different sliding rates through the same event.
+            other = derivative(lambda u: flash(matrix, mass, u, sign,
+                               phase+drift*mass*t+wobble*np.sin(mass*t))/scale,
+                               t, 3.e-5/mass)
+            slip = tangent-other
+            errors.append(np.linalg.norm(np.cross(field, slip))/(mag*(1+np.linalg.norm(slip))))
+
+    print(f"Local field, mass and sliding direction, largest error {max(errors):.2e}")
+    if not np.isfinite(errors).all() or max(errors) > 1.e-8:
+        raise ArithmeticError("Local magnetic calibration failed")
+
+
+def check_orbits():
+    errors = []
+    oval = []
+    wrong = []
+    points, dv = quadrature()
+    for scale in (.3, 1., 2.7):
+        field = magnetic(scale, 5., points/scale)
+        energy = .5*(field*field).sum(axis=0) @ dv/scale**3
+        errors.append(abs(energy/(25*scale*np.pi**2)-1))
+        # The meridian at m/r = 1. The ellipse and the wrong mass agree at t = 0.
+        mass = scale
+        matrix = np.array([[1., 1.], [-1., 1.]])/np.sqrt(2)
+
+        def meridian(t):
+            return np.array([np.cos(mass*t), 0., np.sin(mass*t)])/scale
+
+        for t in np.linspace(0, 2*np.pi/mass, 65):
+            x = meridian(t)
+            tangent = derivative(meridian, t, 1.e-4/mass)
+            wave = mixed_wave(matrix, mass, t, scale*x)
+            errors.extend([speed_deficit_root(wave), abs(tangent @ velocity(wave)),
+                           abs(np.linalg.norm(tangent)-1),
+                           abs(np.linalg.norm(magnetic(scale, 5., x))/mass**2-5)])
+            y = x.copy()
+            y[0] += .05*(1/scale-x[0])
+            oval.append(speed_deficit_root(mixed_wave(matrix, mass, t, scale*y)))
+            wrong.append(speed_deficit_root(mixed_wave(matrix, 2*mass, t, scale*x)))
+        for angle in np.linspace(0, 2*np.pi, 16, endpoint=False):
+            radius = np.sqrt(2)+np.cos(angle)
+            mass = scale/(2*radius)
+            for t in np.linspace(0, np.pi/mass, 9):
+                x = swept(2*mass, t, angle)/scale
+                errors.extend([speed_deficit_root(column(mass, t, scale*x)),
+                               abs(np.linalg.norm(magnetic(scale, 5., x))/mass**2-10)])
+    print(f"Two field levels, energy and meridian, largest error {max(errors):.2e}")
+    print(f"Rejected controls, peak deficits {max(oval):.3f} (oval), {max(wrong):.3f} (wrong mass)")
+    if not np.isfinite(errors+oval+wrong).all() or max(errors) > 1.e-9:
+        raise ArithmeticError("Field levels or energy failed")
+    if max(oval[::65]+wrong[::65]) > 1.e-12 or max(oval) < .02 or max(wrong) < .9:
+        raise ArithmeticError("An isolated spot was mistaken for a track")
+
+
 if __name__ == "__main__":
     check_location()
     check_sliding()
     check_tracer()
+    check_local_field()
+    check_orbits()

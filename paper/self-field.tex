@@ -55,7 +55,9 @@ fixes the mass. For an explicit family of magnetic fields we
 recover the zero-mode amplitudes by phase closure and give a
 sharp bound on the oscillating dipole in terms of helicity.
 We distinguish a rotating lightlike pattern from current
-transport and recover the mass locally from nearby speeds.
+transport. For a round shell the mass follows from the local
+magnetic field and the speed of a lightlike pattern across it.
+We classify single harmonic paths and bound the energy cost.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -2884,6 +2886,259 @@ both fibres, and checks the speeds from positions along
 sliding and current paths. It also tests a time gap that
 aliases the mass to one third of its value.
 
+\subsection{A mass reading from motion across the field}\label{localB}
+
+In the preceding argument, the speed of a spot along its
+fibre is free. Its speed across the fibre has a simpler law.
+At a flash put $\bv=\dot{\mathbf x}$, $v=|\bv|$ and let
+$v_\perp$ be the magnitude of the component perpendicular to
+the magnetic field. The spatial current there is nonzero
+and is parallel or antiparallel to the field.
+
+\begin{theorem}\label{localmeasurement}
+Take the prescribed magnetic family of Theorem~\ref{motionresult}
+at any length $\ell>0$, with the corresponding spatial
+zero-mode condition. Assume $m>0$, a $C^2$ solution of the
+Dirac equation, finite nonzero charge and constant density on
+$|\mathbf x|=\ell$ at one time. Suppose a path
+$(t,\mathbf x(t))$ has a velocity at $t_0$ and gives flashes
+at distinct times tending to $t_0$. Then $|g|=5$, the limiting
+event is a flash and, with $\mathbf H=q\mathbf B$ there,
+\begin{equation}\label{fieldreading}
+ |\mathbf H|v_\perp^2=5m^2,\qquad
+ m=\frac{|\mathbf H\times\bv|}{\sqrt{5|\mathbf H|}} .
+\end{equation}
+The field in this expression is local. Data identifying the
+family, the frame and the round shell remain hypotheses.
+\end{theorem}
+
+\begin{proof}
+First take $\ell=1$. A differentiable function taking the
+same value along a sequence of distinct times tending to
+$t_0$ has that value and zero derivative there. At strength
+three the rotating phase cannot do this for either sign
+(\lean{lossWave_isolated}, \lean{spots_not_three}).
+At five, pass to a subsequence with one sign. Apply the
+same observation to $|U|^2$, $|W|^2$ and
+$e^{2\ii mt}W-\epsilon U$. This gives the two phase rates
+and the metric formula of Theorem~\ref{tracktheorem} at the
+limit, with no assumption that an interval is filled
+(\lean{unitary_spot_motion}).
+
+The imaginary part of the Hermitian product with the velocity
+is also preserved by the unitary change of coordinates.
+Direct differentiation of $\xi,\eta$ gives
+\[
+ F\bn\cdot\bv
+ =\operatorname{Im}(\dot\xi\bar\xi+\dot\eta\bar\eta)
+ =\operatorname{Im}(\dot U\bar U+\dot W\bar W)=l-m.
+\]
+Since $F^2v^2=m^2+(l-m)^2$, subtraction gives
+$v_\perp^2=v^2-(\bn\cdot\bv)^2=m^2R^2/4$,
+where $R=1+|\mathbf x|^2$
+(\lean{hopf_vertical_rate}, \lean{unitary_vertical_rate},
+\lean{round_spot_transverse}, \lean{round_mass_from_crossing}).
+The spatial curl gives $\mathbf H=4g\bn/R^2$, so $R$ cancels
+(\lean{chargeMagnetic_hopf}, \lean{round_magnetic_crossing}).
+
+For general $\ell$, set $\kappa=1/\ell$. Transform the
+solution to unit length by the inverse dilation. Both
+positions and coordinate times are multiplied by $\kappa$.
+The velocity is unchanged. In the original variables
+$|\mathbf H|=20\kappa^2/(1+\kappa^2|\mathbf x|^2)^2$ and the
+unit-length mass parameter is $m/\kappa$. This gives
+\eqref{fieldreading} (\lean{unscale_shell},
+\lean{scaled_magnetic_crossing}, \lean{mass_from_local_field}).
+\end{proof}
+
+In particular a spot moving at or below light speed requires
+$|\mathbf B|\geq5B_{\rm Q}$ locally, where
+$B_{\rm Q}=m^2/|q|$ is the conventional critical magnetic
+field in natural units \cite[p.~15]{Ozel}
+(\lean{scaled_causal_floor}). This comparison of scales uses
+only the classical field in our equation. The measurement
+imports a dimensionful field strength. It supplies no value of
+$m$ without such data.
+
+\subsection{Spheres, meridians and crossing angles}\label{sphereclass}
+
+Return to unit field length and keep the round family of
+Theorem~\ref{tracktheorem}. Suppose the track has constant
+speed $V$ and fixed distance from the field center, so $R$ is
+constant. By \eqref{fieldreading} one may equivalently assume
+constant speed and a constant \emph{absolute} projection on
+the current (\lean{round_fixed_projection}).
+
+\begin{theorem}\label{sphereorbits}
+There are exactly two kinds of track under these constraints.
+\begin{enumerate}
+\item A horizontal circle of radius $r$ at height $h$, with
+$(r-\sqrt2)^2+h^2=1$, turns at $\pm 2m$. Here $V=2mr$,
+the normalized axial dipole vanishes and $v_\perp^2=V^2/2$.
+\item A meridian on the unit sphere turns at frequency $m$.
+Here $V=m$, the current is perpendicular to the path, and
+$D(t)^2+D(t+\pi/(4m))^2=1/9$.
+\end{enumerate}
+Both cases occur for normalized waves.
+\end{theorem}
+
+\begin{proof}
+The quantity $(l-m)^2=4V^2/R^2-m^2$ is constant. Locally,
+$l$ is the derivative of a real argument of the nonvanishing
+$U$. Darboux's theorem rules out switching between distinct
+roots, even without continuous velocity. Thus $l$ is constant.
+Write $P=\bar b U$, $Q=\bar d W$. The real part of
+$\eta=P+Q$ is constant. Differentiating twice gives
+$l^2\operatorname{Re}P+(l-2m)^2\operatorname{Re}Q=0$.
+If $l\ne m$ the two real parts are separately constant.
+A term rotating at nonzero rate must then vanish. Hence
+$bd=0$, $\eta$ is fixed and $\xi$ rotates at $\pm 2m$.
+Inverting gives the horizontal circles of
+Section~\ref{spottorus} (\lean{unitary_constant_rates},
+\lean{sphere_rate_split}, \lean{pure_latitude}).
+
+If $l=m$ the real part of $\eta$ vanishes, $R=2$ and $V=m$.
+The three spatial coordinates are sinusoidal at frequency $m$.
+The height $z=\operatorname{Im}\eta$ satisfies
+$z(t)^2+z(t+\pi/(2m))^2=1$ by the formula for $|\eta|^2$
+in the proof of Theorem~\ref{tracktheorem}. Thus $z$ has
+amplitude one. The circle goes through the poles, and for
+some $\phi,t_*$ it has the form
+\[
+ (\cos u\cos\phi,\cos u\sin\phi,\sin u),\qquad
+ u=m(t-t_*).
+\]
+At the equator $\eta=0$, forcing $|bd|=1/2$. The dipole
+identity follows. The real rotation by $\pi/4$ in
+\eqref{linearpair} with rows $(1,1)/\sqrt2$ and
+$(-1,1)/\sqrt2$ realizes $\phi=t_*=0$
+(\lean{counter_meridian}, \lean{meridian_nullTrack},
+\lean{meridian_orthogonal}, \lean{round_spherical_tracks}).
+\end{proof}
+
+Changing the mass in this last example leaves the entire
+initial wave unchanged. The original sampling path still
+gives a flash at time zero. That flash is now isolated by
+\eqref{fieldreading} (\lean{meridian_wrong_mass}). The
+accumulation condition matters.
+
+\subsection{Can a single harmonic give an oval?}\label{ellipsetest}
+
+Let $\mathbf o,\mathbf u,\mathbf w\in\R^3$ be arbitrary and set
+\begin{equation}\label{ellipsepath}
+ \mathbf x(t)=\mathbf o+\mathbf u\cos(\omega t)+\mathbf w\sin(\omega t).
+\end{equation}
+This includes tilted ellipses, segments, stationary points and
+all choices of center. It fixes the time dependence. A general
+nonuniform traversal of an oval is a different question.
+
+\begin{theorem}\label{harmoniccircles}
+In the unit-length round family at $m>0$, a sequence of flashes
+on \eqref{ellipsepath} accumulating at finite time forces one
+of the two circles in Theorem~\ref{sphereorbits}. In
+particular $|\omega|=2m$ or $m$, respectively.
+\end{theorem}
+
+\begin{proof}
+For either sign the relation $e^{2\ii mt}W=\pm U$ is real
+analytic along the path. One sign persists globally by the
+identity theorem, and the unitary pair has no common zero.
+We have a track (\lean{round_analytic_track}). Its speed
+cannot vanish. Take $\omega>0$ by replacing $\mathbf w$ by
+$-\mathbf w$ if necessary.
+
+Put $z=e^{-\ii\omega t}$. For any polynomial $H$ with
+$H(1)\ne0$, suppose $P=HR$ and $Hx_j$ are polynomial in $z$
+on this circle. Then $A=PU$ and $B=P\overline W$ are also
+polynomial, by the formulas for the two coordinates in terms
+of the real $x_j$. Conjugation here applies to $W$ alone.
+Since $|W|^2=1/2$,
+\[
+ P(z)^2 e^{2\ii mt}=2\epsilon A(z) B(z).
+\]
+Returning to $z=1$ gives $2m=n\omega$ with $n$ a positive
+integer. Hence
+$P^2=2\epsilon z^n A B$ as a polynomial identity, first on
+the circle and then everywhere. In particular $P(0)=0$
+(\lean{unitary_track_polynomial}).
+
+First take $H=z^2$ and write
+\[
+ \mathbf Q=z\mathbf x=
+ \tfrac12(\mathbf u-\ii\mathbf w)+\mathbf o z+
+ \tfrac12(\mathbf u+\ii\mathbf w)z^2 .
+\]
+The constant term of $P=z^2+\mathbf Q\cdot\mathbf Q$ vanishes.
+The dot product here is bilinear, so the two vectors
+$\mathbf u,\mathbf w$ have equal lengths and are orthogonal.
+Now take $H=z$. The previous step gives
+\[
+ P=(1-|\mathbf o|^2+|\mathbf u|^2)z+2\mathbf o\cdot\mathbf Q .
+\]
+Its constant term forces $\mathbf o$ perpendicular to both
+vectors (\lean{ellipse_axes}, \lean{ellipse_offset}).
+Thus both $R$ and the speed are constant. Apply
+Theorem~\ref{sphereorbits}. The angular frequency in absolute
+value is unique because each component of the velocity
+satisfies the harmonic oscillator equation and some component
+is nonzero (\lean{ellipse_frequency}, \lean{round_ellipse_tracks},
+\lean{round_ellipse_spectrum}).
+\end{proof}
+
+\paragraph{Two centers.}
+At unit speed, requiring a fixed distance from the field
+center and a pair of opposite points leaves the equators
+$m=(\sqrt2\pm1)/2$ and the meridian $m=1$.
+Specifying the distance from that center as $1/(2m)$
+excludes the meridian. In contrast, assigning $1/(2m)$ to
+the radius about the \emph{orbit's own center} in
+\eqref{ellipsepath} allows all of \eqref{spotinterval}.
+The center must be $(0,0,h)$ with
+$(1/(2m)-\sqrt2)^2+h^2=1$
+(\lean{round_antipodal_light}, \lean{round_zitter_radius},
+\lean{round_orbit_center}, \lean{round_orbit_radius}).
+
+\subsection{Two field levels and the cost of tracking}\label{trackcost}
+
+Restore the length $\ell$. Keeping $|\mathbf B|$ constant
+is equivalent to keeping the distance from the field center
+constant. At unit speed the full list is
+\[
+\begin{array}{ccl}
+ |\mathbf B|/B_{\rm Q} & m\ell & \text{path}\\ \midrule
+ 10 & (\sqrt2-1)/2\leq m\ell\leq(\sqrt2+1)/2 &
+              \text{horizontal circle}\\
+ 5 & m\ell=1 & \text{meridian}.
+\end{array}
+\]
+Both rows have examples for either sign of $g$ at $|g|=5$
+and any $q\ne0$ (\lean{round_sphere_spectrum},
+\lean{scaled_light_field_spectrum}). The local bound of five
+is attained.
+
+For a track of any shape, a speed cap $V$ for all time
+requires $2m\ell\leq(1+\sqrt2)V$. By
+\eqref{magneticintegrals} the total energy of the supplied
+field is $E_B=25\pi^2/(q^2\ell)$. Consequently
+\begin{equation}\label{fieldbill}
+ q^2 E_B V \ \geq\ 50\pi^2(\sqrt2-1)m .
+\end{equation}
+For $V=1$ the bound is attained at the inner equator.
+If $0<q^2/(4\pi)\leq1/137$, it requires $E_B>2228m$.
+Lean uses $\pi>3.1415$ and $\sqrt2>1.4142$ for the last
+comparison (\lean{scaled_track_bound}, \lean{track_energy_speed},
+\lean{track_energy_attained}, \lean{track_energy_cost}).
+This is the energy in the entire prescribed magnetic field.
+The estimate concerns this external field family. It makes
+no claim about the energy of general Maxwell--Dirac waves.
+
+The magnetic checks in \texttt{scripts/check\_tracks.py}
+differentiate the potential by complex steps and the track by
+finite differences. They test \eqref{fieldreading} for
+different lengths, unitary matrices and sliding rates, and
+compute the field energy by spatial quadrature. A perturbed
+oval and the wrong mass pass the launch test but fail later.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -4000,7 +4255,10 @@ model. The Lean development separates the following levels of proof.
  and spatial tests, and the local measurement at a lightlike
  event. Lean also checks the two-position clock, the speed bound
  for arbitrary tracks with its equality case, and the sliding
- construction. All of these use a prescribed field.
+ construction. It checks the transverse velocity identity at
+ a limit point, the sphere and harmonic classifications and
+ the sharp external energy bound. All of these use a prescribed
+ field.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -4080,6 +4338,9 @@ dimensions, \href{https://arxiv.org/abs/0808.2991}{Phys. Rev. D
 \bibitem{Tausk} D. V. Tausk and R. Tumulka, Can we make a Bohmian
 electron reach the speed of light, at least for one instant?,
 \href{https://arxiv.org/abs/0806.4476}{arXiv:0806.4476}, Sec.~8.
+\bibitem{Ozel} F. \"Ozel, Surface emission from neutron stars and
+implications for the physics of their interiors,
+\href{https://arxiv.org/abs/1210.0916}{arXiv:1210.0916}.
 \bibitem{Dain} S. Dain, Bekenstein bounds and inequalities between
 size, charge, angular momentum and energy for bodies,
 \href{https://arxiv.org/abs/1506.04159}{arXiv:1506.04159}.
