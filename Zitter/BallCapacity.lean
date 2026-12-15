@@ -43,11 +43,9 @@ theorem radius3_compare (x : Space) : ‖x‖ ≤ radius3 x ∧ radius3 x ≤ �
 
 variable {F g : ℝ → ℝ} {R B d : ℝ}
 
-private theorem radius3_pd {x : Space} (h : x ≠ 0) (i : Fin 3) :
-    pd radius3 i x = x i / radius3 x := by
-  have h₀ : iso x ≠ 0 := by simpa using h
-  have d := (iso.hasFDerivAt (x := x)).norm_sq.sqrt (pow_ne_zero 2 (norm_ne_zero_iff.mpr h₀))
-  simp only [Real.sqrt_sq (norm_nonneg _)] at d
+theorem radius3_sq_pd (x : Space) (i : Fin 3) :
+    pd (fun y => radius3 y ^ 2) i x = 2 * x i := by
+  have d := (iso.hasFDerivAt (x := x)).norm_sq
   have w : ⟪iso x, iso (Pi.single i 1)⟫ = x i := by
     rw [PiLp.inner_apply]
     change ∑ j, ⟪x j, (Pi.single i (1 : ℝ) : Space) j⟫ = x i
@@ -55,8 +53,20 @@ private theorem radius3_pd {x : Space} (h : x ≠ 0) (i : Fin 3) :
   unfold pd radius3
   rw [d.fderiv]
   simp only [smul_apply, ContinuousLinearMap.comp_apply,
-    innerSL_apply_apply, smul_eq_mul, ContinuousLinearEquiv.coe_coe, w]
-  ring
+    innerSL_apply_apply, ContinuousLinearEquiv.coe_coe, w]
+  rw [two_smul, two_mul]
+
+private theorem radius3_pd {x : Space} (h : x ≠ 0) (i : Fin 3) :
+    pd radius3 i x = x i / radius3 x := by
+  have nz : radius3 x ≠ 0 := mt (radius3_zero_iff x).mp h
+  have d : DifferentiableAt ℝ radius3 x := iso.differentiableAt.norm ℝ (by simpa using h)
+  have v := radius3_sq_pd x i
+  unfold pd at v ⊢
+  simp only [sq] at v
+  erw [(d.hasFDerivAt.mul d.hasFDerivAt).fderiv] at v
+  simp only [add_apply, smul_apply, smul_eq_mul] at v
+  apply (eq_div_iff nz).mpr
+  linarith
 
 private theorem radial_constant (hr : 0 < R) (flat : ∀ r ≤ R, F r = F 0) :
     (fun x => F (radius3 x)) =ᶠ[𝓝 0] fun _ => F 0 := by
@@ -90,7 +100,7 @@ private theorem radial_gradient (hr : 0 < R) (flat : ∀ r ≤ R, F r = F 0)
   rw [← Finset.mul_sum, ← Finset.sum_div, ← radius3_sq, div_self (pow_ne_zero _ nz),
     mul_one, neg_sq]
 
-private theorem radial_integral (u : ℝ → ℝ) :
+theorem radial_integral (u : ℝ → ℝ) :
     (∫ x, u (radius3 x)) = 4*π * ∫ r in Ioi (0 : ℝ), r^2 * u r := by
   have e : (∫ x, u (radius3 x)) = ∫ x : V3, u ‖x‖ :=
     (PiLp.volume_preserving_toLp (Fin 3)).integral_comp

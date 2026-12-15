@@ -730,3 +730,24 @@ plus the average squared spatial action on that interval.
 | `bounded_virial_alternative`, `action_mean_diverges`, `sparse_virial_strict` | With virial change bounded on a sequence going to infinity, either −m < E < m or equality in magnitude forces summable weights and A → ∞ along all real times. A bounded subsequence of A excludes equality. |
 | `log_square_nonsummable`, `log_square_virial_strict` | Even A ≤ L(n+1)² at times 4ⁿ⁺¹r for fixed L,r > 0 makes the weights nonsummable. Under the same virial condition the strict energy bound follows. |
 | `virial_zero`, `travelling_virial`, `displacement_examples`, `field_examples`, `action_examples`, `travel_examples` | A return gives zero moment change. A conserved travelling pulse gives PE. Trial fields and normalized cube profiles test the local and integrated observables independently of existence of a coupled localized wave. |
+
+## Initial weighted charge and finite-time bounds
+
+Write Uₜ(k) for the unit charge weighted by 1/(1+k²|x|²) at time t,
+J for total travel and N for integrated squared speed. G is the slab
+integral of the squared column norm of mψ − Eβψ. The time-dependent
+equations, normalization and stress decay are as above. The field
+estimate alone needs no Dirac equation. The return tests use m > 0.
+
+| Theorem | Meaning |
+| --- | --- |
+| `radius3_sq_pd`, `radial_integral`, `ruler_radial_integral`, `radialWeight_gradient`, `radialWeight_slope`, `radialWeight_energy` | In Euclidean 3-space the test has slope at most 2k/3 and squared gradient integral π²/(2k) for k > 0. |
+| `radialWeight_tests`, `weight_test_bounds`, `weighted_gauss` | Compact approximants preserve both gradient bounds. At any normalized finite-energy slice Gauss gives kq²Uₜ(k)² ≤ π² times the field energy. |
+| `ruler_crosses_half`, `transport_euclidean`, `travel_sq`, `ruler_transport` | Every normalized profile has positive scales on either side of the half-reading. Changes in the reading through time P are bounded by 2kJ(P)/3, with J(P)² ≤ P N(P). |
+| `ruler_cost`, `expanding_ruler` | If U₀(k) ≥ 1/2, a detector of length 1/k + 4J(P) retains at least 1/3. The mean field energy on any subinterval ending at P is at least η divided by that length, where η = q²/(9π²). |
+| `return_limits`, `recurrent_ruler_gap` | For u = √(1−(E/m)²), a return at P gives J(P) ≤ Pu and kq² max(0,U₀(k)−2kPu/3)²/π² ≤ u√A, using actual mean squared spatial action A. |
+| `ruler_mass_lower`, `half_reading_gap` | Given U₀(k) ≥ 1/2, return and A ≤ m², m² ≥ E² + [η/(1/k + 4P)]². If k = 2m, mP ≤ π and a ≥ 1/138, the fractional deficit exceeds nine ppm. |
+| `defect_norm`, `energyDefect_column`, `energyDefect_mono`, `speed_energyDefect`, `energyDefect_controls` | G is nondecreasing and dominates m²N. On a continuous normalized trial wave at unit mass and time, G is zero at E = 1 and four at E = −1. |
+| `energyDefect_virial`, `energyDefect_return`, `field_defect_increment` | G(P) = (m²−E²)P + 2EW(P) with signed virial change W. On return the correction vanishes. The square of m times the field integral on any late interval is bounded by the increase in G times the integral of m²ρ plus spatial action density. |
+| `scale_costs`, `ruler_growth` | With U₀(k) ≥ 1/2 and 4ⁿr ≤ P, (mη ∑wᵢ)² ≤ (2m²/(k²r) + 64G(P)) G(P) for the n interval weights above. Only finite action on the observed slab is needed. |
+| `ruler_block_bound`, `ruler_virial_bound`, `recurrent_log_gap` | If the mean squared action on each of these n intervals is at most L, then mηn·m/√(m²+L) ≤ 8G(P) + m²/(8k²r). This gives a finite-time energy test with either the signed correction or an exact return. |

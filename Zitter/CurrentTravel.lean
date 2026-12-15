@@ -55,23 +55,41 @@ private theorem current_norm_slice (hψ : Continuous ψ) (charge : ∀ t, charge
   rw [norm_norm]
   exact causal_current _
 
-private theorem current_integral_bound {f : Space → ℝ} {b : ℝ} (hb : 0 ≤ b)
-    (grad : ∀ x k, ‖pd f k x‖ ≤ b) (t : ℝ)
+private theorem current_integral_bound (hψ : Continuous ψ)
+    {f : Space → ℝ} (hf : ContDiff ℝ 1 f) (hc : HasCompactSupport f) {b : ℝ} (hb : 0 ≤ b)
+    (grad : ∀ x, ∑ i, pd f i x ^ 2 ≤ b ^ 2) (t : ℝ)
     (hi : Integrable (fun x => ‖current3 (profile ψ (t, x))‖)) :
     ‖∑ i : Fin 3, ∫ x, pd f i x * waveCurrent (profile ψ (t, x)) i.succ‖ ≤
-      3*b * ∫ x, ‖current3 (profile ψ (t, x))‖ := by
-  have step (i : Fin 3) :
-      ‖∫ x, pd f i x * waveCurrent (profile ψ (t, x)) i.succ‖ ≤
       b * ∫ x, ‖current3 (profile ψ (t, x))‖ := by
-    rw [← integral_const_mul]
-    apply norm_integral_le_of_norm_le (hi.const_mul b)
-    filter_upwards with x
-    rw [norm_mul]
-    exact mul_le_mul (grad x i) (PiLp.norm_apply_le (current3 (profile ψ (t,x))) i)
-      (norm_nonneg _) hb
-  apply (norm_sum_le _ _).trans
-  rw [Fin.sum_univ_three]
-  linarith only [step 0, step 1, step 2]
+  have i (j : Fin 3) : Integrable (fun x => pd f j x * waveCurrent (profile ψ (t, x)) j.succ) :=
+    ((continuous_pd hf j).mul ((current_continuous j.succ).comp (hψ.comp
+      (smooth_slice t).continuous))).integrable_of_hasCompactSupport
+      (hasCompactSupport_pd hc j).mul_right
+  rw [← integral_const_mul, ← integral_finsetSum _ (fun j _ => i j)]
+  apply norm_integral_le_of_norm_le (hi.const_mul b)
+  filter_upwards with x
+  rw [Real.norm_eq_abs, ← sq_le_sq₀ (abs_nonneg _) (by positivity), sq_abs, mul_pow,
+    EuclideanSpace.real_norm_sq_eq]
+  apply (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => pd f i x)
+    (fun i : Fin 3 => waveCurrent (profile ψ (t, x)) i.succ)).trans
+  exact mul_le_mul_of_nonneg_right (grad x) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+
+/-- A Euclidean gradient bound controls transport with constant one. -/
+theorem transport_euclidean (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+    (charge : ∀ t, chargeAt ψ t = 1) (hp : 0 < P) (hq : 0 ≤ Q) (h : Q ≤ P)
+    {f : Space → ℝ} (hf : ContDiff ℝ 1 f) (hc : HasCompactSupport f) {b : ℝ} (hb : 0 ≤ b)
+    (grad : ∀ x, ∑ i, pd f i x ^ 2 ≤ b ^ 2) :
+    |(∫ x, f x * waveCurrent (profile ψ (Q, x)) 0) -
+      (∫ x, f x * waveCurrent (profile ψ (0, x)) 0)| ≤ b * travel ψ P := by
+  have hi := current_norm_integrable hψ.continuous charge hp
+  have hj := hi.mono_measure (slab_le h)
+  rw [charge_transport eq hψ hq hf hc, ← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le (hj.integral_prod_left.const_mul b)
+    (Eventually.of_forall fun t => current_integral_bound hψ.continuous hf hc hb grad t
+      (current_norm_slice hψ.continuous charge t))).trans ?_
+  rw [integral_const_mul, ← integral_prod _ hj]
+  exact mul_le_mul_of_nonneg_left
+    (integral_mono_measure (slab_le h) (Eventually.of_forall fun _ => norm_nonneg _) hi) hb
 
 /-- No spatial moment is needed for a compact test. The observation
 time Q can be anywhere between zero and P. -/
@@ -81,16 +99,13 @@ theorem transport_bound (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
     (grad : ∀ x k, ‖pd f k x‖ ≤ b) :
     |(∫ x, f x * waveCurrent (profile ψ (Q, x)) 0) -
       (∫ x, f x * waveCurrent (profile ψ (0, x)) 0)| ≤ 3*b * travel ψ P := by
-  have hi := current_norm_integrable hψ.continuous charge hp
-  have hj := hi.mono_measure (slab_le h)
-  rw [charge_transport eq hψ hq hf hc, ← Real.norm_eq_abs]
-  refine (norm_integral_le_of_norm_le (hj.integral_prod_left.const_mul (3*b))
-    (Eventually.of_forall fun t => current_integral_bound hb grad t
-      (current_norm_slice hψ.continuous charge t))).trans ?_
-  rw [integral_const_mul, ← integral_prod _ hj]
-  exact mul_le_mul_of_nonneg_left
-    (integral_mono_measure (slab_le h) (Eventually.of_forall fun _ => norm_nonneg _) hi)
-    (by positivity)
+  apply transport_euclidean eq hψ charge hp hq h hf hc (by positivity)
+  intro x
+  have step (i) : pd f i x ^ 2 ≤ b^2 := by
+    rw [← sq_abs, ← Real.norm_eq_abs]
+    exact pow_le_pow_left₀ (norm_nonneg _) (grad x i) _
+  rw [Fin.sum_univ_three]
+  linarith only [step 0, step 1, step 2, sq_nonneg b]
 
 private theorem convex_speed (u : Col) (r : ℝ) :
     0 ≤ waveCurrent u 0 * (r*r) + 2 * ‖current3 u‖ * r + speedDensity u := by
@@ -135,6 +150,19 @@ theorem travel_increment (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 
       (Eventually.of_forall fun z => convex_speed (profile ψ z) r) i
     rw [a, (slab_polynomial hψ charge hq r).2] at b
     linarith only [b]
+  have d := discrim_le_zero w
+  unfold discrim at d
+  linarith only [d]
+
+
+/-- Whole-slab version of the travel estimate, including zero as the
+initial time. The total charge is normalized at each instant. -/
+theorem travel_sq (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 1) (hp : 0 < P) :
+    travel ψ P ^ 2 ≤ P * ∫ z, speedDensity (profile ψ z) ∂slab P := by
+  have w (r : ℝ) : 0 ≤ P*(r*r) + (2 * travel ψ P)*r +
+      ∫ z, speedDensity (profile ψ z) ∂slab P := by
+    rw [← (slab_polynomial hψ charge hp r).2]
+    exact integral_nonneg fun z => convex_speed (profile ψ z) r
   have d := discrim_le_zero w
   unfold discrim at d
   linarith only [d]

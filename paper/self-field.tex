@@ -40,7 +40,9 @@ dilation of a given profile. Under explicit regularity and decay
 conditions, one return of the total momentum density forces the
 signed energy to vanish at zero bare mass. At positive bare mass
 $m$, a normalized charged wave with such a return has energy of
-magnitude strictly less than $m$. At equality the accumulated
+magnitude strictly less than $m$. A single initial charge
+measurement gives a quantitative gap under a bound on the spatial
+action. At equality the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
 bound if the virial change and mean action are bounded along two
@@ -634,6 +636,200 @@ charge (\lean{field_energy_vanishes}, \lean{confined_charge_vanishes}).
 Thus a proposed fast orbit and a proposed motionless core face
 different tests. Neither test requires tracking individual particles.
 
+\subsection{One measurement at the initial time}\label{readcost}
+
+The same ruler that distinguishes dilations also tests an unknown
+shape. Use $U_t(k)=\int f_k\rho(t,x)\,\dd x$ with
+$f_k=(1+k^2|x|^2)^{-1}$ as in Section~\ref{ruler}. Its reading is
+a weighted fraction of the charge. A charge at radius $1/k$
+contributes half as much as the same charge at the origin.
+Write $J_\tau=\int_\tau|\bj|$ and
+$N_\tau=\int_\tau\rho|\bv|^2$ for total travel and integrated
+squared speed. Assume unit normalization. Then
+\begin{equation}\label{smoothcost}
+ k q^2 U_t(k)^2\leq\pi^2\int M^{00}(t,x)\,\dd x,\qquad
+ |U_t(k)-U_0(k)|\leq\tfrac23 kJ_\tau\quad(0\leq t\leq\tau).
+\end{equation}
+The first estimate holds whenever the field energy on the slice
+is finite. It needs only Gauss's law. The second uses the continuity
+equation from the Dirac equation.
+
+Indeed $\|\nabla f_k\|_\infty\leq 2k/3$ by
+$3z\leq(1+z^2)^2$ for $z\geq0$. Radial integration gives
+\[
+ \int |\nabla f_k|^2\,\dd x =
+ \frac{16\pi}{k}\int_0^\infty\frac{z^4}{(1+z^2)^4}\,\dd z
+ =\frac{\pi^2}{2k}.
+\]
+The last integral follows by integrating the derivatives of
+$z/(1+z^2)^j$ for $j=1,2,3$, starting from the arctangent integral.
+To justify both integrations by parts, compose $f_k$ with a primitive
+vanishing at zero whose continuous derivative takes values in
+$[0,1]$, is zero below $\epsilon/2$ and one above $\epsilon$.
+The result $f$ has compact support, differs from $f_k$ by at most
+$\epsilon$ and has $|\nabla f|\leq|\nabla f_k|$. Now
+\[
+ \left(q\int f\rho\,\dd x\right)^2
+ \leq 2\int M^{00}\,\dd x\int|\nabla f|^2\,\dd x,\qquad
+ \left|\int f(\rho(t,x)-\rho(0,x))\,\dd x\right|
+ \leq\|\nabla f\|_\infty J_\tau .
+\]
+Let $\epsilon\to0$. No moment assumption on $\rho$ is needed
+(\lean{radialWeight_energy}, \lean{radialWeight_tests},
+\lean{weighted_gauss}, \lean{ruler_transport}).
+
+\begin{theorem}\label{rulerreturn}
+Let the momentum density return at $\tau>0$, $m>0$, and
+$\mathcal A_\tau<\infty$. Put $u=\sqrt{1-(\calE/m)^2}$ and
+$[x]_+=\max(0,x)$. Then
+\begin{equation}\label{readbound}
+ \frac{k q^2}{\pi^2}
+ \left[U_0(k)-\frac{2k\tau u}{3}\right]_+^2
+ \leq\mathcal F_\tau\leq u\sqrt{\mathcal A_\tau}.
+\end{equation}
+In particular, if $U_0(k)\geq1/2$ and $\mathcal A_\tau\leq m^2$,
+then
+\begin{equation}\label{massfloor}
+ \calE^2+\left[\frac{q^2}{9\pi^2(k^{-1}+4\tau)}\right]^2\leq m^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On return, $\calE=ms_\tau$. The speed decomposition and
+Cauchy--Schwarz give $J_\tau^2\leq\tau N_\tau\leq\tau^2u^2$.
+Apply \eqref{smoothcost} on almost every slice, then use
+\eqref{varineq} to get \eqref{readbound}. For the second claim
+enlarge the length to $R_\tau=k^{-1}+4J_\tau$. Its initial reading
+is at least $1/2$ by monotonicity. Over the entire interval it
+loses at most $2J_\tau/(3R_\tau)\leq1/6$. Thus
+\begin{equation}\label{expandruler}
+ \frac{\eta}{R_\tau}\leq\int M^{00}(t,x)\,\dd x
+ \quad\text{for almost every }0<t\leq\tau,\qquad
+ \eta=\frac{q^2}{9\pi^2}.
+\end{equation}
+This last estimate does not require a return. On return use
+$R_\tau\leq k^{-1}+4\tau$ and $\mathcal F_\tau\leq mu$.
+\end{proof}
+
+Here $k$ and $\tau$ could be specified in external units. The
+bound would still leave a range of masses. There is a different,
+dimensionless test at $k=2m$. Suppose
+\[
+ U_0(2m)\geq\tfrac12,\quad m\tau\leq\pi,\quad
+ a\geq1/138,\quad \mathcal A_\tau\leq m^2 .
+\]
+With a return these imply $1-|\calE|/m>9\cdot10^{-6}$.
+Otherwise $u\leq0.00425$ and the bracket in \eqref{readbound}
+is at least $0.482$. This requires
+$8(0.482)^2/138\leq\pi u$, a contradiction.
+The time limit is one cycle at angular frequency $2m$.
+Neither that frequency nor the action ceiling follows from the
+field equations. The fixed initial reading and the moving ball
+average in Theorem~\ref{coregap} are different data.
+Lean checks \lean{return_limits}, \lean{recurrent_ruler_gap},
+\lean{expanding_ruler}, \lean{ruler_mass_lower} and
+\lean{half_reading_gap}.
+
+\subsection{A finite-time estimate at any energy}\label{finitegrid}
+
+Take $m>0$ and $\mathcal A_\tau<\infty$. Choose $k>0$ with
+$U_0(k)\geq1/2$, possible for every normalized profile.
+For $I=(t,4t]$ write $h=3t$ and set
+\[
+ F_I=\int_I M^{00},\qquad A_I=\int_I|H_s\Psi|^2,\qquad
+ w_t=\frac{m}{\sqrt{m^2+A_I/h}},\qquad
+ G_t=\int_t|m\Psi-\calE\beta\Psi|^2.
+\]
+Here $\int_I$ includes space and $\int_t$ uses the entire time
+interval $(0,t]$. At times with integrable weighted differences put
+\begin{equation}\label{virialdef}
+ W_\tau=\sum_{i=1}^3\int x_i
+    \big(T^{0i}(\tau,x)-T^{0i}(0,x)\big)\,\dd x .
+\end{equation}
+
+\begin{theorem}\label{grid}
+For $r>0$ and $4^n r\leq\tau$, both signs of $\calE$ satisfy
+\begin{equation}\label{weightedgrowth}
+ \left(m\eta\sum_{i=0}^{n-1} w_{4^i r}\right)^2
+ \leq \left(\frac{2m^2}{k^2r}+64G_\tau\right)G_\tau .
+\end{equation}
+No spatial moment is needed for this bound. When \eqref{virialdef}
+exists,
+\begin{equation}\label{changeformula}
+ W_\tau=\tau\calE-m\int_\tau\sigma,\qquad
+ G_\tau=(m^2-\calE^2)\tau+2\calE W_\tau .
+\end{equation}
+On return $W_\tau=0$. If in addition $A_I/h\leq L$ on the $n$
+indicated intervals, then
+\begin{equation}\label{logreturn}
+ m\tau(1-\calE^2/m^2)+\frac{m}{64k^2r}
+ \ \geq\ \frac{\eta n}{8}\frac{m}{\sqrt{m^2+L}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $R\to\infty$ in \eqref{window}. On the right use
+$|R\sin(x_i/R)|\leq |x_i|$ and integrability of the weighted
+\emph{difference}. Summing over $i=j$ gives the first part of
+\eqref{changeformula}. Expanding the square gives
+$G_\tau=(m^2+\calE^2)\tau-2m\calE\int_\tau\sigma$,
+proving the second. In fact the pointwise identity behind
+\eqref{decompose} gives, without a return,
+\[
+ G_\tau=m^2N_\tau+
+ \int_\tau\frac{m^2\zeta^2+(m\sigma-\calE\rho)^2}{\rho}
+ \geq m^2N_\tau .
+\]
+The integral defining $G_t$ is nondecreasing.
+
+For $I=(t,4t]$ write $g_I=G_{4t}-G_t$. We have
+\begin{equation}\label{localcost}
+ \eta h\leq R_{4t}F_I,\qquad
+ m^2F_I^2\leq g_I(m^2h+A_I) .
+\end{equation}
+The first inequality is \eqref{expandruler}. For the second take
+the real $L^2$ pairing on $I$ of
+$U=m\Psi-\calE\beta\Psi$ and $V=H_s\Psi+m\beta\Psi$.
+The displacement divergence gives
+$\operatorname{Re}\int_I(\beta\Psi)^\dagger H_s\Psi=0$
+by subtracting the two vanishing integrals on $(0,4t]$ and $(0,t]$.
+The matter energy integrates to $h\calE-F_I$ and the number density
+to $h$. Therefore
+\[
+ \|U\|^2=g_I,\qquad \|V\|^2=m^2h+A_I,\qquad
+ \operatorname{Re}\ip{U}{V}=-m F_I .
+\]
+Cauchy--Schwarz gives \eqref{localcost}.
+
+Put $Z_t=R_t^2/t$. Using $h/(4t)=3/4$ in \eqref{localcost} gives
+$(\eta w_t)^2\leq(4/3)Z_{4t}g_I$.
+Cauchy--Schwarz on $(s,t]$ and unit normalization give
+$(J_t-J_s)^2\leq(t-s)(N_t-N_s)$ for $0\leq s\leq t$.
+Hence $(x+y)^2\leq 2x^2+2y^2$ gives
+\[
+ 2Z_{4t}\leq Z_t+48(N_{4t}-N_t),\qquad
+ Z_r\leq\frac{3}{2k^2r}+48N_r.
+\]
+The second estimate follows from $(x+y)^2\leq3x^2/2+3y^2$.
+Sum the first over $t=r,4r,\ldots,4^{n-1}r$, retaining the initial
+$-48N_r$ until it cancels. This gives
+\[
+ \sum_{i=0}^{n-1}Z_{4^{i+1}r}\leq\frac{3}{2k^2r}+48N_\tau .
+\]
+A final Cauchy--Schwarz inequality, $\sum g_I\leq G_\tau$ and
+$m^2N_\tau\leq G_\tau$ prove \eqref{weightedgrowth}. Its right
+side is bounded above by $(8G_\tau+m^2/(8k^2r))^2$.
+On return this gives \eqref{logreturn}.
+\end{proof}
+
+Lean checks \lean{energyDefect_column}, \lean{speed_energyDefect},
+\lean{coupled_virial}, \lean{energyDefect_virial},
+\lean{field_defect_increment}, \lean{travel_increment},
+\lean{scale_costs}, \lean{ruler_growth}, \lean{ruler_virial_bound}
+and \lean{recurrent_log_gap}. The bound is sensitive to the
+\emph{sign} of the change in \eqref{virialdef}. A failure to
+return contributes through $2\calE W_\tau$.
+
 \subsection{A strict bound without a return}\label{manyscales}
 
 The cost of spreading out can itself exclude equality. Assume a
@@ -650,11 +846,8 @@ for any reference time $r>0$ and all $\tau\geq r$,
 \end{equation}
 with $c>0$ independent of $r$ and $b_r>0$ finite.
 
-At any time when each weighted difference below is integrable, put
-\begin{equation}\label{virialdef}
- W_\tau=\sum_{i=1}^3\int x_i
-    \big(T^{0i}(\tau,x)-T^{0i}(0,x)\big)\,\dd x .
-\end{equation}
+Assume the weighted differences in \eqref{virialdef} are integrable
+at the observation times.
 Under the uniform action bound, $|W_\tau|/\log(\tau/r)\to0$
 along any sequence of such times tending to infinity implies
 $|\calE|<m$.
@@ -670,92 +863,20 @@ following weaker conditions on the action suffices for $|\calE|<m$.
 \end{theorem}
 
 \begin{proof}
-Assume $|\calE|=m$. The sign of $\calE-ms_\tau$ is fixed up to
-zero. The identity
+At $|\calE|=m$ the sign of $\calE-ms_\tau$ is fixed up to zero,
+so $G_\tau=2mD_\tau$. For $\mathcal A_\tau\leq L$ at all times
+we have $A_I/h\leq4L/3$ and hence $w_t\geq m/\sqrt{m^2+4L/3}$.
+Theorem~\ref{grid} gives
 \[
- m D_\tau=\int_\tau(m^2\rho-m\calE\sigma)
+ \eta n\frac{m}{\sqrt{m^2+4L/3}}
+ \leq 16D_\tau+\frac{m}{8k^2r},\qquad 4^nr\leq\tau .
 \]
-has nonnegative integrand, so $D_\tau$ is nondecreasing. Write
-$J_\tau=\int_\tau|\bj|$ and $N_\tau=\int_\tau\rho|\bv|^2$.
-By \eqref{decompose} with unit mass and scalar mean $s_\tau$,
-\begin{equation}\label{timecost}
- N_\tau\leq\tau(1-s_\tau^2)\leq 2D_\tau/m,\qquad
- (J_t-J_s)^2\leq(t-s)(N_t-N_s)\quad(0<s\leq t).
-\end{equation}
-The last inequality uses Cauchy--Schwarz only on the interval
-$(s,t]$ and unit spatial normalization.
+Taking the largest admissible $n$ gives \eqref{growthlaw} with
+\[
+ c=\frac{\eta m}{16\sqrt{m^2+4L/3}\log 4}.
+\]
 
-The column equation implies
-$\partial_t\rho+\nabla\cdot\bj=0$. For any compact spatial $C^1$
-test $f$ and $0\leq t\leq\tau$ this gives
-\[
- \left|\int f(x)\big(\rho(t,x)-\rho(0,x)\big)\,\dd x\right|
- \leq 3\max_i\|\partial_i f\|_\infty J_\tau .
-\]
-Take a smooth $0\leq f\leq1$ equal to one on the unit cube in
-the maximum norm and zero outside the cube of half-width two.
-Use $f(x/r)$ with $r=r_*+12\max_i\|\partial_i f\|_\infty J_\tau$.
-By integrability, $r_*>0$ can be chosen so that the initial test
-integral is at least $3/4$ for every $r\geq r_*$. The change is
-at most $1/4$. Thus a single cube of half-width
-$R_\tau=A+CJ_\tau$ contains at least half the charge throughout
-the interval, for fixed $A,C>0$. No initial spatial moment enters.
-
-Apply the single-slice version of \eqref{corecost} to the enclosing
-ball of radius $\sqrt3 R_{4t}$. Use only the interval $I=(t,4t]$,
-of length $h=3t$. With $\int_I$ including all space, set
-\[
- F_I=\int_I M^{00},\qquad A_I=\int_I|H_s\Psi|^2,\qquad
- d_I=D_{4t}-D_t,\qquad w_t=\frac{m}{\sqrt{m^2+A_I/h}}.
-\]
-Then
-\begin{equation}\label{localcost}
- \frac{q^2h}{32\pi\sqrt3}\leq R_{4t}F_I,\qquad
- mF_I^2\leq 2d_I(m^2h+A_I) .
-\end{equation}
-The first inequality uses at least half the charge on each slice.
-For the second, take the real $L^2$ pairing on $I$ of
-\[
- U=m\Psi-\calE\beta\Psi,\qquad V=H_s\Psi+m\beta\Psi .
-\]
-The displacement divergence gives
-$\operatorname{Re}\int_I(\beta\Psi)^\dagger H_s\Psi=0$
-by subtracting the two vanishing integrals on $(0,4t]$ and $(0,t]$.
-Consequently
-\[
- \|U\|^2=2m d_I,\qquad \|V\|^2=m^2h+A_I,\qquad
- \operatorname{Re}\ip{U}{V}=-m F_I .
-\]
-Indeed the matter energy integrates to $h\calE-F_I$ and the
-number density to $h$. Cauchy--Schwarz proves \eqref{localcost}.
-The trace gap here is the \emph{increase} on $I$, which lets us add
-costs without counting an early contribution multiple times.
-
-Put $Z_t=R_t^2/t$ and $\kappa=q^2/(32\pi\sqrt2)$.
-Combining \eqref{localcost} and using $h/(4t)=3/4$ gives
-\[
- (\kappa w_t)^2\leq 4d_I\,mZ_{4t},\qquad
- \kappa w_t\leq d_I+mZ_{4t}.
-\]
-The second inequality of \eqref{timecost} and
-$(x+y)^2\leq 2x^2+2y^2$ give
-$2Z_{4t}\leq Z_t+3C^2(N_{4t}-N_t)$.
-Adding over $t=r,4r,\ldots,4^{n-1}r$ and using $mN_\tau\leq2D_\tau$
-now gives the weighted estimate
-\begin{equation}\label{weightedgrowth}
- \kappa\sum_{i=0}^{n-1}w_{4^i r}
- \leq mZ_r+(1+6C^2)D_\tau,\qquad 4^n r\leq\tau .
-\end{equation}
-For $\mathcal A_\tau\leq L$ we have $A_I/h\leq4L/3$ and hence
-$w_t\geq m/\sqrt{m^2+4L/3}$. Taking the largest admissible $n$
-proves \eqref{growthlaw}.
-
-Finally, let $R\to\infty$ in \eqref{window}. On the right use
-$|R\sin(x_i/R)|\leq |x_i|$ and integrability of the weighted
-\emph{difference}. Summing over $i=j$ gives
-\begin{equation}\label{changeformula}
- W_\tau=\tau\calE-m\int_\tau\sigma,\qquad |W_\tau|=D_\tau .
-\end{equation}
+By \eqref{changeformula}, $|W_\tau|=D_\tau$.
 For $|\calE|>m$, the elementary bound
 $D_\tau\geq\tau(|\calE|-m)$ already gives at least linear growth.
 For equality, \eqref{growthlaw} excludes a sublogarithmic sequence
@@ -775,15 +896,13 @@ condition. The second gives
 contradicting convergence by the harmonic series.
 \end{proof}
 
-Lean checks the transport test and both interval estimates
-(\lean{dirac_continuity}, \lean{travel_increment},
-\lean{transport_test}, \lean{transport_field}, \lean{field_increment}),
-the summation and growth
-(\lean{weighted_step}, \lean{weighted_growth},
-\lean{traceGap_log_lower}) and the virial criteria
-(\lean{coupled_virial}, \lean{sublog_virial_strict},
-\lean{bounded_virial_alternative}, \lean{sparse_virial_strict},
-\lean{log_square_virial_strict}). The travelling tensor example
+Lean also checks a proof with compact cube tests
+(\lean{dirac_continuity}, \lean{transport_test}, \lean{transport_field},
+\lean{field_increment}, \lean{weighted_step}, \lean{weighted_growth},
+\lean{traceGap_log_lower}). The virial consequences are proved in
+\lean{sublog_virial_strict},
+\lean{bounded_virial_alternative}, \lean{sparse_virial_strict} and
+\lean{log_square_virial_strict}. The travelling tensor example
 gives $W_\tau=\tau\calE$ (\lean{travelling_virial}).
 Logarithmic growth is consistent with $D_\tau/\tau\to0$.
 The strict bounds require separate information about the signed

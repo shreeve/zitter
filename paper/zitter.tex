@@ -610,6 +610,28 @@ charge in a moving ball and the average field energy
 charge costs at least $am/4$ with $a=q^2/(4\pi)$
 (\lean{zitter_field_cost}). The matter contribution can be negative.
 
+One initial reading also gives a test for an unknown shape.
+At unit normalization the field energy on any slice with finite
+field energy is at least $kq^2U^2/\pi^2$, where $U$ is its
+weighted reading (\lean{weighted_gauss}). The spatial current
+limits how fast this reading can change (\lean{ruler_transport}).
+Suppose $m>0$, the initial reading is at least $1/2$, momentum
+density returns at $\tau>0$ and the mean squared spatial Dirac
+action is at most $m^2$ over this interval. Then
+\[
+ m^2\geq\mathcal E^2+
+ \left[\frac{q^2}{9\pi^2(k^{-1}+4\tau)}\right]^2
+\]
+(\lean{ruler_mass_lower}). With $k=2m$, $m\tau\leq\pi$ and
+$a\geq1/138$ the sharper transport estimate gives
+$1-|\mathcal E|/m>9\cdot10^{-6}$ (\lean{half_reading_gap}).
+This tests a specified size and time. The reading is a weighted
+average at the initial time, distinct from the mean charge in a
+moving ball. The finite-time extension treats either energy sign
+and includes the change of the spatial moment of momentum when
+there is no exact return (\lean{ruler_growth},
+\lean{ruler_virial_bound}, \lean{recurrent_log_gap}).
+
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope

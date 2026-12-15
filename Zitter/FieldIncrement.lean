@@ -3,12 +3,12 @@ Copyright (c) 2026 Steve Shreeve. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Shreeve
 -/
-import Zitter.GapGrowth
+import Zitter.EnergyDefect
 
 /-!
 # Field cost on an arbitrary time interval
 
-At |E| = m compare mψ − Eβψ with the full covariant energy column
+For arbitrary signed E compare mψ − Eβψ with the full covariant energy column
 Hₛψ + mβψ. Their cross term integrates to minus m times the field
 energy integral. The exact cancellation on each interval is what
 allows the trace and action costs of disjoint intervals to be added.
@@ -104,18 +104,17 @@ private theorem cross_energy (eq : DiracMatrixA m 1 q a ψ) (hψ : Differentiabl
   rw [pairing, totalStress, fieldDensity, add_sub_cancel_right, matter_energy_split eq hψ]
   rfl
 
-/-- At absolute energy m, on any interval (Q,P], the squared
-field integral is controlled by the trace gap acquired DURING that
-interval and its own integrated action. The action need only be
-integrable up to P. A bound on its long-time growth is unnecessary. -/
-theorem field_increment (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
+/-- Arbitrary signed energy. The squared field integral uses only the
+increase of the squared column discrepancy over the same interval.
+No return, moment hypothesis or absolute energy threshold is required. -/
+theorem field_defect_increment (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
     (ha : ContDiff ℝ 2 a) (hψ : ContDiff ℝ 2 ψ) (charge : ∀ t, chargeAt ψ t = 1)
     (hd : ∀ i j, Decaying (totalStress q a ψ i j)) (hq : 0 < Q) (le : Q ≤ P)
     (hv : Integrable (actionDensity q a ψ) (slab P))
-    (energy : (∫ x, totalStress q a ψ 0 0 0 x) = E) (hm : 0 < m) (sat : |E| = m) :
+    (energy : (∫ x, totalStress q a ψ 0 0 0 x) = E) :
     Integrable (fieldDensity a) (slabBetween Q P) ∧
-    m * (∫ z, fieldDensity a z ∂slabBetween Q P)^2 ≤
-      2 * (traceGap m E ψ P - traceGap m E ψ Q) *
+    m^2 * (∫ z, fieldDensity a z ∂slabBetween Q P)^2 ≤
+      (energyDefect m E ψ P - energyDefect m E ψ Q) *
         (m^2*(P-Q) + ∫ z, actionDensity q a ψ z ∂slabBetween Q P) := by
   have hp := hq.trans_le le
   let I := slabBetween Q P
@@ -169,11 +168,34 @@ theorem field_increment (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a 
     rw [H, integral_sub hi₄ hi₃, integral_sub hi₁ hi₂, integral_const_mul,
       integral_const_mul, integral_const_mul, integral_sub (ht.mono_measure sub) hf, tot, N, D]
     ring
-  obtain ⟨ig', gap⟩ := gap_column_integral hψ.continuous charge hm sat hq le
-  have j := integral_columnPair (u := g) (v := w) ig' hw ig
-  rw [G, W, gap] at j
-  refine ⟨hf, (mul_le_mul_iff_right₀ hm).mp ?_⟩
-  unfold I at j
-  linarith only [j]
+  obtain ⟨ig', gap⟩ := energyDefect_column hψ.continuous charge hp m E
+  have j := integral_columnPair (u := g) (v := w) (ig'.mono_measure sub) hw ig
+  rw [G, W] at j
+  have diff : (∫ z, waveCurrent (g z) 0 ∂I) = energyDefect m E ψ P - energyDefect m E ψ Q := by
+    rw [integral_between hq.le le ig', gap, (energyDefect_column hψ.continuous charge hq m E).2]
+  rw [diff, mul_pow, neg_sq] at j
+  exact ⟨hf, j⟩
+
+/-- At absolute energy m, on any interval (Q,P], the squared
+field integral is controlled by the trace gap acquired DURING that
+interval and its own integrated action. The action need only be
+integrable up to P. A bound on its long-time growth is unnecessary. -/
+theorem field_increment (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
+    (ha : ContDiff ℝ 2 a) (hψ : ContDiff ℝ 2 ψ) (charge : ∀ t, chargeAt ψ t = 1)
+    (hd : ∀ i j, Decaying (totalStress q a ψ i j)) (hq : 0 < Q) (le : Q ≤ P)
+    (hv : Integrable (actionDensity q a ψ) (slab P))
+    (energy : (∫ x, totalStress q a ψ 0 0 0 x) = E) (hm : 0 < m) (sat : |E| = m) :
+    Integrable (fieldDensity a) (slabBetween Q P) ∧
+    m * (∫ z, fieldDensity a z ∂slabBetween Q P)^2 ≤
+      2 * (traceGap m E ψ P - traceGap m E ψ Q) *
+        (m^2*(P-Q) + ∫ z, actionDensity q a ψ z ∂slabBetween Q P) := by
+  obtain ⟨hi, w⟩ := field_defect_increment eq src ha hψ charge hd hq le hv energy
+  obtain ⟨_, gap⟩ := gap_column_integral hψ.continuous charge hm sat hq le
+  obtain ⟨ig', e⟩ := energyDefect_column hψ.continuous charge (hq.trans_le le) m E
+  rw [integral_between hq.le le ig', e,
+    (energyDefect_column hψ.continuous charge hq m E).2] at gap
+  rw [gap] at w
+  refine ⟨hi, (mul_le_mul_iff_right₀ hm).mp ?_⟩
+  linarith only [w]
 
 end Zitter.SelfField
