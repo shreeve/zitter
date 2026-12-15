@@ -215,6 +215,28 @@ seeing v = 1. In fact, for any finite mode in this family at nonzero
 mass, no path with lightlike readings accumulating at an event can
 follow the current even at that event.
 
+**What if the spot is free to slide?** Imagine a bead on a
+tilted hoop. Rotate the whole hoop about a vertical axis. A
+painted dot on the hoop traces a horizontal circle. A sliding
+bead can move faster. At slow rotation the bead can still
+maintain unit speed by sliding.
+
+For the same round family, allow **any** differentiable path
+through flashes at all times. A speed limit V requires
+2m ≤ (1+√2)V. Equality forces the inner equator and zero axial
+dipole. Every allowed positive m has an example with speed
+exactly V. So at light speed the upper endpoint survives and
+the lower endpoint disappears. If we drop the density condition,
+all positive masses work at every positive speed.
+
+Two flashes also give a clock. Convert each position to its
+unit vector on the Hopf sphere using the known field geometry.
+The smaller angle between the two unoriented axes is
+2m times the elapsed time, up to a quarter turn. The flashes
+may come from different curves. For longer gaps the result can
+fold back on itself. This is a mass measurement in an external
+field and requires a calibrated time gap.
+
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
 normalized wave with such a return has absolute energy strictly below m. Even without
@@ -346,6 +368,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Round density test** | Use the prescribed Hopf family at unit length. On a fixed time slice require finite nonzero charge and constant density on the entire sphere of radius one about the field center. | For the current test impose the full Dirac equation and zero spatial action at all times, with unit charge on the test slice. Project onto n = N/R for either sign of g. Add a fourth position (1,0,0) to the three above. The sphere condition is a separate input to this test. |
 | **Prescribed current curves** | Take a C² Dirac wave in the prescribed Hopf family at unit length, with zero spatial action everywhere and finite nonzero charge on one slice. At positive density define a curve by dx/dt = j/ρ in coordinate time. This definition carries no particle postulate. | A length reading uses known spatial units and an identified lightlike event. Count the full trace to the first spatial stop, including repeated laps. A change of parameter has continuous positive derivative. Endpoint inversion off the axis assumes at most half a turn before the stop. Matching the loop radius to 1/(2m) is an additional test. |
 | **Prescribed rotating patterns** | Use the prescribed current-curve inputs. A lightlike reading has positive density and zero current square. Test a path off the axis whose Hopf ratio is a constant times exp(−iωt), with m and ω positive. Necessity uses readings accumulating at a finite time. The converse for a specified pair excludes nodes along the path. | Roundness requires constant density on one unit sphere at one time. Horizontal circles are centered on the field axis. The optional constraint rω = 1 fixes the speed of the label. No transport law is imposed on that label. The local speed limit instead uses positive density, a lightlike event and a tangent along the field in coordinate time. |
+| **Prescribed flash paths** | Use the prescribed current-curve inputs. A track is differentiable for all real times with time component t and a lightlike reading everywhere. The speed cap uses the Euclidean spatial norm in this field frame. The round case needs constant density on one unit sphere at one time. | No prescribed shape, speed or tangency is part of the track definition. The spectrum tests a separate constant speed at positive m. The two-position clock uses magnitude 5, unit charge, known field geometry, identified lightlike events and a calibrated positive gap with phase advance at most π/2. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -416,6 +439,9 @@ out every choice in a stated class.
 | One round shell forces strength magnitude 5, two moving fibres, zero axial dipole and angular rate 2m. The allowed heights and radii trace a torus. | `ring_five`, `round_shell_ring`, `round_level_spectrum`, `rotated_zero_torus` | Theorem | prescribed rotating patterns |
 | Light-speed labels select two equatorial values or a full mass interval at variable height. The angle with the current is 45° or 135°. | `round_zitter_spectrum`, `round_mass_interval`, `round_level_angle` | Conditional | unit field length, round density |
 | The normalized sector overlap gives a local clock where visible. Even instantaneous tangency isolates massive lightlike events. Nearby speeds give the absolute mass. | `current_contrast_mass`, `hopf_current_isolated`, `light_speed_mass`, `velocity_residual` | Theorem | prescribed current curves, calibrated time |
+| At strength magnitude 5 one flash with its current direction gives the instantaneous velocity field. Two positions alone give a folded cosine of the mass phase. | `round_flash_map`, `round_flash_dipole`, `round_flash_correlation`, `two_flash_mass` | Theorem | prescribed flash paths |
+| With one round shell a path at speed at most V requires 2m ≤ (1+√2)V. A dipole term strengthens the bound. Equality forces uniform motion on the inner equator. | `round_track_bound`, `round_track_dipole_bound` | Theorem | prescribed flash paths |
+| Every allowed constant speed occurs. Without the round shell every positive speed occurs at each positive m and every allowed strength magnitude above three. | `round_track_spectrum`, `round_track_light`, `hopf_track_spectrum` | Theorem | prescribed flash paths |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -504,6 +530,9 @@ Run `python3 -B scripts/check_spots.py` with NumPy to test the rotating
 pattern using the Dirac matrices. The script checks six windings and compares
 the readings of a stationary probe, a probe initially moving with the current
 and a probe following the pattern.
+Run `python3 -B scripts/check_tracks.py` with NumPy for the two-position
+clock, its long-gap control, spatial integration of the dipole, and speed
+checks on sliding and current paths.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -587,6 +616,10 @@ the free matrix derivation and the main spacetime-algebra development.
 | `RingEndpoints`, `RoundMassInterval`, `LevelAngle`, `RingTangency`, `RotatingTorus` | Endpoint radii, conditional mass interval, inclination and a single wave with all the circles |
 | `SectorContrast`, `ContrastLight`, `SignedPair`, `ContrastTransport`, `ContrastDerivative`, `ContrastReadout`, `TangentIsolation` | Relative phase and isolation of null events for arbitrary paths tangent at one point |
 | `CurrentCone`, `ConeReference`, `ConeLimit`, `LightSpeedMass`, `VelocityResidual` | A speed-only mass limit, dependence on the tangent and a residual formula |
+| `TiltedCircle`, `NullTrack`, `SlidingTrack` | Exact tracer, rotating and sliding labels, launch angle and reunions |
+| `HopfMetric`, `FlashClock` | Angular speeds, instantaneous field from a flash, mass from two locations |
+| `TrackArgument`, `TrackPenalty`, `InnerCircle` | Bounded angle, averaging over four phases, sharp speed bound and its equality case |
+| `ColumnScale`, `TrackBound`, `TrackSpectrum` | Normalization, dipole correction and constant-speed existence with and without roundness |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

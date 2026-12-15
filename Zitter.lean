@@ -290,6 +290,17 @@ import Zitter.ConeLimit
 import Zitter.LightSpeedMass
 import Zitter.RotatingTorus
 import Zitter.VelocityResidual
+import Zitter.TiltedCircle
+import Zitter.NullTrack
+import Zitter.SlidingTrack
+import Zitter.HopfMetric
+import Zitter.FlashClock
+import Zitter.TrackArgument
+import Zitter.TrackPenalty
+import Zitter.InnerCircle
+import Zitter.ColumnScale
+import Zitter.TrackBound
+import Zitter.TrackSpectrum
 import Zitter.ChoquardSlope
 import Zitter.RadialShell
 import Zitter.RadialResponse

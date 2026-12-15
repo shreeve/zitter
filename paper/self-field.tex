@@ -2682,6 +2682,208 @@ keeps $V=1$ and returns zero. The speed test requires a
 calibrated clock and cannot fix an absolute mass from the
 equations alone.
 
+\subsection{Two flash positions as a clock}\label{flashclock}
+
+Keep the prescribed field and assumptions of
+Theorem~\ref{motionresult}. Suppose $|g|=5$, the charge is one,
+and the density is constant on the unit sphere at one time.
+Theorems~\ref{roundmodes} and \ref{threereadings} apply,
+with the sector flip for the opposite field orientation.
+Here $L$ is the unit vector in \eqref{wholecurrent}. It is
+computed from position alone, using the known center, axes and
+length of the field.
+
+At an event $(t,\mathbf x)$ write $s=s(t,\mathbf x)$ for the
+signed speed. For any real $\sigma$,
+\[
+ |S(t)-\sigma L(\mathbf x)|^2=1+\sigma^2-2\sigma s.
+\]
+In particular, at a flash $s=\pm1$ and $S(t)=sL(\mathbf x)$.
+Thus the event and its sign determine the instantaneous current
+throughout space. Taking the first component gives
+$3D_z(t)=s(2|\eta|^2-1)$
+(\lean{round_flash_distance}, \lean{round_flash_map},
+\lean{round_flash_dipole}). At a nearly lightlike reading,
+choosing the nearer sign gives squared error $2(1-|s|)$
+in $S(t)$.
+
+Even without either sign, two independently chosen flashes at
+$(t,\mathbf x)$ and $(r,\mathbf y)$ give
+\begin{equation}\label{flashpair}
+ |L(\mathbf x)\cdot L(\mathbf y)|=|\cos(2m(t-r))|
+\end{equation}
+by \eqref{threecorrelation}. With $m\geq0$, $t>r$ and
+$2m(t-r)\leq\pi/2$, take the arccosine and divide by $2(t-r)$
+to recover $m$. If one flash is available at each time, the
+first positive gap giving orthogonal vectors is $\pi/(4m)$
+for $m>0$. The choices can jump between the two fibres
+(\lean{round_flash_correlation}, \lean{two_flash_mass},
+\lean{flash_first_orthogonal}). Without a bound on the gap,
+phases $\pi/4$ and $3\pi/4$ already give the same result.
+These are measurements with a calibrated clock.
+
+\subsection{A sharp speed limit for arbitrary paths of flashes}\label{tracklimit}
+
+We now ask how fast one must move to \emph{keep} seeing a
+flash. A track is a differentiable path $(t,\mathbf x(t))$,
+defined for every real $t$, with a null reading everywhere.
+It has no prescribed shape. Its spatial speed $v$ need not be
+the local current speed, which is one by definition at a flash.
+All lengths here are in field units.
+
+\begin{theorem}\label{tracktheorem}
+Keep the hypotheses of Theorem~\ref{motionresult}, with $m>0$.
+Suppose the density is constant on the unit sphere at one time.
+A track satisfying $v(t)\leq V$ forces $|g|=5$ and
+\begin{equation}\label{trackdipole}
+ 2m+\frac{9V}{16}\left(D(t)^2+D(t+\pi/(4m))^2\right)
+ \leq (1+\sqrt2)V .
+\end{equation}
+Here $D$ is the integral of $(\mathbf x\times\bj)_z$ divided
+by the number charge. In particular, $2m\leq (1+\sqrt2)V$.
+Equality in this last bound forces $D\equiv0$ and a horizontal
+circle centered on the axis at zero height, of radius
+$\sqrt2-1$ and constant angular velocity $2m$ or $-2m$.
+
+Conversely, for $q\ne0$ and $|g|=5$, there is a normalized
+round solution with a track of \emph{constant} speed $V$ if and
+only if $2m\leq(1+\sqrt2)V$. Thus at unit speed the upper
+endpoint of \eqref{spotinterval} survives, and all positive
+masses below it occur.
+\end{theorem}
+
+\begin{proof}
+Normalize by constant multiplication and use the flip to
+work at positive strength. Neither operation moves a flash.
+The flip changes the sign of $D$, which drops out of
+\eqref{trackdipole}. The round shell leaves strengths three
+and five. At three the null condition
+$e^{2\ii mt}a_-=\pm a_+$ has constant coefficients and cannot
+hold at two times separated by $\pi/(4m)$ with nonzero density
+(\lean{round_rescale}, \lean{track_not_three}).
+
+Write $U=\alpha$, $W=\beta_1$ for the unitary pair in
+\eqref{linearpair}, evaluated on the track. Then
+\[
+ e^{2\ii mt}W=\epsilon U,\qquad |U|^2=|W|^2=1/2 .
+\]
+The sign $\epsilon$ is constant by continuity. Put
+$F=1+\operatorname{Re}\eta=2/R$. Differentiation of the
+stereographic chart gives
+\[
+ F^2v^2=|\dot\xi|^2+|\dot\eta|^2=|\dot U|^2+|\dot W|^2
+        =\tfrac12\left(l^2+(l-2m)^2\right),
+\]
+where $\dot U=\ii lU$, $\dot W=\ii(l-2m)W$.
+In particular $m\leq Fv$ (\lean{hopf_metric},
+\lean{unitary_track_sign}, \lean{unitary_track_motion}).
+The inverse transformation gives $\eta=\bar bU+\bar dW$.
+Expanding its squared modulus and using \eqref{centerspeed},
+\begin{align*}
+ |\eta|^2&=1/2+X(t),&
+ X(t)&=\operatorname{Re}(\epsilon\bar b d\,e^{2\ii mt}),\\
+ D(t)^2+D(t+\pi/(4m))^2&=4|bd|^2/9 .
+\end{align*}
+It suffices to prove $2m\leq(1+\sqrt2-|bd|^2/4)V$.
+For $V\geq m$ this follows from $|bd|\leq1/2$.
+
+Suppose $V<m$. Then $\operatorname{Re}\eta>0$ everywhere.
+If $|b|\geq|d|$ take $A=\arg(\bar b U)$, otherwise take
+$A=-\arg(\bar d W)$. The larger summand cannot be on the
+nonpositive real ray since the real part of the sum is
+positive. The principal angle is differentiable, $|A|\leq\pi$,
+and $A'$ equals $l$ or $2m-l$. Bounding the other rate gives
+\begin{equation}\label{anglegain}
+ A'\geq 2m-\sqrt2\,FV .
+\end{equation}
+No continuity of the derivative is needed
+(\lean{unitary_track_argument}, \lean{unitary_argument_floor}).
+
+Set $\tau=\pi/(4m)$ and average \eqref{anglegain} at
+$t,t+\tau,t+2\tau,t+3\tau$. For opposite phases let
+$u=|\eta(t)|$ and $w=|\eta(t+2\tau)|$. Then $u^2+w^2=1$ and
+\[
+ 2-\sqrt2(u+w)-X(t)^2
+   =\tfrac12(\sqrt2-u-w)^2+\tfrac14(u-w)^4\geq0 .
+\]
+Use the same inequality for the other pair.
+Since $X(t)^2+X(t+\tau)^2=|bd|^2$, the four-term average
+of $\sqrt2 F$ is at most $1+\sqrt2-|bd|^2/4$.
+The four-term average of $A$ is bounded. Its derivative
+cannot have a uniformly positive lower bound, by the mean
+value theorem. This proves \eqref{trackdipole}
+(\lean{unitary_four_phases}, \lean{unitary_shift_floor},
+\lean{unitary_track_penalty}, \lean{round_track_dipole_bound}).
+
+If $2m=(1+\sqrt2)V$, then $bd=0$, so only the dominant
+term remains, and $\sqrt2\operatorname{Re}\eta=\cos A$.
+Equation~\eqref{anglegain} now reads $A'\geq V(1-\cos A)$.
+The angle is nondecreasing. A positive value would force a
+positive lower bound for $A'$ on the entire future half-line.
+A negative value would do the same in the past. Hence $A=0$,
+$\eta=1/\sqrt2$, and the remaining coordinate $\xi$ has
+modulus $1/\sqrt2$ and rotates at $\pm 2m$. Inverting the
+chart proves the equality statement (\lean{bounded_angle_zero},
+\lean{unitary_inner_circle}, \lean{round_track_bound}).
+
+For the converse, take the identity mixing in
+\eqref{linearpair}. Use the spatial circle
+\[
+ P(\theta)=(1+\sqrt2\cos\theta,\sin\theta,-\sin\theta),
+ \qquad r(\theta)=\sqrt2+\cos\theta .
+\]
+It satisfies $\eta=-\xi$. Rotating it about the vertical axis
+by $2mt$ produces a moving fibre of flashes. Allow $\theta$
+to depend on time. Direct differentiation gives
+\begin{equation}\label{slidingspeed}
+ v^2=\dot\theta^2+(\dot\theta+2mr(\theta))^2 .
+\end{equation}
+Fixed $\theta$ realizes all speeds from $2m(\sqrt2-1)$
+through $2m(\sqrt2+1)$. For larger $V$, put $w=2mr(\theta)/V$
+and solve
+\[
+ \dot\theta=-V T(w),\qquad T(w)=\frac{w+\sqrt{2-w^2}}{2}.
+\]
+On $0\leq w\leq1$ we have $0<T\leq1$. The integral of $1/T$
+in the angular variable has derivative at least one. Its
+global inverse evaluated at $-Vt$ gives the required path,
+with $v=V$ by \eqref{slidingspeed}. The same wave at each
+fixed mass supplies the entire range of speeds
+(\lean{sweptCircle_speed_sq}, \lean{slideRate_curve},
+\lean{rotated_zero_all_speeds}, \lean{round_track_spectrum}).
+\end{proof}
+
+For comparison, the actual current tracer launched from
+$P(\theta)$ at time zero follows the \emph{fixed} circle
+\[
+ P\left(\theta+\frac{\sin(2mt)}{2m\sqrt2}\right).
+\]
+The tangent $P'=\sqrt2\,\bn$ and signed speed $\cos(2mt)$
+verify \eqref{followj}. If the unsliding label has unit speed,
+the launch angle is $45^\circ$. The tracer stops at $\tau$
+and returns to its initial spatial point at $2\tau$, when
+the label is opposite. They coincide precisely at full turns,
+since the tracer keeps $\eta/\xi=-1$ and the label has
+$\eta/\xi=-e^{-2\ii mt}$
+(\lean{tiltedTrace_step}, \lean{tiltedTrace_angle},
+\lean{tiltedTrace_meets}).
+
+Without the round shell, every strength magnitude $3+2k$,
+$k\geq1$, allows every positive $m$ and every constant
+speed $V>0$. Take radius $V/(2m)$ and height one in
+\eqref{spotprojection}, and use Theorem~\ref{windtest}
+with $n=1$. A stop, even instantaneous, is impossible
+on a massive track by the isolation argument of
+Section~\ref{coneclock} (\lean{nullTrack_moving},
+\lean{hopf_track_spectrum}).
+
+The script \texttt{scripts/check\_tracks.py} uses the current
+matrices for general unitary pairs. It compares the inferred
+dipole to spatial quadrature, tests \eqref{flashpair} on
+both fibres, and checks the speeds from positions along
+sliding and current paths. It also tests a time gap that
+aliases the mass to one third of its value.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -3796,7 +3998,9 @@ model. The Lean development separates the following levels of proof.
  sharp dipole estimate are checked without a spectral assumption.
  The same applies to the polynomial classification, the angular
  and spatial tests, and the local measurement at a lightlike
- event. All of these use a prescribed field.
+ event. Lean also checks the two-position clock, the speed bound
+ for arbitrary tracks with its equality case, and the sliding
+ construction. All of these use a prescribed field.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,

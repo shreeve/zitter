@@ -706,71 +706,66 @@ nonzero even once there, then $m=d$ (\lean{readout_mass}).
 The squared speed must vary somewhere at angular frequency
 $4|m|$ (\lean{clock_current_square}, \lean{clock_speed_varies}).
 
-The companion paper checks a unit-charge example using the
-magnetic zero mode of Loss and Yau. Two copies at opposite
-rates solve Dirac. Their current reverses along the field at
-each point. A single copy makes both sides of the readout
-zero. Gauss's law fails everywhere for the pair
+A normalized pair of copies of the Loss--Yau magnetic zero
+mode at opposite rates solves Dirac, with current reversing
+along the field. One copy gives zero on both sides of the
+readout. The pair fails Gauss's law everywhere
 (\lean{lossClock_dirac}, \lean{lossClock_readout},
 \lean{silent_loss_mode}, \lean{lossClock_gauss}).
-At any length $\ell$ the peak axial dipole in bare magnetons
-is $m\ell$ for $m>0$. Its product with the prescribed field
-energy in units of $m$ equals $9\pi^2/q^2$, the magnetic
-helicity in this gauge. The product exceeds $968$ for
+Its peak axial dipole in bare magnetons is $m\ell$ for
+$m>0$ and field length $\ell$. Multiplying by field energy
+in units of $m$ gives the helicity $9\pi^2/q^2>968$ for
 $0<q^2/(4\pi)\leq1/137$ (\lean{hopf_dipole},
 \lean{loss_clock_helicity}, \lean{loss_peak_cost}).
-The oscillating dipole averages to zero. These calculations
-supply no absolute mass scale.
 
-More generally, scale the same potential by $g/3$.
-Phase closure on a field line and a bound on the spatial
-derivatives give the known list $|g|=3+2k$, $k=0,1,\ldots$.
-Each value admits finite spatial zero modes at every mass
+Scaling this potential by $g/3$ gives nonzero square-integrable
+spatial zero modes precisely for $|g|=3+2k$, $k=0,1,\ldots$, at any mass
 (\lean{hopf_slice_spectrum}, \lean{hopf_spectrum}).
-For normalized Dirac solutions of this type the absolute axial
-dipole integral in current units times field energy is at most
-the helicity, with equality precisely for equal or opposite
-halves throughout the slice (\lean{hopf_helicity_sharp}).
+For normalized pairs, the absolute axial dipole integral in
+current units times field energy is at most the helicity.
+Equality holds exactly for equal or opposite halves
+throughout the slice (\lean{hopf_helicity_sharp}).
+For positive $g$ the modes are pairs of degree-$k$ homogeneous
+forms. A uniform unit sphere at one time forces radial
+density, possible only at $|g|=3,5$ for nonzero modes.
+Four signed speeds distinguish them
+(\lean{hopf_pair_classification}, \lean{radial_shell_iff},
+\lean{hopf_round_spectrum}, \lean{round_scatter}).
+At $g=5$ the axial dipole can vanish identically with local
+signed speed $-\cos(2mt)$. For unitary pairs three readings
+determine the current and have dot product $\cos(2m\Delta t)$
+across times (\lean{hidden_clock}, \lean{unitary_spatial_current},
+\lean{unitary_correlation}).
 
-At $g=5$ a normalized pair can have zero axial dipole
-for all time and a local signed speed $-\cos(2mt)$.
-For unitary pairs of linear forms three spatial readings
-determine the current. Their dot product across times reads
-$\cos(2m\Delta t)$ (\lean{hidden_clock},
-\lean{unitary_spatial_current}, \lean{unitary_correlation}).
-The time scale is external.
-
-For $g=3+2k$ every finite spatial zero mode is a pair of
-degree-$k$ homogeneous forms. Constancy of density on the unit
-sphere at one time forces the full radial profile. Only
-$|g|=3,5$ allow nonzero round modes. Four signed speeds distinguish
-the two cases at one time (\lean{hopf_pair_classification},
-\lean{radial_shell_iff}, \lean{hopf_round_spectrum},
-\lean{round_scatter}).
-
-In this prescribed family, follow the velocity $\mathbf j/\rho$
-at positive density. A nonzero mass excludes even a short lightlike
-segment. From a lightlike crossing to the first stop the distance
-along the line is $1/(2m)$ for $m>0$. On a loop of that radius
-the angle is one radian. The same distance occurs on the straight
-axis. At zero mass an example follows the unit lightlike helix
+In this family the velocity $\mathbf j/\rho$ admits no
+lightlike segment at $m>0$. From a flash ($\rho>0$ and
+$|\mathbf j|=\rho$) to the first stop it covers $1/(2m)$
+along the line, one radian on a loop of that radius. A
+massless example follows the unit lightlike helix
 (\lean{hopf_no_zitterPos}, \lean{hopf_spatial_ruler},
 \lean{hopf_matched_radius}, \lean{massless_equator}).
+Tangency isolates massive flashes. A calibrated fixed probe
+recovers $m$ as the limit of $\sqrt{1-v^2}/(2|\Delta t|)$,
+$v=|\mathbf j|/\rho$ (\lean{hopf_current_isolated},
+\lean{light_speed_mass}).
 
-A moving locus of lightlike readings can trace the same circle
-while the current crosses it. For positive rotation and one
-uniform unit sphere, $|g|=5$, the angular rate is $2m$, and the
-horizontal circles centered on the field axis obey
-$(r-\sqrt{2})^2+h^2=1$ in field units. A label moving at light
-speed has $2mr=1$. The two equatorial values of $m$ bound a full
-interval at variable height (\lean{round_mass_interval}).
-The squared cosine between the current and the circle is $1/2$
-(\lean{round_level_angle}). Even on arbitrary paths, a single
-tangent matching the current isolates massive lightlike events
-(\lean{hopf_current_isolated}). A fixed probe at such an event
-recovers $|m|$ as the limit of $\sqrt{1-v^2}/(2|\Delta t|)$,
-where $v=|\mathbf j|/\rho$ (\lean{light_speed_mass}).
-This requires a calibrated time and the prescribed field.
+Flashes can trace horizontal circles centered on the axis.
+With a round shell and positive rotation this forces
+$|g|=5$, angular rate $2m$ and $(r-\sqrt2)^2+h^2=1$ in
+field units. At unit pattern speed $2mr=1$, giving an
+interval of masses as height $h$ varies. The squared cosine
+with the current is $1/2$ (\lean{round_mass_interval},
+\lean{round_level_angle}).
+
+With a round shell, any differentiable path of flashes for
+all time at speed at most $V$ requires $2m\leq(1+\sqrt2)V$.
+Equality forces the inner equator. Sliding realizes every
+allowed constant speed (\lean{round_track_bound},
+\lean{round_track_light}). Without roundness all positive
+masses and speeds occur in the higher modes
+(\lean{hopf_track_spectrum}). Two flashes in the normalized
+round family at $|g|=5$ give $|\cos(2m\Delta t)|$ from
+their positions (\lean{round_flash_correlation}).
 
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
