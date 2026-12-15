@@ -58,6 +58,9 @@ We distinguish a rotating lightlike pattern from current
 transport. For a round shell the mass follows from the local
 magnetic field and the speed of a lightlike pattern across it.
 We classify single harmonic paths and bound the energy cost.
+Different masses can give identical four-current along a
+moving pattern. Its first field-line period and one delayed
+speed reading at a fixed location resolve the ambiguity.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -3115,6 +3118,188 @@ independently of $n$ (\lean{locked_loss_rate},
 \lean{scaled_circle_wave}, \lean{mass_from_fibre_time},
 \lean{common_track_masses}).
 \end{proof}
+
+\subsection{A detector that stays behind}\label{probedelay}
+
+Take $|g|=7$ and fix the length $\ell$ of the applied field.
+Follow a flash around a circle of radius $(\sqrt5-2)\ell$
+at speed one in the equatorial plane. Two solutions, each
+with unit number charge, can give identical density and all
+three current components on this path for all time. If $T$
+is the lap time, their masses are $m=\pi/T$ and $2m$.
+One can distinguish them with a detector left at the starting
+point. After a quarter lap the local current speed there is
+zero for $m$ and one for $2m$, at positive density in both
+cases (\lean{twin_circle}). Here and below a moving detector
+means evaluation of the laboratory current at specified events.
+No rest frame is assigned to a lightlike path.
+
+First consider the fixed detector. From any flash keep the
+position fixed and wait a time $\delta$. The mass rotation of
+the two sectors and reality of the contrast at the flash give
+\[
+ v(\delta)^2=\cos^2(2m\delta),\qquad v=|\bj|/\rho .
+\]
+The initial sign disappears and the density stays positive.
+This gives the quarter-lap test at $\delta=\pi/(4m)$
+(\lean{fixed_flash_speed}, \lean{scaled_flash_speed},
+\lean{quarter_lap_test}).
+
+More generally, use Theorem~\ref{labelfirst}. For any of its
+tracks set
+\begin{equation}\label{onesample}
+ \delta=\frac{T}{4k},\qquad
+ m=\frac{\arccos v(\delta)}{2\delta}.
+\end{equation}
+Indeed $2m\delta=n\pi/(2k)$ lies in $(0,\pi/2]$. One speed
+reading therefore resolves all the candidates. The period
+and strength supply the bound needed to invert the cosine
+(\lean{delayed_mass}). A clock in calibrated time units is
+still an external input.
+
+\subsection{When do the full currents match?}\label{twotori}
+
+We prove the moving-detector assertion and classify it for
+higher windings. Use unit field length, $q\ne0$, $|g|=3+2k$
+and the modes of Theorem~\ref{allforms}, with the spinor
+involution for the opposite sign. Impose unit number charge
+on each wave. Hold $\omega>0$ fixed. The moving fibre is
+\[
+ \eta/\xi=z e^{-\ii\omega t},\qquad z\ne0 .
+\]
+Its entire sweep is the torus $|\eta/\xi|=|z|$.
+In cylindrical coordinates $(s,\varphi,h)$ its equation is
+$(s-\sqrt{1+|z|^2})^2+h^2=|z|^2$.
+We require both waves to flash with identical four-current on
+the moving fibre, and equal density at all times on this whole
+torus (\lean{FibreMatch}).
+
+\begin{theorem}\label{maximalmatch}
+Any two distinct windings $1\le n<j\le k$ can match on a
+suitable torus, with masses $n\omega/2$ and $j\omega/2$.
+For $j=k$ exactly two distinct values of $|z|$ work for
+each $n$. At fixed $z$ at most one lower winding can agree
+with $k$. For the necessity of these restrictions it suffices
+to match density on one path of flashes with the stated
+rotating ratio.
+\end{theorem}
+
+\begin{proof}
+First we need the squared norms of individual powers in
+physical volume. Put $R=1+|\mathbf x|^2$, $D=R^{-2}$ and
+$u=|\xi|^2=4(x_1^2+x_2^2)/R^2$. For $a,b\ge0$ integers let
+\[
+ W_{ab}=\int_{\R^3}D\,u^a(1-u)^b\,d^3x .
+\]
+Using uniform volume on the three-sphere here would change
+the answer. Instead use the auxiliary vector
+\[
+ V=\big((2/R-1)x_1,(2/R-1)x_2,-x_3\big).
+\]
+Direct differentiation gives $\nabla\cdot(DV)=D(1-3u)$ and
+$V\cdot\nabla u=2u(1-u)$. For $f\in C^1(\R)$ the integral of
+$\nabla\cdot(Df(u)V)$ is zero. To justify the boundary step
+use a smooth compact cutoff $\chi(\lambda\mathbf x)$ equal
+to one near zero. In the error term $|V_i|\le|x_i|$, and
+$|\lambda x_i(\partial_i\chi)(\lambda\mathbf x)|$ is uniformly
+bounded and tends to zero. Dominate by a constant times the
+integrable $D$ (\lean{weighted_divergence_zero},
+\lean{hopf_weight_balance}).
+
+Setting $f(u)=u^a(1-u)^b$ gives
+\[
+ (2a+1)W_{a,b+1}=2(b+1)W_{a+1,b},\qquad
+ W_{ab}=W_{a,b+1}+W_{a+1,b}.
+\]
+Since $W_{00}=\pi^2$, induction yields
+\begin{equation}\label{monomialcost}
+ W_{ab}=\pi^2\frac{(2a-1)!!\,(2b)!!}{(2a+2b+1)!!},
+ \qquad (-1)!!=0!!=1
+\end{equation}
+(\lean{monomialWeight_balance}, \lean{monomialWeight_exact}).
+
+Write $A_i=W_{k-i,i}$ and $B_i=A_i/|z|^{2i}$.
+Choose exponents $0\le a<b\le k$ and use
+\[
+ p_+(X)=c(X/z)^a,\qquad p_-(X)=c(X/z)^b,\qquad
+ 2m=(b-a)\omega .
+\]
+The charge is $|c|^2(B_a+B_b)$
+(\lean{hopfPair_power_charge}, \lean{ringPowerWave_charge}).
+On the moving fibre both evolved coefficients in
+\eqref{losswave} equal
+$c\,\xi^k\exp(-\ii(m+a\omega)t)$. Changing the exponents
+therefore changes the column there only by a phase at fixed
+$c$. The four-current agrees, the density is positive for
+$c\ne0$, and on the entire torus the density at all times is
+$2D|c\,\xi^k|^2$ (\lean{ring_power_column},
+\lean{ring_power_current}, \lean{ringPowerWave_density}).
+Choose $(0,n)$ and $(0,j)$. Equal charge costs require
+$|z|^{2(j-n)}=A_j/A_n$, which has a unique positive modulus.
+The same $c$ normalizes both waves. This proves sufficiency
+for arbitrary pairs (\lean{ringWeight_unique},
+\lean{matched_ring_modes}, \lean{fibre_match_spectrum}).
+
+For necessity against winding $k$, allow arbitrary polynomials.
+By \eqref{spotpolys} the upper polynomial for that winding
+is a nonzero constant. At any flash the density is
+$2D|\xi|^{2k}|p_+(\eta/\xi)|^2$. Matching density forces
+the upper polynomial $p$ for winding $n$ to have constant
+nonzero modulus on $|X|=|z|$ (\lean{UnitHopfMode.ring_profile}).
+If $d=\deg p$, then on that circle $X^d\overline{p(X)}$ equals
+a polynomial, by $\overline X=|z|^2/X$. Multiplication by $p$
+gives a constant times $X^d$ on infinitely many points and
+hence everywhere. Thus $p$ divides $X^d$ and is a monomial
+(\lean{ring_constant_modulus}). The sign in \eqref{spotpolys}
+has no effect on either charge. The two normalizations force
+\[
+ B_a+B_{a+n}=B_0+B_k,\qquad 0\le a\le k-n
+\]
+(\lean{top_winding_compare}, \lean{top_winding_match_iff}).
+
+There are no matches with both exponents interior. Indeed
+\[
+ \frac{B_{i+1}}{B_i}=\frac{2(i+1)}{(2(k-i)-1)|z|^2},
+ \qquad
+ \frac{\binom{k}{i+1} B_{i+1}}{\binom{k}{i} B_i}
+    =\frac{2(k-i)}{(2(k-i)-1)|z|^2}.
+\]
+Both ratios increase strictly with $i$. Neither sequence can
+have an interior maximum even on a subinterval. Since
+$\binom{k}{i}\ge2$ in the interior, $2B_i<\max(B_0,B_k)$
+(\lean{ringWeight_interior}, \lean{ringWeight_half}).
+The two remaining cases and their required moduli are
+\[
+ \begin{array}{lll}
+ a=0   & B_n=B_k     & |z|^{2(k-n)}=A_k/A_n,\\
+ a=k-n & B_{k-n}=B_0 & |z|^{2(k-n)}=A_{k-n}/A_0 .
+ \end{array}
+\]
+The first requires $B_0>B_k$ and the second $B_k>B_0$.
+Both are realized by the powers above. For either end at most
+one interior entry can equal it, by the strict subinterval
+bound. This proves the two-torus and three-wave assertions
+(\lean{two_tori}, \lean{no_top_triple}).
+\end{proof}
+
+For $|g|=7$ the three $A_i/\pi^2$ are $1/5,2/15,8/15$.
+The two possible $|z|^2$ are exactly $4$ and $2/3$
+(\lean{monomialWeight_quadratic}, \lean{seven_match_iff}).
+For $z=2$ choose $p_+=c$ for both and
+$p_-=cX/2$ or $cX^2/4$, with $c=\sqrt{30/7}/\pi$.
+At positive real $z$ the inner equator has radius
+$\ell(\sqrt{1+z^2}-z)$ in physical units. Set its speed to
+one. Dilation and field reversal preserve the comparison,
+giving the example in Section~\ref{probedelay}.
+The two solutions differ elsewhere. In particular the fixed
+probe distinguishes them without any density calibration.
+
+As a numerical check, \texttt{scripts/check\_returns.py}
+integrates both densities separately and compares the
+four-component currents on 30 tori through $k=6$. It also
+changes $|z|$ by one percent and normalizes each wave anew.
+The resulting density differences can be very small.
+These tests use no experimental constants.
 
 \subsection{Spheres, meridians and crossing angles}\label{sphereclass}
 

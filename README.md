@@ -301,6 +301,30 @@ motion. The waves can have different numbers of turns inside
 one lap. A return time is a measured clock. The model still
 supplies no absolute scale.
 
+**What if the detector also measures density?** Consider two
+waves in the same prescribed field, each with one unit of total
+charge. At strength magnitude seven there is a unit-speed circle
+where a detector following the flash records identical density
+and all three current components for masses m and 2m. The
+smaller example has radius (√5 − 2)ℓ. Even covering the entire
+moving field line with detectors gives the same readings.
+
+Leave one detector at the starting point instead. A quarter
+lap later it sees the current at rest for m and at light speed
+for 2m. There is positive density in both cases.
+
+More generally any two entries from a row above can match on
+a suitable rotating field line. If one is the highest winding k,
+exactly two tori work for each lower winding. Three different
+masses including that highest one cannot match on a single such
+path. The restriction here is uniform rotation of the ratio η/ξ.
+
+A fixed detector also resolves the candidates on a general
+differentiable track. Time its first field-line return T.
+At the original spot, take the current speed v after a delay
+δ = T/(4k) from a flash. Then m = arccos(v)/(2δ). Both this
+test and the quarter-lap test use a clock supplied from outside.
+
 **How long can the spot stay at or below light speed?**
 Let ℓ be the length supplied by the prescribed field. For
 positive mass, nonzero q and |g| = 5, the round family gives
@@ -459,6 +483,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Magnetic crossing and orbit tests** | Use the prescribed flash paths with a round shell and m > 0. The local test only needs a path differentiable at the limit of a sequence of distinct flash times. Use the spatial curl of the supplied potential and the path velocity in the field frame. In scaled results the round shell has radius ℓ = 1/r. | Constant speed, constant magnitude of the field, a single harmonic, antipodal points and the choice of center for the radius are separate tests. Unit-length spectra use m in field units. Measuring an absolute mass requires calibrated qB. The energy bound integrates the supplied magnetic field over space and assumes a speed cap at all times. Its numerical form uses q²/(4π) ≤ 1/137. |
 | **Flash velocities and returns** | Use the prescribed Hopf zero modes with nonzero finite charge and arbitrary length ℓ > 0, m > 0. The time between visits to a fibre uses a continuous path through positive-density null readings with time coordinate t. No roundness for this test. | The velocity and speed thresholds also require density constant on one shell of radius ℓ at one time. Initial velocities use differentiability at one accumulation time. Repeating tracks are analytic with spatial period π/m. The construction imposes no speed cap elsewhere. The window test bounds speed on a neighborhood and the all-time test on the whole real line. |
 | **First field-line period** | Same prescribed Hopf zero modes with m > 0, positive length, finite nonzero charge and a differentiable path through flashes at every real time. | No shell or speed constraint. Labels identify points on the same field line. The sharp examples take q ≠ 0, k ≥ 1, T > 0 and V > 0, with one unit of total number charge per wave. |
+| **Matched detectors** | Same prescribed Hopf field. Each compared wave is C², solves Dirac with zero spatial action and has unit number charge. The two masses are distinct and positive. No uniform density assumed on a sphere. | For the matching classification use unit length and the rotating ratio η/ξ = z exp(−iωt), ω > 0. Compare simultaneous nonzero null readings, including density. The explicit double-mass example is also dilated to arbitrary length. The delayed speed test uses the first field-line period assumptions above, no prescribed ratio and one fixed spatial probe. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -540,6 +565,9 @@ out every choice in a stated class.
 | Returning to a field line takes a whole number of cycles. The constructed tracks return to their starting position in exactly one. | `scaled_fibre_return`, `repeating_first_return` | Theorem | flash velocities and returns |
 | For a speed cap V the sharp thresholds on mℓ are ≤ 2V at launch, < 2V on an open interval and ≤ (1+√2)V/2 for all time. | `scaled_launch_spectrum`, `scaled_window_spectrum`, `scaled_all_time_spectrum`, `launch_energy_attained` | Theorem | flash velocities and returns |
 | For ‖g‖ = 3 + 2k, every track has a first field-line return after n cycles, 1 ≤ n ≤ k. All k masses fit one circle with the same current velocity. | `scaled_fibre_clock`, `scaled_first_five`, `mass_from_fibre_time`, `common_track_masses` | Theorem | first field-line period |
+| The norm of every homogeneous monomial in physical volume follows from one integral identity. | `weighted_divergence_zero`, `hopf_weight_balance`, `monomialWeight_exact`, `hopfPair_power_charge` | Theorem | spatial normalization at unit field length |
+| Any two allowed masses can match in all four current components on a moving field line. Comparing any lower winding with k gives exactly two tori and excludes a third mass on the same rotating path. | `fibre_match_spectrum`, `two_tori`, `no_top_triple`, `seven_match_iff` | Theorem | matched detectors |
+| One fixed probe and the first period resolve all candidates. In the unit-speed example at strength magnitude seven it reads speeds zero and one a quarter lap later. | `scaled_flash_speed`, `delayed_mass`, `quarter_lap_test`, `twin_circle` | Theorem | matched detectors and first field-line period |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -632,7 +660,8 @@ Run `python3 -B scripts/check_tracks.py` with NumPy for the two-position
 clock, its long-gap control, spatial integration of the dipole, and speed
 checks on sliding and current paths.
 Run `python3 -B scripts/check_returns.py` with NumPy for field-line
-periods, axial crossings and equal current velocities at different masses.
+periods, axial crossings, physical charge integrals, equal four-currents
+at different masses and the fixed probe that separates them.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -728,6 +757,10 @@ the free matrix derivation and the main spacetime-algebra development.
 | `FlashReturn`, `HopfLabel`, `LaunchBound`, `LaunchSpectrum` | Returns to one field line, duration of a speed cap and sharp one-event cost |
 | `ProjectiveRoots`, `RotatingRatio`, `LocalFibre`, `FibrePeriod`, `LabelClock` | Polynomial root counts, unique continuation along a track and first field-line return |
 | `ReturnCircle`, `WindingAlias`, `ReturnMass` | Common orbits at prescribed speed realizing every possible mass at a fixed return time |
+| `WeightedFlux`, `HopfFlux`, `MonomialWeight`, `PowerCharge` | Integration by parts at infinity and exact physical norms of all Hopf powers |
+| `RingPower`, `PowerLock`, `ChargeMatch`, `MatchedModes` | Normalized pairs with equal density on a torus and identical current on the moving fibre |
+| `FixedFlash`, `DelayMass`, `FibreMatch`, `FibreSpectrum` | A delayed speed reading and the possible masses for identical travelling measurements |
+| `CircleModulus`, `RingProfile`, `TopWinding`, `WeightShape`, `TwoTori`, `TwinCircle` | Classification with the highest winding, exclusion of triples and a unit-speed example |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |
