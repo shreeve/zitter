@@ -137,7 +137,7 @@ theorem unitary_null_values (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2
   rw [y] at k
   exact ⟨by linarith,by rw [y];linarith,e⟩
 
-private theorem continuous_sign {f : ℝ → ℂ} (c : Continuous f)
+theorem continuous_unit_sign {f : ℝ → ℂ} (c : Continuous f)
     (h : ∀ s, f s = 1 ∨ f s = -1) : ∃ e : ℂ, (e = 1 ∨ e = -1) ∧ ∀ s, f s = e := by
   have k : Set.range f ⊆ {1,-1} := by
     rintro _ ⟨s,rfl⟩
@@ -169,7 +169,7 @@ theorem unitary_track_sign (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2)
     have k := (h s).2.2
     rw [(path.2 s).1] at k
     simpa only [f,div_eq_iff (p s),one_mul,neg_one_mul] using k
-  obtain ⟨ε,k,d⟩ := continuous_sign e w
+  obtain ⟨ε,k,d⟩ := continuous_unit_sign e w
   exact ⟨ε,k,fun s => (div_eq_iff (p s)).mp (d s)⟩
 
 /-!
@@ -224,7 +224,7 @@ private theorem second_phase {l : ℝ} (h : HasDerivAt U (↑l * Complex.I * U s
   rw [Complex.ofReal_sub]
   linear_combination d - (↑l * Complex.I) * r
 
-private theorem phase_norm {l : ℝ} (h : ‖z‖ ^ 2 = 1 / 2) :
+theorem phase_norm_half {l : ℝ} (h : ‖z‖ ^ 2 = 1 / 2) :
     ‖↑l * Complex.I * z‖ ^ 2 = l^2/2 := by
   rw [norm_mul,norm_mul,Complex.norm_I,mul_one,mul_pow,h,Complex.norm_real,
     Real.norm_eq_abs,sq_abs,mul_one_div]
@@ -258,12 +258,12 @@ theorem unitary_spot_motion (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2
   · obtain ⟨t,d⟩ := second_phase (z := 1) f g (b.mono fun _ k => k.trans (one_mul _).symm)
     rw [one_mul] at t
     rw [d] at g e
-    rw [phase_norm r,phase_norm w] at e
+    rw [phase_norm_half r,phase_norm_half w] at e
     exact ⟨.inl t,l,f,g,e⟩
   obtain ⟨t,d⟩ := second_phase (z := -1) f g (b.mono fun _ k => k.trans (neg_one_mul _).symm)
   rw [neg_one_mul] at t
   rw [d] at g e
-  rw [phase_norm r,phase_norm w] at e
+  rw [phase_norm_half r,phase_norm_half w] at e
   exact ⟨.inr t,l,f,g,e⟩
 
 theorem unitary_track_motion (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin 2) ℂ)

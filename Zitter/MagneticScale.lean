@@ -29,6 +29,26 @@ theorem dilate_null_event (hr : 0 < r) (ψ : Spinor) (x : Spacetime) :
   NullAt_smul (ψ := fun w => ψ (r • w)) (x := x)
     (show r * √r ≠ 0 by positivity)
 
+theorem unscale_hopf (hr : 0 < r)
+    (eq : DiracMatrixA m 1 q (dilatePotential r (hopfPotential q g)) ψ)
+    (hψ : ContDiff ℝ 2 ψ)
+    (zero : ∀ x, spatialAction q (dilatePotential r (hopfPotential q g)) ψ x = 0)
+    (charge : chargeAt ψ t ≠ 0) :
+    let φ := dilateWave r⁻¹ ψ
+    DiracMatrixA (r⁻¹*m) 1 q (hopfPotential q g) φ ∧ ContDiff ℝ 2 φ ∧
+      (∀ x, spatialAction q (hopfPotential q g) φ x = 0) ∧ chargeAt φ (r*t) ≠ 0 := by
+  intro φ
+  have a : dilatePotential r⁻¹ (dilatePotential r (hopfPotential q g)) = hopfPotential q g := by
+    rw [dilatePotential_comp,inv_mul_cancel₀ hr.ne',dilatePotential_one]
+  refine ⟨?_,dilate_smooth hψ _ _,fun x => ?_,?_⟩
+  · exact a ▸ dilate_dirac eq r⁻¹
+  · have b := dilate_spatialAction (hψ.differentiable (by decide)) q r⁻¹
+      (dilatePotential r (hopfPotential q g)) x
+    rw [a,zero,smul_zero] at b
+    exact b
+  · unfold φ
+    rwa [dilate_charge (inv_pos.mpr hr),inv_mul_cancel_left₀ hr.ne']
+
 theorem unscale_shell (hr : 0 < r)
     (eq : DiracMatrixA m 1 q (dilatePotential r (hopfPotential q g)) ψ)
     (hψ : ContDiff ℝ 2 ψ)
@@ -40,23 +60,15 @@ theorem unscale_shell (hr : 0 < r)
       (∀ x, spatialAction q (hopfPotential q g) φ x = 0) ∧ chargeAt φ (r*t) ≠ 0 ∧
       ∀ w : Spacetime, w 0 = r*t → lossDen w = 2 → waveCurrent (φ w) 0 = (r⁻¹)^3*P := by
   intro φ
-  have a : dilatePotential r⁻¹ (dilatePotential r (hopfPotential q g)) = hopfPotential q g := by
-    rw [dilatePotential_comp,inv_mul_cancel₀ hr.ne',dilatePotential_one]
-  refine ⟨?_,dilate_smooth hψ _ _,fun x => ?_,?_,fun w u v => ?_⟩
-  · exact a ▸ dilate_dirac eq r⁻¹
-  · have b := dilate_spatialAction (hψ.differentiable (by decide)) q r⁻¹
-      (dilatePotential r (hopfPotential q g)) x
-    rw [a,zero,smul_zero] at b
-    exact b
-  · unfold φ
-    rwa [dilate_charge (inv_pos.mpr hr),inv_mul_cancel_left₀ hr.ne']
+  obtain ⟨e,h,z,c⟩ := unscale_hopf hr eq hψ zero charge
+  refine ⟨e,h,z,c,fun w u v => ?_⟩
   have y : (r⁻¹ • w) 0 = t := by
     rw [Pi.smul_apply,smul_eq_mul,u,inv_mul_cancel_left₀ hr.ne']
   unfold φ
   rw [dilate_current (inv_pos.mpr hr),Pi.smul_apply,smul_eq_mul,
     shell _ y (by rwa [smul_inv_smul₀ hr.ne'])]
 
-private theorem unscale_sampling (hr : 0 < r) (h : DifferentiableAt ℝ γ s)
+theorem unscale_sampling (hr : 0 < r) (h : DifferentiableAt ℝ γ s)
     (spots : ∃ᶠ r in 𝓝[≠] s, γ r 0 = r ∧ NullAt ψ (γ r)) :
     let δ := fun t : ℝ => r • γ (r⁻¹*t)
     δ (r*s) = r • γ s ∧ HasDerivAt δ (deriv γ s) (r*s) ∧

@@ -961,3 +961,16 @@ coupled Maxwell equation. No spin ansatz enters the necessity proof.
 | `dilate_null_track`, `scaled_track_bound`, `scaled_sphere_spectrum`, `scaled_light_field_spectrum` | The measured speed survives dilation. At unit speed a constant magnitude of qB must be 10m² with mℓ in the torus interval or 5m² with mℓ = 1. Both occur. |
 | `track_energy_speed`, `track_energy_cost`, `track_energy_attained` | For an all-time speed cap V the prescribed energy obeys q² E V ≥ 50π²(√2−1)m. The unit cap attains equality and costs more than 2,228 rest energies for q²/(4π) ≤ 1/137. |
 | `alongCurrent_examples`, `meridian_wrong_mass` | Both crossing angles occur. Changing the mass preserves the initial column everywhere and the initial null event. The same meridian then sees only an isolated flash near launch. |
+
+## Velocities at a flash and first returns
+
+| Lean name | Result |
+| --- | --- |
+| `hopfPoint_coordinates_of_ne`, `phase_avoiding_point`, `phase_pair_avoiding_pole`, `unitary_periodic_lift` | Any chosen initial phase rate extends to an analytic track of spatial period π/m, even at an axial event. The mixed coordinates avoid the missing pole. |
+| `unitary_phase_projection`, `unitary_launch`, `unitary_tangent_difference`, `unitary_tangent_line` | Two paths meeting at a flash differ in velocity only along the fibre. Every signed component along it is possible. |
+| `scaled_flash_tangents`, `scaled_tangent_extension`, `flash_velocity_analytic` | At any field length, with one round shell, every tangent compatible with a cluster of flashes is realized by a repeating track through the same event with that entire tangent. |
+| `scaled_flash_choices`, `scaled_flash_speeds`, `flashVelocities_examples`, `repeatingTrack_examples` | At a strength-five flash and V ≥ 0 the number of velocities is 0, 1 or 2 as ‖qB‖ V² is below, equal to or above 5m². A meridian takes two phase cycles to close. |
+| `hopfLabel_examples`, `hopfLabel_det`, `hopfLabel_phase`, `hopf_fibre_flash` | The third axis has its own label. Two flashes on the same field line differ by an integer number of half cycles, or whole cycles for equal contrast signs. |
+| `scaled_fibre_return`, `scaled_label_return`, `repeating_first_return` | No roundness needed. A continuous flash path takes nπ/m with positive integer n to revisit a fibre. The constructed tracks first return to both the same line and the same position at π/m. |
+| `scaled_launch_bound`, `scaled_window_bound`, `scaled_origin_example`, `scaled_launch_spectrum`, `scaled_window_spectrum`, `scaled_all_time_spectrum` | For the round family with q ≠ 0 and magnitude five, mℓ ≤ 2V permits a speed cap V at one event. A nonempty window requires and admits mℓ < 2V. A cap over the whole history requires and admits 2mℓ ≤ (1+√2)V. |
+| `launch_energy_speed`, `launch_energy_cost`, `launch_energy_attained` | Even a single speed reading at an accumulation of flashes requires 2q² E v ≥ 25π²m. The sharp bound is attained at the origin. For v ≤ 1 and q²/(4π) ≤ 1/137 the field costs more than 1,344.99 rest energies. |

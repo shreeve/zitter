@@ -43,7 +43,7 @@ theorem unitary_vertical_rate (mix : !![a, b; c, d] ∈ Matrix.unitaryGroup (Fin
     preserve_product mix]
   exact hopf_vertical_rate h p q
 
-private theorem phase_imaginary_half (h : ‖z‖ ^ 2 = 1 / 2) (l : ℝ) :
+theorem phase_imaginary_half (h : ‖z‖ ^ 2 = 1 / 2) (l : ℝ) :
     (↑l * Complex.I * z * star z).im = l / 2 := by
   rw [mul_assoc,mul_comm z,← complex_sq_eq,h]
   norm_num [Complex.mul_im,mul_one_div]

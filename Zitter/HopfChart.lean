@@ -29,21 +29,29 @@ open Real (pi_pos)
 open Real
 variable {k : ℕ} {j : Fin 4} {u v z : ℂ}
 
-theorem hopfPoint_den (hu : u ≠ 0) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
+theorem hopfPoint_den_of_ne (hp : 1 + v.re ≠ 0)
+    (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
     lossDen (hopfPoint t u v) = 2 / (1 + v.re) := by
-  have hp := hopf_projection_positive hu h
   simp only [← Complex.normSq_eq_norm_sq, Complex.normSq_apply] at h
   simp [hopfPoint, lossDen]
   field_simp
   nlinarith
 
-theorem hopfPoint_coordinates (hu : u ≠ 0) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
+theorem hopfPoint_coordinates_of_ne (hp : 1 + v.re ≠ 0)
+    (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
     hopfU (hopfPoint t u v) = u ∧ hopfV (hopfPoint t u v) = v := by
-  have hp := hopf_projection_positive hu h
   constructor <;> apply Complex.ext <;>
-    simp only [hopfU, hopfV, hopfPoint_den hu h] <;>
+    simp only [hopfU, hopfV, hopfPoint_den_of_ne hp h] <;>
     (try simp [hopfPoint]) <;> field_simp
   ring
+
+theorem hopfPoint_den (hu : u ≠ 0) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
+    lossDen (hopfPoint t u v) = 2 / (1 + v.re) :=
+  hopfPoint_den_of_ne (hopf_projection_positive hu h).ne' h t
+
+theorem hopfPoint_coordinates (hu : u ≠ 0) (h : ‖u‖ ^ 2 + ‖v‖ ^ 2 = 1) (t : ℝ) :
+    hopfU (hopfPoint t u v) = u ∧ hopfV (hopfPoint t u v) = v :=
+  hopfPoint_coordinates_of_ne (hopf_projection_positive hu h).ne' h t
 
 theorem hopfOrbit_coordinates (hx : hopfU x ≠ 0) (s : ℝ) :
     hopfU (hopfOrbit x s) = hopfTurn s * hopfU x ∧

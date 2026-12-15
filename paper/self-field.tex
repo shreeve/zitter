@@ -2960,6 +2960,93 @@ only the classical field in our equation. The measurement
 imports a dimensionful field strength. It supplies no value of
 $m$ without such data.
 
+\subsection{Which velocities occur at a flash?}\label{flashlaunch}
+
+For a fixed event, \eqref{fieldreading} leaves the direction
+of the crossing open. The wave fixes that direction as well.
+Keep the round shell, $m>0$ and $|g|=5$. Let $\bn$ be the unit
+Hopf direction at the scaled position $\mathbf x/\ell$.
+
+\begin{theorem}\label{flashline}
+At every flash there is a spatial vector $\mathbf w$ such that
+the velocities compatible with accumulating flashes are exactly
+\[
+ \bv=\mathbf w+K\bn,\qquad K\in\R,\qquad
+ \mathbf w\cdot\bn=0,\qquad
+ |\mathbf w|^2=\frac{5m^2}{|\mathbf H|}.
+\]
+Every one is realized at the given event by a real analytic
+track of flashes whose spatial part repeats after $\pi/m$.
+The speed is free to vary away from that event.
+\end{theorem}
+
+\begin{proof}
+Work first at unit length. Two compatible paths give rates
+$l_j$ and $l_j-2m$ for $U$ and $W$ at the event.
+By linearity, the difference of the tangent vectors maps
+to a common phase rate $l_1-l_2$ in both coordinates.
+The metric and projection identities above give
+$F^2|\Delta\bv|^2=(l_1-l_2)^2$ and
+$F\bn\cdot\Delta\bv=l_1-l_2$. Equality of the two squares
+forces $\Delta\bv$ to be parallel to $\bn$
+(\lean{unitary_common_rate}, \lean{unitary_tangent_difference}).
+
+To realize $K$, choose $l=m+FK$ at time $s$. The missing
+point of the stereographic chart is $(\xi,\eta)=(0,-1)$,
+or $(U,W)=(-b,-d)$ after \eqref{linearpair}. At least one
+of $U(s),W(s)$ differs from its value there. Keep that
+coordinate in a small arc avoiding the forbidden value.
+For desired initial rate $L$, equal to $l$ or $l-2m$, multiply
+its initial value by $\exp(\ii f(t))$ with
+\[
+ f(t)=\frac{e}{2}\sin\left(\frac{L}{me}
+               \sin(2m(t-s))\right),\qquad e>0 .
+\]
+Then $f(s)=0$, $f'(s)=L$, and $|f|\leq e/2$ regardless
+of $L$. Choose $e$ small enough for the arc. Set the other
+coordinate by $e^{2\ii mt}W=\epsilon U$ with the original sign.
+Both coordinates repeat after $\pi/m$. Apply the inverse
+unitary matrix and the stereographic formula. Its denominator
+never vanishes, including at events on the third axis
+(\lean{phase_pair_avoiding_pole}, \lean{unitary_periodic_lift}).
+Taking $K=0$ gives $\mathbf w$. Dilation preserves the velocity
+and restores the stated period in physical time
+(\lean{unitary_tangent_line}, \lean{scaled_flash_tangents},
+\lean{scaled_tangent_extension}).
+\end{proof}
+
+At prescribed speed $V\geq0$ the line intersects the speed
+sphere in zero, one or two points as $|\mathbf H|V^2$ is
+less than, equal to or greater than $5m^2$. In the last
+case $K=\pm\sqrt{V^2-5m^2/|\mathbf H|}$
+(\lean{scaled_flash_choices}, \lean{scaled_flash_speeds}).
+
+\subsection{The earliest return to a field line}\label{fibrereturn}
+
+Drop the round shell. Use finite nonzero charge and keep
+the spatial zero mode. Label a fibre by $[\xi:\eta]$ in the
+scaled coordinates, including $[0:1]$ for the third axis.
+Equality of labels means equality of the unit pairs up to
+a common phase (\lean{hopfLabel_det}, \lean{hopfLabel_phase}).
+The contrast $C$ from the null test takes the values $\pm1$
+at flashes. For two readings on the same fibre, transport
+gives $C(t)=e^{2\ii m(t-s)}C(s)$. Hence two isolated flashes
+can be separated by an integer number of half cycles.
+
+On a continuous path through flashes the sign is fixed.
+Thus for $t>s$ on the same fibre
+\begin{equation}\label{returnlattice}
+ t-s=n\pi/m,\qquad n=1,2,\ldots .
+\end{equation}
+No differentiability or cap on the speed is needed for this
+obstruction (\lean{hopf_fibre_flash}, \lean{scaled_fibre_return}).
+The tracks constructed in Theorem~\ref{flashline} return to
+both the original fibre and the original spatial position
+for the first time at $\pi/m$ (\lean{repeating_first_return}).
+A general track can take longer to return to the same position.
+A meridian reaches the opposite point after $\pi/m$
+(\lean{repeatingTrack_examples}).
+
 \subsection{Spheres, meridians and crossing angles}\label{sphereclass}
 
 Return to unit field length and keep the round family of
@@ -3132,11 +3219,52 @@ This is the energy in the entire prescribed magnetic field.
 The estimate concerns this external field family. It makes
 no claim about the energy of general Maxwell--Dirac waves.
 
+\subsection{How long does the speed limit hold?}\label{launchtime}
+
+For $m>0$, $q\ne0$, $|g|=5$ and a round shell, the
+following conditions are necessary and sufficient for
+existence in the prescribed family. In each row one can
+take unit charge and radial density.
+\[
+\begin{array}{ll}
+ \text{Duration of the cap } v\leq V & \text{Condition}\\ \midrule
+ \text{One instant} & m\ell\leq 2V\\
+ \text{Some open time interval} & m\ell< 2V\\
+ \text{All time} & 2m\ell\leq (1+\sqrt2)V .
+\end{array}
+\]
+Indeed \eqref{fieldreading} gives
+$2v\geq m\ell(1+|\mathbf x|^2/\ell^2)$. The first
+bound is sharp at the origin, which is a flash at time
+zero for the rotation by $\pi/4$. Theorem~\ref{flashline}
+realizes the minimum speed there. Below the mass threshold,
+continuity of this speed gives an open interval. At equality
+the only possible position under the cap is the origin.
+Even a sequence of such positions accumulating in finite
+time would force the spatial derivative to vanish there,
+contradicting the positive lower bound. The last row is
+Theorem~\ref{tracktheorem} after dilation
+(\lean{scaled_launch_bound}, \lean{scaled_window_bound},
+\lean{scaled_launch_spectrum}, \lean{scaled_window_spectrum},
+\lean{scaled_all_time_spectrum}).
+
+For the first row the sharp energy cost at unit speed is
+$2q^2 E_B\geq25\pi^2 m$. At the limiting field length
+the constructed track exceeds unit speed immediately to
+either side. For $0<q^2/(4\pi)\leq1/137$ the cost is
+$E_B>1344.99m$ even at a single accumulation time
+(\lean{launch_energy_speed}, \lean{launch_energy_attained},
+\lean{launch_energy_cost}). All three caps apply to the
+motion of a pattern. None describes the transport of a
+material probe or of information.
+
 The magnetic checks in \texttt{scripts/check\_tracks.py}
 differentiate the potential by complex steps and the track by
 finite differences. They test \eqref{fieldreading} for
 different lengths, unitary matrices and sliding rates, and
-compute the field energy by spatial quadrature. A perturbed
+compute the field energy by spatial quadrature. They also test
+both choices of the protected coordinate, spatial closure and
+the velocity at the limiting mass. A perturbed
 oval and the wrong mass pass the launch test but fail later.
 
 \section{Stationary data and main estimates}\label{setup}

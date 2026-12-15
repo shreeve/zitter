@@ -315,6 +315,15 @@ import Zitter.EllipseTracks
 import Zitter.EllipseSpectrum
 import Zitter.MagneticSpectrum
 import Zitter.TrackEnergy
+import Zitter.PeriodicPhase
+import Zitter.PeriodicLift
+import Zitter.FlashTangent
+import Zitter.TangentLine
+import Zitter.FlashChoices
+import Zitter.FlashReturn
+import Zitter.HopfLabel
+import Zitter.LaunchBound
+import Zitter.LaunchSpectrum
 import Zitter.ChoquardSlope
 import Zitter.RadialShell
 import Zitter.RadialResponse

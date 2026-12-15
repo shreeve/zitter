@@ -224,6 +224,70 @@ def check_local_field():
         raise ArithmeticError("Local magnetic calibration failed")
 
 
+def periodic_launch(matrix, mass, scale, start, sign, angle, slide):
+    """Realize a chosen signed velocity along the field at one event."""
+    point = flash(matrix, mass, start, sign, angle)
+    den = 1+point@point
+    rate = mass+2*scale*slide/den
+    pair = matrix@sphere(point)
+    distance = abs(pair+matrix[:, 1])
+    # At the omitted point the mixed coordinates equal minus column two.
+    # Protect the farther coordinate and determine the other by the phase.
+    i = np.argmax(distance)
+    rate -= 2*i*mass
+    width = min(1., distance[i]/abs(pair[i]))
+
+    def path(t):
+        phi = width/2*np.sin(rate/(mass*width)*np.sin(2*mass*(t-start)))
+        return flash(matrix, mass, t, sign, angle+phi+2*i*mass*(t-start))/scale
+
+    return path, i
+
+
+def check_periodic_launch():
+    rng = np.random.default_rng(1109)
+    errors = []
+    branches = set()
+    balanced = np.array([[1., 1.], [-1., 1.]])/np.sqrt(2)
+    # Include the origin and a case where the first coordinate lands
+    # exactly on the first component of the omitted point.
+    cases = [(balanced, 2., 1., 0., 1, 0.), (balanced, .9, 1.2, 0., -1, np.pi)]
+    for _ in range(48):
+        matrix, _ = np.linalg.qr(rng.normal(size=(2, 2))+1j*rng.normal(size=(2, 2)))
+        mass, scale = np.exp(rng.uniform(-1., 1., 2))
+        cases.append((matrix, mass, scale, rng.normal()/mass, rng.choice([-1, 1]), rng.normal()))
+    for matrix, m, scale, start, sign, angle in cases:
+        x = flash(matrix, m, start, sign, angle)/scale
+        field = magnetic(scale, 5., x)
+        minimum = m*np.sqrt(5/np.linalg.norm(field))
+        tangents = []
+        for slide in (0., -minimum, minimum):
+            path, i = periodic_launch(matrix, m, scale, start, sign, angle, slide)
+            branches.add(i)
+            tangent = derivative(path, start, 2.e-5/m)
+            tangents.append(tangent)
+            errors.extend([np.linalg.norm(scale*(x-path(start))),
+                           abs(np.linalg.norm(tangent)/np.hypot(slide, minimum)-1),
+                           abs((direction(scale*x)@tangent-slide)/minimum)])
+            for dt in np.linspace(0, np.pi/m, 25):
+                t = start+dt
+                y = path(t)
+                wave = mixed_wave(matrix, m, t, scale*y)
+                errors.extend([speed_deficit_root(wave),
+                               np.linalg.norm(scale*(path(t+np.pi/m)-y)),
+                               abs(np.linalg.norm(bloch(scale*y)-bloch(scale*x)) -
+                                   2*abs(np.sin(m*dt)))])
+        errors.append(np.linalg.norm(tangents[1]+tangents[2]-2*tangents[0])/minimum)
+    endpoint, _ = periodic_launch(*cases[0], 0.)
+    speeds = [np.linalg.norm(derivative(endpoint, t, 1.e-5)) for t in (0., .01, np.pi/8)]
+    print(f"Periodic launches, first return and velocity choices, largest error {max(errors):.2e}")
+    print("Endpoint speeds at t = 0, 0.01, pi/8:", np.round(speeds, 7))
+    if branches != {0, 1} or not np.isfinite(errors).all() or max(errors) > 2.e-8:
+        raise ArithmeticError("Periodic velocity construction failed")
+    if abs(speeds[0]-1) > 1.e-8 or min(speeds[1:]) <= 1.00001:
+        raise ArithmeticError("A launch at the limiting mass persisted under the speed cap")
+
+
 def check_orbits():
     errors = []
     oval = []
@@ -271,4 +335,5 @@ if __name__ == "__main__":
     check_sliding()
     check_tracer()
     check_local_field()
+    check_periodic_launch()
     check_orbits()
