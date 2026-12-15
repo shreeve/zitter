@@ -38,8 +38,11 @@ parameter to every other one. Under explicit regularity and decay
 conditions, one return of the total momentum density forces the
 signed energy to vanish at zero bare mass. At positive bare mass
 $m$, a normalized charged wave with such a return has energy of
-magnitude strictly less than $m$. A finite-time estimate tests
-confinement without a return. For stationary waves of positive mass at
+magnitude strictly less than $m$. With bounded mean square spatial
+Dirac action we obtain the same strict bound if the signed virial
+change stays bounded along any sequence of times tending to infinity.
+A separate estimate controls charge in moving balls.
+For stationary waves of positive mass at
 $0<a=q^2/(4\pi)\leq1/137$, any ball of radius $1/(2m)$ contains at
 most five billionths of the charge. At mean angular projection of
 magnitude at most $1/2$, the current moment in units $|q|/(2m)$
@@ -123,6 +126,13 @@ varied \cite{Sebens}. Here we keep the source and the state tied
 together by the stationary equation. We distinguish two mass
 conventions explicitly. We make no claim about quantized photon
 corrections or about the stability of the stationary waves.
+
+For time-dependent fields, Herr, Ifrim and Spitz \cite{HIS} prove
+modified scattering for sufficiently small regular localized data.
+See also Cho and Lee \cite{ChoLee}. Our results are conditional
+estimates on a solution throughout an observation interval. We
+allow arbitrary coupling under the specified field bounds and
+do not establish global existence or scattering.
 
 \section{Time-dependent energy and current}\label{dynamic}
 
@@ -340,6 +350,285 @@ light-speed streamline and does not imply pointwise slowing at late
 times (\lean{confined_speed}, \lean{confined_rest},
 \lean{fast_portion}, \lean{fast_charge_vanishes}).
 
+
+\subsection{The field energy of a moving core}\label{movingcore}
+
+Slowing down leaves open the possibility of a dense, almost still
+core. Can it retain a fixed share of the charge? For a normalized
+wave define
+\[
+ s_\tau=\tau^{-1}\int_\tau\sigma,\qquad
+ D_\tau=|\tau\calE-m\textstyle\int_\tau\sigma|,\qquad
+ \mathcal F_\tau=\tau^{-1}\int_\tau M^{00}.
+\]
+Let $S$ be any measurable space-time region whose slice at time $t$
+lies inside a Euclidean ball of radius $R$ about $y(t)$. Its mean
+number charge is $U=\tau^{-1}\int_\tau{\bf 1}_S\rho$. The center
+need have no velocity bound. Even $S$ may depend on $\tau$.
+
+\begin{lemma}\label{capacity}
+For finite electromagnetic energy on this slab,
+\begin{equation}\label{corecost}
+ q^2 U^2\leq 8\pi R\mathcal F_\tau .
+\end{equation}
+The same estimate holds on one slice, with its charge and field
+energy, even without normalization.
+\end{lemma}
+
+For comparison, the charge term in Dain's electromagnetic inequality
+\cite[Thm.~2.4]{Dain} gives this energy cost for an enclosing ball,
+after conversion from Gaussian units. Here all the charge has the
+same sign. We may count only the portion in $S$, leaving charge
+outside the ball without a support condition.
+
+\begin{proof}
+At fixed time use a nonnegative compact $C^1$ test $f$ equal to
+one on the ball. By Gauss's law and a square completion, for any
+real $v$ with $vq\geq0$,
+\[
+ 2vq\int {\bf 1}_S\rho\,\dd x
+ \leq 2vq\int f\rho\,\dd x
+ \leq v^2\int|\nabla f|^2\,\dd x + 2\int M^{00}\,\dd x.
+\]
+Indeed $q\int f\rho=-\int\nabla f\cdot{\bf E}$, and the magnetic
+part of $M^{00}$ is nonnegative.
+
+For any $d>R$, choose $R<b<L$ with $1/b-1/L=1/d$. Take a continuous
+$g$ vanishing outside $(R,B)$ for some $B>L$, with $0\leq r^2g(r)\leq1$
+and $g(r)=r^{-2}$ on $[b,L]$. Put $F(r)=\int_r^B g(u)\,\dd u$ and
+$f(x)=F(|x-y(t)|)/F(0)$. Then $F(0)\geq1/d$ and
+\[
+ \int|\nabla f|^2\,\dd x
+  =\frac{4\pi}{F(0)^2}\int_0^\infty r^2g(r)^2\,\dd r
+  \leq\frac{4\pi}{F(0)}\leq 4\pi d .
+\]
+Let $d$ decrease to $R$. The spatial tests have now dropped out.
+Average the inequality in time and take $v=qU/(4\pi R)$.
+The argument also works at a single time. Lean checks the radial
+construction and the volume change from product coordinates to
+Euclidean space (\lean{capacity_profile}, \lean{ball_tests}),
+the Maxwell test and both conclusions (\lean{gauss_test},
+\lean{charge_in_ball}, \lean{moving_ball_charge}).
+\end{proof}
+
+\subsection{Where the free displacement enters}\label{projection}
+
+Write $H_s\Psi=-\sum_{i=1}^3\alpha^i p_i\Psi$ for the spatial
+part of the coupled Hamiltonian. The matrix equation gives
+$p_0\Psi=m\beta\Psi+H_s\Psi$. Use the additional regularity input
+\[
+ \mathcal A_\tau=\tau^{-1}\int_\tau |H_s\Psi|^2<\infty .
+\]
+This is a mean square, distinct from the signed kinetic contribution
+to energy. The bound will use the real part of the column pairing.
+
+\begin{lemma}\label{variance}
+On every such slab the field energy is integrable and
+\begin{equation}\label{varineq}
+ (\calE-ms_\tau-\mathcal F_\tau)^2
+ \leq (1-s_\tau^2)\mathcal A_\tau .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matrices $\mathsf K_i=-\ii\beta\alpha^i$ also give the free
+rest-frame oscillatory displacement at phase zero in units $1/(2m)$.
+Here they occur in the identity
+\begin{equation}\label{fluxid}
+ \operatorname{Re}\big((\beta\Psi)^\dagger H_s\Psi\big)
+ =\frac12\sum_i\partial_i(\Psi^\dagger\mathsf K_i\Psi).
+\end{equation}
+Indeed $\beta\alpha^i$ is anti-Hermitian, so the potential term
+has zero real part. The other two terms from the derivative are
+conjugates. No field equation is needed for \eqref{fluxid}.
+
+Each flux component is bounded in magnitude by $\rho/2$ since
+$\mathsf K_i$ is Hermitian with square one. The divergence is
+integrable by the action bound and normalization. Test it against
+expanding compact cutoffs with gradient $O(1/R)$ to obtain zero
+integral. This step only needs the total divergence to be integrable
+on almost every slice. Now use the real pairing
+$(u,v)_\tau=\tau^{-1}\int_\tau\operatorname{Re}(u^\dagger v)$.
+The energy split and the vanishing divergence give
+\[
+ \calE-ms_\tau-\mathcal F_\tau
+ =(\Psi,H_s\Psi)_\tau
+ =(\Psi-s_\tau\beta\Psi,H_s\Psi)_\tau .
+\]
+The first equality also gives integrability of the field energy
+by the local split. The squared norm of the projected column is
+$1-s_\tau^2$, so Cauchy--Schwarz proves \eqref{varineq}.
+See \lean{displacement_divergence}, \lean{spatial_divergence_zero},
+\lean{displacement_cancel}, \lean{column_variance} and
+\lean{field_variance}.
+\end{proof}
+
+\subsection{A quantitative test at the zitter radius}
+
+Suppose $m>0$, $q\ne0$ and $a=q^2/(4\pi)$. For $R=1/(2m)$,
+\eqref{corecost} reads
+\begin{equation}\label{coreunit}
+ \mathcal F_\tau/m\geq a U^2 .
+\end{equation}
+If half the charge stays in the moving ball on average, the
+field alone costs at least $a/4$ of the bare rest energy, about
+$0.182\%$ at electron coupling \cite{CODATA}. The matter term
+can have either sign.
+
+\begin{theorem}\label{coregap}
+If the momentum density returns as in Theorem~\ref{return}, then
+\begin{equation}\label{coregapformula}
+ a^2 U^4\leq (1-\calE^2/m^2)\mathcal A_\tau/m^2
+ \quad\text{at }R=1/(2m).
+\end{equation}
+In particular, if $U\geq1/2$ and $\mathcal A_\tau\leq m^2$, then
+$1-|\calE|/m\geq a^2/32$.
+
+Without a return, suppose $|\calE|=m$ and
+$\mathcal A_\tau\leq \ell m^2$ with $\ell>0$. Then
+\begin{equation}\label{tracecost}
+ \frac{D_\tau}{\tau}\geq
+ \frac{m a^2 U^4}{2(1+\ell)}
+ \quad\text{at }R=1/(2m).
+\end{equation}
+For $U>0$ this gives \eqref{far} with the right side of
+\eqref{tracecost} as $\Delta$, under the bounds on $B_\tau,K_\tau$.
+Under the full confinement hypotheses of Theorem~\ref{escape} and
+a uniform $\ell$, the average charge tends to zero in \emph{every}
+fixed-radius moving ball, uniformly over its path.
+\end{theorem}
+
+\begin{proof}
+On return, $ms_\tau=\calE$. Apply \eqref{varineq} and
+\eqref{coreunit}. For the stated half-charge example use
+$1-\calE^2/m^2\leq2(1-|\calE|/m)$. This example assumes the
+extra action ceiling. At the CODATA coupling the example gives
+a minimum fractional deficit of about $1.66$ parts per million.
+
+For $|\calE|=m$, write $x=\calE-ms_\tau$. By \eqref{varineq}
+and a second Cauchy--Schwarz inequality,
+\begin{align}
+ \mathcal F_\tau^2
+ &\leq (1+\ell)\big(x^2+m^2(1-s_\tau^2)\big)
+ =2m(1+\ell)D_\tau/\tau .\label{fieldcost}
+\end{align}
+Here $|s_\tau|\leq1$, so $\calE x=m|x|$. Using \eqref{coreunit}
+gives \eqref{tracecost}. For any radius, the confinement hypothesis
+and \eqref{far} give $D_\tau/\tau\to0$. Then \eqref{fieldcost}
+and \eqref{corecost} imply the uniform assertion. The proof in Lean
+covers cubes as well by enclosing a cube of half-width $R$ in a
+ball of radius $\sqrt3 R$.
+\end{proof}
+
+Lean gives the return bound at general radius in
+\lean{recurrent_charge_gap}. At the proposed radius the results
+are \lean{zitter_field_cost}, \lean{recurrent_zitter_gap} and
+\lean{half_charge_gap} for the comparison, and
+\lean{zitter_trace_gap} and \lean{zitter_stress_escape} for the
+stress test. The limit of the mean trace error
+(\lean{confined_trace}) drives the two limits for the field and
+charge (\lean{field_energy_vanishes}, \lean{confined_charge_vanishes}).
+Thus a proposed fast orbit and a proposed motionless core face
+different tests. Neither test requires tracking individual particles.
+
+\subsection{A strict bound without a return}\label{manyscales}
+
+The cost of spreading out can itself rule out equality. In this
+subsection the spinor is normalized, $m>0$, $q\ne0$, and
+$\mathcal A_\tau\leq\ell m^2$ for all $\tau>0$ with a fixed finite
+$\ell>0$. We retain the regularity and integrability in
+Section~\ref{dynamic}. There are no uniform bounds on $B_\tau,K_\tau$
+and no tail condition in the hypotheses.
+
+\begin{theorem}\label{growth}
+If $|\calE|=m$, then for some $a_1,a_2>0$ and all integers $n\geq0$,
+\begin{equation}\label{growthlaw}
+ 4^n\leq\tau\quad\Longrightarrow\quad
+ n+1\leq a_1 D_\tau+a_2 D_\tau^2 .
+\end{equation}
+Time is measured in any one fixed unit. In particular $D_\tau$ grows
+at least on the scale of $\sqrt{\log\tau}$.
+
+At any time when each weighted difference below is integrable, put
+\begin{equation}\label{virialdef}
+ W_\tau=\sum_{i=1}^3\int x_i
+    \big(T^{0i}(\tau,x)-T^{0i}(0,x)\big)\,\dd x .
+\end{equation}
+If $|W_\tau|$ is bounded along any sequence of such times tending
+to infinity, then $|\calE|<m$.
+\end{theorem}
+
+\begin{proof}
+Assume $|\calE|=m$. The sign of $\calE-ms_\tau$ is fixed up to
+zero. The identity
+\[
+ m D_\tau=\int_\tau(m^2\rho-m\calE\sigma)
+\]
+has nonnegative integrand, so $D_\tau$ is nondecreasing. Write
+$J_\tau=\int_\tau|\bj|$ and $N_\tau=\int_\tau\rho|\bv|^2$.
+By \eqref{decompose} with unit mass and scalar mean $s_\tau$,
+\begin{equation}\label{timecost}
+ N_\tau\leq\tau(1-s_\tau^2)\leq 2D_\tau/m,\qquad
+ (J_t-J_s)^2\leq(t-s)(N_t-N_s)\quad(0<s\leq t).
+\end{equation}
+The last inequality uses Cauchy--Schwarz only on the interval
+$(s,t]$ and unit spatial normalization.
+
+The column equation implies
+$\partial_t\rho+\nabla\cdot\bj=0$. For any compact spatial $C^1$
+test $f$ and $0\leq t\leq\tau$ this gives
+\[
+ \left|\int f(x)\big(\rho(t,x)-\rho(0,x)\big)\,\dd x\right|
+ \leq 3\max_i\|\partial_i f\|_\infty J_\tau .
+\]
+Take a smooth $0\leq f\leq1$ equal to one on the unit cube in
+the maximum norm and zero outside the cube of half-width two.
+Use $f(x/r)$ with $r=r_*+12\max_i\|\partial_i f\|_\infty J_\tau$.
+By integrability, $r_*>0$ can be chosen so that the initial test
+integral is at least $3/4$ for every $r\geq r_*$. The change is
+at most $1/4$. Thus a single cube of half-width
+$R_\tau=A+CJ_\tau$ contains at least half the charge throughout
+the interval, for fixed $A,C>0$. No initial spatial moment enters.
+
+Apply \eqref{corecost} to the enclosing ball and use
+\eqref{fieldcost}. For some fixed $d>0$,
+\[
+ 1\leq d\,Z_\tau D_\tau,\qquad Z_\tau=R_\tau^2/\tau .
+\]
+At successive times $t,4t$ the second inequality of \eqref{timecost}
+and $(x+y)^2\leq2x^2+2y^2$ give
+\[
+ 2Z_{4t}\leq Z_t+3C^2(N_{4t}-N_t).
+\]
+Sum this inequality for $t=1,4,\ldots,4^{n-1}$.
+It gives $\sum_{k=0}^n Z_{4^k}\leq 2Z_1+3C^2N_{4^n}$,
+with the factor two on $Z_1$ accounting for the initial term.
+Since $1\leq d Z_{4^k}D_\tau$ whenever $4^k\leq\tau$, this gives
+\eqref{growthlaw} by \eqref{timecost}.
+
+Finally, let $R\to\infty$ in \eqref{window}. On the right use
+$|R\sin(x_i/R)|\leq |x_i|$ and integrability of the weighted
+\emph{difference}. Summing over $i=j$ gives
+\begin{equation}\label{changeformula}
+ W_\tau=\tau\calE-m\int_\tau\sigma,\qquad |W_\tau|=D_\tau .
+\end{equation}
+For $|\calE|>m$, the elementary bound
+$D_\tau\geq\tau(|\calE|-m)$ gives divergence already. For equality,
+\eqref{growthlaw} gives divergence. Both contradict boundedness
+along the sequence.
+\end{proof}
+
+Lean checks continuity and the interval estimates
+(\lean{dirac_continuity}, \lean{charge_transport},
+\lean{travel_increment}, \lean{transport_radius}), the growth argument
+(\lean{traceGap_mono}, \lean{speed_traceGap}, \lean{traceGap_growth},
+\lean{traceGap_unbounded}) and the virial conclusions
+(\lean{coupled_virial}, \lean{virial_diverges},
+\lean{bounded_virial_strict}). The travelling tensor example gives
+$W_\tau=\tau\calE$ (\lean{travelling_virial}). Equation
+\eqref{growthlaw} is consistent with $D_\tau/\tau\to0$.
+The final strict bound uses a separate condition on the signed
+spatial moment in \eqref{virialdef}.
 
 \section{Stationary data and main estimates}\label{setup}
 
@@ -1437,9 +1726,11 @@ model. The Lean development separates the following levels of proof.
  gauge equation, sourced wave operator and spatial integral.
  \item The time-dependent energy and speed theorems start at those
  field equations. Lean proves stress conservation, the trace, the
- bounded-window integration, the charge-weighted estimates and the
- strict endpoint exclusion. Smoothness, decay and the stated return
- or stress conditions enter explicitly. No stationary tests enter.
+ bounded-window integration, continuity, the Gauss estimate on
+ moving balls, the action bound on field energy, and the growth and
+ strict energy theorems. Smoothness, decay and the stated return,
+ stress, action or virial conditions enter explicitly where used.
+ None of these proofs uses a stationary test.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -1494,6 +1785,15 @@ The energy-momentum tensor(s) in classical gauge theories,
 \bibitem{Gaite} J. Gaite, The relativistic virial theorem and scale
 invariance, Phys.-Usp. \textbf{56}, 919 (2013),
 \href{https://arxiv.org/abs/1306.0722}{arXiv:1306.0722}.
+\bibitem{Dain} S. Dain, Bekenstein bounds and inequalities between
+size, charge, angular momentum and energy for bodies,
+\href{https://arxiv.org/abs/1506.04159}{arXiv:1506.04159}.
+\bibitem{HIS} S. Herr, M. Ifrim and M. Spitz, Modified scattering
+for the three dimensional Maxwell--Dirac system,
+\href{https://arxiv.org/abs/2406.02460}{arXiv:2406.02460}.
+\bibitem{ChoLee} Y. Cho and K. Lee, The global dynamics for the
+Maxwell--Dirac system,
+\href{https://arxiv.org/abs/2406.18887}{arXiv:2406.18887}.
 \bibitem{Lisi} A. G. Lisi, A solution of the Maxwell--Dirac equations
 in $3+1$ dimensions, \href{https://arxiv.org/abs/hep-th/9410244}{hep-th/9410244}.
 \bibitem{Comech} A. Comech and D. Stuart, Small amplitude solitary

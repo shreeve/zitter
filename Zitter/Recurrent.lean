@@ -153,15 +153,12 @@ theorem sine_window (hd : ∀ μ ν, Decaying (T μ ν)) (hc : Conserved T)
   simp_rw [slice_test hd hc i j f g hf hg hb hb' der] at h
   exact (integral_prod _ hi).trans h
 
-/-- The space-time integral of each stress vanishes if the corresponding
-momentum density returns after P. This extends the compact-support result
-to the integrable tails allowed by Decaying. -/
-theorem recurrent_stress (hd : ∀ μ ν, Decaying (T μ ν)) (hc : Conserved T)
-    (hp : 0 < P) (i : Fin 3) (j : Fin 4) (ret : ∀ x, T 0 j P x = T 0 j 0 x) :
-    (∫ z, T i.succ j z.1 z.2 ∂slab P) = 0 := by
-  let G (z : ℝ × Space) := T i.succ j z.1 z.2
+/-- Widening the cosine window recovers the whole slab integral
+without imposing a first spatial moment on the stress. -/
+theorem cosine_test_limit {G : ℝ × Space → ℝ} (hi : Integrable G (slab P)) (i : Fin 3) :
+    Tendsto (fun n : ℕ => ∫ z, cos ((↑(n+1) : ℝ)⁻¹ * z.2 i) * G z ∂slab P)
+      atTop (𝓝 (∫ z, G z ∂slab P)) := by
   let H (n : ℕ) (z : ℝ × Space) := cos ((↑(n+1) : ℝ)⁻¹ * z.2 i) * G z
-  have hi : Integrable G (slab P) := (hd _ _).bulk P hp.le
   have ht : Tendsto (fun n => ∫ z, H n z ∂slab P) atTop (𝓝 (∫ z, G z ∂slab P)) := by
     refine tendsto_integral_of_dominated_convergence (fun z => ‖G z‖) ?_ hi.norm ?_ ?_
     · intro n
@@ -178,6 +175,19 @@ theorem recurrent_stress (hd : ∀ μ ν, Decaying (T μ ν)) (hc : Conserved T)
         tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1))
       have hl := (Real.continuous_cos.tendsto _).comp (lim.mul_const (z.2 i))
       simpa [Function.comp_def, H] using hl.mul_const (G z)
+  exact ht
+
+/-- The space-time integral of each stress vanishes if the corresponding
+momentum density returns after P. This extends the compact-support result
+to the integrable tails allowed by Decaying. -/
+theorem recurrent_stress (hd : ∀ μ ν, Decaying (T μ ν)) (hc : Conserved T)
+    (hp : 0 < P) (i : Fin 3) (j : Fin 4) (ret : ∀ x, T 0 j P x = T 0 j 0 x) :
+    (∫ z, T i.succ j z.1 z.2 ∂slab P) = 0 := by
+  let G (z : ℝ × Space) := T i.succ j z.1 z.2
+  let H (n : ℕ) (z : ℝ × Space) := cos ((↑(n+1) : ℝ)⁻¹ * z.2 i) * G z
+  have hi : Integrable G (slab P) := (hd _ _).bulk P hp.le
+  have ht : Tendsto (fun n => ∫ z, H n z ∂slab P) atTop (𝓝 (∫ z, G z ∂slab P)) :=
+    cosine_test_limit hi i
   have zero (n : ℕ) : (∫ z, H n z ∂slab P) = 0 := by
     have w := sine_window hd hc hp.le i j (R := ↑(n+1)) (by positivity)
     simp only [ret, sub_self] at w

@@ -24,19 +24,19 @@ private abbrev Spinor := Spacetime → Col
 /-- The four current matrices α⁰ = 1, αᵏ = γ⁰γᵏ. -/
 def currentMatrix (i : Fin 4) : M := CorrelationCircle.B * γhatUp i
 
-private theorem current_entries (i : Fin 4) :
+theorem current_entries (i : Fin 4) :
     currentMatrix i = ![(1 : M), A 0, A 1, A 2] i := by
   fin_cases i <;> ext j k <;> fin_cases j <;> fin_cases k <;>
     simp [currentMatrix, CorrelationCircle.B, A, standardCoeffs, γhatUp, γhat, η, Matrix.mul_apply,
       Fin.sum_univ_four]
 
-private theorem alpha_adjoint (i : Fin 4) (u v : Col) :
+theorem alpha_adjoint (i : Fin 4) (u v : Col) :
     star ((currentMatrix i).mulVec u) ⬝ᵥ v = star u ⬝ᵥ (currentMatrix i).mulVec v := by
   rw [current_entries]
   fin_cases i <;> simp [A, standardCoeffs, Matrix.mulVec, dotProduct,
     Fin.sum_univ_four, Matrix.one_apply] <;> ring
 
-private theorem beta_adjoint (u v : Col) :
+theorem beta_adjoint (u v : Col) :
     star (CorrelationCircle.B.mulVec u) ⬝ᵥ v = star u ⬝ᵥ CorrelationCircle.B.mulVec v := by
   simp [CorrelationCircle.B, standardCoeffs, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
@@ -107,13 +107,13 @@ private theorem commutator (hψ : ContDiff ℝ 2 ψ) (q : ℝ) (a : Pot)
     Complex.I_mul_I, neg_smul, one_smul]
   module
 
-private theorem mulVec_line {u : ℝ → Col} {d : Col} (r : M) (h : HasDerivAt u d 0) :
+theorem mulVec_line {u : ℝ → Col} {d : Col} (r : M) (h : HasDerivAt u d 0) :
     HasDerivAt (fun s => r.mulVec (u s)) (r.mulVec d) 0 := by
   rw [hasDerivAt_pi]
   exact fun j => HasDerivAt.fun_sum (u := Finset.univ) fun i _ =>
     (hasDerivAt_pi.mp h i).const_mul (r j i)
 
-private theorem inner_line {u v : ℝ → Col} {d e : Col}
+theorem inner_line {u v : ℝ → Col} {d e : Col}
     (h : HasDerivAt u d 0) (k : HasDerivAt v e 0) :
     HasDerivAt (fun s => (star (u s) ⬝ᵥ v s).re)
       (star d ⬝ᵥ v 0 + star (u 0) ⬝ᵥ e).re 0 := by

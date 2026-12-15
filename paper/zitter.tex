@@ -573,6 +573,7 @@ Maxwell--Dirac waves} derives the conservation law and trace of the
 total stress-energy directly from the two coupled equations
 (\lean{coupled_conserved}, \lean{coupled_trace}). Take $C^2$ fields
 with integrable stress-energy and derivatives as specified there.
+Write $\mathcal E$ for the conserved signed total energy.
 If the total momentum density returns once, zero bare mass or a
 current lightlike almost everywhere forces zero signed total energy
 (\lean{massless_recurrent}, \lean{null_recurrent}). For nonzero
@@ -588,6 +589,28 @@ fraction of charge moving above any fixed positive speed tends to
 zero (\lean{confined_rest}, \lean{fast_charge_vanishes}).
 These bounds distinguish a fast streamline from a persistent
 circulation of a finite share of the charge.
+
+A slow core also has an energy cost. At any time, a portion of
+electric charge $Q$ inside a ball of radius $R$ requires at least
+$Q^2/(8\pi R)$ of field energy. The estimate holds for the average
+charge in a moving ball and the average field energy
+(\lean{moving_ball_charge}). At $R=1/(2m)$, retaining half the
+charge costs at least $am/4$ with $a=q^2/(4\pi)$
+(\lean{zitter_field_cost}). The matter contribution can be negative.
+
+For a normalized charged wave of positive bare mass, assume also a
+uniform bound on the mean squared norm of the spatial covariant
+Dirac operator applied to the wave. Under the preceding envelope
+condition, $|\mathcal E|=m$ forces the mean charge in every fixed-size
+moving ball to vanish at long times (\lean{confined_charge_vanishes}).
+A separate strict test needs no such envelope. If the signed change
+$\sum_i\int x_i[T^{0i}(t,x)-T^{0i}(0,x)]\,\mathrm{d}^3x$ exists
+absolutely and remains bounded along a sequence $t\to\infty$, then
+$|\mathcal E|<m$ (\lean{bounded_virial_strict}). The key identity
+expresses a kinetic cross term as the divergence of the local
+expectation of the free displacement matrices
+(\lean{displacement_divergence}). These criteria leave the
+absolute scale undetermined.
 
 The stationary comparison uses the repulsive electric sign,
 a smooth rapidly decreasing spinor of time dependence

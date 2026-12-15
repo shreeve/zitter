@@ -3,7 +3,7 @@ Copyright (c) 2026 Steve Shreeve. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Shreeve
 -/
-import Zitter.StressEscape
+import Zitter.MomentumVirial
 
 /-!
 # A travelling pulse tests the confinement hypothesis
@@ -83,12 +83,14 @@ private theorem dust_conserved {f : Space → ℝ} (hf : ContDiff ℝ 1 f) :
 
 /-- Even compact support on each slice, positive energy, conservation
 and tracelessness permit a travelling pulse. The two uniform bounds
-hold and the sublinear tail condition fails. -/
-theorem travelling_stress :
+hold and the sublinear tail condition fails. The change of the signed
+momentum moment grows linearly in the elapsed time. -/
+theorem travelling_virial :
     ∃ (T : Tensor) (E : ℝ), (∀ i j, Decaying (T i j)) ∧ Conserved T ∧ Traceless T ∧
       (∀ t, HasCompactSupport (T 0 0 t)) ∧ 0 < E ∧ (∫ x, T 0 0 0 x) = E ∧
       (∀ P : ℝ, 0 < P → momentumChange T P ≤ 2 * E) ∧
       (∀ P : ℝ, 0 < P → diagonalSize T P = E * P) ∧
+      (∀ P : ℝ, 0 < P → virialChange T P = P * E) ∧
       ¬ (∀ c : ℝ, 0 < c → Tendsto (fun P => outerStress T P (c*P) / P) atTop (𝓝 0)) := by
   let f : ContDiffBump (0 : Space) := ⟨1, 2, one_pos, one_lt_two⟩
   let E := ∫ x, f x
@@ -118,12 +120,41 @@ theorem travelling_stress :
     have z := slab_constant hp.le (mov.bulk P hp.le) (C := E) (fun t _ => den t)
     have nonneg (t x) : 0 ≤ moving f t x := f.nonneg
     simpa [diagonalSize, dust, Fin.sum_univ_three, abs_of_nonneg (nonneg _ _), mul_comm] using z
-  refine ⟨dust f, E, hd, hc, ht, ?_, pos, he, change, size, ?_⟩
+  refine ⟨dust f, E, hd, hc, ht, ?_, pos, he, change, size, ?_, ?_⟩
   · intro t
     exact f.hasCompactSupport.comp_homeomorph (Homeomorph.addRight ((-t) • axis))
+  · intro P hp
+    have hi (i : Fin 3) : Integrable (fun x : Space => x i *
+        (dust f 0 i.succ P x - dust f 0 i.succ 0 x)) := by
+      have cp (t) : HasCompactSupport (dust f 0 i.succ t) := by
+        unfold dust
+        split
+        · exact f.hasCompactSupport.comp_homeomorph (Homeomorph.addRight ((-t) • axis))
+        · exact HasCompactSupport.zero
+      have c (t) : Continuous (dust f 0 i.succ t) :=
+        (hd 0 i.succ).smooth.continuous.comp (continuous_const.prodMk continuous_id)
+      exact ((continuous_apply i).mul ((c P).sub (c 0))).integrable_of_hasCompactSupport
+        ((cp P).sub (cp 0)).mul_left
+    have w (i : Fin 3) := component_virial hd hc hp i _ (hi i)
+    unfold virialChange
+    simp_rw [← w]
+    have u := slab_constant hp.le (mov.bulk P hp.le) (C := E) (fun t _ => den t)
+    simpa [dust, Fin.sum_univ_three] using u
   · intro tail
     have h := confined_traceless hd hc ht (by positivity : 0 < 2 * E) pos change
       (fun P hp => (size P hp).le) tail
     exact pos.ne' (he.symm.trans h)
+
+/-- Even compact support on each slice, positive energy, conservation
+and tracelessness permit a travelling pulse. The two uniform bounds
+hold and the sublinear tail condition fails. -/
+theorem travelling_stress :
+    ∃ (T : Tensor) (E : ℝ), (∀ i j, Decaying (T i j)) ∧ Conserved T ∧ Traceless T ∧
+      (∀ t, HasCompactSupport (T 0 0 t)) ∧ 0 < E ∧ (∫ x, T 0 0 0 x) = E ∧
+      (∀ P : ℝ, 0 < P → momentumChange T P ≤ 2 * E) ∧
+      (∀ P : ℝ, 0 < P → diagonalSize T P = E * P) ∧
+      ¬ (∀ c : ℝ, 0 < c → Tendsto (fun P => outerStress T P (c*P) / P) atTop (𝓝 0)) := by
+  obtain ⟨T, E, hd, hc, ht, cp, pos, he, change, size, _, tail⟩ := travelling_virial
+  exact ⟨T, E, hd, hc, ht, cp, pos, he, change, size, tail⟩
 
 end Zitter.SelfField

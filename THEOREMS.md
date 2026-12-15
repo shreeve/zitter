@@ -676,3 +676,42 @@ half-width d is measured over the entire interval.
 | `travelling_stress` | A translating compact pulse has positive energy, conserved traceless stress and both uniform bounds. Its tail violates confinement. This is a tensor example. |
 | `confined_speed`, `confined_rest`, `fast_portion`, `fast_charge_vanishes` | Under the same confinement conditions and normalization, identifying absolute energy with m > 0 forces V → 0. The mean charge in any moving region above a fixed positive speed tends to zero. |
 | `uniform_envelope` | A common spatial majorant of integral at most L for each momentum and diagonal stress component gives B = 6L, K = 3L and the required tail limit. |
+
+## Charge in a moving ball and the energy gap
+
+Continue with the time-dependent equations above. Over a duration P write
+s for the mean integrated scalar, F for mean electromagnetic energy, A for
+the mean squared spatial Dirac action and D for the absolute trace error
+P times the magnitude of E − ms. The position of the ball is arbitrary.
+U is the mean fraction of the unit number charge in a measurable part of
+the ball. The zitter test radius is 1/(2m) at m > 0, with a = q²/(4π).
+
+| Theorem | Meaning |
+| --- | --- |
+| `test_divergence`, `bump_limit`, `spatial_divergence_zero` | Compact tests give integration by parts. Integrable flux and integrable total divergence suffice for zero integrated divergence. |
+| `capacity_profile`, `radius3_sq`, `radius3_compare`, `ball_tests` | For each d > R a compact C¹ test equals one in the Euclidean ball of radius R and has squared gradient integral at most 4πd. |
+| `gauss_slice`, `gauss_test`, `charge_in_ball` | The Maxwell source gives the electric divergence. On one slice a same-sign portion of charge Q in a ball costs at least Q²/(8πR) in field energy. |
+| `moving_ball_charge`, `moving_charge_bound`, `zitter_field_cost` | q²U² ≤ 8πRF, even if the centers are chosen after P is fixed. At the zitter radius, F ≥ amU². A cube fits inside a ball of √3 times its half-width. |
+| `displacement_adjoint`, `displacement_density`, `displacementFlux_bound`, `displacement_divergence` | The matrices −iβαᵢ give a flux bounded componentwise by ρ/2. Its divergence is the real pairing of βψ with the spatial covariant Dirac action. |
+| `spatialAction_time`, `matter_energy_split`, `displacement_cancel` | The spatial action on shell is p₀ψ − mβψ. The displacement flux removes the cross term with βψ after integration, even off shell. |
+| `density_shift`, `columnPair_bound`, `integral_columnPair`, `column_variance`, `kinetic_variance`, `field_variance` | Projection off βψ gives (E − ms − F)² ≤ (1 − s²)A. Finiteness of A and the total stress bounds give integrability of the field energy. |
+| `recurrent_charge_gap`, `recurrent_zitter_gap`, `half_charge_gap` | On return, m²q⁴U⁴ ≤ (8πR)²(m² − E²)A. At the zitter radius, U ≥ 1/2 and A ≤ m² force the fractional energy deficit to be at least a²/32. |
+| `field_traceGap`, `charge_traceGap`, `zitter_trace_gap`, `zitter_stress_escape` | At absolute energy m and A ≤ ℓm², retaining U at the zitter radius forces D/P ≥ ma²U⁴/(2(1 + ℓ)). Positive U forces stress far out under the finite-time stress bounds. |
+| `confined_trace`, `field_energy_vanishes`, `confined_charge_vanishes` | Under stress confinement D/P tends to zero. At full positive mass energy and uniformly bounded A, F tends to zero and so does U for q ≠ 0, uniformly over all paths at any fixed radius. |
+
+## Charge transport over many time intervals
+
+J is the space-time integral of the Euclidean spatial current norm. N is the
+integrated charge-weighted squared speed. The growth estimates take m > 0,
+nonzero q, unit normalization and a uniform bound on A. No return or
+stress-tail condition is assumed.
+
+| Theorem | Meaning |
+| --- | --- |
+| `dirac_continuity`, `charge_transport`, `transport_bound` | The matrix equation implies local continuity and bounds the change of a compact spatial charge test by its gradient times integrated current. |
+| `travel_increment`, `transport_radius` | The squared increment of J is bounded by elapsed time times the increment of N. A cube of half-width a₀ + c₀J contains at least half the mean charge for some fixed positive a₀ and c₀. |
+| `speed_scalar`, `speed_traceGap`, `traceGap_mono` | At absolute energy m, D is nondecreasing and mN ≤ 2D. |
+| `traceGap_growth`, `traceGap_unbounded` | At that energy there are positive constants b,c such that n + 1 ≤ bD + cD² whenever 4ⁿ ≤ P. D tends to infinity. |
+| `cosine_test_limit`, `component_virial`, `coupled_virial` | Integrable weighted changes in momentum density identify D with the magnitude of the change in the signed spatial moment. The moments at the endpoints can individually diverge. |
+| `virial_diverges`, `bounded_virial_strict` | The signed moment change diverges in magnitude at or above full mass energy. If it exists and stays bounded at arbitrarily late times, then −m < E < m. |
+| `virial_zero`, `travelling_virial`, `displacement_examples`, `field_examples`, `action_examples`, `travel_examples` | A return gives zero moment change. A conserved travelling pulse gives PE. Trial fields and normalized cube profiles test the local and integrated observables independently of existence of a coupled localized wave. |
