@@ -25,26 +25,26 @@
 \newtheorem{lemma}{Lemma}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
-\title{Size and magnetic moment of a stationary\\Maxwell--Dirac wave at weak coupling}
+\title{Energy, size and magnetic moment\\of classical Maxwell--Dirac waves}
 \author{Working draft \quad $\cdot$ \quad Lean 4 formalization}
 \date{15 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Can a Dirac wave bind itself on the length scale $1/(2m)$ and account
-for the electron's magnetic moment? We study one normalized classical
-spinor with its own static Maxwell field in three space dimensions.
-For $0<a=q^2/(4\pi)\leq 1/137$, any ball of that radius contains at
+Can a classical Dirac wave acquire rest energy from its own Maxwell
+field? A dilation preserves charge and relates every positive mass
+parameter to every other one. Under explicit regularity and decay
+conditions, one return of the total momentum density forces the
+signed energy to vanish at zero bare mass. At positive bare mass
+$m$, a normalized charged wave with such a return has energy of
+magnitude strictly less than $m$. A finite-time estimate tests
+confinement without a return. For stationary waves of positive mass at
+$0<a=q^2/(4\pi)\leq1/137$, any ball of radius $1/(2m)$ contains at
 most five billionths of the charge. At mean angular projection of
-magnitude at most $1/2$, the current moment in units $|q|/(2m)$ has
-magnitude less than $1+a^2/2$. For a definite projection $1/2$, using
-the magnitude of the total energy as the reference mass gives a
-strict bound below one. We derive these estimates under explicit
-regularity and isolation conditions. A dilation of the full
-time-dependent equations preserves the charge and relates every
-positive mass to every other one. We give a partial formalization,
-a weak-coupling expansion and a numerical check.
+magnitude at most $1/2$, the current moment in units $|q|/(2m)$
+has magnitude below $1+a^2/2$. We give Lean proofs, an analysis of
+the stationary integral tests and a numerical check of a weak branch.
 \end{abstract}
 
 \section{Which question can the field answer?}
@@ -55,7 +55,9 @@ natural place to look for the charge in a proposed circulating model
 of the electron. A fast streamline by itself gives no information
 about how much charge travels along it. We ask instead how much
 charge a stationary wave can place \emph{near} such a circle, and
-how large a magnetic moment its entire current can produce.
+how large a magnetic moment its entire current can produce. We also
+ask what energy a time-dependent wave can carry if all its current
+is lightlike.
 
 We use a commuting four-component spinor, minimal electromagnetic
 coupling, no external field and a fixed unit of number charge.
@@ -118,6 +120,223 @@ varied \cite{Sebens}. Here we keep the source and the state tied
 together by the stationary equation. We distinguish two mass
 conventions explicitly. We make no claim about quantized photon
 corrections or about the stability of the stationary waves.
+
+\section{Time-dependent energy and current}\label{dynamic}
+
+The dilation argument changes the mass parameter. We now hold $m$
+fixed and ask whether a confined configuration can carry nonzero total
+energy at $m=0$. A stationary wave is one way to achieve confinement.
+We first allow a return of the momentum density and then dispense
+with even that assumption.
+
+\subsection{Energy exchange and trace}
+
+Write $p_\nu=\ii\partial_\nu-q A_\nu$,
+$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ and $\alpha^0=1$.
+Use the classical gauge-invariant stress-energy tensor with the
+unsymmetrized matter part, as in \cite[eq.~(2.31)]{Blaschke} on
+solutions. In mixed indices it is
+\begin{align*}
+ T^\mu{}_\nu&=D^\mu{}_\nu+M^\mu{}_\nu,\\
+ D^\mu{}_\nu&=\operatorname{Re}\big(\Psi^\dagger\alpha^\mu
+ p_\nu\Psi\big),&
+ M^\mu{}_\nu&=-F^{\mu\lambda}F_{\nu\lambda}
+    +\tfrac14\delta^\mu_\nu F^{\alpha\beta}F_{\alpha\beta}.
+\end{align*}
+The argument below only uses the divergence in the first index.
+Assume $C^2$ fields satisfying \eqref{full}. Then
+\begin{align}
+ \partial_\mu D^\mu{}_\nu&= q F_{\nu\lambda}j^\lambda,&
+ \partial_\mu M^\mu{}_\nu&=-q F_{\nu\lambda}j^\lambda,\label{exchange}\\
+ T^\mu{}_\mu&=m\sigma,& \sigma&=\bar\Psi\Psi .\label{trace}
+\end{align}
+For the first identity apply $p_\nu$ to
+$\alpha^\mu p_\mu\Psi=m\beta\Psi$. Commuting the two momenta in the
+differentiated current gives $[p_\mu,p_\nu]=\ii q F_{\nu\mu}$.
+The two mass terms cancel by Hermiticity of $\beta$. In the second
+identity, differentiating the gauge condition gives
+$\partial_\mu F^{\mu\lambda}=qj^\lambda$. The cyclic derivative
+identity cancels the derivative of the invariant in $M$. Finally the
+Maxwell trace vanishes in four dimensions and the Dirac equation
+gives the remaining trace. These steps are formalized directly
+(\lean{matter_exchange}, \lean{radiation_exchange},
+\lean{coupled_conserved}, \lean{coupled_trace}).
+
+Use upper indices below. Assume every $T^{\mu\nu}$ is $C^1$ and
+integrable in space along with its first spatial derivatives at
+each time. Require the components and their time derivatives to be
+integrable in space-time on each finite forward time interval
+(\lean{Decaying}). A field with stress of order $|x|^{-4}$ and
+suitable derivative bounds can satisfy these hypotheses even though
+a first moment may diverge. Spatial integration of conservation
+gives constant signed energy $\calE=\int T^{00}\,\dd x$
+(\lean{decaying_energy}). No sign is imposed on $D^{00}$.
+
+\subsection{One return of the momentum density}
+
+For $\tau>0$, abbreviate $\int_0^\tau\!\int_{\R^3}\,\dd x\,\dd t$
+by $\int_\tau$ when showing the integrand. Fix spatial indices
+$i,j$, with no summation in the following identity. Test conservation
+against $R\sin(x_i/R)$ for $R>0$ and integrate by parts to obtain
+\begin{equation}\label{window}
+ \int_\tau \cos(x_i/R)T^{ij}
+  =R\int \sin(x_i/R)\big(T^{0j}(\tau,x)-T^{0j}(0,x)\big)\,\dd x .
+\end{equation}
+Both the window and its derivative are bounded for fixed $R$.
+
+\begin{theorem}\label{return}
+Suppose $T^{0j}(\tau,x)=T^{0j}(0,x)$ for all three spatial indices
+and every $x$. Then
+\begin{equation}\label{timeenergy}
+ \calE=\frac{m}{\tau}\int_\tau\sigma .
+\end{equation}
+In particular $m=0$ forces $\calE=0$. So does a lightlike or zero
+number current almost everywhere during the interval, at any mass.
+For a normalized wave, write $\rho=j^0$, $\bv=\bj/\rho$ off the nodes,
+$\bv=0$ on them, and $V_\tau=\tau^{-1}\int_\tau\rho|\bv|^2$. Then
+\begin{equation}\label{dynamicbound}
+ \calE^2 + m^2 V_\tau\leq m^2,\qquad
+ |\calE|<m\quad\text{if } m>0 \text{ and } q\ne 0 .
+\end{equation}
+These conclusions hold at arbitrary coupling.
+\end{theorem}
+
+\begin{proof}
+The right side of \eqref{window} is zero. Dominated convergence as
+$R\to\infty$ gives $\int_\tau T^{ij}=0$. Integrate \eqref{trace}
+to obtain \eqref{timeenergy}. This is a relativistic virial relation,
+cf.\ Gaite \cite[eqs.~(16)--(17)]{Gaite}, with the signature used here.
+The return condition applies only to the \emph{total} momentum density.
+Neither the spinor phase nor the potentials have to return.
+
+In the Dirac basis set
+$\zeta=2\operatorname{Im}(\Psi_1^*\Psi_3+\Psi_2^*\Psi_4)$,
+using one-based indices. The matrix Fierz identity
+$\rho^2-|\bj|^2=\sigma^2+\zeta^2$ proves the assertion for a null
+current. For $\int\rho\,\dd x=1$ at each time, completing a square gives
+\begin{equation}\label{decompose}
+ \tau(m^2-\calE^2)=m^2\int_\tau \rho|\bv|^2+
+   \int_\tau\frac{m^2\zeta^2+(m\sigma-\calE\rho)^2}{\rho}.
+\end{equation}
+All quotients at nodes are set to zero. Their numerators vanish there,
+and each integrand is bounded by a constant times $\rho$. This proves
+the first inequality.
+
+Suppose $\calE=bm$ for $b=\pm1$ and $m>0$. Then
+$\int_\tau(\rho-b\sigma)=0$. The integrand is continuous and
+nonnegative, so throughout the open time interval
+$\beta\Psi=b\Psi$. Each $p_j\Psi$ for spatial $j$ lies in this same
+eigenspace, while $\alpha^i$ interchanges the eigenspaces. Thus every
+$D^{ij}$ vanishes and $D^{00}=m\sigma=bm\rho$ by the trace.
+On any interior slice the field energy must satisfy
+\[
+ \int M^{00}\,\dd x=\calE-bm=0,\qquad
+ M^{00}=\tfrac12(|\mathbf E|^2+|\mathbf B|^2).
+\]
+Continuity forces the electric field to vanish on that slice.
+Gauss's law gives $q\rho=0$, contrary to unit normalization at
+nonzero charge.
+\end{proof}
+
+Lean derives \eqref{window} and its limit in \lean{sine_window} and
+\lean{recurrent_stress}. The main conclusions are
+\lean{recurrent_energy}, \lean{massless_recurrent},
+\lean{null_recurrent}, \lean{recurrent_split}, \lean{recurrent_speed}
+and \lean{recurrent_strict}. A light-speed streamline alone has zero
+spatial volume. The statement about a null current concerns the whole
+distribution. Zero \emph{signed} energy need not imply zero fields.
+
+\subsection{A finite interval without a return}
+
+What would a wave with $m=0$ and $\calE\ne0$ have to do to avoid the
+conclusion? Measure the change in momentum density, the absolute
+stress and its portion outside a cube of half-width $d$ by
+\begin{align*}
+ B_\tau&=\sum_i \int|T^{0i}(\tau,x)-T^{0i}(0,x)|\,\dd x,\\
+ K_\tau&=\sum_i\int_\tau |T^{ii}|,&
+ L_\tau(d)&=\sum_i\int_\tau {\bf 1}_{\{\max_k|x_k|>d\}} |T^{ii}| .
+\end{align*}
+Each sum runs over the three spatial directions. By \eqref{window}
+and $|1-\cos u|\leq\min(2,u^2/2)$, for $R>0$ and $\delta>0$,
+\begin{equation}\label{nonreturn}
+ \left|\tau\calE-m\int_\tau\sigma\right|
+ \leq R B_\tau+\tfrac12\delta^2 K_\tau+2L_\tau(\delta R).
+\end{equation}
+In the cube use $|x_i/R|\leq\delta$, and outside it use the bound two.
+This argument requires no asymptotic ansatz.
+
+\begin{theorem}\label{escape}
+Let $B_\tau\leq B$, $K_\tau\leq K\tau$, with $B,K>0$. If the left
+side of \eqref{nonreturn} is at least $\Delta\tau$ for some
+$\Delta>0$, then
+\begin{equation}\label{far}
+ L_\tau(c_*\tau)\geq\Delta\tau/4,\qquad
+ c_*=\frac{\Delta}{4B}\sqrt{\frac{\Delta}{2K}}.
+\end{equation}
+For a normalized wave it suffices that
+$|\calE|\geq |m|\sqrt{1-V_\tau}+\Delta$.
+If $m=0$, the two bounds on $B_\tau,K_\tau$ hold uniformly and
+$L_\tau(c\tau)/\tau\to0$ for every $c>0$, then $\calE=0$.
+The last implication needs no normalization.
+\end{theorem}
+
+\begin{proof}
+Set $R=\Delta\tau/(4B)$ and $\delta=\sqrt{\Delta/(2K)}$ in
+\eqref{nonreturn}. Each of the first two terms costs at most
+$\Delta\tau/4$. For the sufficient condition, use the square completion
+in \eqref{decompose} with unit mass and $\tau^{-1}\int_\tau\sigma$
+in place of $\calE$. It gives
+$|\int_\tau\sigma|\leq\tau\sqrt{1-V_\tau}$ without any return.
+Finally for zero mass and nonzero energy take $\Delta=|\calE|$
+in \eqref{far}, contradicting the tail hypothesis at $c=c_*$.
+\end{proof}
+
+The tail condition is a restriction on \emph{stress}. Equation
+\eqref{far} does not track particles or give a charge flux. A simple
+sufficient condition is
+\[
+ |T^{0i}(t,x)|,\ |T^{ii}(t,x)|\leq H(x)
+ \quad(t\geq 0,\ i=1,2,3),\qquad \int H\,\dd x\leq L<\infty.
+\]
+It gives $B_\tau\leq6L$ and $K_\tau\leq3L\tau$.
+Also $L_\tau(c\tau)/\tau\leq3\int_{\max|x_i|>c\tau} H(x)\,\dd x$
+tends to zero for each $c>0$ by dominated convergence
+(\lean{uniform_envelope}).
+
+Compact support at each separate time is insufficient. For a smooth
+nonnegative bump $f$ with positive integral, take
+$T^{00}=T^{01}=T^{10}=T^{11}=f(x-t\mathbf e_1)$, all other entries
+zero. This tensor is conserved, traceless and has positive energy
+$\calE=\int f$. It obeys $B_\tau\leq2\calE$ and $K_\tau=\tau\calE$
+but violates the tail condition. This is a tensor example.
+Lean checks \lean{finite_trace}, \lean{stress_escape},
+\lean{coupled_escape}, \lean{massless_confined} and the counterexample
+\lean{travelling_stress}.
+
+\subsection{Can a fixed share of the charge keep circulating?}
+
+For a normalized wave, assume the same uniform bounds and tail
+condition as in Theorem~\ref{escape}. For each $\Delta>0$ and all
+sufficiently large $\tau$,
+\begin{equation}\label{eventual}
+ |\calE|<|m|\sqrt{1-V_\tau}+\Delta.
+\end{equation}
+Indeed, a failure at arbitrarily large times would contradict the tail
+condition at the single $c_*$ in \eqref{far}. Thus $|\calE|\leq|m|$.
+Suppose in addition that $|\calE|=m>0$, identifying the two mass
+scales. Then $V_\tau\to0$ by $\sqrt{1-V_\tau}\leq1-V_\tau/2$.
+For any measurable space-time region $S$ on which
+$|\bj|\geq u\rho$ with fixed $u>0$,
+\[
+ \frac{1}{\tau}\int_\tau {\bf 1}_S\rho\leq\frac{V_\tau}{u^2}
+ \longrightarrow 0 .
+\]
+The region may move. This excludes a persistent positive fraction of
+fast charge under the stated energy identification. It permits a
+light-speed streamline and does not imply pointwise slowing at late
+times (\lean{confined_speed}, \lean{confined_rest},
+\lean{fast_portion}, \lean{fast_charge_vanishes}).
+
 
 \section{Stationary data and main estimates}\label{setup}
 
@@ -803,6 +1022,11 @@ model. The Lean development separates the following levels of proof.
 \begin{itemize}
  \item The mass rescaling acts on the actual matrix equation, Lorenz
  gauge equation, sourced wave operator and spatial integral.
+ \item The time-dependent energy and speed theorems start at those
+ field equations. Lean proves stress conservation, the trace, the
+ bounded-window integration, the charge-weighted estimates and the
+ strict endpoint exclusion. Smoothness, decay and the stated return
+ or stress conditions enter explicitly. No stationary tests enter.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -817,7 +1041,7 @@ model. The Lean development separates the following levels of proof.
  constants. The general moment theorem \lean{Balance.field_moment}
  explicitly combines the matrix equation, its symmetry test, the
  two potential formulas, the scalar expectation and the balance.
- \item Translating smooth solutions into all the integral hypotheses
+ \item Translating smooth stationary solutions into all the integral hypotheses
  remains a written argument. In particular Lean takes the boundary
  and weak integration-by-parts identities, the differentiated kernel
  averages, Green representation and small-amplitude profile estimates
@@ -827,9 +1051,8 @@ model. The Lean development separates the following levels of proof.
 
 The stationary calculation therefore constrains a possible source of
 the electron's magnetic moment and tests its spatial scale. It supplies
-no absolute mass in kilograms or MeV. A time-dependent bound state or
-a different law for extracting the magnetic moment would require a
-separate analysis.
+no absolute mass in kilograms or MeV. The time-dependent energy
+theorems do not assign a magnetic moment to a pulsing wave.
 
 \paragraph{Reproduction.}
 The files are in \url{https://github.com/shreeve/zitter}. Run
@@ -840,6 +1063,13 @@ and~\ref{refine}, run \texttt{python3 scripts/check\_self\_field.py}
 with NumPy and SciPy installed.
 
 \begin{thebibliography}{9}\small\raggedright
+\bibitem{Blaschke} D. N. Blaschke, F. Gieres, M. Reboud and M. Schweda,
+The energy-momentum tensor(s) in classical gauge theories,
+\href{https://doi.org/10.1016/j.nuclphysb.2016.07.001}{Nucl. Phys. B
+\textbf{912}, 192 (2016)}, \href{https://arxiv.org/abs/1605.01121}{arXiv:1605.01121}.
+\bibitem{Gaite} J. Gaite, The relativistic virial theorem and scale
+invariance, Phys.-Usp. \textbf{56}, 919 (2013),
+\href{https://arxiv.org/abs/1306.0722}{arXiv:1306.0722}.
 \bibitem{Lisi} A. G. Lisi, A solution of the Maxwell--Dirac equations
 in $3+1$ dimensions, \href{https://arxiv.org/abs/hep-th/9410244}{hep-th/9410244}.
 \bibitem{Comech} A. Comech and D. Stuart, Small amplitude solitary

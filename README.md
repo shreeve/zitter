@@ -31,10 +31,21 @@ observables. The spherical reduction, spatial localization and Fourier estimates
 proved on paper. All wave currents here are bilinears of commuting columns.
 
 **Can the wave's own electric and magnetic fields select a mass or hold the charge
-on that circle?** [*Size and magnetic moment of a stationary Maxwell–Dirac wave at
-weak coupling*](paper/self-field.pdf) ([source](paper/self-field.tex)) studies this
+on that circle?** [*Energy, size and magnetic moment of classical Maxwell–Dirac
+waves*](paper/self-field.pdf) ([source](paper/self-field.tex)) studies this
 question without P1–P5. The coupled equations preserve the normalized charge under
-a rescaling to any positive mass. For the stationary states specified below at
+a rescaling to any positive mass.
+
+**A pulsing wave has a test of its own.** If the total momentum density returns once,
+zero bare mass forces zero signed total energy. At positive bare mass m, a charged
+normalized wave with such a return has absolute energy strictly below m. Even without
+a return, a confined wave with absolute energy equal to m cannot keep a fixed share
+of its charge moving above any fixed positive speed in the long-time average.
+Lean checks these results from the coupled equations with the decay, return or
+confinement conditions below. The energy identity is related to the
+[relativistic virial theorem](https://arxiv.org/abs/1306.0722).
+
+For the stationary states specified below at
 electron coupling, any ball of radius 1/(2m) contains at most five billionths of
 the charge. At mean angular projection of magnitude at most 1/2, the largest
 allowed upward shift of the current moment is less than 1/43 of the observed
@@ -80,7 +91,10 @@ from named integral hypotheses. The paper gives the analytic steps leading to th
 | **Positive-energy packet** | Free modes of mass m > 0 in ħ = c = 1 units. Angular weights a + b n_z², ring radius R > 0, energy cutoff with pR ≥ 2 and weight u exp(−u) at excess energy u in units of the chosen spectral scale. | The angular reduction of the three-dimensional packet is the starting point of the Lean trace calculation. |
 | **Probability estimates** | Normalized position and momentum laws, finite mean energy and the scalar Plancherel identity. For tube residence use a temporal Fourier estimate below the spectral split and spatial norm conservation above it. | Explicit hypotheses in Lean, with the Fourier arguments in the companion draft. |
 | **Classical comparisons** | Same-sign normalized charge, bounded speed, integrable moments and Fourier components. Spin projection 1/2 and isotropic potential averaging for the static test. The trial ring has energy 1/(2R) + κR for R > 0 and neutral, spinless support. | Conditional models in ħ = c = 1. The frequency test requires the same distribution and velocity for both transfers. |
-| **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, ∫ψ†ψ = 1 on every slice, no external field or fixed boundary scale. | The dilation uses the full time-dependent equations at fixed ħ and q. The stationary analysis uses rationalized units ħ = c = 1 and a = q²/(4π). |
+| **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, no external field or fixed boundary scale. Normalization means ∫ψ†ψ = 1 on every slice. | The dilation uses the full time-dependent equations at fixed ħ and q. Energy and stationary tests use rationalized units ħ = c = 1 and a = q²/(4π). |
+| **Time-dependent energy** | C² spinor and potential. The total tensor adds the real gauge-covariant canonical matter tensor to the Maxwell tensor. Components are C¹, spatially integrable with first spatial derivatives, and integrable with time derivatives on every finite forward slab. | `Decaying` permits Coulomb tails. The local conservation and trace laws are proved. Total energy is signed and need not be pointwise positive. |
+| **Return** | Total momentum density T⁰ⁱ at each point agrees at times 0 and τ > 0. | No harmonic time dependence or coupling bound. Normalization is used for the speed and strict energy bounds. The latter needs m > 0 and q ≠ 0. |
+| **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
 | **Stationary states** | Phase exp(−iωt), smooth rapidly decreasing spatial spinor and derivatives, static potentials regular and zero at infinity, repulsive electric sign. Energy includes half the interaction expectation. | Real Hilbert-space equation, anticommutation, positive gradient norm, symmetric differentiable dilation tests, Coulomb representation, weak Poisson and integration-by-parts identities. The paper derives these inputs. |
 | **Localization** | Normalized probability law, logarithmic derivative of √ρ off the nodes with squared mean norm bounded by the gradient energy. Radial divergence tests at every centre, Hardy estimate and decaying Dirac Green representation in the mass gap. | The last two inputs are used for the pointwise ceiling. The radius and speed estimates need fewer hypotheses. |
 | **Magnetic moment** | Static current dipole q∫x × j/2, magneton mass m or magnitude of the signed total energy. Mean canonical angular projection of magnitude ≤ 1/2. The stronger energy bound assumes a definite projection ±1/2. | Symmetry of the Hamiltonian, angular and pair integrals. The definite case uses axial compression and a weighted Gordon test. Comparison to a measured spin moment is an extra identification. |
@@ -103,6 +117,11 @@ out every choice in a stated class.
 | A continuum of positive energies gives a null circular current with positive local energy density | `shell_solution`, `match_ring`, `spectrum`, `packet_trace`, `packet_helix` | Construction | Reduced integrals, prescribed radius and cutoff |
 | Probability-weighted mean squared speed is below one, and long-time average probability in a fixed tube goes to zero | `mean_speed_bound`, `residence_bound` | Conditional estimates | Probability and Fourier inputs above |
 | The sourced Maxwell–Dirac equations and charge normalization cannot select one positive mass | `coupled_change_mass`, `coupled_mass_not_unique` | Impossibility | Maxwell–Dirac inputs above |
+| The two stress exchanges cancel and the total trace is mψ̄ψ | `matter_exchange`, `radiation_exchange`, `coupled_conserved`, `coupled_trace` | Theorem | smooth coupled equations |
+| One return gives zero energy at zero bare mass or with a null current almost everywhere | `recurrent_stress`, `recurrent_energy`, `massless_recurrent`, `null_recurrent` | Conditional | time-dependent energy and return, any coupling |
+| Absolute energy is strictly less than m for a charged returning wave | `recurrent_split`, `recurrent_speed`, `recurrent_strict` | Conditional | same inputs, normalization, m > 0 and q ≠ 0 |
+| Nonzero energy at m = 0 forces stress to large distances under the two uniform bounds | `finite_trace`, `coupled_escape`, `massless_confined`, `travelling_stress` | Conditional and counterexample | time-dependent energy, no return required |
+| At full bare rest energy the long-time mean charge above any positive speed vanishes | `uniform_envelope`, `confined_speed`, `confined_rest`, `fast_charge_vanishes` | Conditional | confinement, normalization and m > 0 |
 | Negative frequency and no normalized massless stationary state for 0 < a < 2^(1/4) | `dilation_test`, `poisson_bounds`, `screened_sign`, `no_massless_screened` | Conditional | stationary identities above, including the scalar gauge at infinity |
 | RMS radius exceeds 1,145 times 1/(2m) and RMS current speed is below 0.002673 | `electron_bounds`, `electron_spread`, `electron_speed` | Conditional | stationary tests at positive m and 0 < a ≤ 1/137 |
 | Any ball of radius 1/(2m) carries at most five parts per billion | `electron_ball`, `green_density`, `electron_peak`, `peak_ball` | Conditional | same regime, localization inputs |
@@ -204,6 +223,9 @@ the free matrix derivation and the main spacetime-algebra development.
 | `BoostedPair`, `PairTensor` | A helical solution, its vanishing tensor, the general tensor factorization and a counterexample |
 | `PositiveRing`, `RingTrace`, `MeanSpeed` | Positive shell modes, reduced packet on the ring and probability bounds |
 | `MaxwellScaling`, `InteractionScaling`, `DilationTest` | Space-time dilation, pair interaction and the stationary compression test |
+| `MaxwellStress`, `MatterStress`, `TotalStress` | Pointwise stress exchange, trace, total conservation and energy on return |
+| `Recurrent`, `RecurrentSpeed`, `StrictEnergy` | Virial theorem for integrable stresses, charge-weighted speed and strict bound |
+| `FiniteVirial`, `StressEscape`, `TravellingStress`, `ConfinedMotion`, `StressEnvelope` | Nonperiodic bounds on stress and motion, travelling pulse and a sufficient localization test |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |
 | `Yukawa`, `DiracGreen`, `PeakDensity` | Kernel integrals, matrix Green estimate and local charge ceiling |

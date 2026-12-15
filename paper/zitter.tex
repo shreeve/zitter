@@ -568,9 +568,29 @@ preserve both field equations and unit spatial normalization
 fields. A localized solution at one positive mass would give one at
 each positive mass.
 
-The companion study \emph{Size and magnetic moment of a stationary
-Maxwell--Dirac wave at weak coupling} examines the repulsive electric
-sign, a smooth rapidly decreasing spinor of time dependence
+The companion study \emph{Energy, size and magnetic moment of classical
+Maxwell--Dirac waves} derives the conservation law and trace of the
+total stress-energy directly from the two coupled equations
+(\lean{coupled_conserved}, \lean{coupled_trace}). Take $C^2$ fields
+with integrable stress-energy and derivatives as specified there.
+If the total momentum density returns once, zero bare mass or a
+current lightlike almost everywhere forces zero signed total energy
+(\lean{massless_recurrent}, \lean{null_recurrent}). For nonzero
+charge, positive mass and unit normalization, the magnitude of this
+energy is strictly below $m$ (\lean{recurrent_strict}).
+
+Even without a return, suppose a fixed integrable spatial envelope
+bounds the momentum density and diagonal stresses at all forward
+times (\lean{uniform_envelope}). Then zero bare mass still implies
+zero total energy (\lean{massless_confined}). If one identifies the
+energy magnitude with the bare mass $m>0$, the long-time average
+fraction of charge moving above any fixed positive speed tends to
+zero (\lean{confined_rest}, \lean{fast_charge_vanishes}).
+These bounds distinguish a fast streamline from a persistent
+circulation of a finite share of the charge.
+
+The stationary comparison uses the repulsive electric sign,
+a smooth rapidly decreasing spinor of time dependence
 $e^{-i\omega t}$ and static potentials vanishing at infinity. It derives
 the integral tests used by Lean, including the dilation, weak Poisson
 and Green identities. For $0<a=q^2/(4\pi)\leq 1/137$ they exclude a

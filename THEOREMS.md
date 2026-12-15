@@ -616,3 +616,38 @@ the magnitude of the reduced energy mS. Quantitative bounds use 0 < a ≤ 1/137.
 | `rotation_rate`, `spin_average_bound`, `magnetic_average`, `gordon_estimate`, `Balance.energy_moment` | Under the definite-projection tests in m = 1 units, the moment in total-energy units lies below 1 − P²/10. |
 | `pauli_current`, `choquard_coefficients`, `radial_coefficients` | The radial limiting equation and dilation test fix the three second-order coefficients 1/2, −1/18 and −4/9. They add to zero. |
 | `branch_cancellation`, `no_field_control` | For ε² = 1 − ω², −ω ≥ 1/2, prescribed errors ≤ r and the moment identity, the bare deviation is ≤ ε⁴ + 6r. The energy-unit deviation from 1 − ε²/6 is ≤ ε⁴ + 7r. Omitting aD breaks the cancellation. |
+
+## Time-dependent energy and motion
+
+These results in `Zitter.SelfField` start at the matrix and sourced Maxwell
+equations with C² fields, ħ = c = 1. The tensor is the sum of the real
+unsymmetrized gauge-covariant matter tensor and the Maxwell tensor, both
+with upper indices. The decay conditions are in `Recurrent.lean`.
+Write E for signed total energy and V for the space-time mean of the
+squared current speed weighted by the normalized number density.
+
+| Theorem | Meaning |
+| --- | --- |
+| `MaxwellSource.divergence`, `strength_cyclic`, `radiation_exchange` | The Lorenz condition, wave equation and commuting mixed derivatives give Maxwell stress divergence −q Fʲₖ jᵏ. |
+| `radiation_trace`, `radiation_energy`, `MaxwellSource.no_empty_field` | Maxwell stress is traceless. Its energy is half the sum of six squares. Gauss's law forbids zero electromagnetic energy density on a whole charged slice. |
+| `contracted_equation`, `matter_trace`, `matter_exchange` | The covariant matrix equation gives trace mψ̄ψ and matter stress divergence +q Fʲₖ jᵏ. |
+| `coupled_conserved`, `coupled_trace`, `decaying_energy` | The local exchanges cancel. The total trace is mψ̄ψ. Total signed energy is conserved for the stated decay. |
+| `of_compact`, `decay_examples`, `sine_window`, `recurrent_stress` | Integrable stress allows bounded sine windows. When a momentum component returns, the corresponding stresses integrate to zero. Compact support suffices, a nonzero constant fails. |
+| `recurrent_trace`, `recurrent_energy`, `massless_recurrent`, `null_recurrent` | Return of all momentum densities after a positive interval gives E equal to m times the time average of ∫ψ̄ψ. Zero bare mass or a null current almost everywhere forces zero energy. |
+| `speed_density_examples`, `speed_split`, `slab_charge`, `slab_split`, `recurrent_split`, `recurrent_speed` | The matrix identity applies even at nodes. On return the two nonnegative remaining squares give E² + m²V ≤ m². |
+| `beta_extreme`, `scalar_saturation`, `pure_spatial_stress`, `recurrent_strict` | Saturating either scalar endpoint eliminates all spatial matter stress. Nonzero charge and m > 0 imply −m < E < m for a normalized returning configuration. |
+
+## Finite-time bounds without a return
+
+For duration P, B bounds the L¹ change of the momentum density and KP bounds
+the integrated absolute diagonal stresses. The tail outside a cube of
+half-width d is measured over the entire interval.
+
+| Theorem | Meaning |
+| --- | --- |
+| `finite_trace`, `stress_escape` | A trace mismatch of at least εP forces integrated absolute diagonal stress at least εP/4 outside the cube of half-width P ε √(ε/(2K))/(4B). |
+| `slab_speed`, `coupled_escape` | For a normalized wave an energy magnitude of at least m√(1 − V) + ε suffices at m ≥ 0. No coupling or angular momentum bound is used. |
+| `traceless_escape`, `confined_traceless`, `massless_confined` | With uniform B,K and tails o(P) at every d = cP for c > 0, tracelessness forces zero signed energy. The coupled equations at m = 0 satisfy the trace hypothesis. |
+| `travelling_stress` | A translating compact pulse has positive energy, conserved traceless stress and both uniform bounds. Its tail violates confinement. This is a tensor example. |
+| `confined_speed`, `confined_rest`, `fast_portion`, `fast_charge_vanishes` | Under the same confinement conditions and normalization, identifying absolute energy with m > 0 forces V → 0. The mean charge in any moving region above a fixed positive speed tends to zero. |
+| `uniform_envelope` | A common spatial majorant of integral at most L for each momentum and diagonal stress component gives B = 6L, K = 3L and the required tail limit. |

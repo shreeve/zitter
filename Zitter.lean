@@ -59,3 +59,14 @@ import Zitter.WeightedGordon
 import Zitter.Directional
 import Zitter.AxisGordon
 import Zitter.WeakBranch
+import Zitter.Recurrent
+import Zitter.MaxwellStress
+import Zitter.MatterStress
+import Zitter.TotalStress
+import Zitter.RecurrentSpeed
+import Zitter.StrictEnergy
+import Zitter.FiniteVirial
+import Zitter.StressEscape
+import Zitter.TravellingStress
+import Zitter.ConfinedMotion
+import Zitter.StressEnvelope
