@@ -1,3 +1,5 @@
+import Zitter.Minkowski
+import Zitter.FreeDirac
 import Zitter.STA
 import Zitter.Rotor
 import Zitter.Kinematics

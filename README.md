@@ -15,6 +15,10 @@ one-line meaning in [THEOREMS.md](THEOREMS.md).
 
 ## The verdict in brief
 
+* **Where the free equation comes from.** [FreeDirac.lean](Zitter/FreeDirac.lean) derives the
+  massive free Dirac equation independently of spacetime algebra. Start with a first-order
+  wave equation and require a complete set of energy modes on the relativistic mass shell.
+  The Clifford relations follow, and four complex components are the minimum.
 * **Equivalence.** The spacetime-algebra Dirac equation is the matrix Dirac equation, with and
   without a potential. In the parts formalized here, no mathematical error was found in Hestenes'
   formalism.
@@ -36,6 +40,7 @@ one-line meaning in [THEOREMS.md](THEOREMS.md).
 
 | | Statement | Status |
 | --- | --- | --- |
+| **Free equation** | At one fixed `m ≠ 0`, use a nonzero finite-dimensional complex amplitude space and a constant-coefficient Hamiltonian affine in momentum. At every momentum the energy modes with `E² = m² + ∑ pᵢ²` span this space. Use `E ↦ iħ∂₀`, `pᵢ ↦ −iħ∂ᵢ`. | Inputs to `derive_free_dirac`. Special relativity supplies the dispersion law. The wave ansatz, completeness and quantum substitution are additional assumptions. |
 | **P1** | The charge is a point with velocity `u = e₀ + e₂`, `e_μ = Rγ_μR̃` | Assumed. Needs a no-radiation postulate as well (`circlePower_tendsto`) |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ωτ/2)` | From Dirac for free plane waves (`movingWave_frame`); gauge dependent (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | From Dirac for free plane waves (`movingWave_zitter`); gauge-invariantly as the covariant frequency |
@@ -52,6 +57,8 @@ out every choice in a stated class.
 
 | Result | Theorems | Kind | Rests on |
 | --- | --- | --- | --- |
+| Free Dirac equation, Clifford relations and minimum of four components | `derive_free_dirac`, `standard_dirac_iff` | Conditional | Free equation inputs above, no P1–P5 |
+| At zero mass the dispersion law leaves the mass matrix unconstrained | `massless_beta_free` | Counterexample | |
 | Matrix Dirac equation ⇔ Dirac–Hestenes, free and with a potential | `diracMatrix_iff`, `diracMatrixA_iff` | Equivalence | Dirac representation |
 | Canonical form `ψ = (ρe^{Iβ})^{1/2} R` for `ψψ̃ ≠ 0`; factorization `λ V ½(1+σ₃) W̃` for `ψψ̃ = 0` | `canonical_form`, `singular_factor` | Theorem | |
 | Fierz identities; the current is future-pointing, timelike or lightlike | `fierz`, `current_future`, `current_dichotomy` | Theorem | |
@@ -77,6 +84,21 @@ out every choice in a stated class.
 | A free electron cannot absorb a photon; invariant mass `√3 m` at rest-frame energy `m`, `√5 m` at `2m`; head-on X-ray energies | `absorption_forbidden`, `deBroglie_invariant_mass`, `resonance_invariant_mass`, `headOn_to_rest` | Theorem | special relativity |
 | Channeling resonance at momentum `n m² d/h`: `80.87 MeV/c` (de Broglie) and `161.75 MeV/c` (zitter) in Si `⟨110⟩` | `channeling_resonance`, `channeling_momenta` | Theorem | special relativity; numerical data |
 
+## Deriving the free equation
+
+Write the most general affine Hamiltonian at fixed nonzero mass as
+`H(p) = mβ + ∑ pᵢαᵢ`. The constant matrix can always be divided by `m`. Lean proves that
+completeness of the on-shell modes is equivalent to `H(p)² = (m² + ∑ pᵢ²) 1`.
+At rest this gives `β² = 1`. Comparing opposite momenta and sums of momenta forces the
+four matrices to square to one and anticommute in pairs. Conversely those relations suffice.
+
+Setting `γ⁰ = β` and `γⁱ = βαᵢ` then gives the Minkowski Clifford relations. Multiplying the
+quantized evolution equation by `β` gives exactly `iħ γ^μ ∂_μ Ψ = m Ψ`. Lean checks the
+substitution on plane waves for `ħ ≠ 0`. The dimension is divisible by four, and an explicit
+four-component realization recovers the project's `DiracMatrix`. The argument fixes the
+relations while leaving a choice of matrix basis. It makes no claim that relativity alone
+selects a first-order wave equation or determines electromagnetic coupling.
+
 ## Build and check
 
 Install Lean with [elan](https://github.com/leanprover/elan), then:
@@ -100,6 +122,7 @@ uses.
 
 | File | Contents |
 | --- | --- |
+| `Minkowski`, `FreeDirac` | Shared coordinates and metric, then an independent derivation of the free matrix equation |
 | `STA`, `Finite`, `Rotor` | The spacetime algebra `Cl(1,3)`, the `sta_norm` tactic, a norm, rotors in the spin plane |
 | `Kinematics`, `Dirac`, `Lorentz`, `Covariance` | The helix; the Dirac–Hestenes equation and plane waves; Lorentz rotors; every frame |
 | `Field`, `Gauge`, `Coupling` | P4 in a field; gauge freedom; minimal coupling and the covariant frequency |

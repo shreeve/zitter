@@ -38,8 +38,10 @@ a machine-checked audit}
 Hestenes' zitter model reads the Dirac electron as a point charge circling at the speed of light
 on a helix of radius $\hbar/2m$, with a frame that turns at the zitter frequency $2m/\hbar$. We
 formalize the model in the spacetime algebra in the Lean~4 proof assistant with the Mathlib
-library, state each physical assumption as a named hypothesis, and machine-check about 550
-results, all resting on Lean's standard axioms. The spacetime-algebra Dirac equation is proved
+library, state each physical assumption as a named hypothesis, and machine-check about 570
+results, all resting on Lean's standard axioms. A first-order Hamiltonian with complete
+modes on the massive relativistic energy shell yields the free Dirac equation under quantization.
+The spacetime-algebra Dirac equation is proved
 equivalent to the matrix equation, with and without an electromagnetic potential. For free plane
 waves the frame turns at $2m/\hbar$ in every inertial frame, and Hestenes' rotor equation in a
 field is the semiclassical limit of the Dirac equation, with $g = 2$, for the leading-order WKB
@@ -122,7 +124,7 @@ Barut and Zanghi~\cite{BarutZanghi1984} and Rivas~\cite{Rivas2001}. The gauge de
 spacetime-algebra phase is discussed in~\cite{GullLasenbyDoran1993,DoranLasenby}. What is new here
 is that each piece is machine-checked and aimed at a named postulate.
 
-The development has about 550 theorems in 28 files and is available at \repo{}. Lean names are
+The development has about 570 theorems in 30 files and is available at \repo{}. Lean names are
 given in typewriter type, such as \lean{diracMatrixA_iff}, so that each claim can be found in the
 source.
 
@@ -220,6 +222,7 @@ a stated class. The last column names informal steps outside Lean.}\label{tab:re
 \toprule
 Result & Lean & Kind & Rests on \\
 \midrule
+Free Dirac equation, minimum of four components & \lean{derive_free_dirac} & Cond & first-order evolution, complete mass-shell modes, quantum substitution \\
 Matrix Dirac $\Leftrightarrow$ Dirac--Hestenes & \lean{diracMatrixA_iff} & Thm & Dirac representation \\
 Canonical and singular forms; Fierz & \lean{canonical_form}, \lean{singular_factor}, \lean{fierz} & Thm & \\
 Frame turns at $2m/\hbar$ in every frame & \lean{movingWave_zitter} & Dirac & free plane waves \\
@@ -242,6 +245,55 @@ Resonance kinematics; channeling at $n m^2 d/h$ & \lean{channeling_resonance} & 
 \end{table}
 
 
+\section{Deriving the free matrix equation}\label{sec:free}
+
+What must one add to special relativity to obtain the free equation? We can ask this before
+introducing any electron model. The Lean file \texttt{FreeDirac.lean} uses only the shared
+Minkowski coordinates and metric and Mathlib. Fix one $m\ne 0$ and use $c=1$. Take a linear
+first-order evolution equation with constant coefficients on $\mathbb{C}^n$, $n>0$. Its
+Hamiltonian is affine in spatial momentum,
+\[
+  H(p)=m\beta+\sum_{j=1}^3 p_j\alpha_j .
+\]
+Here $\beta$ is simply the constant matrix divided by $m$. Assume that at each $p$ the
+vectors $v$ with $H(p)v=Ev$ and $E^2=m^2+|p|^2$ span $\mathbb{C}^n$. Special relativity
+supplies the dispersion law. Completeness, the first-order form, and the quantum rules
+$E\mapsto i\hbar\partial_0$, $p_j\mapsto -i\hbar\partial_j$ are additional inputs.
+
+\begin{theorem}[Free linearization]
+Under these assumptions $4$ divides $n$. The matrices $\hat\gamma^0=\beta$ and
+$\hat\gamma^j=\beta\alpha_j$ satisfy the Clifford relations of signature $(+,-,-,-)$,
+and the evolution equation is equivalent to
+$i\hbar\hat\gamma^\mu\partial_\mu\Psi=m\Psi$ (\lean{derive_free_dirac}).
+Four components suffice (\lean{standard_dirac_iff}).
+\end{theorem}
+
+\begin{proof}
+Completeness is equivalent to $H(p)^2=(m^2+|p|^2)1$ (\lean{onShellModes_iff}).
+Indeed the square acts as claimed on a spanning set. Conversely, for
+$E=\sqrt{m^2+|p|^2}>0$, the vectors $H(p)v\pm Ev$ belong to the two energy
+eigenspaces and their difference is $2Ev$.
+At $p=0$ the identity gives $\beta^2=1$. Opposite unit momenta give $\alpha_j^2=1$
+and $\beta\alpha_j=-\alpha_j\beta$. Sums of distinct unit momenta give
+$\alpha_j\alpha_k=-\alpha_k\alpha_j$ for $j\ne k$. These relations also suffice
+(\lean{Relativistic.relations}, \lean{DiracRelations.relativistic}).
+
+The commuting involutions $\beta$ and $X=i\alpha_1\alpha_2$ give the projection
+$(1+\beta)(1+X)/4$. Conjugation by $\alpha_3$ changes the signs of $\beta$ and
+$\beta X$, and conjugation by $\alpha_1$ changes the sign of $X$. Thus all three
+have trace zero. The projection has trace $n/4$, the dimension of its range
+(\lean{Relativistic.four_dvd}). Finally the anticommutators give the required signature,
+and multiplying the evolution equation by $\beta$ gives the displayed equation, reversibly.
+An explicit choice of four-component matrices gives the Dirac representation used below.
+\end{proof}
+
+For $\hbar\ne0$ direct differentiation of $e^{-i(Et-p\cdot x)/\hbar}v$ recovers precisely
+$Ev=H(p)v$ (\lean{columnWave_iff}). The spin-up rest wave in the first component works
+exactly at $E=m$ (\lean{standard_rest_iff}). The nonzero mass matters: at $m=0$ even
+replacing $\beta$ by zero preserves the dispersion identity (\lean{massless_beta_free}).
+The argument leaves the matrix basis free and makes no assumption about a potential.
+
+\clearpage
 \section{Exact mathematics}\label{sec:exact}
 
 These results involve no physical assumption.
@@ -559,6 +611,7 @@ proof is checked by the Lean kernel; the author reviewed the statements and the 
 full responsibility for them.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen
