@@ -50,6 +50,8 @@ three averages. Even if both rest projections share a freely
 varying phase rate, no nonzero constant difference is possible
 over any open time interval at finite nonzero charge. Two local
 density-matrix readings suffice to reject all such rates.
+In a prescribed field a visible rigid rate difference instead
+fixes the mass. A magnetic zero mode gives an exact example.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -79,8 +81,10 @@ ask what energy a time-dependent wave can carry if all its current
 is lightlike.
 
 We use a commuting four-component spinor, minimal electromagnetic
-coupling, no external field and a fixed unit of number charge.
-The sign is that of the repulsive electric self-interaction. The
+coupling and a fixed unit of number charge. The self-field
+problem has no external field. Section~\ref{externalclock}
+considers a prescribed field separately.
+The coupled problem has repulsive electric self-interaction. The
 matter is an extended wave. No point orbit or additional binding
 force is imposed. Our moment comparison uses the static current
 dipole. Identifying this with the spin moment observed in an
@@ -1532,6 +1536,224 @@ a trial cannot solve the coupled equations
 The test does not exclude a $2m$ oscillation in an individual
 observable or a general superposition of two frequencies.
 
+\section{A clock in a prescribed field}\label{externalclock}
+
+Remove the Maxwell equation and the gauge condition from
+\eqref{full}. Keep the Dirac equation and a real potential.
+Which part of the preceding conclusion survives? There is now
+a mass measurement, and there are waves for which it works.
+
+\begin{theorem}\label{readmass}
+Let $\Psi$ be $C^2$ and solve the minimally coupled Dirac
+equation in a prescribed real electromagnetic potential.
+Assume $\rho$ is integrable at one time in $[0,\tau]$. On
+$(0,\tau)\times\R^3$ suppose that, with a constant $d\ne0$,
+\[
+ \ii\partial_t D=d[\beta,D],\qquad D=\Psi\Psi^\dagger.
+\]
+If $[\beta,D]$ is nonzero at even one event in this open slab,
+then $m=d$. The sign refers to the chosen order of the sectors.
+Neither the potential nor $q$ needs to be measured.
+\end{theorem}
+
+\begin{proof}
+By \lean{clock_readout_rates} the law \eqref{relativelaw} holds.
+The projections commute with $\beta$, so each projected density
+is static. In particular $\sigma$ is static
+(\lean{clock_scalar_fixed}). The derivations of
+\eqref{ratebalance} and of time independence of $cs$ used only
+Dirac. If $m\ne d$, at any point of positive density we have
+$c=(m-d)\rho/\sigma$ constant in time and nonzero. Then $s$ is
+constant in time. Since $\dot z=2\ii d z$, this forces $z=0$.
+It also vanishes at zeros of the wave
+(\lean{off_mass_orthogonal}).
+
+The cancellation \eqref{clockcancellation} and the integrable
+subharmonic test required only orthogonality and Dirac
+(\lean{orthogonal_free_patch}, \lean{orthogonal_product_zero}).
+They give $N_+N_-=0$ everywhere. This makes $[\beta,D]=0$
+everywhere, a contradiction (\lean{pure_arm},
+\lean{relative_clock_mass}, \lean{readout_mass}).
+\end{proof}
+
+This argument also locates an observable consequence. Choose
+any interior time $r$. At some spatial point $y$, we must have
+$z_r=u(r,y)^\dagger v(r,y)\ne0$. Otherwise rotation of the overlap
+would give orthogonality everywhere
+(\lean{clock_visible_overlap}). At that point the Fierz identity
+and the double-angle formula give
+\begin{equation}\label{clockellipse}
+ \rho^2-|\bj(t,y)|^2=\sigma^2+
+ 2|z_r|^2\big[1-\cos(4m(t-r)+2\arg z_r)\big].
+\end{equation}
+The left side varies even on a very short open interval
+(\lean{clock_current_square}, \lean{clock_speed_varies}).
+Thus the squared speed has a nonzero harmonic at $4|m|$
+somewhere. This leaves room for a special streamline to be
+circular and for an individual observable to oscillate at $2m$.
+
+\subsection{An explicit realization}
+
+Use the zero mode of Loss and Yau \cite{LossYau}, in the
+coordinates of Adam, Muratori and Nash \cite[eqs.~(4)--(7)]{AMN}.
+At unit length write $\mathbf x=(X,Y,Z)$ and put
+\[
+ \begin{aligned}
+ R&=1+|\mathbf x|^2,&
+ U&=\begin{pmatrix}1+\ii Z\\ \ii X-Y\end{pmatrix},\\
+ N&=(2XZ-2Y,2YZ+2X,1-X^2-Y^2+Z^2),&
+ \bn&=N/R .
+ \end{aligned}
+\]
+Here $|N|=R$ and $U^\dagger U=R$. For $q\ne0$ prescribe
+\[
+ A^0=0,\qquad q\bA=3N/R^2,\qquad
+ \mathbf E=0,\qquad q\mathbf B=12N/R^3 .
+\]
+The signs use $\mathbf B=(-F_{23},-F_{31},-F_{12})$.
+With arbitrary $a_+,a_-\in\mathbb C$, the wave
+\begin{equation}\label{losswave}
+ \Psi=R^{-3/2}\begin{pmatrix}
+     a_+ e^{-\ii mt}U\\ a_- e^{\ii mt}U
+ \end{pmatrix}
+\end{equation}
+solves the full four-component Dirac equation. Indeed
+\[
+ (\bs\cdot N)U=RU,\qquad
+ -\ii\bs\cdot\nabla(R^{-3/2}U)=(3/R)R^{-3/2}U .
+\]
+The spatial action vanishes and $p_0\Psi=m\beta\Psi$.
+Lean checks the derivatives, the two identities and the
+converse from the Hamiltonian form to the matrix equation
+(\lean{lossWave_spatial}, \lean{loss_time}, \lean{loss_alignment},
+\lean{loss_free_action}, \lean{loss_zero_mode},
+\lean{dirac_of_spatialAction}, \lean{loss_dirac}).
+
+Direct evaluation gives
+\[
+ \rho=\frac{|a_+|^2+|a_-|^2}{R^2},\quad
+ z=\frac{\bar a_+ a_-\,e^{2\ii mt}}{R^2},\quad
+ \bj=-2\operatorname{Re}z\,\bn .
+\]
+The three integrals of $R^{-2},R^{-3},R^{-4}$ over $\R^3$ are
+$\pi^2,\pi^2/4,\pi^2/8$, respectively. They follow by radial
+integration and the recurrence for powers of $(1+r^2)^{-1}$
+(\lean{radial_weight_moments}, \lean{loss_density},
+\lean{loss_overlap}, \lean{loss_current}, \lean{loss_charge}).
+
+Set $a_+=a_-=1/(\sqrt2\,\pi)$. Now $\int\rho=1$,
+$[\beta,D]\ne0$ at every event and
+\begin{equation}\label{backforth}
+ \bj=-\rho\cos(2mt)\bn,\qquad |\bj|^2=\rho^2\cos^2(2mt).
+\end{equation}
+At each spatial point the current reverses along one line.
+Every $m$ gives exactly the same initial spinor in the same
+field. For nonzero $m$, the time record fixes the mass even if a
+different real potential and charge parameter are allowed. With
+$a_+=1/\pi,a_-=0$ the solution still has unit charge but both sides
+of the matrix test vanish at every proposed rate
+(\lean{lossClock_initial}, \lean{lossClock_readout},
+\lean{lossClock_mass}, \lean{lossClock_speed},
+\lean{silent_loss_mode}).
+
+The prescribed field has a decisive limitation. Its electric
+field is zero, whereas $q\rho$ is nonzero everywhere. Gauss's
+law fails at every point, independently of any gauge condition
+(\lean{loss_electric}, \lean{loss_magnetic},
+\lean{lossClock_gauss}, \lean{lossClock_not_self}).
+Theorem~\ref{relativezero} also excludes fixing this by changing
+the potential while retaining the clock law at $m\ne0$.
+
+\subsection{Dipole, energy and magnetic helicity}\label{helicity}
+
+The dipole can be found without a first spatial moment bound.
+At any instant with $\partial_t\rho=0$, the continuity equation
+gives $\nabla\cdot\bj=0$. As $|\bj|\leq\rho$, the current is
+integrable. Test with $\sin(k x_i)$, using a cutoff sent to
+infinity, to get
+\[
+ k\int_{\R^3}\cos(kx_i) j^i\,\dd^3x=0
+ \qquad\text{(no sum)}.
+\]
+Divide by $k\ne0$ and take $k\to0$ by dominated convergence.
+Thus $\int\bj=0$ (\lean{mean_flux_zero}, \lean{static_mean_current}).
+The same conclusion holds for every $C^1$ integrable
+divergence-free vector field.
+
+The unit Hopf direction satisfies
+$(\mathbf x\times\bn)_3=1-n_3$. Hence if $\bj=b\rho\bn$
+at that instant with spatially constant $b$, then
+\begin{equation}\label{directionaldipole}
+ D_z:=\int(\mathbf x\times\bj)_3\,\dd^3x
+      =b\int\rho\,\dd^3x-\int j^3\,\dd^3x=b\int\rho\,\dd^3x .
+\end{equation}
+The integrand on the left is integrable by the middle expression.
+This uses only the stated geometry, continuity and finiteness
+(\lean{loss_axis_moment}, \lean{hopf_dipole}).
+For the normalized pair, $D_z=-\cos(2mt)$.
+
+To compare lengths, take $\kappa>0$ and write
+$\ell=1/\kappa$. Start with the unit-scale pair at mass $m/\kappa$
+and dilate by $\kappa$. This leaves the final mass $m$ free.
+The profile has the weighted reading $U_0(\kappa)=1/4$
+and
+\[
+ D_z(t)=-\ell\cos(2mt),\qquad \mu_z(t)=(q/2)D_z(t).
+\]
+Here $\mu_z$ is the instantaneous current dipole. Its period
+average at nonzero mass is zero. A peak value has a different
+meaning from a measured static moment. The scaled wave solves
+Dirac and has the stated rate and unit charge
+(\lean{resizedClock_dirac}, \lean{resizedClock_rate},
+\lean{resizedClock_charge}). The integrals are checked in
+\lean{resizedClock_reading} and \lean{resizedClock_dipole}.
+
+For the magnetic integrals allow any real amplitude $g$, replacing
+$3$ in $q\bA$ by $g$ before dilation. This alone says nothing
+about the existence of a wave at that amplitude. Write
+\[
+ E_B=\tfrac12\int|\mathbf B|^2\,\dd^3x,\qquad
+ H=\int\bA\cdot\mathbf B\,\dd^3x,\qquad
+ N_{\rm CS}=\frac{q^2H}{16\pi^2}.
+\]
+The last convention is that of Dunne and Min
+\cite[eqs.~(2)--(5)]{DunneMin} applied to $q\bA$.
+We use the displayed gauge throughout. At unit length the two
+integrands are $8g^2/(q^2 R^4)$ and $4g^2/(q^2 R^3)$.
+The radial integrals and scaling give
+\begin{equation}\label{magneticintegrals}
+ H=\frac{g^2\pi^2}{q^2},\qquad E_B=\frac{H}{\ell},
+ \qquad N_{\rm CS}=\frac{g^2}{16}.
+\end{equation}
+The helicity value is known \cite{DunneMin}. Combining it with
+\eqref{directionaldipole}, any normalized wave with the indicated
+flow at the rescaled length obeys $D_z E_B=b H$
+(\lean{hopf_scaled_integrals}, \lean{hopf_dipole_energy}).
+
+\begin{theorem}\label{externalcost}
+For the normalized pair with $g=3$ and arbitrary $\ell>0$,
+\[
+ \frac{q^2}{16\pi^2}D_z(t) E_B=-\frac9{16}\cos(2mt).
+\]
+At $m>0$ the absolute peak in bare magnetons is
+$M=|mD_z(0)|=m\ell$. For $0<q^2/(4\pi)\leq1/137$,
+\begin{equation}\label{peakbound}
+ M\,E_B/m=9\pi^2/q^2\geq9\cdot137\pi/4>968 .
+\end{equation}
+Thus a peak of one magneton requires $E_B>968m$. Conversely
+$E_B\leq m$ implies $M>968$.
+\end{theorem}
+
+The identities follow by substitution. Lean verifies the two
+directions and the numerical bound
+(\lean{loss_clock_helicity}, \lean{loss_peak_magnetons},
+\lean{loss_peak_cost}). Both the amplitude $g=3$ and the equal
+sector weights matter for this example. The number $968$ is a
+comparison of a field integral and an oscillating moment in a
+prescribed background. It is neither a universal bound on magnetic
+traps nor an electron mass prediction. No fixed length or energy
+is selected by $N_{\rm CS}$.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -2637,6 +2859,11 @@ model. The Lean development separates the following levels of proof.
  formalized from the coupled equations, $C^2$ regularity and
  a finite nonzero charge integral at one time. Neither a global
  square root nor smoothness of the shared shift is assumed.
+ \item The inverse clock theorem starts from the Dirac equation
+ alone. Lean checks the prescribed magnetic potential, spinor,
+ derivatives, normalization, magnetic field, moment, helicity
+ and energy, and the failure of Gauss's law. The magnetic zero
+ mode and the helicity formula are known examples.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,
@@ -2698,6 +2925,17 @@ matter in magnetic fields, \href{https://arxiv.org/abs/cond-mat/9506047}
 support a zero mode?, \href{https://arxiv.org/abs/2012.13646}
 {arXiv:2012.13646}.
 
+\bibitem{LossYau} M. Loss and H.-T. Yau, Stability of Coulomb systems
+with magnetic fields. III. Zero energy bound states of the Pauli operator,
+\href{https://doi.org/10.1007/BF01211595}{Commun. Math. Phys.
+\textbf{104}, 283--290 (1986)}.
+\bibitem{AMN} C. Adam, B. Muratori and C. Nash, Degeneracy of zero
+modes of the Dirac operator in three dimensions,
+\href{https://arxiv.org/abs/hep-th/9910139}{Phys. Lett. B
+\textbf{485}, 314--318 (2000)}.
+\bibitem{DunneMin} G. V. Dunne and H. Min, Abelian zero modes in odd
+dimensions, \href{https://arxiv.org/abs/0808.2991}{Phys. Rev. D
+\textbf{78}, 067701 (2008)}.
 \bibitem{Dain} S. Dain, Bekenstein bounds and inequalities between
 size, charge, angular momentum and energy for bodies,
 \href{https://arxiv.org/abs/1506.04159}{arXiv:1506.04159}.

@@ -66,6 +66,34 @@ theorem free_intermediate (hψ : ContDiff ℝ 2 ψ) (hf : ContDiff ℝ 2 f)
     Finset.sum_add_distrib, neg_add]
   simpa only [← Matrix.mulVec_smul] using balance
 
+/-- Orthogonality suffices for the local reduction in any prescribed
+potential. No Maxwell equation is needed in this step. -/
+theorem orthogonal_free_patch (eq : DiracMatrixA m 1 q a ψ)
+    (hψ : ContDiff ℝ 2 ψ)
+    (hd : d ≠ 0)
+    (rate : ∀ y : Spacetime, y 0 ∈ Ioo 0 P → ∃ c : ℝ,
+      kineticColumn q a ψ 0 y = c • ψ y + d • β₀.mulVec (ψ y))
+    (orth : ∀ z : Spacetime, z 0 ∈ Ioo 0 P → sectorOverlap (ψ z) = 0)
+    (hx : x 0 ∈ Ioo 0 P)
+    (hp : upperWeight (ψ x) ≠ 0) (hn : lowerWeight (ψ x) ≠ 0) :
+    ∃ χ : Spinor, ContDiff ℝ 2 χ ∧ ∀ᶠ z in 𝓝 x,
+      spatialAction 0 0 χ z = 0 ∧
+        waveCurrent (χ z) 0 ^ 2 = upperWeight (ψ z) * lowerWeight (ψ z) := by
+  have t : ∀ᶠ z in 𝓝 x, z 0 ∈ Ioo 0 P :=
+    (continuous_apply (A := fun _ : Fin 4 => ℝ) 0).continuousAt (isOpen_Ioo.mem_nhds hx)
+  have h : ∀ᶠ z in 𝓝 x, sectorOverlap (ψ z) = 0 := t.mono fun z hz => orth z hz
+  obtain ⟨f,hf,he⟩ := local_sector_root hψ hp hn h
+  have diff := mulVec_smooth plus hψ
+  refine ⟨fun z => f z • plus.mulVec (ψ z), hf.smul diff, ?_⟩
+  filter_upwards [he.eventually_nhds, t] with z ez hz
+  obtain ⟨nz, nu, r, ep⟩ := ez.self_of_nhds
+  obtain ⟨k,p⟩ := rate z hz
+  have bal := relative_rate_scalar eq hψ hd (clock_local rate hz) p
+  have w := paired_actions eq hψ p bal nu r
+  refine ⟨free_intermediate diff hf ?_ nz w, ep⟩
+  filter_upwards [ez] with y hy
+  exact hy.2.2.1
+
 /-- At every event where both sectors are present, a rigid relative
 rate forces the product of the two weights to be the squared density
 of a local solution to the free spatial equation. -/
@@ -79,22 +107,9 @@ theorem clock_free_patch (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a
     ∃ χ : Spinor, ContDiff ℝ 2 χ ∧ ∀ᶠ z in 𝓝 x,
       spatialAction 0 0 χ z = 0 ∧
         waveCurrent (χ z) 0 ^ 2 = upperWeight (ψ z) * lowerWeight (ψ z) := by
-  have t : ∀ᶠ z in 𝓝 x, z 0 ∈ Ioo 0 P :=
-    (continuous_apply (A := fun _ : Fin 4 => ℝ) 0).continuousAt (isOpen_Ioo.mem_nhds hx)
-  have h : ∀ᶠ z in 𝓝 x, sectorOverlap (ψ z) = 0 := by
-    filter_upwards [t] with z hz
-    have b := relative_clock_orthogonal eq src ha hψ hq hd rate hz (fun i => z i.succ)
-    rwa [slice_space] at b
-  obtain ⟨f,hf,he⟩ := local_sector_root hψ hp hn h
-  have diff := mulVec_smooth plus hψ
-  refine ⟨fun z => f z • plus.mulVec (ψ z), hf.smul diff, ?_⟩
-  filter_upwards [he.eventually_nhds, t] with z ez hz
-  obtain ⟨nz, nu, r, ep⟩ := ez.self_of_nhds
-  obtain ⟨k,p⟩ := rate z hz
-  have bal := relative_rate_scalar eq hψ hd (clock_local rate hz) p
-  have w := paired_actions eq hψ p bal nu r
-  refine ⟨free_intermediate diff hf ?_ nz w, ep⟩
-  filter_upwards [ez] with y hy
-  exact hy.2.2.1
+  refine orthogonal_free_patch eq hψ hd rate ?_ hx hp hn
+  intro z hz
+  have b := relative_clock_orthogonal eq src ha hψ hq hd rate hz (fun i => z i.succ)
+  rwa [slice_space] at b
 
 end Zitter.SelfField

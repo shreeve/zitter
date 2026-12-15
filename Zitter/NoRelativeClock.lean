@@ -53,6 +53,33 @@ private theorem root_integrable (hψ : ContDiff ℝ 2 ψ)
   rw [← (sector_weights _).1]
   exact Real.sqrt_le_iff.mpr ⟨add_nonneg a b, by simp only [Function.comp_apply]; nlinarith⟩
 
+/-- In any prescribed potential a finite wave with orthogonal halves
+and rigid nonzero relative rate has only one sector at each point. -/
+theorem orthogonal_product_zero (eq : DiracMatrixA m 1 q a ψ)
+    (hψ : ContDiff ℝ 2 ψ)
+    (hd : d ≠ 0)
+    (rate : ∀ y : Spacetime, y 0 ∈ Ioo 0 P → ∃ c : ℝ,
+      kineticColumn q a ψ 0 y = c • ψ y + d • β₀.mulVec (ψ y))
+    (orth : ∀ z : Spacetime, z 0 ∈ Ioo 0 P → sectorOverlap (ψ z) = 0)
+    (ht : t ∈ Ioo 0 P)
+    (hi : Integrable (fun y => waveCurrent (ψ (slice t y)) 0)) (y : Space) :
+    upperWeight (ψ (slice t y)) * lowerWeight (ψ (slice t y)) = 0 := by
+  let F z := upperWeight (ψ (slice t z)) * lowerWeight (ψ (slice t z))
+  have h : ContDiff ℝ 2 F := ((upper_smooth hψ).mul (lower_smooth hψ)).comp (slice_two t)
+  have hn (z) : 0 ≤ F z := mul_nonneg (upper_nonnegative _) (density_nonneg _)
+  apply no_integrable_root h hn (root_integrable hψ hi) _ y
+  intro z hz
+  obtain ⟨u,v⟩ := mul_ne_zero_iff.mp hz
+  obtain ⟨χ,hχ,w⟩ :=
+    orthogonal_free_patch (x := slice t z) eq hψ hd rate orth ht u v
+  have e := free_density_laplacian hχ (t := t) (y := z) (w.mono fun _ e => e.1)
+  have d := (smooth_current_order 2 0).comp (hχ.comp (slice_two t))
+  refine ⟨fun k => waveCurrent (χ (slice t k)) 0, d, ?_, density_nonneg _, ?_⟩
+  · filter_upwards [((smooth_slice t).continuous.tendsto z).eventually w] with k hk
+    exact hk.2.symm
+  rw [e]
+  exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun _ _ => density_nonneg _)
+
 /-- On a finite slice the two sectors cannot both be nonzero
 at any point under the rigid relative rate assumption. -/
 theorem clock_product_zero (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a ψ)
@@ -63,29 +90,19 @@ theorem clock_product_zero (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q
     (ht : t ∈ Ioo 0 P)
     (hi : Integrable (fun y => waveCurrent (ψ (slice t y)) 0)) (y : Space) :
     upperWeight (ψ (slice t y)) * lowerWeight (ψ (slice t y)) = 0 := by
-  let F z := upperWeight (ψ (slice t z)) * lowerWeight (ψ (slice t z))
-  have h : ContDiff ℝ 2 F := ((upper_smooth hψ).mul (lower_smooth hψ)).comp (slice_two t)
-  have hn (z) : 0 ≤ F z := mul_nonneg (upper_nonnegative _) (density_nonneg _)
-  apply no_integrable_root h hn (root_integrable hψ hi) _ y
+  refine orthogonal_product_zero eq hψ hd rate ?_ ht hi y
   intro z hz
-  obtain ⟨u,v⟩ := mul_ne_zero_iff.mp hz
-  obtain ⟨χ,hχ,w⟩ := clock_free_patch (x := slice t z) eq src ha hψ hq hd rate ht u v
-  have e := free_density_laplacian hχ (t := t) (y := z) (w.mono fun _ e => e.1)
-  have d := (smooth_current_order 2 0).comp (hχ.comp (slice_two t))
-  refine ⟨fun k => waveCurrent (χ (slice t k)) 0, d, ?_, density_nonneg _, ?_⟩
-  · filter_upwards [((smooth_slice t).continuous.tendsto z).eventually w] with k hk
-    exact hk.2.symm
-  rw [e]
-  exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun _ _ => density_nonneg _)
+  have b := relative_clock_orthogonal eq src ha hψ hq hd rate hz (fun i => z i.succ)
+  rwa [slice_space] at b
 
-private theorem pure_upper {u : Col} (e : lowerWeight u = 0) : β₀.mulVec u = (1:ℝ) • u := by
+theorem pure_upper {u : Col} (e : lowerWeight u = 0) : β₀.mulVec u = (1:ℝ) • u := by
   have h : minus.mulVec u = 0 := density_zero e
   unfold minus CorrelationCircle.P at h
   rw [Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.add_mulVec,
     Matrix.one_mulVec] at h
   linear_combination (norm := module) (-2:ℝ) • h
 
-private theorem pure_lower {u : Col} (e : upperWeight u = 0) : β₀.mulVec u = (-1:ℝ) • u := by
+theorem pure_lower {u : Col} (e : upperWeight u = 0) : β₀.mulVec u = (-1:ℝ) • u := by
   have h : plus.mulVec u = 0 := density_zero ((upper_projection _).symm.trans e)
   unfold plus CorrelationCircle.P at h
   rw [Matrix.smul_mulVec, Matrix.add_mulVec, Matrix.one_mulVec] at h

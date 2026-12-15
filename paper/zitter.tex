@@ -698,6 +698,30 @@ envelope preserves this rate and can normalize a trial wave
 observable remains possible under this test. The companion
 paper gives the full argument.
 
+A prescribed real potential gives another way to read the mass.
+For a $C^2$ Dirac wave with integrable density on one slice,
+suppose $\mathrm{i}\partial_t D=d[\beta,D]$ with constant
+$d\ne0$ on all space for $0<t<\tau$. If the commutator is
+nonzero even once there, then $m=d$ (\lean{readout_mass}).
+The squared speed must vary somewhere at angular frequency
+$4|m|$ (\lean{clock_current_square}, \lean{clock_speed_varies}).
+
+The companion paper checks a unit-charge example using the
+magnetic zero mode of Loss and Yau. Two copies at opposite
+rates solve Dirac. Their current reverses along the field at
+each point. A single copy makes both sides of the readout
+zero. Gauss's law fails everywhere for the pair
+(\lean{lossClock_dirac}, \lean{lossClock_readout},
+\lean{silent_loss_mode}, \lean{lossClock_gauss}).
+At any length $\ell$ the peak axial dipole in bare magnetons
+is $m\ell$ for $m>0$. Its product with the prescribed field
+energy in units of $m$ equals $9\pi^2/q^2$, the magnetic
+helicity in this gauge. The product exceeds $968$ for
+$0<q^2/(4\pi)\leq1/137$ (\lean{hopf_dipole},
+\lean{loss_clock_helicity}, \lean{loss_peak_cost}).
+The oscillating dipole averages to zero. These calculations
+supply no absolute mass scale.
+
 For a normalized charged wave of positive bare mass, assume also a
 uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope
@@ -839,8 +863,8 @@ Claude Opus 5.5, an AI system made by Anthropic, which drafted Lean proof script
 proof is checked by the Lean kernel; the author reviewed the statements and the text and takes
 full responsibility for them.
 
-\begin{thebibliography}{99}
-\setlength{\itemsep}{0pt}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{1pt}
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen

@@ -91,4 +91,35 @@ theorem ruler_radial_integral :
   norm_num only [Nat.reduceAdd, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, pow_one] at a b c
   linarith only [a, b, c, g]
 
+private theorem rational_integral (n : ℕ) :
+    (∫ x, radialWeight 1 x ^ (n+2)) = 4*π *
+      ((∫ r in Ioi (0:ℝ), h r ^ (n+1)) - ∫ r in Ioi (0:ℝ), h r ^ (n+2)) := by
+  have w (x : Space) : radialWeight 1 x = h (radius3 x) := by simp [radialWeight, h]
+  have e (r : ℝ) : r^2 * h r ^ (n+2) = h r ^ (n+1) - h r ^ (n+2) := by
+    have j : (1+r^2) * h r = 1 := mul_inv_cancel₀ (by positivity)
+    rw [pow_succ (h r) (n+1)]
+    linear_combination h r ^ (n+1) * j
+  simp_rw [w]
+  rw [radial_integral (fun r => h r ^ (n+2))]
+  simp_rw [e]
+  rw [integral_sub (moment_int n).integrableOn (moment_int (n+1)).integrableOn]
+
+/-- Three exact whole-space integrals for the unit radial weight.
+These normalize the Loss–Yau pair and measure the field strength. -/
+theorem radial_weight_moments :
+    (∫ x, radialWeight 1 x ^ 2) = π^2 ∧
+    (∫ x, radialWeight 1 x ^ 3) = π^2/4 ∧
+    (∫ x, radialWeight 1 x ^ 4) = π^2/8 := by
+  have a := moment_rule 0
+  have b := moment_rule 1
+  have c := moment_rule 2
+  have g : (∫ x in Ioi (0:ℝ), h x) = π/2 := by simp [h]
+  norm_num only [Nat.reduceAdd, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, pow_one] at a b c
+  have p : (∫ x in Ioi (0:ℝ), h x ^ 2) = π/4 := by linarith
+  have u : (∫ x in Ioi (0:ℝ), h x ^ 3) = 3*π/16 := by linarith
+  have v : (∫ x in Ioi (0:ℝ), h x ^ 4) = 5*π/32 := by linarith
+  rw [rational_integral 0, rational_integral 1, rational_integral 2]
+  norm_num only [Nat.reduceAdd, pow_one, g, p, u, v]
+  exact ⟨by ring, by ring, by ring⟩
+
 end Zitter.SelfField

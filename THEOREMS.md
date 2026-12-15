@@ -825,3 +825,44 @@ flux. A dot is a time derivative. The coupled results require q ≠ 0.
 | `coherence_examples`, `coherence_phase`, `clockSignal_phase`, `clock_readout_iff`, `clock_readout_rates`, `no_density_matrix_clock` | With D = ψψ† the test i∂ₜD = d[β,D] is independent of the shared phase. It implies the kinetic law even at nodes. |
 | `nonzero_clock_arm`, `two_clock_readings` | Two event and entry choices suffice, fixed before trying d. One of the two absolute residuals is at least ε times abs(d) for some solution-dependent ε > 0. |
 | `paired_rest_clock`, `paired_rest_current`, `paired_readout`, `signal_examples`, `normalized_clock_trial` | The free pair passes at d = m and has infinite spatial norm. A smooth normalized envelope can preserve the clock law and fails the coupled test. |
+
+## Which mass does a visible clock measure?
+
+Use the same relative rate law in a prescribed real electromagnetic potential.
+Only the Dirac equation is imposed. For the finite-wave conclusions, the
+spinor is C², ρ is integrable on one slice and both β projections occur
+together at some interior event. The density matrix test uses the same
+assumptions with a nonzero commutator in place of that last condition.
+
+| Theorem | Meaning |
+| --- | --- |
+| `clock_scalar_fixed`, `off_mass_orthogonal` | σ is static. If m ≠ d and d ≠ 0 then c is constant in time at positive density and z = 0 everywhere. |
+| `orthogonal_free_patch`, `orthogonal_product_zero` | Orthogonality suffices to reduce locally to a free spatial equation and exclude the product at finite charge. |
+| `clock_visible_overlap`, `relative_clock_mass`, `pure_arm`, `readout_mass` | On every interior slice z is nonzero somewhere. The signed half-rate of a visible rigid clock gives m. No potential or charge measurement enters the readout. |
+| `clock_current_square`, `clock_speed_varies` | Squaring the rotating imaginary overlap gives a nonconstant harmonic at four times the mass somewhere. Density there stays fixed. |
+
+## An exact localized example with an external field
+
+For the unit-length Loss–Yau example let R = 1 + r², N the direction
+polynomial of length R, n = N/R, and q ≠ 0. Use the stated gauge
+A⁰ = 0 and qA = 3N/R². The normalized pair has equal amplitudes
+1/(√2 π). The axial dipole integral D is the third component of
+∫ x × j before the factor q/2.
+
+| Theorem | Meaning |
+| --- | --- |
+| `dirac_of_spatialAction` | Multiplication by β loses no equation. The Hamiltonian equality implies the matrix PDE. |
+| `lossDen_pos`, `lossAxis_length`, `lossFactor_sq`, `lossPotential_smooth`, `lossWave_smooth`, `loss_seed_examples` | Explicit length, decay and C² regularity with nonzero and zero controls. |
+| `lossWave_spatial`, `loss_time`, `loss_alignment`, `loss_free_action`, `loss_zero_mode`, `loss_dirac` | The spatial derivative and the magnetic term cancel. The two kinetic rates are ±m. Arbitrary complex amplitudes give a solution of Dirac. |
+| `loss_electric`, `loss_magnetic`, `loss_radiation`, `loss_energy` | E = 0, qB = 12N/R³, magnetic energy 9π²/q². |
+| `radial_weight_moments`, `loss_density`, `loss_current`, `loss_overlap`, `loss_charge` | For powers 2, 3, 4 of the unit radial weight the integrals are π², π²/4, π²/8. Direct formulas for the current, overlap and charge. |
+| `lossClock_dirac`, `lossClock_charge`, `lossClock_density`, `lossClock_current`, `lossClock_overlap`, `lossClock_initial`, `lossClock_reading` | The equal pair has unit charge, identical initial data at every mass and unit-scale reading 1/4. The sector overlap never vanishes. |
+| `lossClock_gauss`, `lossClock_not_self` | Gauss fails at every event. This is a prescribed field. |
+| `overlap_visible`, `lossClock_readout`, `lossClock_mass`, `silent_loss_mode` | A visible record fixes the nonzero mass even allowing a different potential. One half alone gives a unit-charge solution with zero arm and zero signal. |
+| `mean_flux_zero`, `current_component_integrable`, `static_mean_current` | No net flow at an instant of static density for a finite wave. Test divergence against sin(k xᵢ) and send k to zero. |
+| `loss_axis_moment`, `hopf_dipole` | For a finite wave at such an instant with j = bρn, D equals b times the number integral. |
+| `lossClock_flow`, `lossClock_speed`, `lossClock_dipole` | The current reverses along the Hopf direction. At unit length D = −cos(2mt). |
+| `hopfPotential_examples`, `helicityDensity_examples`, `hopf_strength`, `hopf_helicity`, `hopf_energy` | Replacing 3 by an arbitrary g gives H = ∫ A·B = g²π²/q², equal to the field energy at unit length. |
+| `dilate_helicity`, `dilate_magnetic_energy`, `hopf_scaled_integrals`, `hopf_dipole_energy` | Helicity is invariant under dilation and field energy scales as inverse length. D times energy equals bH under the stated geometry and normalization. |
+| `resizedClock_examples`, `resizedClock_dirac`, `resizedClock_charge`, `resizedClock_rate`, `resizedClock_initial`, `resizedClock_reading`, `resizedClock_dipole` | Length ℓ and mass m can be chosen independently. The initial reading at inverse length 1/ℓ is 1/4. The peak absolute dipole integral is ℓ. |
+| `loss_clock_helicity`, `loss_peak_magnetons`, `loss_peak_cost` | For g = 3, q²H/(16π²) = 9/16. At positive mass and coupling at most 1/137, a peak of one bare magneton costs over 968 rest energies in the prescribed field. |
