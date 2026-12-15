@@ -313,7 +313,8 @@ variable {ħ : ℝ}
 def columnWave (k : Fin 4 → ℝ) (ħ : ℝ) (v : Fin n → ℂ) (x : Spacetime) : Fin n → ℂ :=
   Complex.exp ((-Complex.I / ħ) * ↑(∑ μ, k μ * x μ)) • v
 
-private theorem column_deriv (k : Fin 4 → ℝ) (hħ : ħ ≠ 0) (v : Fin n → ℂ)
+/-- Directional derivative and momentum of a matrix plane wave for nonzero Planck constant. -/
+theorem column_deriv (k : Fin 4 → ℝ) (hħ : ħ ≠ 0) (v : Fin n → ℂ)
     (x : Spacetime) (μ : Fin 4) :
     ∃ d, HasDerivAt (fun t : ℝ => columnWave k ħ v (x + t • basis μ)) d 0 ∧
       Complex.I • ħ • d = k μ • columnWave k ħ v x := by

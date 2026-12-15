@@ -28,3 +28,9 @@ import Zitter.Circulation
 import Zitter.Radiation
 import Zitter.Resonance
 import Zitter.Darwin
+import Zitter.MassFreedom
+import Zitter.MassAndMoment
+import Zitter.CorrelationCircle
+import Zitter.TwoWavelengths
+import Zitter.BoostedPair
+import Zitter.PairTensor

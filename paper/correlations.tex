@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\psibar}{\overline{\psi}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ks}{\mathord{\not\mathrel{k}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\title{When can a free Dirac current\\ trace a lightlike helix?}
+\author{Working draft \quad $\cdot$ \quad Lean 4 formalization}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A free massive Dirac wave can have a current tangent to the lightlike helix
+of the zitter model. We construct such a wave and ask what energy flows
+along the helix. For any two free modes at opposite four-momenta $\pm k$,
+the real canonical tensor of the commuting spinor field obeys
+$mT^\mu{}_\nu=(\psibar\psi)k^\mu k_\nu$. At any event where the current
+is null, this tensor vanishes. We give a two-mode counterexample with
+positive energies outside that hypothesis, and prove that such a positive pair
+allows at most two distinct relative phases with null current. A positive rest state
+also reproduces the rotating axes in its two-time velocity correlations
+while its mean velocity vanishes. The calculations separate three
+questions about a circle in Dirac theory. Which quantity rotates, which
+modes are present, and what carries energy?
+\end{abstract}
+
+\section{What rotates?}
+
+Let $c=1$, use signature $(+,-,-,-)$ and take $m,\hbar>0$. In the rest
+frame of its centre the proposed helix and its tangent are
+\begin{equation}\label{helix}
+ z(\tau)=(\tau,r\cos\theta,r\sin\theta,0),\qquad
+ U(\tau)=(1,-\sin\theta,\cos\theta,0),\qquad
+ \theta=2m\tau/\hbar,\quad r=\hbar/(2m).
+\end{equation}
+Here $\tau$ is the centre's proper time. A null curve itself has no
+proper-time parametrization. We compare three realizations of this geometry.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & Energy content & Where the circle appears\\
+\midrule
+Free spin frame & One positive mode & Two spatial axes\\
+Velocity product & Positive external state & Two-time correlations\\
+Coherent wave & Opposite four-momenta & Current streamline\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row is familiar from Hestenes' spacetime algebra. Hestenes also
+discusses singular Majorana projections \cite[eqs.~49--50]{Hestenes}.
+Colin exhibited luminal helical trajectories in a Majorana guidance law
+\cite[Sec.~2.1.1]{Colin}. Solutions with nonzero current and vanishing
+stress tensor have also been studied as ghost spinors \cite{Ghost}.
+These precedents motivate a narrower question. How much of the vanishing
+tensor follows solely from the Fourier support of the wave and the causal
+character of its current? We give a pointwise answer and check it in Lean.
+No priority claim is made for the helix or for zero-stress solutions.
+
+\newpage
+\section{A constraint for two opposite modes}\label{tensor}
+
+Use commuting complex amplitudes, $\psibar=\psi^\dagger\beta$,
+$\alpha^\mu=(1,\boldsymbol{\alpha})$, and $\gamma^\mu=\beta\alpha^\mu$.
+The two quantities compared throughout are
+\begin{equation}\label{definitions}
+ j^\mu=\psibar\gamma^\mu\psi,\qquad
+ T^\mu{}_\nu=\operatorname{Re}\big(\psibar\gamma^\mu\,\ii\hbar
+                       \partial_\nu\psi\big).
+\end{equation}
+The charge factor is omitted. Equation~\eqref{definitions} fixes the real
+free canonical tensor. We do not quantize the field or assign a vacuum energy.
+
+\begin{theorem}[Opposite four-momenta]\label{main}
+Let $u,v$ be arbitrary constant columns and $k$ a real covector. Suppose
+each term of
+\[
+ \psi(x)=u\,e^{-\ii k_\mu x^\mu/\hbar}+v\,e^{\ii k_\mu x^\mu/\hbar}
+        =U_+(x)+U_-(x)
+\]
+solves the same free matrix Dirac equation
+$\ii\hbar\gamma^\mu\partial_\mu\psi=m\psi$. At every event,
+\begin{equation}\label{factor}
+ \boxed{\displaystyle m T^\mu{}_\nu=(\psibar\psi)\,k^\mu k_\nu .}
+\end{equation}
+In particular $j^\mu j_\mu=0$ at one event implies $T^\mu{}_\nu=0$ there
+for every $\mu,\nu$.
+\end{theorem}
+
+\begin{proof}
+Write $\ks=\gamma^\lambda k_\lambda$. The two mode equations give
+$\ks\psi=m(U_+-U_-)$. Direct differentiation gives
+$\ii\hbar\partial_\nu\psi=k_\nu(U_+-U_-)$.
+Taking the real part in~\eqref{definitions} selects the symmetric product,
+since the Dirac adjoint reverses the order of the gamma matrices. Thus
+\[
+ m T^\mu{}_\nu =
+ \tfrac12 k_\nu\psibar(\gamma^\mu\ks+\ks\gamma^\mu)\psi
+ = k_\nu k^\mu\psibar\psi.
+\]
+In the project's Dirac representation, with entries numbered from zero,
+the vector Fierz identity reads
+\begin{equation}\label{fierz}
+ j^\mu j_\mu=(\psibar\psi)^2+
+  4\big[\operatorname{Im}(\psi_0^*\psi_2+\psi_1^*\psi_3)\big]^2 .
+\end{equation}
+Both terms are nonnegative. A zero sum forces $\psibar\psi=0$, and the
+conclusion follows since $m\ne0$.
+\end{proof}
+
+Lean verifies the derivatives (\lean{column_deriv}), the real contraction
+and factorization (\lean{tensor_factor}), the polynomial identity
+(\lean{current_square}) and the implication (\lean{null_forces_zero_tensor}).
+There is no spin alignment or equal-weight assumption. A quantitative
+consequence is $m^2(T^0{}_0)^2\leq k_0^4 j^\mu j_\mu$. A single normalized
+positive rest mode has $T^0{}_0=m$ (\lean{rest_energy_density}).
+
+\newpage
+\section{An explicit wave and its streamline}
+
+Fix the representation $\beta=\operatorname{diag}(1,1,-1,-1)$ and
+$\alpha_i=\left(\begin{smallmatrix}0&-\sigma_i\\-\sigma_i&0\end{smallmatrix}\right)$
+with the Pauli matrices $\sigma_i$. Boost along $x$ with rapidity $\eta$.
+Put $E=m\cosh\eta$, $p=m\sinh\eta$, $\phi=\arctan(\sinh\eta)$,
+$b=\sin\phi=p/E$ and $c_\phi=\cos\phi=m/E$. Define
+\[
+ u(\phi)=(\cos(\phi/2),0,0,-\sin(\phi/2))^{\mathsf T},\qquad
+ v(\phi)=\alpha_y u(-\phi).
+\]
+The unit column $u(\phi)$ has energy $E$ at momentum $p$.
+Since $\alpha_y$ anticommutes with both $\beta$ and $\alpha_x$, $v(\phi)$
+has energy $-E$ at momentum $-p$ (\lean{rotated_eigen}, \lean{flip_energy}).
+For real amplitudes $a,d$, take
+\[
+ \psi=a u(\phi)e^{-\ii\theta/2}+d v(\phi)e^{\ii\theta/2},\qquad
+ \theta=2(Et-px)/\hbar .
+\]
+Removing a common phase and multiplying the matrices gives, with
+$S=a^2+d^2$, $X=-2ad\sin\theta$ and $Y=2ad\cos\theta$,
+\begin{align}
+ j&=(S+bX,\ bS+X,\ c_\phi Y,\ 0), \label{jpair}\\
+ j^\mu j_\mu&=c_\phi^2(a^2-d^2)^2 .\label{norm}
+\end{align}
+Thus equal weights are necessary and sufficient for zero square in this
+polarization family (\lean{pair_current}, \lean{pair_norm}, \lean{pair_null_iff}).
+Both amplitudes zero give the zero wave. At $a=d=1$, $j^0\geq2(1-|b|)>0$.
+
+\paragraph{The entire field.}
+Let $L$ denote the boost and $e_0=(1,0,0,0)$. For the unit pair Lean checks
+the free PDE and the identity at every event $x$,
+\begin{equation}\label{field}
+ j(x)=\frac{2}{\cosh\eta}\,L U\big((L e_0)\cdot x\big)
+ \qquad\text{(\lean{paired_solution}, \lean{paired_current_field}).}
+\end{equation}
+The prefactor reflects the lab normalization of the columns. Since
+$(L e_0)\cdot Lz(\tau)=\tau$, the curve $Z=Lz$ satisfies
+$\dd Z/\dd\tau=(\cosh\eta/2)j(Z(\tau))$ (\lean{helix_tangent}).
+By Theorem~\ref{main} the tensor vanishes everywhere. Lean also checks the cancellation directly (\lean{paired_zero_tensor}).
+
+\paragraph{Which frequency?}
+Along the centre $x=pt/E$, the relative phase advances at
+$2m^2/(E\hbar)$. Flipping energy at fixed spatial momentum instead gives
+$2E/\hbar$. These rates coincide only at rest (\lean{phase_rates}).
+Boosting both rest modes reverses all four components between the two
+modes. A fixed-momentum velocity operator preserves spatial momentum.
+
+\newpage
+\section{How far does the constraint extend?}
+
+\begin{example}[Two positive energies]\label{counter}
+Set $\hbar=1$ and $m=4$. Take
+\[
+ \psi=(-2,0,0,0)^{\mathsf T} e^{-4\ii t}
+       +(3,0,0,-1)^{\mathsf T} e^{-\ii(5t-3x)} .
+\]
+The dispersion check for the second mode is $5^2=4^2+3^2$. Lean verifies
+each mode and their sum against the free PDE. At the origin
+\[
+ \psi=(1,0,0,-1)^{\mathsf T},\quad
+ \ii\partial_t\psi=(7,0,0,-5)^{\mathsf T},\quad
+ j=(2,2,0,0),\quad T^0{}_0=12 .
+\]
+Thus a null current at a point can coexist with positive energy density
+(\lean{positive_interference}). The support here consists of two distinct
+future-directed four-momenta. This example gives no persistent null helix.
+\end{example}
+
+\paragraph{Why two positive energies cannot sustain the rotation.}
+For any two nonzero positive-energy modes of the same positive mass,
+remove a common phase and write $\psi=u+zv$, $|z|=1$.
+A single mode of energy $E>0$ has $\bar u u=(m/E)u^\dagger u>0$.
+By~\eqref{fierz}, a null current requires $\psibar\psi=0$. Multiplying
+this condition by $z$ gives
+\[
+ (\bar u v)z^2+(\bar u u+\bar v v)z+\bar v u=0.
+\]
+The middle coefficient is strictly positive. Thus at most two distinct
+relative phases can give a null current (\lean{positive_null_phases}).
+Consequently there are at most two null current vectors, too few to trace
+the continuously turning direction in~\eqref{helix}.
+
+\section{The circle in a positive rest state}
+
+Consider instead a rest state supported entirely on the upper two components.
+As in the operator treatment of zitterbewegung \cite{Barut}, keep the full
+four-component operators. Set $A_i=\alpha_i$, $K_i=-\ii\beta A_i$ and
+$\theta=2mt/\hbar$. The Heisenberg velocity and an oscillatory displacement are
+\[
+ V_i(\theta)=A_i\cos\theta-K_i\sin\theta,\qquad
+ \xi_i(\theta)=r(K_i\cos\theta+A_i\sin\theta).
+\]
+Direct differentiation gives $\dd V_i/\dd\theta=\tfrac{\ii}{2}[\beta,V_i]$
+and $\dd\xi_i/\dd t=V_i$ (\lean{heisenberg}, \lean{displacement_deriv}).
+For the spin mixture $\rho_s=\operatorname{diag}((1+s)/2,(1-s)/2,0,0)$,
+$|s|\leq1$, every mean velocity vanishes. Yet
+\begin{equation}\label{correlation}
+ C_{ij}(\theta)=\operatorname{Re}\operatorname{tr}(\rho_s V_i(\theta)A_j),
+ \qquad C_{xy\ {\rm plane}}=
+ \begin{pmatrix}\cos\theta&-s\sin\theta\\s\sin\theta&\cos\theta\end{pmatrix}.
+\end{equation}
+For $s=1$ the columns give precisely the two rotating axes of the rest
+frame in the spacetime-algebra model (\lean{rest_axes}). The first column
+scaled by $r$ gives the radius vector (\lean{radial_correlation}). Reversing
+the spin reverses the rotation. At $s=0$ the first column moves along a line.
+
+For $P_+=(1+\beta)/2$, one has $P_+V_iP_+=0$ but
+$P_+A_i^2P_+=P_+$ (\lean{projection}). A velocity insertion passes through
+the other energy sector. The three diagonal correlations at zero lag sum
+to three. A simultaneous classical velocity with speed at most one has
+sum of squared components at most one (\lean{no_classical_velocity}).
+The circle in~\eqref{correlation} therefore offers no direct assignment
+of three simultaneous velocity components to a particle.
+
+\newpage
+\section{Can one classical current reproduce the moments?}
+
+Use $\hbar=1$ in this section. In the polarized rest state the mixed
+moment and the diagonal displacement moment satisfy
+\[
+ \frac q2\operatorname{Re}\langle\xi_x V_y-\xi_y V_x\rangle
+ =\frac q{2m},\qquad
+ \tfrac12\langle\xi_i^2\rangle=\frac1{8m^2}.
+\]
+These operator identities (\lean{moments}, \lean{at_any_phase}) reproduce
+the numerical coefficients for the Dirac magnetic moment and Darwin term.
+A derivation of the interaction with an external field would require
+additional physics.
+
+\paragraph{Static test.}
+Take a normalized single-sign charge distribution and a classical flow
+with transverse speed squared $u^2+v^2\leq1$. In coordinates measured in
+units $1/(2m)$ about the chosen centre, spin projection $1/2$ and the
+usual current moment give $g=\langle xv-yu\rangle$. The ratio of the
+isotropic potential-smearing coefficient $\langle R^2\rangle/6$ (physical
+radius $R$) to $1/(8m^2)$ is $D=\langle x^2+y^2+z^2\rangle/3$. Hence
+\[
+ g^2\leq\langle(xv-yu)^2\rangle\leq\langle x^2+y^2\rangle\leq 3D.
+\]
+Lean proves the bound under integrability of the moment and squared radius
+(\lean{moment_bound}). At $g=2$ one needs $D\geq4/3$.
+
+\paragraph{Finite transfer.}
+In Breit kinematics take momenta $\pm Q/2$ along $x$, $w=Q/(2m)$ and
+$\phi=\arctan w$. The same $K_x$ produces
+$u(\phi)=(\cos(\phi/2)-\ii K_x\sin(\phi/2))u(0)$. With unit-norm columns,
+\[
+ F(Q)=u(\phi)^\dagger u(-\phi)=\frac1{\sqrt{1+w^2}},\qquad
+ \ii J(Q)=u(\phi)^\dagger\alpha_y u(-\phi)=\frac{\ii w}{\sqrt{1+w^2}}.
+\]
+These are the two entries of the first column of~\eqref{correlation}
+at $s=1$ and angle $\phi$ (\lean{spinor_circle}, \lean{angle}). Here
+$\phi$ is kinematic. The limit $(1-F(Q))/Q^2\to1/(8m^2)$
+(\lean{electric_limit}) depends on this normalization.
+
+If a common probability law for physical position $X$ and transverse
+velocity $|v|\leq1$ gave $J(Q)=\langle v\sin(QX)\rangle$ and
+$F(2Q)=\langle\cos(2QX)\rangle$, then $2J(Q)^2+F(2Q)\leq1$ by the
+variance bound and double-angle formula. The displayed amplitudes give
+\[
+ 2J(Q)^2+F(2Q)=\frac{2w^2}{1+w^2}+\frac1{\sqrt{1+4w^2}}>1
+ \quad(Q\ne0)
+\]
+(\lean{violation}, \lean{no_common_flow}). At $w=1$ the excess is
+$1/\sqrt5$. This tests a common sampling interpretation of the specified
+matrix elements. They are neither Sachs form factors nor a measurement
+of a charge radius.
+
+\newpage
+\section{Mass, interpretation and scope}
+
+The mass in these formulas is an input. Keeping the same coefficient
+matrices, completeness of the relativistic modes at one positive mass
+implies completeness at every positive mass. For each such mass a
+nonzero standard rest solution exists (\lean{change_mass},
+\lean{every_positive_mass}, \lean{free_mass_not_unique}). Measuring an
+oscillation frequency would determine a scale empirically. Deriving a
+frequency proportional to $m$ does not select its value.
+
+A simple attempt at stabilizing a loop illustrates where a new scale
+enters. In natural units assign a light-speed circulating component
+angular momentum $1/2$ and energy $1/(2R)$, and a neutral spinless
+support energy $\kappa R$. Vary only $R>0$. If $m^2=2\kappa$ and $m>0$,
+\[
+ \frac1{2R}+\kappa R-m=\frac{(mR-1)^2}{2R}.
+\]
+The unique radial minimum is at $R=1/m$, with half the total energy
+in the support. This model attains $g=2$ and $D=4/3$, saturating the
+static bound (\lean{moment_and_smear}). But every positive $m$ can be
+fitted by choosing $\kappa$ (\lean{any_mass}). No independent value of
+$\kappa$ or self-consistent field configuration has been supplied.
+
+\paragraph{What remains open.}
+The wave in Section~3 extends through all space. A streamline of its
+current does not localize a charge on that line. Theorem~\ref{main} concerns
+classical bilinears of commuting spinors with Fourier support at $\pm k$.
+It says nothing about vacuum subtraction, quantized antiparticles or
+the stress tensor of a coupled field. Example~\ref{counter} prevents a
+pointwise extension to arbitrary Fourier support. A more stringent next
+question is whether a localized positive-energy packet with many modes can sustain a
+null current along a helix for an open interval of time.
+
+\paragraph{Reproducibility.}
+The repository \url{https://github.com/shreeve/zitter} contains the matrix
+derivation, \lean{DiracMatrix}, and the companion modules listed in
+\texttt{THEOREMS.md}. Run \texttt{lake build --wfail} and
+\texttt{lake env lean scripts/Axioms.lean}. The proof audit checks the
+logical dependencies. Physical interpretations and the choice of
+observables remain separate inputs.
+
+\begin{thebibliography}{9}\small
+\bibitem{Hestenes} D. Hestenes, Quantum mechanics of the electron particle-clock,
+\href{https://arxiv.org/abs/1910.10478}{arXiv:1910.10478}.
+\bibitem{Colin} S. Colin, Sub-Compton quantum non-equilibrium and Majorana systems,
+\href{https://arxiv.org/abs/1306.0967}{arXiv:1306.0967}.
+\bibitem{Ghost} E. V. Palesheva, Ghost spinors, shadow electrons and the Deutsch
+Multiverse, \href{https://arxiv.org/abs/gr-qc/0108017}{arXiv:gr-qc/0108017}.
+\bibitem{Barut} A. O. Barut and A. J. Bracken, Zitterbewegung and the internal
+geometry of the electron, \href{https://doi.org/10.1103/PhysRevD.23.2454}
+{Phys. Rev. D \textbf{23}, 2454 (1981)}.
+\end{thebibliography}
+\end{document}

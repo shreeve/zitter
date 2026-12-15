@@ -38,7 +38,7 @@ a machine-checked audit}
 Hestenes' zitter model reads the Dirac electron as a point charge circling at the speed of light
 on a helix of radius $\hbar/2m$, with a frame that turns at the zitter frequency $2m/\hbar$. We
 formalize the model in the spacetime algebra in the Lean~4 proof assistant with the Mathlib
-library, state each physical assumption as a named hypothesis, and machine-check about 570
+library, state each physical assumption as a named hypothesis, and machine-check over 600
 results, all resting on Lean's standard axioms. A first-order Hamiltonian with complete
 modes on the massive relativistic energy shell yields the free Dirac equation under quantization.
 The spacetime-algebra Dirac equation is proved
@@ -124,7 +124,7 @@ Barut and Zanghi~\cite{BarutZanghi1984} and Rivas~\cite{Rivas2001}. The gauge de
 spacetime-algebra phase is discussed in~\cite{GullLasenbyDoran1993,DoranLasenby}. What is new here
 is that each piece is machine-checked and aimed at a named postulate.
 
-The development has about 570 theorems in 30 files and is available at \repo{}. Lean names are
+The development has over 600 theorems in 36 files and is available at \repo{}. Lean names are
 given in typewriter type, such as \lean{diracMatrixA_iff}, so that each claim can be found in the
 source.
 
@@ -399,6 +399,19 @@ between positive and negative energies and is absent from a positive-energy
 packet~\cite{Thaller1992}; the counterexample \lean{mixedWave_not_P4} shows where the two
 notions come apart.
 
+The same geometry can occur in different observables. For a positive rest state
+polarized along the third axis, the transverse two-time velocity correlations
+give both rotating axes even though the mean velocity is zero
+(\lean{rest_axes}, \lean{zero_mean}). A different wave, a coherent pair at
+opposite four-momenta, has the boosted helix as a current streamline
+(\lean{paired_solution}, \lean{helix_tangent}). For \emph{any} such pair at
+nonzero mass, wherever its current is null its real canonical energy-momentum
+tensor vanishes (\lean{tensor_factor}, \lean{null_forces_zero_tensor}).
+Two positive-energy waves can have a null current and positive energy density
+at a point (\lean{positive_interference}), but at most two distinct relative
+phases can give null current (\lean{positive_null_phases}). These distinctions are developed
+in the companion note on helical Dirac currents.
+
 \section{What is added, and what it costs}\label{sec:added}
 
 P1 and P5 are not consequences of the Dirac equation: the Dirac observables fix the helix but not
@@ -518,6 +531,18 @@ of order $\hbar^2$, lies beyond P4, so on neither horn does the circle account f
 Taken together: where the circulating charge would change a number, the number is wrong, and
 where the numbers are right, the charge plays no part. A model that escapes the dilemma has to
 say how the field couples to the charge, which P1--P5 do not.
+
+\paragraph{Other classical currents.}
+Allowing neutral support of energy $\kappa R$ for a light-speed loop of fixed
+spin $1/2$ in natural units permits any mass by choosing $\kappa=m^2/2$
+(\lean{any_mass}). The free equation itself likewise admits every positive
+mass (\lean{every_positive_mass}). More generally, for a normalized
+single-sign flow with speed at most one, $g^2\leq 3D$, where $D$ is the
+isotropic potential-smearing coefficient in units of Dirac's
+(\lean{moment_bound}). A separate finite-transfer test excludes a common
+flow for two specified unit-normalized Breit amplitudes
+(\lean{spinor_circle}, \lean{no_common_flow}). Neither test constrains an
+arbitrary quantum current.
 
 \section{Experimental predictions}\label{sec:experiment}
 
