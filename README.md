@@ -52,6 +52,13 @@ allowed upward shift of the current moment is less than 1/43 of the observed
 electron excess. Lean checks the rescaling directly and the stationary estimates
 from named integral hypotheses. The paper gives the analytic steps leading to them.
 
+**Which way does the moment move?** On the weak, spin-up branch through the
+positive radial Choquard profile, the quadratic shift cancels. The next term
+is strictly negative in bare-mass units. Doubling a sufficiently small coupling
+therefore produces about sixteen times the deficit. Lean checks the sign from
+the radial response equations and the moment inputs below. The paper derives
+those inputs. We have no certified interval reaching the electron coupling.
+
 ## The verdict in brief
 
 * **Where the free equation comes from.** [FreeDirac.lean](Zitter/FreeDirac.lean) derives the
@@ -99,6 +106,7 @@ from named integral hypotheses. The paper gives the analytic steps leading to th
 | **Localization** | Normalized probability law, logarithmic derivative of √ρ off the nodes with squared mean norm bounded by the gradient energy. Radial divergence tests at every centre, Hardy estimate and decaying Dirac Green representation in the mass gap. | The last two inputs are used for the pointwise ceiling. The radius and speed estimates need fewer hypotheses. |
 | **Magnetic moment** | Static current dipole q∫x × j/2, magneton mass m or magnitude of the signed total energy. Mean canonical angular projection of magnitude ≤ 1/2. The stronger energy bound assumes a definite projection ±1/2. | Symmetry of the Hamiltonian, angular and pair integrals. The definite case uses axial compression and a weighted Gordon test. Comparison to a measured spin moment is an extra identification. |
 | **Weak branch and data** | Normalized radial Choquard leading profile with spin up, Pauli upper component and controlled remainders. The numerical test uses the [2022 CODATA coupling](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf). The comparison uses [Fan et al.](https://doi.org/10.1103/PhysRevLett.130.071801) | The expansion, experimental values and numerical solver are separate from the exact inequalities. |
+| **Fourth-order response** | Fixed axial projection +1/2, positive regular radial seed, first-order harmonic equations in τ = 1 − (ω/m)², vanishing Wronskians and boundary terms, integrable projected densities. The moment identity and the projected right derivatives of the observables link these equations to the magnetic moment. | The written continuation and projection use the small-wave construction of [Comech and Stuart](https://arxiv.org/abs/1210.7261) and the kernel theorem of [Lenzmann](https://arxiv.org/abs/0801.3976). Lean starts at these explicit radial and observable inputs. No sign of a response coefficient is assumed. |
 
 ## Status of the main results
 
@@ -127,6 +135,7 @@ out every choice in a stated class.
 | Any ball of radius 1/(2m) carries at most five parts per billion | `electron_ball`, `green_density`, `electron_peak`, `peak_ball` | Conditional | same regime, localization inputs |
 | Current dipole below 1 + a²/2 magnetons, below one in total-energy units for a definite projection | `Balance.field_moment`, `anomaly_comparison`, `gordon_estimate`, `Balance.energy_moment` | Conditional | same regime, magnetic moment inputs |
 | The order-ε² correction cancels in bare-mass units for ε² = 1 − (ω/m)² | `choquard_coefficients`, `branch_cancellation`, `no_field_control` | Conditional | weak branch inputs and explicit errors |
+| The next coefficient C₄ is at most −1093/189000, so the bare moment falls below one for sufficiently small positive coupling | `response_flux`, `shear_sign`, `fourth_negative`, `weak_moment_sign`, `coupling_limit`, `no_fixed_cutoff` | Conditional | fourth-order response above, no finite cutoff inferred |
 | The tension fits any positive mass. A classical current with g = 2 has at least 4/3 of the reference smearing. | `any_mass`, `moment_bound`, `incompatible` | Conditional | classical comparisons |
 | The normalized Breit amplitudes at Q and 2Q violate a common-flow bound | `no_common_flow` | Conditional | nonzero transfer, fixed normalization |
 | At zero mass the dispersion law leaves the mass matrix unconstrained | `massless_beta_free` | Counterexample | |
@@ -201,6 +210,9 @@ With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to sol
 the stationary axisymmetric equations numerically, compare two evaluations of the
 moment under refinement and test the original equations at sample points. These
 residuals give a numerical check only.
+Run `python3 -B scripts/check_response.py` to compute the fourth coefficient
+from the radial variation and compare it with the nonlinear profiles. The
+two radial formulas give about −0.01634329 for the coefficient of ε⁴.
 
 ## Files
 
@@ -232,6 +244,10 @@ the free matrix derivation and the main spacetime-algebra development.
 | `AxialMoment`, `PairMoment`, `MomentCeiling`, `FieldMoment` | Angular identity, cancellation of the origin and current dipole bounds |
 | `WeightedSpin`, `WeightedGordon`, `Directional`, `AxisGordon`, `AxisEnergy` | Definite angular projection, longitudinal compression and energy comparison |
 | `WeakBranch` | Leading radial coefficients and a finite remainder estimate |
+| `ChoquardSlope`, `RadialShell`, `RadialResponse` | Monotone logarithmic slope, shell bounds and the radial differential system |
+| `ResponseFlux`, `ResponseComparison`, `ResponseShear` | Exact derivative eliminating the monopoles and a comparison with translated profiles |
+| `ResponseSeed`, `ResponseCrossing`, `ResponseBound` | Seed shape, kinetic crossing and a pointwise inequality for the fourth coefficient |
+| `FourthOrder`, `ResponseProjection`, `MomentLimit` | Radial integration, angular projection, sign and coupling limit |
 
 ## Scope
 

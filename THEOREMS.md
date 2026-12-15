@@ -617,6 +617,31 @@ the magnitude of the reduced energy mS. Quantitative bounds use 0 < a ≤ 1/137.
 | `pauli_current`, `choquard_coefficients`, `radial_coefficients` | The radial limiting equation and dilation test fix the three second-order coefficients 1/2, −1/18 and −4/9. They add to zero. |
 | `branch_cancellation`, `no_field_control` | For ε² = 1 − ω², −ω ≥ 1/2, prescribed errors ≤ r and the moment identity, the bare deviation is ≤ ε⁴ + 6r. The energy-unit deviation from 1 − ε²/6 is ≤ ε⁴ + 7r. Omitting aD breaks the cancellation. |
 
+## First variation and the sign of the fourth coefficient
+
+In the axial sector with projection +1/2 use m = 1, τ = ε² = 1 − ω²,
+ω < 0 and B = −M. The limiting profiles and first variations in
+`RadialResponse` obey the equations in Section 10 of
+[`self-field.tex`](paper/self-field.tex). Lean takes this system and
+the endpoint and observable data as inputs. The analytic continuation
+and reduction of the field equations are given in the paper.
+
+| Result | Statement |
+|---|---|
+| `radial_response_examples`, `seed_ends_examples` | The vacuum Coulomb profile passes the local equations and a frozen potential fails. A positive decaying test profile passes the separate seed conditions and the zero seed fails. These are separate non-vacuity checks. |
+| `charge_derivative`, `charge_increases`, `positive_field`, `potential_decreases`, `field_below_potential` | The enclosed number M(r) = rb increases, with 0 < b ≤ p and decreasing potential p. |
+| `radial_tide`, `radial_shell_bounds`, `seed_decreases`, `seed_shape`, `seed_hessian` | Positivity and endpoint conditions force f′ < 0, 3b ≥ r²f², b/5 ≤ c ≤ b/2 and f″ − f′/r ≥ 0. |
+| `choquard_slope`, `slope_ode`, `slope_increases`, `slope_crossing` | The radial Riccati equation forces −f′/f to increase weakly and its square to cross 1/3. |
+| `opposite_radial`, `slope_covariance` | An independent average form gives ⟨p(f′/f)²⟩ ≤ 2/9 from the two means. |
+| `shell_flux`, `response_flux` | Two exact radial derivatives give a second-moment identity and remove all spinor and electric monopoles and the magnetic response from the integrated coefficient. |
+| `radial_comparison`, `shear_sign` | The two degree-two responses L and D are nonpositive by comparison with translations, given vanishing Wronskians at both ends. |
+| `angular_bound`, `angular_control` | The remaining angular terms have coefficient ≤ 401/3000. Omitting the constraint on c permits a violation. |
+| `local_deficit`, `seedNorm_pos`, `fourth_negative` | A pointwise bound by a total derivative yields C₄ ≤ −1093/189000 after integration and division by the positive seed norm. |
+| `dipole_average`, `moment_projection`, `raw_split`, `projected_integral` | The polar averages give the projected radial densities and the numerator N₀/8 + N₁/2 + X₁ − H₂, independent of the magnetic octupole. |
+| `leading_cancellation`, `moment_limit` | The seed gives X₀ = −N₀/2. Projected right derivatives and the moment identity determine the one-sided limit of (B−1)/τ². |
+| `weak_moment_sign`, `eventual_deficit`, `coupling_limit` | The limit is C₄, so 0 < B < 1 − ε⁴/180 for sufficiently small ε > 0. In powers of the coupling a = εN the coefficient is C₄/N₀⁴. |
+| `no_fixed_cutoff` | A polynomial with a negative limiting coefficient can already have positive excess at any prescribed nonzero coupling parameter. This tests what a limit alone implies. |
+
 ## Time-dependent energy and motion
 
 These results in `Zitter.SelfField` start at the matrix and sourced Maxwell

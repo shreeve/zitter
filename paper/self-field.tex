@@ -43,8 +43,11 @@ confinement without a return. For stationary waves of positive mass at
 $0<a=q^2/(4\pi)\leq1/137$, any ball of radius $1/(2m)$ contains at
 most five billionths of the charge. At mean angular projection of
 magnitude at most $1/2$, the current moment in units $|q|/(2m)$
-has magnitude below $1+a^2/2$. We give Lean proofs, an analysis of
-the stationary integral tests and a numerical check of a weak branch.
+has magnitude below $1+a^2/2$. On the axial branch through the
+nodeless Choquard profile the quadratic correction cancels and
+the quartic correction is strictly negative. We give Lean proofs
+from explicit inputs, a written continuation argument and two
+numerical checks.
 \end{abstract}
 
 \section{Which question can the field answer?}
@@ -898,7 +901,8 @@ The coefficient in bare units now cancels exactly,
 \end{equation}
 In total-energy units $\Bp_E=(1-2N_+)\Bp_m=1-\epsilon^2/6+O(\epsilon^4)$.
 The coefficient of $\epsilon^4$ in \eqref{cancel} is undetermined
-by this argument.
+by this argument. Section~\ref{response} fixes its sign using
+the linearized equations.
 
 \paragraph{A finite check.}
 Let $B=-M$, $R=|\calE|$, and bound the errors in
@@ -915,6 +919,396 @@ Lean checks the coefficients and finite error propagation
 Omitting the entire self-field correction in the leading formula leaves an
 upward term of at least $4\epsilon^2/9$ (\lean{no_field_control}).
 
+\section{The first nonzero correction in bare units}\label{response}
+
+We now follow a particular family through the nodeless Choquard
+profile. Its moment shift has a definite sign. The key is to
+differentiate the moment identity once, then remove the unknown
+spherically symmetric changes by a total radial derivative. The
+remaining deformation can be compared with a translation of the
+whole profile.
+
+\subsection{An axial family and its normalization}\label{scaled}
+
+Write $\tau=\epsilon^2$, $\lambda=1/(1+W)$ and use cylindrical
+coordinates $(s_\perp,\varphi,y_3)$ in $y=\epsilon x$. In this subsection
+$f,h,u,v$ denote real functions of $s_\perp,y_3$ and $\tau$.
+Take $f,v$ even in $y_3$ and $u,h$ odd. Write
+\[
+ L_0=\binom{f}{h e^{\ii\varphi}},\quad
+ H_1=-\ii\binom{u}{v e^{\ii\varphi}},\quad
+ \psi(x)=\frac{\epsilon^{3/2}}{\sqrt{4\pi\mathcal N}}
+          \binom{\epsilon H_1(y)}{L_0(y)} .
+\]
+Define $d=|L_0|^2+\tau|H_1|^2$, $j=2(vf-uh)$,
+$\mathcal N=\int d\,\dd y/(4\pi)$, and set $a=\epsilon\mathcal N$.
+With $a\Phi(x)=\tau p(y)$ and $a\bA(x)=\epsilon^3 A(y)e_\varphi$,
+the dimensionless equations are
+\begin{align*}
+ \mathcal D L_0&=[2+\tau(p-\lambda)]H_1,&
+ \mathcal D H_1&=(p-\lambda)L_0,&
+ \mathcal D&=\bs\cdot(-\ii\nabla_y-\tau A e_\varphi),\\
+ -\Delta p&=d,& -\Delta(Ae_\varphi)&=j e_\varphi .
+\end{align*}
+The spin projections, azimuthal phase and off-diagonal signs fix
+the sign of $j$. Other phase or spin sectors are outside this test.
+
+Let $\mathcal G=(-\Delta)^{-1}$ have kernel $1/(4\pi|y|)$.
+The centre of the expansion in these variables is
+\[
+ L_0=f\chi,\quad H_1=\bs\cdot(-\ii\nabla)(f\chi)/2,\quad
+ \Delta f=(1-2p)f,\quad p=\mathcal G(f^2),\quad
+ A=\tfrac12 p'\sin\theta .
+\]
+Here $f>0$ is the radial ground state. It carries the normalization
+of the differential equations, so $\mathcal N_0=\int_0^\infty r^2 f^2\,\dd r$
+need not be one. The $f$ in \eqref{branchinput} was divided by
+$\sqrt{4\pi\mathcal N_0}$, and $b_0=\mathcal N_0$.
+
+\begin{theorem}\label{fourth}
+On the regular axial branch through this seed the bare moment satisfies
+\[
+ \Bp_m=1+C_4\epsilon^4+O(\epsilon^6)
+      =1+\frac{C_4}{\mathcal N_0^4}a^4+O(a^6),
+ \qquad C_4\leq-\frac{1093}{189000}.
+\]
+In particular $\Bp_m<1-\epsilon^4/180$ for all sufficiently small
+positive $\epsilon$. The statement gives no explicit upper endpoint
+for that interval.
+\end{theorem}
+
+\paragraph{Analytic input and local continuation.}
+We spell out the connection with the small waves of
+\cite[Prop.~2]{Comech} because we need a definite angular sector.
+This paragraph uses standard analysis outside Lean. Use the positive
+Choquard ground state of \cite[Lem.~3.1 and (4.13)--(4.14)]{Comech}.
+The kernel result we need, after a constant change of amplitude,
+is Lenzmann's nondegeneracy theorem \cite[Thm.~4]{Lenzmann}.
+
+Eliminate $p,Ae_\varphi$ by $\mathcal G$. Regard both spinor equations
+as a real analytic map from pairs in $H^2$ to pairs in $H^1$ near
+$\tau=0$. Use the closed real subspaces given by the phases and parities
+above, in the opposite slot order for the residuals. The Pauli operator
+interchanges the two slot types. The current is azimuthal and its
+Newton potential retains that symmetry, as is also seen by reflection
+in a meridian. Products of $H^2$ functions lie in $L^1\cap L^\infty$.
+Convolution maps this intersection to $W^{1,\infty}$ by splitting
+the kernels of orders one and two at unit radius. These bounds give
+analyticity by multiplication and the power series for $\lambda$.
+
+Write $\mathcal D_0=\bs\cdot(-\ii\nabla)$, and let $\ell,\eta$ be
+increments of $L_0,H_1$. Given residuals $U,V$, the first linearized
+equation gives $2\eta=\mathcal D_0\ell-U$. The second reduces to
+\[
+ (-\Delta+1-2p)\ell-4 f\chi\,\mathcal G(f\ell_1)
+    =2V+\mathcal D_0 U .
+\]
+The first component's kernel consists of the three translations.
+Axial symmetry removes two and even parity removes the third.
+The scalar operator on the second component has kernel spanned
+by $f$, excluded by its azimuthal phase \cite[Lem.~3.2]{Comech}.
+Both operators are compact perturbations of $-\Delta+1$ from
+$H^2$ to $L^2$. For the local part use decay and local compactness.
+For the nonlocal part $f(x)f(y)/|x-y|$ is square integrable.
+The symmetry subspaces reduce the operators. Thus $\ell\in H^2$
+is uniquely determined and $\eta\in H^1$. The second equation
+gives $\mathcal D_0\eta\in H^1$, hence $\eta\in H^2$ by Fourier
+transformation, with a bounded inverse for the pair.
+
+For the differentiations under spatial integrals, put the weight
+$w_\delta=(1+\delta |y|^2)^4$ on both Sobolev spaces, meaning that
+$w_\delta$ times the function lies in the indicated space.
+Conjugating $\mathcal D_0$ adds a multiplier with $W^{1,\infty}$
+norm tending to zero as $\delta\downarrow0$. Every nonlocal
+linearized term has a rapidly decreasing seed factor on each side
+of $\mathcal G$. Multiplying the outside factor by $w_\delta$ and
+the inside factor by $w_\delta^{-1}$ changes those factors by $o(1)$
+in $H^2$. The same convolution estimates give operator-norm
+convergence. The inverse persists for small fixed $\delta>0$.
+The nonlinear map remains analytic, assigning the weight to the
+outer spinor in each product. The implicit function theorem now
+gives a locally unique analytic family in this sector. The
+equations bootstrap its spatial regularity. In particular the
+first variation has regular solid harmonics at zero and decaying
+spinor modes at infinity. Since $a=\epsilon\mathcal N(\epsilon^2)$
+has positive derivative $\mathcal N_0$ at zero, small positive $a$
+is a valid parameter.
+
+\subsection{Which variation enters the moment?}
+
+Return to the full profiles at $\tau$. Put
+\[
+ \mathcal X=\int\!\left[s_\perp(pj-dA)-v^2\right]\frac{\dd y}{4\pi},
+ \qquad \mathcal H=\int h^2\,\frac{\dd y}{4\pi},\qquad
+ \mathfrak B=-M .
+\]
+The projection is exactly $J=1/2$. In \eqref{M} the down-spin
+probability is $\int(h^2+\tau v^2)\,\dd y/(4\pi\mathcal N)$ and
+$aD=\tau\int s_\perp(pj-dA)\,\dd y/(4\pi\mathcal N)$. Consequently
+\begin{equation}\label{respidentity}
+ W\mathcal N(\mathfrak B-1)=
+ \tau(\lambda\mathcal N+\mathcal X)-\mathcal H .
+\end{equation}
+In particular $\mathfrak B\to1$ and $\Bp_m=\mathfrak B$ near the seed.
+Use a subscript $1$ for a first Taylor coefficient and $2$ for a
+second coefficient, including the factorial. At zero $\mathcal H$
+vanishes through first order. Since
+$\mathcal X_0=-\mathcal N_0/2$ and $\lambda_1=1/8$,
+\begin{equation}\label{C4expr}
+ \mathcal N_0 C_4 =
+ \mathcal N_0/8+\mathcal N_1/2+\mathcal X_1-\mathcal H_2 .
+\end{equation}
+A radial identity below verifies the leading cancellation again.
+The limit argument only needs right derivatives for $\mathcal N$
+and $\mathcal X$ and a limit for $\mathcal H/\tau^2$. Analyticity
+justifies the higher-order remainders in Theorem~\ref{fourth}.
+
+\subsection{The radial equations at first order}\label{radialodes}
+
+Write $r=|y|$, $t=\cos\theta$, $R=r^2$, $\dot u=r u'$.
+From here through the proof $f,p$ denote the seed and $f_\tau,p_\tau$
+the varying profiles. Define
+\[
+ z=\dot f,\quad b=-\dot p,\quad
+ c=r^{-3}\int_0^r l^2 b(l)\,\dd l,\quad
+ g=3b-Rf^2,\quad \Lambda=1-2p .
+\]
+Thus $\dot z=-z+R\Lambda f$, $\dot b=Rf^2-b$ and $\dot c=b-3c$.
+Use $P_j$ for the Legendre polynomials. Write the variations as
+\begin{align*}
+ f_1&=F+L P_2(t),& p_1&=P+D P_2(t),\\
+ h_1&=h\sin\theta\,t,&
+ A_1&=r^{-1}\sin\theta\left(B+B_3 P'_3(t)\right).
+\end{align*}
+The letters $L,D,P,B,h$ in this calculation refer to radial amplitudes.
+Let $G=\dot F$, $K=\dot L$, $Q=\dot P$, $E=\dot D$, $k=\dot h$,
+$C=\dot B$. Define
+\begin{align*}
+ V&=G-(K+3L+k+3h)/5-bf/2+\Lambda z/4,\\
+ J_1&=z(F-L/5)+fV-zh/5.
+\end{align*}
+Here $J_1$ is a current coefficient. The first-order system used by
+Lean is
+\begin{equation}\label{radialsys}
+\begin{aligned}
+ \dot G&=-G+R\big[\Lambda F-2Pf+(p-p^2)f+f^3/3\big]-bz/2,\\
+ \dot Q&=-Q-2RfF-z^2/4,\\
+ \dot K&=-K+(6+R\Lambda)L-2RDf+gf/3,\\
+ \dot E&=-E+6D-2RfL,\\
+ \dot k&=-k+(6+R\Lambda )h+gf/2,\\
+ \dot C&=C+2B-RJ_1 .
+\end{aligned}
+\end{equation}
+
+For the reduction, use $s=s_\perp$ and $\xi=y_3$. Suppressing
+subscripts $\tau$, the upper slots are
+\[
+ u=\frac{f_\xi+h_s+h/s-\tau A h}{2+\tau(p-\lambda)},\qquad
+ v=\frac{f_s-h_\xi+\tau A f}{2+\tau(p-\lambda)} .
+\]
+At zero $u=tf'/2$, $v=f'\sin\theta/2$, $j=ff'\sin\theta$.
+Applying $\mathcal D$ to the first spinor equation gives the
+second-order equation for the lower slots. The scalar multiplier
+$-[2+\tau(p-\lambda)](p-\lambda)$ varies by $p-p^2-2p_1$.
+Differentiating the denominator in space adds $p'f'/2$ in the first
+slot. The other gradient term $p_s u-p_\xi v$ vanishes at zero.
+The magnetic field contributes
+\[
+ -(A_s+A/s)f=(f^2/3+gP_2(t)/(3R))f,\qquad
+ A_\xi f=g\sin\theta\,t f/(2R).
+\]
+These give the first, third and fifth equations of \eqref{radialsys}.
+The scalar Poisson source varies by $2ff_1+z^2/(4R)$.
+Only degrees zero and two are forced in these equations, and the
+homogeneous equations have trivial kernel in the selected sector by
+the preceding inverse argument.
+
+For the azimuthal current, $2rv_1/\sin\theta$ is
+\[
+ V(t)=G+K P_2(t)-3Lt^2-kt^2-h(1-2t^2)-bf/2+\Lambda z/4 .
+\]
+Thus $rj_1/\sin\theta=z(F+LP_2(t))+fV(t)-zht^2$.
+With weight $1-t^2$ the mean of $t^2$ is $1/5$. The dipole
+projections are $V,J_1$ above. The remaining degree-three potential
+drops out because the weighted mean of $P'_3(t)$ is zero. The
+degree-one vector Poisson equation for $B/r$ gives the last line
+of \eqref{radialsys}.
+
+\paragraph{Radial integrands.}
+With measure $\dd r$ the densities of $\mathcal N_1,\mathcal X_1$
+and $\mathcal H_2$ respectively are
+\begin{align*}
+ n_1&=2RfF+z^2/4,\\
+ x_1&=\tfrac{2R}{3}\big[(P-D/5)fz+pJ_1+bf(F-L/5)-f^2B\big]
+       +bz^2/12-zV/3,\\
+ h_2&=2Rh^2/15 .
+\end{align*}
+Lean checks all three angular integrations (\lean{moment_projection}).
+Write $I=Rf^2/8+n_1/2+x_1-h_2$. By \eqref{C4expr},
+$\int_0^\infty I\,\dd r=\mathcal N_0 C_4$.
+
+\subsection{Eliminating the spherical response}\label{eliminate}
+
+An exact derivative removes $F,P,B$. Define
+\begin{equation}\label{reduced}
+\begin{aligned}
+ I_*={}&Rf^2\left(\frac{b^2}{5}-\frac{bc}{3}-\frac1{60}-\frac{f^2}{16}\right)
+       +\frac{(R\Lambda f-3z)L}{5}\\
+      &+\frac{2R}{15}\left[\left(\frac b2-2c\right)fh-h^2\right].
+\end{aligned}
+\end{equation}
+Then $I-I_*=(rU)'$ for the following polynomial $U$,
+grouped by response variable,
+\begin{align*}
+ U={}& B(-2b/3+4(c+p)/9)+C(4c-2p)/9\\
+   &+D(-b/5+2c/5+Rf^2/15)+E(-b+2c)/15\\
+   &+F\big[(4c/9-8p/9+2/3)Rf-z/2\big]-G(f/2+2z/3)\\
+   &+2Kz/15+L\big[(-4c/45+8p/45-2/15)Rf+z/5\big]\\
+   &-PRf^2/3+Q(b-p)/3\\
+   &+h\big[(-4c/45-p/45-1/30)Rf+z/10\big]+kz/30\\
+   &+b(p-b)(1-p+b)/15+11bf^2/120+fz(b/10+7p/20-1/120)\\
+   &+z^2(4p/15-1/20)+Rf^2(1/20+p/45+c/18+4p^2/45-cp/9+11f^2/240).
+\end{align*}
+One way to find this identity is to write $U$ linear in the
+responses, substitute \eqref{radialsys} in $U+\dot U$, and equate
+monomials. Direct differentiation verifies it (\lean{response_flux}).
+The factor $r$ kills the boundary term at zero. At infinity the
+spinor modes and their dotted derivatives decay rapidly, and
+$p,b,c,P,Q,B,C=O(1/r)$, $D,E=O(1/r^3)$ by the Poisson multipoles.
+In particular $rU\to0$. We only need $\int I_*\,\dd r$.
+
+\subsection{The signs of the quadrupoles}
+
+Let $m_r=rb$. Then $m_r'=Rf^2>0$ and $(p-b)'=-rf^2$.
+Regularity and decay imply $b>0$ and $p\geq b$. In fact $z<0$
+for $r>0$. For $p(r)\geq1/2$, integrate $(rz)'=R\Lambda f$
+from zero using strict decrease of $p$. Once $p(r)<1/2$, a
+nonnegative $z(r)$ would force $f$ to increase for all larger radii,
+contrary to decay. The same argument gives
+\[
+ g\geq0,\qquad b/5\leq c\leq b/2,\qquad R\Lambda f-3z\geq0 .
+\]
+Indeed $(rg)'=-2Rfz\geq0$,
+$(r^3(c-b/5))'=Rg/5$ and $(r^3(b/2-c))'=R^2 f^2/2$.
+For $\Lambda \geq0$ the last inequality is immediate. For $\Lambda <0$ use
+$(r(R\Lambda f-3z))'=R(2bf+\Lambda z)\geq0$ up to that radius.
+See \lean{seed_decreases}, \lean{seed_shape}, \lean{seed_hessian}.
+
+Compare the degree-two equation with the degree-one translation
+modes $-f',-p'$. Put $w=-z$ and introduce the ratios and Wronskians
+\begin{align*}
+ u_*&=rL/w,& X&=wK-(2z-R\Lambda f)L,\\
+ v_*&=rD/b,& Y&=bE-(Rf^2-2b)D .
+\end{align*}
+Then $u_*'=X/w^2$, $v_*'=Y/b^2$ and
+\begin{align*}
+ X'&=4w^2u_*/R+2fwb(u_*-v_*)+wgf/(3r),\\
+ Y'&=4b^2v_*/R+2fwb(v_*-u_*) .
+\end{align*}
+The diagonal coefficient four is the difference $2(2+1)-1(1+1)$.
+Both Wronskians vanish at zero and infinity. Use the bounded
+increasing function $\eta(l)=\max(l,0)^2/(1+\max(l,0)^2)$.
+The derivative of $\eta(u_*)X+\eta(v_*)Y$ is nonnegative.
+The terms differentiating the weights are squares times nonnegative
+factors. The coupling gives $2fwb(\eta(u_*)-\eta(v_*))(u_*-v_*)$,
+and the remaining terms are nonnegative as well. The sum
+vanishes at both ends and is therefore identically zero.
+Strict positivity of the diagonal terms wherever either ratio is
+positive gives $L,D\leq0$ (\lean{radial_comparison}, \lean{shear_sign}).
+No estimate on the endpoint ratios was used.
+
+The term containing $L$ in \eqref{reduced} is now nonpositive.
+Complete a square in $h$ and use
+\[
+ \frac{401}{3000}b^2-\left(\frac{b^2}5-\frac{bc}3+
+ \frac{(b/2-2c)^2}{30}\right)
+ =\frac{2(5c-b)(14b-5c)}{375}\geq0 .
+\]
+Thus
+\begin{equation}\label{angularbound}
+ I_*\leq R f^2\left(\frac{401}{3000}b^2-\frac1{60}-\frac{f^2}{16}\right)
+\end{equation}
+(\lean{angular_bound}). This handles both quadrupoles without
+solving either equation.
+
+\subsection{Closing the radial estimate}
+
+Write $\langle A\rangle=\int_0^\infty R f^2 A\,\dd r/\mathcal N_0$
+in this subsection. Three useful primitives, with
+$\mathfrak D T=(rT)'$, are
+\begin{align*}
+ T_1&=fz,& \mathfrak D T_1&=z^2+R f^2(1-2p),\\
+ T_2&=(z^2-R\Lambda f^2+3fz)/2,& \mathfrak D T_2&=z^2-R f^2 b,\\
+ T_3&=b(p-b),& \mathfrak D T_3&=R f^2(p-2b).
+\end{align*}
+Each $rT_i$ vanishes at both ends. This proves
+$\langle p\rangle=2/3$, $\langle b\rangle=1/3$ and
+$\langle(f'/f)^2\rangle=1/3$. The density of $\mathcal X_0$
+is $2Rpfz/3+Rbf^2/3-z^2/6$. Adding $Rf^2/2$ gives
+$\mathfrak D(Rpf^2/3+T_1/2-2T_2/3)$, proving the promised
+$\mathcal X_0=-\mathcal N_0/2$ (\lean{leading_cancellation}).
+
+The remaining input controls how the potential is correlated with
+the local kinetic density. Put $l=-f'/f$. Then
+\[
+ l'=l^2-1+2p-2l/r,\qquad
+ l''=2(l-1/r)l'+2(l-m_r)/r^2 .
+\]
+We claim that $l$ is nondecreasing. If it drops, take a preceding
+interior maximum on the interval from zero to the lower value,
+using $l(0)=0$. There $l\leq m_r$, so $p\geq b\geq l/r$ and
+$l\leq1$ by the first equation. The lower value is strictly below
+one. The function must later rise above this lower value, since
+otherwise $p\to0$ would eventually force $l'$ to be bounded above
+by a strictly negative constant. At the intervening interior
+minimum $l\geq m_r$, impossible since $m_r$ increases.
+It follows that
+\begin{equation}\label{covbound}
+ \langle p l^2\rangle\leq\langle p\rangle\langle l^2\rangle=2/9 .
+\end{equation}
+One can average $(p(r)-p(s))(l(r)^2-l(s)^2)\leq0$ over two radii.
+Equivalently, take a crossing $l(r_*)^2=1/3$, which exists by
+continuity and the first equation at large radius, and use
+$(p-p(r_*))(l^2-1/3)\leq0$. Lean checks both routes
+(\lean{choquard_slope}, \lean{slope_covariance}, \lean{slope_crossing}).
+
+Finally, put
+\begin{align*}
+ U_p&=pfz+bf^2/2,\qquad U_b=bfz+bf^2/2-Rf^4/4,\\
+ U_v&=pz^2/2+fz(3p-b)/2+bf^2/2+Rf^4/8-R\Lambda p f^2/2,\\
+ U_q&=b(p-b)^2/3+U_p/6-4(U_b+U_v)/9 .
+\end{align*}
+Differentiation gives (\lean{shell_flux})
+\[
+ \mathfrak D U_q=Rf^2(b^2-4b/9+p/6-7f^2/36)-5pz^2/18 .
+\]
+Since $rU_q$ vanishes at both ends, \eqref{covbound} implies
+\[
+ \frac19\leq\langle b^2\rangle
+ =\frac5{18}\langle p l^2\rangle+\frac49\langle b\rangle
+  -\frac16\langle p\rangle+\frac7{36}\langle f^2\rangle
+ \leq\frac8{81}+\frac7{36}\langle f^2\rangle .
+\]
+In particular $\langle f^2\rangle\geq4/63$. Integrating
+\eqref{angularbound} now gives
+\[
+ C_4\leq-\frac{421}{121500}-\frac{3943}{108000}\langle f^2\rangle
+ \leq-\frac{1093}{189000}.
+\]
+This proves Theorem~\ref{fourth}. Lean combines the same estimates
+before integration. For $t=p(r_*)$, write
+\[
+ S_t=(943/94500-5t/168)T_1+(5t/42-943/94500)T_2
+                  -(5t/84+13/3375)T_3 .
+\]
+Then $I+(1093/189000)Rf^2\leq\mathfrak D(U+S_t+9U_q/28)$.
+This pointwise form needs only the indicated boundary limits and
+integrability of the raw densities (\lean{local_deficit},
+\lean{fourth_negative}, \lean{weak_moment_sign}, \lean{coupling_limit}).
+A separate polynomial control, \lean{no_fixed_cutoff}, shows why a
+negative limiting coefficient alone cannot certify the sign at a
+specified nonzero coupling.
+
 \section{Numerical test of the coupled equations}\label{numerics}
 
 We give an independent check of the signs and scales. It is useful here
@@ -925,28 +1319,7 @@ It receives the fine-structure constant and no mass or moment data.
 
 \subsection{Scaling and discretization}
 
-Write $\tau=\epsilon^2$, $\lambda=1/(1+W)$ and use cylindrical
-coordinates $(s_\perp,\varphi,z)$ in $y=\epsilon x$. In this subsection
-$f,h,u,v$ denote real functions of $s_\perp,z$. Write
-\[
- L=\binom{f}{h e^{\ii\varphi}},\quad
- H_1=-\ii\binom{u}{v e^{\ii\varphi}},\quad
- \psi(x)=\frac{\epsilon^{3/2}}{\sqrt{4\pi\mathcal N}}
-          \binom{\epsilon H_1(y)}{L(y)} .
-\]
-Define $d=|L|^2+\tau|H_1|^2$, $j=2(vf-uh)$,
-$\mathcal N=\int d\,\dd y/(4\pi)$, and set $a=\epsilon\mathcal N$.
-With $a\Phi(x)=\tau p(y)$ and $a\bA(x)=\epsilon^3 A(y)e_\varphi$,
-the dimensionless equations are
-\begin{align*}
- \mathcal D L&=[2+\tau(p-\lambda)]H_1,&
- \mathcal D H_1&=(p-\lambda)L,&
- \mathcal D&=\bs\cdot(-\ii\nabla_y-\tau A e_\varphi),\\
- -\Delta p&=d,& -\Delta(Ae_\varphi)&=j e_\varphi .
-\end{align*}
-The spin projections, azimuthal phase and off-diagonal signs fix
-the sign of $j$. Other phase or spin sectors are outside this test.
-
+Use the variables and equations of Section~\ref{scaled}.
 Eliminate $H_1$ with the first equation. Expand $f,p$ in even
 Legendre modes through degree $l_{\max}$ and $h$ in even
 $\sin\theta\,P_l'(\cos\theta)$ modes from 2 through $l_{\max}$.
@@ -1013,7 +1386,47 @@ residual was $1.5\cdot10^{-11}$. Reversing the Maxwell current
 in the residual increased the discrepancy to $0.177$. These
 checks provide evidence for the sign conventions and the cancellation.
 The residuals are local diagnostics. They give no certified error bars
-on the tiny fourth-order term, and we do not infer its sign as a theorem.
+at this coupling. Theorem~\ref{fourth} concerns the limiting
+coefficient, independently of these numerical tests.
+
+
+\subsection{Independent calculation of the coefficient}
+
+The script \texttt{scripts/check\_response.py} first solves the
+linear equations \eqref{radialsys} about the radial ground state.
+It takes no coupling or magnetic moment as input to this problem.
+The two estimates in Table~\ref{linearcheck} use $\int I$ and
+$\int I_*$ respectively, each divided by $\mathcal N_0$. The
+second needs only $L,h$ in addition to the seed. Both calculations
+use the same mesh and seed, so their agreement primarily tests the
+elimination, the signs and the endpoints.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+radial interval & tolerance & nodes & full response & reduced response \\
+\midrule
+$[0.00070,25]$ & $10^{-8}$ & 718 & $-0.0163432904$ & $-0.0163432904$\\
+$[0.00030,30]$ & $5\,10^{-10}$ & 1298 & $-0.0163432904$ & $-0.0163432904$\\
+$[0.00015,36]$ & $3\,10^{-11}$ & 2892 & $-0.0163432904$ & $-0.0163432904$\\
+\bottomrule
+\end{tabular}
+\caption{The fourth coefficient from the linear response. The listed
+tolerance is a collocation setting. The decimal places indicate
+agreement under these changes of resolution.}
+\label{linearcheck}
+\end{table}
+
+The finest calculation gives $\mathcal N_0\simeq1.7526648513$,
+$\mathcal N_1\simeq0.276530444$, $\mathcal X_1\simeq-0.385664163$
+and $\mathcal H_2\simeq0.000328476$. Thus
+$C_4/\mathcal N_0^4\simeq-0.0017319844$. The fourth-order term
+alone at the electron coupling is about $-4.91\cdot10^{-12}$.
+The nonlinear moment ratios at $\epsilon=0.05,0.025$ differ from
+the linear-response limit by $2.65\cdot10^{-5},6.61\cdot10^{-6}$,
+consistent with a next term proportional to $\epsilon^2$ in the
+ratio. Neither calculation certifies a finite-coupling error bound.
 
 \section{What is verified}\label{verified}
 
@@ -1041,6 +1454,16 @@ model. The Lean development separates the following levels of proof.
  constants. The general moment theorem \lean{Balance.field_moment}
  explicitly combines the matrix equation, its symmetry test, the
  two potential formulas, the scalar expectation and the balance.
+ \item For Theorem~\ref{fourth}, Lean starts at the radial
+ system \eqref{radialsys} and the seed equations. It proves the
+ radial and angular estimates, differential identities, integration
+ and one-sided limit. The input includes positivity of the seed,
+ regularity, the boundary limits, integrability, the projections
+ for the varying observables, and \eqref{respidentity}.
+ The continuation in Section~\ref{scaled} and reduction to these
+ inputs are written analysis. The proof in Lean gives a limit and
+ an eventual strict inequality. The analytic remainder uses the
+ implicit function theorem outside Lean.
  \item Translating smooth stationary solutions into all the integral hypotheses
  remains a written argument. In particular Lean takes the boundary
  and weak integration-by-parts identities, the differentiated kernel
@@ -1060,9 +1483,10 @@ The files are in \url{https://github.com/shreeve/zitter}. Run
 and \texttt{python3 scripts/check\_names.py}. The theorem index lists
 the modules and the inputs to each estimate. For Tables~\ref{scaletable}
 and~\ref{refine}, run \texttt{python3 scripts/check\_self\_field.py}
-with NumPy and SciPy installed.
+with NumPy and SciPy installed. For Table~\ref{linearcheck},
+run \texttt{python3 -B scripts/check\_response.py}.
 
-\begin{thebibliography}{9}\small\raggedright
+\begin{thebibliography}{99}\small\raggedright
 \bibitem{Blaschke} D. N. Blaschke, F. Gieres, M. Reboud and M. Schweda,
 The energy-momentum tensor(s) in classical gauge theories,
 \href{https://doi.org/10.1016/j.nuclphysb.2016.07.001}{Nucl. Phys. B
@@ -1076,6 +1500,9 @@ in $3+1$ dimensions, \href{https://arxiv.org/abs/hep-th/9410244}{hep-th/9410244}
 waves in the Dirac--Maxwell system,
 \href{https://doi.org/10.3934/cpaa.2018066}{Commun. Pure Appl. Anal.
 \textbf{17} (2018)}, \href{https://arxiv.org/abs/1210.7261}{arXiv:1210.7261}.
+\bibitem{Lenzmann} E. Lenzmann, Uniqueness of ground states for
+pseudo-relativistic Hartree equations,
+\href{https://arxiv.org/abs/0801.3976}{arXiv:0801.3976}.
 \bibitem{Nolasco} M. Nolasco, A normalized solitary wave solution of the
 Maxwell--Dirac equations, \href{https://doi.org/10.1016/j.anihpc.2020.12.006}
 {Ann. Inst. H. Poincar\'e C \textbf{38}, 1681--1702 (2021)}.

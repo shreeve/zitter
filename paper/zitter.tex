@@ -604,8 +604,17 @@ than $1+a^2/2$ units of $|q|/(2m)$ (\lean{Balance.field_moment}).
 At definite projection $1/2$ it is below one unit when the magnitude
 of the total energy sets the magneton mass (\lean{Balance.energy_moment}).
 For a specified weak branch the leading correction in bare units
-cancels (\lean{branch_cancellation}). These tests of a classical
-current use none of P1--P5.
+cancels (\lean{branch_cancellation}). The companion paper continues
+the positive radial Choquard profile in the axial sector. It gives
+the reduction to the first variation in
+$\epsilon^2=1-(\omega/m)^2$. From these radial equations, regularity,
+vanishing boundary terms and the projected moment data, Lean proves
+that the coefficient of $\epsilon^4$ is at most $-1093/189000$
+(\lean{response_flux}, \lean{shear_sign}, \lean{fourth_negative},
+\lean{weak_moment_sign}). The same sign holds in powers of the
+coupling (\lean{coupling_limit}). This gives a deficit at sufficiently
+weak coupling, with no numerical cutoff (\lean{no_fixed_cutoff}).
+These tests of a classical current use none of P1--P5.
 
 \section{Experimental predictions}\label{sec:experiment}
 
