@@ -40,10 +40,11 @@ dilation of a given profile. Under explicit regularity and decay
 conditions, one return of the total momentum density forces the
 signed energy to vanish at zero bare mass. At positive bare mass
 $m$, a normalized charged wave with such a return has energy of
-magnitude strictly less than $m$. With bounded mean square spatial
-Dirac action we obtain the same strict bound if the signed virial
-change stays bounded along any sequence of times tending to infinity.
-A separate estimate controls charge in moving balls.
+magnitude strictly less than $m$. At equality the accumulated
+trace gap grows at least logarithmically under a uniform bound on
+the mean squared spatial Dirac action. We obtain a strict energy
+bound if the virial change and mean action are bounded along two
+possibly different sequences tending to infinity.
 For stationary waves of positive mass at
 $0<a=q^2/(4\pi)\leq1/137$, any ball of radius $1/(2m)$ contains at
 most five billionths of the charge. At mean angular projection of
@@ -635,29 +636,37 @@ different tests. Neither test requires tracking individual particles.
 
 \subsection{A strict bound without a return}\label{manyscales}
 
-The cost of spreading out can itself rule out equality. In this
-subsection the spinor is normalized, $m>0$, $q\ne0$, and
-$\mathcal A_\tau\leq\ell m^2$ for all $\tau>0$ with a fixed finite
-$\ell>0$. We retain the regularity and integrability in
-Section~\ref{dynamic}. There are no uniform bounds on $B_\tau,K_\tau$
-and no tail condition in the hypotheses.
+The cost of spreading out can itself exclude equality. Assume a
+normalized wave, $m>0$, $q\ne0$, the regularity and decay of
+Section~\ref{dynamic} and $\mathcal A_\tau<\infty$ for each finite
+$\tau>0$. The average can grow with $\tau$. We impose no uniform
+bounds on $B_\tau,K_\tau$ and no tail condition.
 
 \begin{theorem}\label{growth}
-If $|\calE|=m$, then for some $a_1,a_2>0$ and all integers $n\geq0$,
+At $|\calE|=m$ a uniform bound $\mathcal A_\tau\leq L$ implies,
+for any reference time $r>0$ and all $\tau\geq r$,
 \begin{equation}\label{growthlaw}
- 4^n\leq\tau\quad\Longrightarrow\quad
- n+1\leq a_1 D_\tau+a_2 D_\tau^2 .
+ c\log(\tau/r)\leq b_r+D_\tau
 \end{equation}
-Time is measured in any one fixed unit. In particular $D_\tau$ grows
-at least on the scale of $\sqrt{\log\tau}$.
+with $c>0$ independent of $r$ and $b_r>0$ finite.
 
 At any time when each weighted difference below is integrable, put
 \begin{equation}\label{virialdef}
  W_\tau=\sum_{i=1}^3\int x_i
     \big(T^{0i}(\tau,x)-T^{0i}(0,x)\big)\,\dd x .
 \end{equation}
-If $|W_\tau|$ is bounded along any sequence of such times tending
-to infinity, then $|\calE|<m$.
+Under the uniform action bound, $|W_\tau|/\log(\tau/r)\to0$
+along any sequence of such times tending to infinity implies
+$|\calE|<m$.
+
+If $|W_\tau|$ stays bounded along such a sequence, either of the
+following weaker conditions on the action suffices for $|\calE|<m$.
+\begin{enumerate}
+ \item $\mathcal A_\tau$ is bounded along some sequence of times
+ tending to infinity, possibly different from the first.
+ \item $\mathcal A_{4^{n+1}r}\leq L(n+1)^2$ for some $L,r>0$
+ and every integer $n\geq0$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -692,21 +701,54 @@ at most $1/4$. Thus a single cube of half-width
 $R_\tau=A+CJ_\tau$ contains at least half the charge throughout
 the interval, for fixed $A,C>0$. No initial spatial moment enters.
 
-Apply \eqref{corecost} to the enclosing ball and use
-\eqref{fieldcost}. For some fixed $d>0$,
+Apply the single-slice version of \eqref{corecost} to the enclosing
+ball of radius $\sqrt3 R_{4t}$. Use only the interval $I=(t,4t]$,
+of length $h=3t$. With $\int_I$ including all space, set
 \[
- 1\leq d\,Z_\tau D_\tau,\qquad Z_\tau=R_\tau^2/\tau .
+ F_I=\int_I M^{00},\qquad A_I=\int_I|H_s\Psi|^2,\qquad
+ d_I=D_{4t}-D_t,\qquad w_t=\frac{m}{\sqrt{m^2+A_I/h}}.
 \]
-At successive times $t,4t$ the second inequality of \eqref{timecost}
-and $(x+y)^2\leq2x^2+2y^2$ give
+Then
+\begin{equation}\label{localcost}
+ \frac{q^2h}{32\pi\sqrt3}\leq R_{4t}F_I,\qquad
+ mF_I^2\leq 2d_I(m^2h+A_I) .
+\end{equation}
+The first inequality uses at least half the charge on each slice.
+For the second, take the real $L^2$ pairing on $I$ of
 \[
- 2Z_{4t}\leq Z_t+3C^2(N_{4t}-N_t).
+ U=m\Psi-\calE\beta\Psi,\qquad V=H_s\Psi+m\beta\Psi .
 \]
-Sum this inequality for $t=1,4,\ldots,4^{n-1}$.
-It gives $\sum_{k=0}^n Z_{4^k}\leq 2Z_1+3C^2N_{4^n}$,
-with the factor two on $Z_1$ accounting for the initial term.
-Since $1\leq d Z_{4^k}D_\tau$ whenever $4^k\leq\tau$, this gives
-\eqref{growthlaw} by \eqref{timecost}.
+The displacement divergence gives
+$\operatorname{Re}\int_I(\beta\Psi)^\dagger H_s\Psi=0$
+by subtracting the two vanishing integrals on $(0,4t]$ and $(0,t]$.
+Consequently
+\[
+ \|U\|^2=2m d_I,\qquad \|V\|^2=m^2h+A_I,\qquad
+ \operatorname{Re}\ip{U}{V}=-m F_I .
+\]
+Indeed the matter energy integrates to $h\calE-F_I$ and the
+number density to $h$. Cauchy--Schwarz proves \eqref{localcost}.
+The trace gap here is the \emph{increase} on $I$, which lets us add
+costs without counting an early contribution multiple times.
+
+Put $Z_t=R_t^2/t$ and $\kappa=q^2/(32\pi\sqrt2)$.
+Combining \eqref{localcost} and using $h/(4t)=3/4$ gives
+\[
+ (\kappa w_t)^2\leq 4d_I\,mZ_{4t},\qquad
+ \kappa w_t\leq d_I+mZ_{4t}.
+\]
+The second inequality of \eqref{timecost} and
+$(x+y)^2\leq 2x^2+2y^2$ give
+$2Z_{4t}\leq Z_t+3C^2(N_{4t}-N_t)$.
+Adding over $t=r,4r,\ldots,4^{n-1}r$ and using $mN_\tau\leq2D_\tau$
+now gives the weighted estimate
+\begin{equation}\label{weightedgrowth}
+ \kappa\sum_{i=0}^{n-1}w_{4^i r}
+ \leq mZ_r+(1+6C^2)D_\tau,\qquad 4^n r\leq\tau .
+\end{equation}
+For $\mathcal A_\tau\leq L$ we have $A_I/h\leq4L/3$ and hence
+$w_t\geq m/\sqrt{m^2+4L/3}$. Taking the largest admissible $n$
+proves \eqref{growthlaw}.
 
 Finally, let $R\to\infty$ in \eqref{window}. On the right use
 $|R\sin(x_i/R)|\leq |x_i|$ and integrability of the weighted
@@ -715,22 +757,37 @@ $|R\sin(x_i/R)|\leq |x_i|$ and integrability of the weighted
  W_\tau=\tau\calE-m\int_\tau\sigma,\qquad |W_\tau|=D_\tau .
 \end{equation}
 For $|\calE|>m$, the elementary bound
-$D_\tau\geq\tau(|\calE|-m)$ gives divergence already. For equality,
-\eqref{growthlaw} gives divergence. Both contradict boundedness
-along the sequence.
+$D_\tau\geq\tau(|\calE|-m)$ already gives at least linear growth.
+For equality, \eqref{growthlaw} excludes a sublogarithmic sequence
+under the uniform action bound.
+
+Now suppose $|\calE|=m$ and $|W_\tau|$ is bounded on the indicated
+sequence. By \eqref{weightedgrowth} the series $\sum_i w_{4^i r}$
+converges for every $r>0$. In particular its terms tend to zero.
+This forces $\mathcal A_\tau\to\infty$ along \emph{all} real times.
+Indeed if $4t\leq\tau<16t$ for $t=4^i r$ and
+$\mathcal A_\tau\leq L$, then $A_I/h\leq16L/3$, so the weight
+is bounded below by a positive constant. This excludes the first
+condition. The second gives
+\[
+ w_{4^i r}\geq \frac{1}{i+1}\frac{m}{\sqrt{m^2+4L/3}},
+\]
+contradicting convergence by the harmonic series.
 \end{proof}
 
-Lean checks continuity and the interval estimates
-(\lean{dirac_continuity}, \lean{charge_transport},
-\lean{travel_increment}, \lean{transport_radius}), the growth argument
-(\lean{traceGap_mono}, \lean{speed_traceGap}, \lean{traceGap_growth},
-\lean{traceGap_unbounded}) and the virial conclusions
-(\lean{coupled_virial}, \lean{virial_diverges},
-\lean{bounded_virial_strict}). The travelling tensor example gives
-$W_\tau=\tau\calE$ (\lean{travelling_virial}). Equation
-\eqref{growthlaw} is consistent with $D_\tau/\tau\to0$.
-The final strict bound uses a separate condition on the signed
-spatial moment in \eqref{virialdef}.
+Lean checks the transport test and both interval estimates
+(\lean{dirac_continuity}, \lean{travel_increment},
+\lean{transport_test}, \lean{transport_field}, \lean{field_increment}),
+the summation and growth
+(\lean{weighted_step}, \lean{weighted_growth},
+\lean{traceGap_log_lower}) and the virial criteria
+(\lean{coupled_virial}, \lean{sublog_virial_strict},
+\lean{bounded_virial_alternative}, \lean{sparse_virial_strict},
+\lean{log_square_virial_strict}). The travelling tensor example
+gives $W_\tau=\tau\calE$ (\lean{travelling_virial}).
+Logarithmic growth is consistent with $D_\tau/\tau\to0$.
+The strict bounds require separate information about the signed
+moment in \eqref{virialdef}.
 
 \section{Stationary data and main estimates}\label{setup}
 

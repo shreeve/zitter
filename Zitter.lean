@@ -85,6 +85,11 @@ import Zitter.CurrentTravel
 import Zitter.TransportRadius
 import Zitter.GapGrowth
 import Zitter.MomentumVirial
+import Zitter.FieldIncrement
+import Zitter.TransportField
+import Zitter.ActionWeight
+import Zitter.LogGrowth
+import Zitter.ActionAlternative
 import Zitter.ChargeExamples
 import Zitter.TravellingStress
 import Zitter.ScaleOrbit

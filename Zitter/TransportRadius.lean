@@ -97,14 +97,14 @@ private theorem box_average (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t
 theorem travel_nonneg (ψ : Spinor) (P : ℝ) : 0 ≤ travel ψ P :=
   integral_nonneg fun _ => norm_nonneg _
 
-/-- A single cube of half-width A + C J(P) contains at least half
-the time-averaged charge. Only the Dirac equation is needed.
-The initial radius A can depend on the normalized wave. -/
-theorem transport_radius (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+/-- A single test supported in a cube of half-width A + C J(P)
+counts at least half of the charge at every time in (0,P]. -/
+theorem transport_test (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
     (charge : ∀ t, chargeAt ψ t = 1) :
     ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ P : ℝ, 0 < P →
-    1 / 2 ≤ (∫ z in {z : ℝ × Space | ‖z.2‖ ≤ A + C * travel ψ P},
-      waveCurrent (profile ψ z) 0 ∂slab P) / P := by
+    ∃ f : Space → ℝ, Continuous f ∧ (∀ x, 0 ≤ f x) ∧ (∀ x, f x ≤ 1) ∧
+      (∀ x, A + C * travel ψ P < ‖x‖ → f x = 0) ∧
+      ∀ t ∈ Ioc 0 P, 1 / 2 ≤ ∫ x, f x * waveCurrent (profile ψ (t, x)) 0 := by
   let χ : ContDiffBump (0 : Space) := ⟨1, 2, one_pos, one_lt_two⟩
   obtain ⟨A, ha, init⟩ := initial_radius χ (charge 0)
   obtain ⟨C, hc, grad⟩ := gradient_budget χ
@@ -117,7 +117,7 @@ theorem transport_radius (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ
   have hf : ContDiff ℝ 1 f := χ.contDiff.comp (by fun_prop : ContDiff ℝ 1
     (fun x : Space => r⁻¹ • x))
   have cp : HasCompactSupport f := χ.hasCompactSupport.comp_smul (inv_ne_zero hr.ne')
-  apply box_average hψ.continuous charge hp hf.continuous (fun _ => χ.nonneg) (fun _ => χ.le_one)
+  refine ⟨f, hf.continuous, fun _ => χ.nonneg, fun _ => χ.le_one, ?_, ?_⟩
   · intro x hx
     apply χ.zero_of_le_dist
     rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr),
@@ -127,5 +127,18 @@ theorem transport_radius (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ
     linarith
   · exact test_charge eq hψ charge hp hc hr (le_add_of_nonneg_left ha.le) hf cp
       (grad r hr) (init r ar)
+
+/-- A single cube of half-width A + C J(P) contains at least half
+the time-averaged charge. Only the Dirac equation is needed.
+The initial radius A can depend on the normalized wave. -/
+theorem transport_radius (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+    (charge : ∀ t, chargeAt ψ t = 1) :
+    ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ P : ℝ, 0 < P →
+    1 / 2 ≤ (∫ z in {z : ℝ × Space | ‖z.2‖ ≤ A + C * travel ψ P},
+      waveCurrent (profile ψ z) 0 ∂slab P) / P := by
+  obtain ⟨A, C, ha, hc, h⟩ := transport_test eq hψ charge
+  refine ⟨A, C, ha, hc, fun P hp => ?_⟩
+  obtain ⟨f, hf, hn, hb, out, test⟩ := h P hp
+  exact box_average hψ.continuous charge hp hf hn hb out test
 
 end Zitter.SelfField

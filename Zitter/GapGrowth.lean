@@ -30,36 +30,42 @@ variable {E Q L : ℝ}
 theorem traceGap_nonneg (m E : ℝ) (ψ : Spinor) (P : ℝ) : 0 ≤ traceGap m E ψ P :=
   abs_nonneg _
 
+private theorem defect_pos (hm : 0 < m) (sat : |E| = m) (u : Col) :
+    0 ≤ E^2 * waveCurrent u 0 - (E*m) * scalarDensity u := by
+  apply sub_nonneg.mpr
+  apply (le_abs_self _).trans
+  rw [abs_mul, abs_mul, sat, abs_of_pos hm, show E^2 = m*m by rw [← sat, ← sq, sq_abs]]
+  exact mul_le_mul_of_nonneg_left (scalar_le_density _) (by positivity)
+
+/-- The trace gap at saturation is an integral of a nonnegative density. -/
+theorem traceGap_integral (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 1)
+    (hm : 0 < m) (sat : |E| = m) (hp : 0 < P) :
+    m * traceGap m E ψ P = ∫ z, E^2 * waveCurrent (profile ψ z) 0 -
+      (E*m) * scalarDensity (profile ψ z) ∂slab P := by
+  let g (z) := E^2 * waveCurrent (profile ψ z) 0 - (E*m) * scalarDensity (profile ψ z)
+  have k : 0 ≤ ∫ z, g z ∂slab P := integral_nonneg fun _ => defect_pos hm sat _
+  have h : (∫ z, g z ∂slab P) =
+      E * (P * E - m * ∫ z, scalarDensity (profile ψ z) ∂slab P) := by
+    unfold g
+    rw [integral_sub ((slab_charge hψ charge hp).1.const_mul _)
+      ((scalar_integrable hψ charge hp).const_mul _), integral_const_mul,
+      integral_const_mul, (slab_charge hψ charge hp).2]
+    ring
+  change _ = ∫ z, g z ∂slab P
+  rw [← abs_of_nonneg k, h, abs_mul, sat, traceGap]
+
 /-- At saturation the error has a fixed sign before taking its
 absolute value. It accumulates monotonically even at negative energy. -/
 theorem traceGap_mono (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 1)
     (hm : 0 < m) (sat : |E| = m) (hq : 0 < Q) (le : Q ≤ P) :
     traceGap m E ψ Q ≤ traceGap m E ψ P := by
-  let g (z) := E^2 * waveCurrent (profile ψ z) 0 - (E*m) * scalarDensity (profile ψ z)
-  have pos (z) : 0 ≤ g z := by
-    apply sub_nonneg.mpr
-    apply (le_abs_self _).trans
-    rw [abs_mul, abs_mul, sat, abs_of_pos hm, show E^2 = m*m by rw [← sat, ← sq, sq_abs]]
-    exact mul_le_mul_of_nonneg_left (scalar_le_density _) (by positivity)
-  have hi (p : ℝ) (hp : 0 < p) : Integrable g (slab p) :=
-    ((slab_charge hψ charge hp).1.const_mul _).sub
-      ((scalar_integrable hψ charge hp).const_mul _)
-  have integral (p : ℝ) (hp : 0 < p) :
-      m * traceGap m E ψ p = ∫ z, g z ∂slab p := by
-    have k : 0 ≤ ∫ z, g z ∂slab p := integral_nonneg pos
-    have h : (∫ z, g z ∂slab p) =
-        E * (p * E - m * ∫ z, scalarDensity (profile ψ z) ∂slab p) := by
-      unfold g
-      rw [integral_sub ((slab_charge hψ charge hp).1.const_mul _)
-        ((scalar_integrable hψ charge hp).const_mul _), integral_const_mul,
-        integral_const_mul, (slab_charge hψ charge hp).2]
-      ring
-    rw [← abs_of_nonneg k, h, abs_mul, sat, traceGap]
+  have hp := hq.trans_le le
   apply (mul_le_mul_iff_right₀ hm).mp
-  rw [integral Q hq, integral P (hq.trans_le le)]
-  exact integral_mono_measure (slab_le le) (Eventually.of_forall pos) (hi P (hq.trans_le le))
+  rw [traceGap_integral hψ charge hm sat hq, traceGap_integral hψ charge hm sat hp]
+  exact integral_mono_measure (slab_le le) (Eventually.of_forall fun _ => defect_pos hm sat _)
+    (((slab_charge hψ charge hp).1.const_mul _).sub ((scalar_integrable hψ charge hp).const_mul _))
 
-private theorem scale_step {x y s t c : ℝ} (ht : 0 < t) (increment : y ^ 2 ≤ (4 * t - t) * s) :
+theorem scale_step {x y s t c : ℝ} (ht : 0 < t) (increment : y ^ 2 ≤ (4 * t - t) * s) :
     2 * ((x + c*y)^2 / (4*t)) ≤ x^2/t + 3*c^2*s := by
   field_simp
   linarith only [sq_nonneg (x-c*y), mul_le_mul_of_nonneg_left increment (sq_nonneg c)]

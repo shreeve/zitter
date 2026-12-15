@@ -615,10 +615,19 @@ uniform bound on the mean squared norm of the spatial covariant
 Dirac operator applied to the wave. Under the preceding envelope
 condition, $|\mathcal E|=m$ forces the mean charge in every fixed-size
 moving ball to vanish at long times (\lean{confined_charge_vanishes}).
-A separate strict test needs no such envelope. If the signed change
-$\sum_i\int x_i[T^{0i}(t,x)-T^{0i}(0,x)]\,\mathrm{d}^3x$ exists
-absolutely and remains bounded along a sequence $t\to\infty$, then
-$|\mathcal E|<m$ (\lean{bounded_virial_strict}). The key identity
+A separate strict test needs no such envelope. At $|\mathcal E|=m$
+the absolute trace error accumulated over time grows at least
+logarithmically (\lean{traceGap_log_lower}). It equals the magnitude
+of the signed change
+$\sum_i\int x_i[T^{0i}(t,x)-T^{0i}(0,x)]\,\mathrm{d}^3x$
+when the weighted differences are integrable (\lean{coupled_virial}).
+Thus a sublogarithmic sequence of such changes at arbitrarily late
+times implies $|\mathcal E|<m$ (\lean{sublog_virial_strict}).
+For a bounded sequence one can weaken the uniform action bound.
+It suffices to have finite action on each finite interval and
+bounded mean squared action along a possibly different sequence
+of times tending to infinity (\lean{sparse_virial_strict}).
+The key identity
 expresses a kinetic cross term as the divergence of the local
 expectation of the free displacement matrices
 (\lean{displacement_divergence}). These criteria leave the

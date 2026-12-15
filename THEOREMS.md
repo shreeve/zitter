@@ -711,15 +711,22 @@ the ball. The zitter test radius is 1/(2m) at m > 0, with a = q²/(4π).
 
 J is the space-time integral of the Euclidean spatial current norm. N is the
 integrated charge-weighted squared speed. The growth estimates take m > 0,
-nonzero q, unit normalization and a uniform bound on A. No return or
-stress-tail condition is assumed.
+nonzero q, unit normalization and finite A on finite slabs. The uniform
+bound on A is specified where needed. No return or stress-tail condition
+is assumed. The weight on (t,4t] is m divided by the square root of m²
+plus the average squared spatial action on that interval.
 
 | Theorem | Meaning |
 | --- | --- |
 | `dirac_continuity`, `charge_transport`, `transport_bound` | The matrix equation implies local continuity and bounds the change of a compact spatial charge test by its gradient times integrated current. |
-| `travel_increment`, `transport_radius` | The squared increment of J is bounded by elapsed time times the increment of N. A cube of half-width a₀ + c₀J contains at least half the mean charge for some fixed positive a₀ and c₀. |
-| `speed_scalar`, `speed_traceGap`, `traceGap_mono` | At absolute energy m, D is nondecreasing and mN ≤ 2D. |
-| `traceGap_growth`, `traceGap_unbounded` | At that energy there are positive constants b,c such that n + 1 ≤ bD + cD² whenever 4ⁿ ≤ P. D tends to infinity. |
+| `travel_increment`, `transport_radius`, `transport_test` | The squared increment of J is bounded by elapsed time times the increment of N. A cube of half-width a₀ + c₀J contains at least half the charge throughout for some fixed positive a₀ and c₀. |
+| `speed_scalar`, `speed_traceGap`, `traceGap_integral`, `traceGap_mono` | At absolute energy m, D is the integral of a nonnegative density and mN ≤ 2D. |
+| `traceGap_growth`, `traceGap_unbounded` | With uniformly bounded A, a first estimate gives n + 1 ≤ bD + cD² for some b,c > 0 whenever 4ⁿ ≤ P at absolute energy m. |
+| `slab_partition`, `gap_column_integral`, `field_increment`, `transport_field` | On any interval of length h, at absolute energy m, m times the square of the integrated field energy is at most 2 ΔD (m²h + integrated squared action). Transport and Gauss supply a lower bound on this same interval. |
+| `actionWeight_range`, `actionWeight_sq`, `actionWeight_examples`, `weighted_step`, `weighted_growth` | At threshold, weighted costs on disjoint intervals sum to at most a constant plus a multiple of D. Unit and half weights occur for explicit test densities. |
+| `actionWeight_lower`, `traceGap_log_growth`, `traceGap_log_lower` | At threshold with uniformly bounded A, c log(P/r) ≤ bᵣ + D for all P ≥ r > 0, with c > 0 independent of r. |
 | `cosine_test_limit`, `component_virial`, `coupled_virial` | Integrable weighted changes in momentum density identify D with the magnitude of the change in the signed spatial moment. The moments at the endpoints can individually diverge. |
-| `virial_diverges`, `bounded_virial_strict` | The signed moment change diverges in magnitude at or above full mass energy. If it exists and stays bounded at arbitrarily late times, then −m < E < m. |
+| `virial_diverges`, `bounded_virial_strict`, `sublog_virial_strict` | At or above threshold with uniformly bounded A, the magnitude of the signed moment change diverges. A sublogarithmic sequence at arbitrarily late times forces −m < E < m. |
+| `bounded_virial_alternative`, `action_mean_diverges`, `sparse_virial_strict` | With virial change bounded on a sequence going to infinity, either −m < E < m or equality in magnitude forces summable weights and A → ∞ along all real times. A bounded subsequence of A excludes equality. |
+| `log_square_nonsummable`, `log_square_virial_strict` | Even A ≤ L(n+1)² at times 4ⁿ⁺¹r for fixed L,r > 0 makes the weights nonsummable. Under the same virial condition the strict energy bound follows. |
 | `virial_zero`, `travelling_virial`, `displacement_examples`, `field_examples`, `action_examples`, `travel_examples` | A return gives zero moment change. A conserved travelling pulse gives PE. Trial fields and normalized cube profiles test the local and integrated observables independently of existence of a coupled localized wave. |

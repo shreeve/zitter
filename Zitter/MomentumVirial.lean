@@ -107,7 +107,7 @@ theorem coupled_virial (eq : DiracMatrixA m 1 q a ψ) (src : MaxwellSource q a �
     he, energy, sub_sub_cancel, integral_finsetSum _ (fun k _ => h k)]
   exact Finset.sum_congr rfl fun i _ => (component_virial hd hc hp i _ (hi i)).symm
 
-private theorem excess_gap (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 1)
+theorem excess_gap (hψ : Continuous ψ) (charge : ∀ t, chargeAt ψ t = 1)
     (hm : 0 < m) (hp : 0 < P) :
     P * (|E| - m) ≤ traceGap m E ψ P := by
   obtain ⟨hi, n⟩ := slab_charge hψ charge hp

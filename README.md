@@ -63,10 +63,16 @@ energy, where a = q²/(4π). The matter energy can have either sign.
 
 With a uniform bound on the mean squared spatial Dirac action, a confined wave
 with energy magnitude m > 0 and nonzero charge loses its time-averaged charge
-from every fixed-radius moving ball. A different test gives a strict bound even
-without stress confinement. If the signed spatial moment of the momentum change
-is bounded at arbitrarily late times, the energy magnitude is strictly below m.
-These are necessary conditions on a normalized classical wave.
+from every fixed-radius moving ball. Even without stress confinement the
+accumulated mismatch in the trace identity must grow at least logarithmically
+at that energy. The proof adds the costs of successive disjoint time intervals.
+
+**Two sparse observations suffice.** Suppose the signed spatial moment of
+the momentum change stays bounded along a sequence of times tending to infinity.
+Suppose also that the mean squared spatial Dirac action stays bounded along
+some sequence of times tending to infinity. The two sequences can be different.
+Then the energy magnitude is strictly below m. These are necessary conditions
+on a normalized classical wave under the regularity assumptions below.
 
 For the stationary states specified below at
 electron coupling, any ball of radius 1/(2m) contains at most five billionths of
@@ -127,8 +133,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Return** | Total momentum density T⁰ⁱ at each point agrees at times 0 and τ > 0. | No harmonic time dependence or coupling bound. Normalization is used for the speed and strict energy bounds. The latter needs m > 0 and q ≠ 0. |
 | **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
 | **Moving charge** | Measurable space-time region inside a ball of radius R on every slice, with arbitrary centers. Use a normalized wave for time averages and finite field energy on the slab. | The Gauss estimate uses a same-sign portion of charge, with no symmetry or support assumption on the rest. The radius 1/(2m) is a chosen test scale. |
-| **Spatial action** | The squared Euclidean column norm of Hₛψ = −∑ᵢ αⁱpᵢψ is integrable on the slab. For long-time results its integral is at most L times the duration with fixed finite L > 0. | pᵢ is the covariant momentum. The bound is an extra regularity assumption. Only the half-charge example sets L = m². The coupled energy split then guarantees finite field energy on every such slab. |
-| **Signed virial change** | At the times tested, xᵢ times the change in total momentum density T⁰ⁱ from its initial value is integrable for each i. The sum of the three signed integrals is bounded in magnitude along a sequence of times tending to infinity. | With positive mass, nonzero charge, normalization, time-dependent energy and the uniform action bound this implies a strict energy gap. No recurrence or separate stress-tail condition. The growth theorem needs no weighted moment. |
+| **Spatial action** | The squared Euclidean column norm of Hₛψ = −∑ᵢ αⁱpᵢψ is integrable on the slabs considered. The uniform bound means its integral is at most L times the duration for fixed finite L > 0. | pᵢ is the covariant momentum. This is extra regularity. The weighted growth estimate needs only integrability on finite slabs. The logarithmic growth and moving-ball limit use the uniform bound. Only the half-charge example sets L = m². |
+| **Signed virial change** | At test times xᵢ times the change of total momentum density T⁰ⁱ from its initial value is integrable for each i. The magnitude of the sum of these integrals divided by log(time / reference time) tends to zero on a sequence going to infinity, with a uniform action bound. | With the sum itself bounded along such a sequence, it suffices to have a bounded action average along another sequence or an average at most L(n+1)² at times 4ⁿ⁺¹r for fixed r,L > 0. Each version uses m > 0, nonzero charge, normalization, the time-dependent energy inputs and finite action on finite slabs. No recurrence or separate stress-tail condition. |
 | **Stationary states** | Phase exp(−iωt), smooth rapidly decreasing spatial spinor and derivatives, static potentials regular and zero at infinity, repulsive electric sign. Energy includes half the interaction expectation. | Real Hilbert-space equation, anticommutation, positive gradient norm, symmetric differentiable dilation tests, Coulomb representation, weak Poisson and integration-by-parts identities. The paper derives these inputs. |
 | **Localization** | Normalized probability law, logarithmic derivative of √ρ off the nodes with squared mean norm bounded by the gradient energy. Radial divergence tests at every centre, Hardy estimate and decaying Dirac Green representation in the mass gap. | The last two inputs are used for the pointwise ceiling. The radius and speed estimates need fewer hypotheses. |
 | **Magnetic moment** | Static current dipole q∫x × j/2, magneton mass m or magnitude of the signed total energy. Mean canonical angular projection of magnitude ≤ 1/2. The stronger energy bound assumes a definite projection ±1/2. | Symmetry of the Hamiltonian, angular and pair integrals. The definite case uses axial compression and a weighted Gordon test. Comparison to a measured spin moment is an extra identification. |
@@ -163,8 +169,9 @@ out every choice in a stated class.
 | The free displacement matrices give an exact divergence in the coupled energy calculation | `displacement_divergence`, `displacement_cancel`, `field_variance` | Theorem | normalization and finite squared action for the integral estimate |
 | Quantitative energy gap on return, or a stress tail at full mass energy if a core persists | `recurrent_charge_gap`, `recurrent_zitter_gap`, `half_charge_gap`, `zitter_stress_escape` | Conditional | finite slab bounds, m > 0 for the test at 1/(2m) |
 | At full energy the mean charge in every fixed-size moving region vanishes | `confined_trace`, `field_energy_vanishes`, `confined_charge_vanishes` | Conditional | normalization, stress confinement, m > 0, q ≠ 0, uniform action bound |
-| At full energy the accumulated trace error grows at least as the square root of log time | `dirac_continuity`, `travel_increment`, `transport_radius`, `traceGap_growth` | Conditional | normalization, m > 0, q ≠ 0, uniform action bound, no return |
-| Bounded signed virial change at arbitrarily late times implies −m < E < m | `coupled_virial`, `virial_diverges`, `bounded_virial_strict`, `travelling_virial` | Conditional and example | signed virial change and spatial action above |
+| At full energy the accumulated trace error grows at least logarithmically | `dirac_continuity`, `travel_increment`, `transport_field`, `field_increment`, `weighted_growth`, `traceGap_log_lower` | Conditional | normalization, m > 0, q ≠ 0, uniform action bound, no return |
+| Sublogarithmic virial change on a sequence with uniformly bounded mean squared action implies −m < E < m | `coupled_virial`, `virial_diverges`, `sublog_virial_strict`, `travelling_virial` | Conditional and example | signed virial change and spatial action above |
+| Bounded virial change on a sequence permits a sparse or rising action bound | `bounded_virial_alternative`, `sparse_virial_strict`, `log_square_virial_strict` | Conditional | weaker action bounds above |
 | Negative frequency and no normalized massless stationary state for 0 < a < 2^(1/4) | `dilation_test`, `poisson_bounds`, `screened_sign`, `no_massless_screened` | Conditional | stationary identities above, including the scalar gauge at infinity |
 | RMS radius exceeds 1,145 times 1/(2m) and RMS current speed is below 0.002673 | `electron_bounds`, `electron_spread`, `electron_speed` | Conditional | stationary tests at positive m and 0 < a ≤ 1/137 |
 | Any ball of radius 1/(2m) carries at most five parts per billion | `electron_ball`, `green_density`, `electron_peak`, `peak_ball` | Conditional | same regime, localization inputs |
@@ -278,6 +285,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `SpatialTest`, `CapacityProfile`, `BallCapacity`, `GaussCharge`, `MovingCharge` | Compact tests and the field-energy cost of charge in a moving ball |
 | `DiracDisplacement`, `ColumnVariance`, `KineticVariance`, `ChargeGap`, `ZitterRadius`, `ConfinedCharge` | Displacement divergence, spatial kinetic energy and bounds for a charged core |
 | `DiracContinuity`, `CurrentTravel`, `TransportRadius`, `GapGrowth`, `MomentumVirial`, `ChargeExamples` | Charge transport over disjoint intervals and strict energy test at arbitrarily late times |
+| `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |
 | `Yukawa`, `DiracGreen`, `PeakDensity` | Kernel integrals, matrix Green estimate and local charge ceiling |
