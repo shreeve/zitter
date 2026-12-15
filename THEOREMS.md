@@ -561,3 +561,58 @@ three-dimensional spherical reduction and spatial Fourier estimates.
 | `packet_trace`, `packet_helix`, `cutoff` | The reduced angular and energy integrals on the ring give a current tangent to the helix and positive energy density at all finite times. E₀ = √(m² + 4/R²) works for any m,R > 0. |
 | `mean_speed_bound`, `speed_examples` | Given the scalar Plancherel relation, probability-weighted mean squared speed is at most 1 − (m/mean energy)². Unit columns realize both local speed endpoints. |
 | `residence_bound` | The two spectral estimates in the paper bound the mean probability in a tube of minor radius δ over N light-speed turns by 2δ times mean energy divided by √N. |
+
+## Maxwell–Dirac scaling and stationary balance
+
+In the following tables names are relative to `Zitter.SelfField`.
+The [self-field draft](paper/self-field.pdf) uses a = q²/(4π), written g in Lean.
+For a stationary, isolated classical wave in units ħ = c = 1, write S for the
+integrated scalar density, P for the gradient norm, K for the kinetic expectation,
+U for the full self-interaction expectation and C for the mean Coulomb potential.
+The phase convention is exp(−iωt), with zero potential at infinity.
+
+| Theorem | Meaning |
+| --- | --- |
+| `dilate_current`, `dilate_charge`, `dilate_dirac`, `MaxwellSource.dilate` | The spacetime dilation preserves the integrated charge at the corresponding time and solves the coupled matrix and Lorenz-gauge Maxwell equations at the rescaled mass. |
+| `coupled_change_mass`, `coupled_mass_not_unique` | Existence at any one positive mass gives existence at all positive masses, even with charge fixed. |
+| `null_source_example`, `zero_field_fails`, `charge_examples` | A nonlocalized massless column sources a quadratic potential. A zero potential fails for this source at q ≠ 0. Separate examples test spatial normalization. |
+| `causal_current`, `pairSource_nonneg`, `pairSource_examples`, `coulombPair_scale` | The electric minus magnetic pair source is nonnegative. Its Coulomb integral scales linearly under normalized spatial dilation. |
+| `mixed_test`, `dilation_test`, `compression_iff` | Symmetric differentiable quadratic and quartic forms, their scaling laws and the stationary test yield K = −U/2. |
+| `Balance.frequency`, `Balance.flat`, `Balance.kinetic_test` | The signed reduced energy is mS at every scale on the fixed-mass compression path. The frequency is mS + U/2 and (1 − 2a)P² ≤ −ωU/2. |
+| `Balance.sign`, `Balance.window`, `no_massless_balance` | The elementary potential bound gives ω < 0 and U > 0 for a < 1/2, ruling out m = 0. For m > 0, −m ≤ mS < ω. |
+| `balance_example`, `balance_witness`, `no_free_balance` | The abstract vector hypotheses, including pair and screening estimates, hold simultaneously at every 0 < a ≤ 1/137. Zero coupling is impossible. The witness makes no PDE existence claim. |
+
+## Coulomb and concentration estimates
+
+Use dμ = ρ dx and v = j/ρ off the nodes. The paper supplies the weak tests,
+the profile-to-Hilbert-space identifications and the resolvent representation.
+The last five rows assume m > 0 and 0 < a ≤ 1/137 where electron bounds are used.
+
+| Theorem | Meaning |
+| --- | --- |
+| `direction_bound`, `antisymmetric_bound`, `pair_coulomb`, `coulomb_from_centres` | The radial divergence test gives Φ ≤ P. Exchanging two independent points improves the mean estimate to 2C² ≤ P². |
+| `current3_bound`, `field_cone`, `static_work`, `static_square`, `static_examples` | Causality bounds the vector potential by Φ. The matrix action has nonnegative work, although the magnetic term can increase the local norm. |
+| `gradPair_product`, `magnetic_nonneg`, `magnetic_identity`, `poisson_bounds` | Weak Poisson tests give 0 ≤ U ≤ aC. The integrated squared potential norm is at most a²PC by a weighted magnetic cancellation. |
+| `screened_balance`, `Balance.screened_sign`, `no_massless_screened` | The integrated estimate gives ω < 0 and U > 0 for a⁴ < 2. It excludes massless stationary profiles in this range. |
+| `Balance.momentum_sq`, `Balance.scalar_defect`, `Balance.electron_bounds` | 145800 P² < m², 1 − S² < 1/140000 and −m < ω < −69999m/70000. |
+| `speed_defect`, `Balance.electron_speed`, `Balance.electron_spread` | The mean squared current speed is below 1/140000. The RMS radius about any centre exceeds 3√145800 times r₀ = 1/(2m). |
+| `ball_gap`, `ball_mass`, `Balance.electron_ball` | The radial test against x/max(R², ‖x‖²) bounds the fraction in a ball by (R/r₀)²/1166400 without a finite second moment. |
+| `Balance.gap_identity`, `Balance.gap_bound`, `Balance.inverse_length` | The positive square root κ of m² − ω² lies between 1.7P and 1.8P. |
+| `yukawa_square`, `hardy_bound`, `green_norm`, `green_density`, `Balance.electron_peak`, `peak_ball` | The Yukawa kernel norm and the matrix resolvent bound the peak density, then the fraction in any ball by (R/r₀)³/200000000. |
+
+## Magnetic moment of the self-consistent wave
+
+Let M = ∫(x × j)₃, J the mean angular projection and s the mean spin-matrix
+expectation. The current moment is qM/2. The two magneton masses are m and
+the magnitude of the reduced energy mS. Quantitative bounds use 0 < a ≤ 1/137.
+
+| Theorem | Meaning |
+| --- | --- |
+| `moment_anticommutator`, `moment_identity`, `spin_average`, `sigmaZ_examples` | Testing the Hamiltonian against (x × α)₃ gives ωM = J + s/2 + aD with −1 ≤ s ≤ 1. Both spin endpoints occur. |
+| `moment_cancellation` | Exchanging the two positions in the vector potential removes the distance in D and gives 2D² ≤ ∫‖v‖² dμ. |
+| `Balance.quadratic_bounds`, `Balance.moment_ceiling`, `Balance.field_moment`, `anomaly_comparison` | At mean angular projection of magnitude ≤ 1/2, m times the magnitude of M is below 1 + a²/2. Even 0.00115 exceeds 43 times the allowed excess. |
+| `squeeze_derivative`, `longitudinal_test`, `Balance.axial_kinetic` | Compression along the axis and the transverse spin flip relate the kinetic energy to spin-down probability and the longitudinal Coulomb average. |
+| `component_weights`, `betaSpin_square`, `weighted_spin`, `betaSpin_examples`, `weighted_gordon` | Four-component matrix estimates and a weighted commutator control the spin contribution along the axis. |
+| `rotation_rate`, `spin_average_bound`, `magnetic_average`, `gordon_estimate`, `Balance.energy_moment` | Under the definite-projection tests in m = 1 units, the moment in total-energy units lies below 1 − P²/10. |
+| `pauli_current`, `choquard_coefficients`, `radial_coefficients` | The radial limiting equation and dilation test fix the three second-order coefficients 1/2, −1/18 and −4/9. They add to zero. |
+| `branch_cancellation`, `no_field_control` | For ε² = 1 − ω², −ω ≥ 1/2, prescribed errors ≤ r and the moment identity, the bare deviation is ≤ ε⁴ + 6r. The energy-unit deviation from 1 − ε²/6 is ≤ ε⁴ + 7r. Omitting aD breaks the cancellation. |

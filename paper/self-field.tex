@@ -1,0 +1,865 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\ba}{\boldsymbol{\alpha}}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\bS}{\boldsymbol{\Sigma}}
+\newcommand{\ez}{\mathbf e_3}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\Bp}{\mathcal B}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Size and magnetic moment of a stationary\\Maxwell--Dirac wave at weak coupling}
+\author{Working draft \quad $\cdot$ \quad Lean 4 formalization}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a Dirac wave bind itself on the length scale $1/(2m)$ and account
+for the electron's magnetic moment? We study one normalized classical
+spinor with its own static Maxwell field in three space dimensions.
+For $0<a=q^2/(4\pi)\leq 1/137$, any ball of that radius contains at
+most five billionths of the charge. At mean angular projection of
+magnitude at most $1/2$, the current moment in units $|q|/(2m)$ has
+magnitude less than $1+a^2/2$. For a definite projection $1/2$, using
+the magnitude of the total energy as the reference mass gives a
+strict bound below one. We derive these estimates under explicit
+regularity and isolation conditions. A dilation of the full
+time-dependent equations preserves the charge and relates every
+positive mass to every other one. We give a partial formalization,
+a weak-coupling expansion and a numerical check.
+\end{abstract}
+
+\section{Which question can the field answer?}
+
+The radius $r_0=1/(2m)$, in units $\hbar=c=1$, is the distance light
+travels in one radian of a rotation at frequency $2m$. It is a
+natural place to look for the charge in a proposed circulating model
+of the electron. A fast streamline by itself gives no information
+about how much charge travels along it. We ask instead how much
+charge a stationary wave can place \emph{near} such a circle, and
+how large a magnetic moment its entire current can produce.
+
+We use a commuting four-component spinor, minimal electromagnetic
+coupling, no external field and a fixed unit of number charge.
+The sign is that of the repulsive electric self-interaction. The
+matter is an extended wave. No point orbit or additional binding
+force is imposed. Our moment comparison uses the static current
+dipole. Identifying this with the spin moment observed in an
+external-field experiment is an additional physical hypothesis.
+
+There is a distinction between finding a frequency at a given $m$
+and finding $m$. We start with the latter question because it has
+an exact answer even before imposing stationarity.
+
+\subsection{A symmetry of the coupled equations}
+
+Use signature $(+,-,-,-)$, $\beta=\gamma^0$, $\alpha_i=\gamma^0\gamma^i$
+and $j^\mu=\bar\Psi\gamma^\mu\Psi$. In rationalized units and Lorenz gauge,
+\begin{equation}\label{full}
+ (\ii\gamma^\mu\partial_\mu-q\gamma^\mu A_\mu)\Psi=m\Psi,\qquad
+ \Box A^\mu=qj^\mu,\qquad \partial_\mu A^\mu=0.
+\end{equation}
+For any $\lambda>0$ and spacetime point $X$ put
+\[
+ \Psi_\lambda(X)=\lambda^{3/2}\Psi(\lambda X),\qquad
+ A^\mu_\lambda(X)=\lambda A^\mu(\lambda X),\qquad m_\lambda=\lambda m .
+\]
+Both sides of the Dirac equation gain $\lambda^{5/2}$. Both sides
+of the Maxwell wave equation gain $\lambda^3$, including the spatial
+source. The gauge condition is preserved. At time $t$, the integrated
+density equals the original integral at $\lambda t$ because the
+Jacobian cancels $\lambda^3$. The same $q$ works for every $\lambda$.
+
+\begin{theorem}\label{scaling}
+If \eqref{full} admits a solution normalized at every time at one
+positive mass, it admits one at every positive mass. The coupled
+equations and normalization alone cannot select a unique positive mass.
+\end{theorem}
+This statement also applies to periodic solutions if the period may
+rescale. It leaves open the effects of a prescribed length, a fixed
+boundary or new interactions. Lean checks \eqref{full} directly with
+the matrix equation, including the derivatives and volume integral
+(\lean{dilate_dirac}, \lean{MaxwellSource.dilate}, \lean{dilate_charge},
+\lean{coupled_mass_not_unique}). No existence assertion is needed.
+
+\subsection{Relation to earlier work}
+
+Lisi studied numerical stationary solutions \cite{Lisi}.
+Comech and Stuart constructed small waves near the negative threshold
+using a Choquard limit \cite{Comech}. Nolasco proved existence with
+unit spatial normalization \cite{Nolasco}. Her $e^{+\ii\omega t}$ with
+positive $\omega$ corresponds to a negative frequency in our
+$e^{-\ii\omega t}$ convention. We use the stationary virial identities
+also given in \cite[Cor.~5.5]{Dudnikova}. Our estimates apply to
+profiles satisfying the assumptions below, independently of a
+construction or a minimization principle.
+
+Sebens discusses the state dependence of magnetic moments when
+classical self-interaction and the mass used in the magneton are
+varied \cite{Sebens}. Here we keep the source and the state tied
+together by the stationary equation. We distinguish two mass
+conventions explicitly. We make no claim about quantized photon
+corrections or about the stability of the stationary waves.
+
+\section{Stationary data and main estimates}\label{setup}
+
+Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
+profile on $\R^3$. Require $\int\rho=1$, with
+\[
+ \rho=\psi^\dagger\psi,\qquad \bj=\psi^\dagger\ba\psi,\qquad
+ \dd\mu=\rho\,\dd x,\qquad \bv=\bj/\rho .
+\]
+Set $\bv=0$ on the nodes. Assume a smooth, rapidly decreasing spinor
+with rapidly decreasing derivatives. These conditions suffice for
+the differentiations, moments and integrations by parts below.
+The potentials are static, regular and vanish at infinity. In
+particular the additive scalar gauge constant is fixed. We do
+\emph{not} assume that the potentials decrease as fast as the spinor.
+
+Remove $q/(4\pi)$ from the physical potentials. The resulting fields are
+\[
+ \Phi(x)=\int\frac{\dd\mu(y)}{|x-y|},\qquad
+ \bA(x)=\int\frac{\bv(y)}{|x-y|}\,\dd\mu(y).
+\]
+They solve $-\Delta\Phi=4\pi\rho$, $-\Delta\bA=4\pi\bj$ and
+$\nabla\cdot\bA=0$. Stationary current conservation gives the last
+condition. Set $a=q^2/(4\pi)$, $T=-\ii\ba\cdot\nabla$. The equation is
+\begin{equation}\label{eig}
+ H\psi=\omega\psi,\qquad H=T+m\beta+V,\qquad
+ V=a(\Phi-\ba\cdot\bA).
+\end{equation}
+All Hilbert products below are real parts of $L^2$ products. Write
+\begin{align*}
+ P&=\|T\psi\|_2=\|\nabla\psi\|_2,& K&=\ip{\psi}{T\psi},&
+ S&=\ip{\psi}{\beta\psi},\\
+ C&=\int\Phi\,\dd\mu,& C_A&=\int\bA\cdot\bv\,\dd\mu,&
+ U&=\ip{\psi}{V\psi}=a(C-C_A).
+\end{align*}
+The Clifford relations and integration by parts give $T^2=-\Delta$
+and $\ip{T\psi}{\beta\psi}=0$. Normalization gives $P>0$, since a
+constant square-integrable spinor on $\R^3$ vanishes. By the Fierz
+identity, $|\bv|\leq1$, whence $|\bA|\leq\Phi$. Thus $V$ is positive
+semidefinite. Also $4\pi C_A=\int|\nabla\bA|^2\geq0$. In particular
+$0\leq U\leq aC$.
+
+\begin{theorem}\label{main}
+Under these assumptions, $0<a<2^{1/4}$ implies $\omega<0$ and $U>0$.
+There is no such stationary state with $m=0$ in this range.
+For $m>0$ and $0<a\leq1/137$ one has
+\begin{align}
+ -m<\omega&<-\tfrac{69999}{70000}m,&
+ 145800 P^2&<m^2,& \int|\bv|^2\,\dd\mu&<1/140000 . \label{bulk}
+\end{align}
+For any centre $x_0$, let $R_{\rm rms}^2=\int |x-x_0|^2\,\dd\mu$. Then
+\begin{equation}\label{size}
+ \frac{R_{\rm rms}}{r_0}>3\sqrt{145800},\qquad
+ \mu(B_R(x_0))\leq\frac{(R/r_0)^3}{200\,000\,000}.
+\end{equation}
+\end{theorem}
+
+For the current moment and the canonical angular projection define
+\begin{align*}
+ M&=\int(x\times\bj)_3\,\dd x,&
+ J&=\ip{\psi}{(L_3+\Sigma_3/2)\psi},\\
+ L_3&=-\ii(x_1\partial_2-x_2\partial_1),&
+ \Sigma_3&=-\ii\alpha_1\alpha_2 .
+\end{align*}
+The magnetic dipole component is $qM/2$. The conserved reduced
+rest energy is $\calE=K+mS+U/2$. We compare $\Bp_m=m|M|$ and
+$\Bp_E=|\calE|\,|M|$. The second choice uses the magnitude of the
+signed classical energy as the magneton mass.
+
+\begin{theorem}\label{moment}
+For $m>0$ and $0<a\leq1/137$, if $|J|\leq1/2$ then
+\begin{equation}\label{ceiling}
+ \Bp_E\leq\Bp_m<1+\tfrac12a^2<1.000027 .
+\end{equation}
+If in addition $(L_3+\Sigma_3/2)\psi=\psi/2$, then
+\begin{equation}\label{strict}
+ \Bp_E < 1-\tfrac1{10}(P/m)^2 < 1 .
+\end{equation}
+Reversing the axis gives the same magnitude bound for eigenvalue $-1/2$.
+\end{theorem}
+
+The difference between the two hypotheses matters. An expectation
+bound alone allows a superposition of angular projections. The
+stronger estimate uses pointwise azimuthal information.
+
+\section{The compression and kinetic tests}\label{balance}
+
+The electrostatic and magnetic field energies sum to
+$a(C+C_A)/2$ by the two Poisson equations and the gauge condition.
+The mechanical spinor energy is $K+mS-aC_A$. This gives the reduced
+energy above. Equivalently, variation of $U/2$ counts both copies of
+the spinor density in each pair and gives the full $V$ in \eqref{eig}.
+
+For the norm-preserving spatial dilation
+$\psi_r(x)=r^{3/2}\psi(rx)$ at \emph{fixed} $m$, the energy is
+\[
+ \calE(r)=mS+rK+rU/2.
+\]
+The Coulomb scaling follows by changing both integration variables,
+including the vector source (\lean{coulombPair_scale}).
+To see stationarity directly, polarize the quadratic form of
+$T+m\beta-\omega$ over the reals and polarize the interaction as a
+form in four columns. The latter is symmetric within and between
+the two current pairs, using the real parts of mixed bilinears.
+Along a common differentiable path the diagonal derivatives are twice
+and four times the respective derivatives in a single slot.
+Equation~\eqref{eig} tested against the varying column cancels
+those two single-slot derivatives. This proves $\calE'(1)=0$
+(\lean{mixed_test}, \lean{dilation_test}).
+Taking the expectation of \eqref{eig} gives the other two identities
+\begin{equation}\label{virial}
+ K=-U/2,\qquad \omega=mS+U/2,\qquad \calE=mS .
+\end{equation}
+These agree with \cite[eqs.~(5.17)--(5.18)]{Dudnikova}. The energy is
+flat along this particular compression path. The compressed state
+solves a rescaled problem as in Theorem~\ref{scaling}.
+
+Test \eqref{eig} against $T\psi$. Anticommutation removes the mass term,
+leaving the exact relation
+\begin{equation}\label{test}
+ P^2+\ip{T\psi}{V\psi}=-\omega U/2.
+\end{equation}
+Thus $\|V\psi\|_2<P$ forces both $U>0$ and $\omega<0$ without any
+assumed spectral gap. If $m=0$, \eqref{virial} would give $\omega=U/2$,
+a contradiction. For $m>0$ the sign and $|S|\leq1$ imply
+$-m\leq\calE<\omega<0$. This is the signed energy of a commuting
+classical field in our convention. Identifying it with an observed
+positive particle energy requires separate physical input.
+
+
+\section{Electric and magnetic estimates}\label{estimates}
+
+\subsection{Two copies of the charge density}
+
+Write $w=\nabla\sqrt\rho/\sqrt\rho$ off the nodes, with zero assigned
+on the nodes. Since $2\rho w=\nabla\rho$, we have
+$\E_\mu w=0$ and $\E_\mu |w|^2\leq P^2$ by Cauchy--Schwarz applied to
+$\partial_i\rho=2\operatorname{Re}(\psi^\dagger\partial_i\psi)$.
+Let $r=|x-y|$ and $\bn=(x-y)/r$. The value on the diagonal can be
+zero. Since $\nabla_x\cdot\bn=2/r$, integration by parts at fixed $y$
+gives
+\[
+ \Phi(y)=-\int \bn\cdot w(x)\,\dd\mu(x)\leq P .
+\]
+One can first remove a ball of radius $\delta$ about $y$. The omitted
+boundary term tends to zero as $O(\delta^2)$. Swapping $x,y$ in the
+mean gives
+\[
+ -2C=\E_{\mu\otimes\mu}\big[\bn\cdot(w(x)-w(y))\big],\qquad
+ 4C^2\leq\E|w(x)-w(y)|^2=2\E_\mu |w|^2 .
+\]
+This proves $2C^2\leq P^2$ (\lean{coulomb_from_centres}).
+More generally, for any antisymmetric vector $b(x,y)$ of length at
+most one and square-integrable $v$,
+\begin{equation}\label{antisym}
+ 2\big(\E[b(x,y)\cdot v(x)]\big)^2
+ \leq \E_\mu|v|^2-|\E_\mu v|^2 .
+\end{equation}
+We will use the same argument for a different vector in the
+magnetic moment calculation (\lean{antisymmetric_bound}).
+
+\subsection{A cancellation after spatial integration}
+
+The pointwise matrix norm bound gives $\|V\psi\|_2\leq 2aP$.
+This suffices in \eqref{test} for $a<1/2$. A stronger bound uses the
+source of the vector potential. Since $(\ba\cdot\bA)^2=|\bA|^2$,
+\begin{equation}\label{Vsquared}
+ a^{-2}\|V\psi\|_2^2
+  =\int(\Phi^2+|\bA|^2-2\Phi\bA\cdot\bv)\,\dd\mu .
+\end{equation}
+Test the vector Poisson equation against $\Phi\bA$. Integrating the
+mixed product by parts using the scalar equation gives
+\begin{align*}
+ 4\pi\int\Phi\bA\cdot\bj\,\dd x
+ &=\int\Phi|\nabla\bA|^2\,\dd x
+       +\tfrac12\int\nabla\Phi\cdot\nabla|\bA|^2\,\dd x\\
+ &=\int\Phi|\nabla\bA|^2\,\dd x+2\pi\int|\bA|^2\,\dd\mu .
+\end{align*}
+The Coulomb tails give vanishing boundary terms. Substitution in
+\eqref{Vsquared} yields
+\begin{equation}\label{screen}
+ a^{-2}\|V\psi\|_2^2
+ =\int\Phi^2\,\dd\mu-\frac{1}{2\pi}\int\Phi|\nabla\bA|^2\,\dd x
+ \leq PC\leq P^2/\sqrt{2}.
+\end{equation}
+In particular $a^4<2$ suffices for the sign test. The improvement
+in \eqref{screen} is global. A local current opposite to $\bA$ can
+increase the pointwise norm (\lean{static_examples}). Lean verifies
+the matrix square, gradient product rule and integrated cancellation
+from the weak Poisson tests (\lean{static_square},
+\lean{gradPair_product}, \lean{magnetic_identity}, \lean{poisson_bounds}).
+
+\subsection{The momentum, frequency and mean speed}
+
+Retain the coarse $2aP$ estimate for the following bounds. For
+$0<a\leq1/137$, equations \eqref{test} and \eqref{virial} imply
+\[
+ 2(1-2a)P^2\leq -\omega U<mU,\qquad 2U^2\leq a^2 P^2 .
+\]
+Consequently
+\begin{equation}\label{mom}
+ 8(1-2a)^2 P^2<a^2 m^2,\qquad 145800 P^2<m^2 ,
+\end{equation}
+where $145800=8(137-2)^2$. Subtract the projection of $m\beta\psi$
+on $\psi$ and use \eqref{eig} to obtain
+\begin{equation}\label{defect}
+ m^2(1-S^2)\leq\|\omega\psi-m\beta\psi\|_2^2
+   =\|T\psi+V\psi\|_2^2\leq(1+2a)^2P^2 .
+\end{equation}
+For the unit column $u=\psi/\sqrt\rho$ the pointwise Fierz relation
+implies $|\bv|^2+(u^\dagger\beta u)^2\leq1$. Thus
+$\E_\mu|\bv|^2\leq1-S^2<1/140000$. Since $S<0$,
+$1+S\leq1-S^2$, and $U<m/70000$ by the pair estimate.
+Substitution proves \eqref{bulk}. In particular a local current at
+light speed is compatible with this estimate only on a set of very
+small charge. No particle trajectory has been assumed.
+
+Squaring $(T+m\beta)\psi=\omega\psi-V\psi$ and using \eqref{test}
+gives the additional identity
+\begin{equation}\label{gap}
+ \kappa^2:=m^2-\omega^2=3P^2+4\ip{T\psi}{V\psi}+\|V\psi\|_2^2 .
+\end{equation}
+It follows that $2.9P^2<\kappa^2<3.1P^2$ and $1.7P<\kappa<1.8P$.
+We use $\kappa$ as a parameter of the free resolvent. No assertion
+about an exact decay exponent is needed.
+
+\section{Where can the charge be?}\label{local}
+
+\subsection{Bounds from a single derivative}
+
+For $z=x-x_0$, integration by parts gives $\E_\mu[z\cdot w]=-3/2$.
+Hence $R_{\rm rms}P\geq3/2$, proving the first bound in \eqref{size}.
+A large second moment alone could come from a small tail. To test the
+core, let $F(z)=z/\max(R^2,|z|^2)$ for $R>0$. In dimension three
+$\nabla\cdot F-|F|^2$ is at least $2/R^2$ inside the ball and zero
+outside it. The boundary terms cancel by continuity of $F$.
+The square $\E_\mu|w+F|^2\geq0$ therefore gives
+\[
+ \frac{2}{R^2}\mu(B_R(x_0))
+ \leq \E_\mu(\nabla\cdot F-|F|^2)\leq P^2,\qquad
+ \mu(B_R(x_0))<\frac{(R/r_0)^2}{1\,166\,400}.
+\]
+This estimate does not require the Green representation or a finite
+second moment (\lean{electron_ball}). Testing instead with
+$F=z/|z|^2$ and $\E_\mu|2w+F|^2\geq0$ gives Hardy's inequality
+$\|\psi/|z|\|_2\leq2P$. The small spherical boundary term now
+vanishes as $O(\delta)$.
+
+\subsection{A pointwise ceiling from the mass gap}
+
+The free resolvent gives a volume bound. For $r=|x-y|>0$ let
+$G_\kappa(r)=e^{-\kappa r}/(4\pi r)$. Applying $T+m\beta+\omega$ to
+the free resolvent of $-\Delta+\kappa^2$ in \eqref{eig} gives
+\begin{equation}\label{green}
+ \psi(x)=-\int G_\kappa(r)
+  \big[\omega+m\beta+\ii(\kappa+r^{-1})\ba\cdot\bn\big]
+       (V\psi)(y)\,\dd y .
+\end{equation}
+Indeed $(-\Delta+\kappa^2)G_\kappa=\delta_0$, by the radial equation
+off zero and the limiting unit flux of $-\nabla G_\kappa$. The
+positive gap ensures uniqueness of the square-integrable inverse
+by Fourier transformation. The derivative of the kernel is locally
+integrable. The norm of the bracket is at most $2m+\kappa+r^{-1}$
+by $(\ba\cdot\bn)^2=1$. Since $\|G_\kappa\|_2^2=1/(8\pi\kappa)$,
+Cauchy--Schwarz and Hardy's inequality yield
+\begin{equation}\label{peak}
+ 8\pi\kappa\rho(x)\leq
+ \big[(2m+\kappa)\|V\psi\|_2+4aP^2\big]^2 .
+\end{equation}
+Here the singular term uses $|(V\psi)(y)|\leq2aP|\psi(y)|$. For
+the other term \eqref{screen} gives $\|V\psi\|_2\leq(27/32)aP$.
+Using $381P<m$, $1.7P<\kappa<1.8P$ and $a\leq1/137$, the bracket
+in \eqref{peak} is at most $341mP/(200\cdot137)$. Thus
+\[
+ 200\,000\,000\,\pi\rho(x)<6m^3 .
+\]
+The volume of a ball proves the second claim of \eqref{size},
+completing Theorem~\ref{main}. Lean checks the radial integral,
+matrix estimate and constants with \eqref{green} supplied as an input
+(\lean{yukawa_square}, \lean{green_density}, \lean{electron_peak},
+\lean{peak_ball}).
+
+For example, a tube of thickness $\delta$ about a circle of radius
+$r_0$ lies in the concentric ball of radius $r_0+\delta$. Its
+charge fraction is bounded by $5\cdot10^{-9}(1+\delta/r_0)^3$.
+This tests a finite region, independently of whether a streamline
+on the circle has zero volume.
+
+
+\section{A moment estimate without an assumed shape}\label{momentproof}
+
+For a localized stationary current, integration of
+$\nabla\cdot(x_i\bj)$ gives $\int\bj=0$, so $M$ is independent of
+the origin. For completeness the use of canonical $J$ is consistent
+with the total classical angular momentum. In the static transverse
+gauge, writing $A^0_{\rm phys},\mathbf A_{\rm phys}$ for the physical
+potentials, one has
+\[
+ \int x\times(\mathbf E\times\mathbf B)\,\dd x
+   =\int q\rho\, x\times\mathbf A_{\rm phys}\,\dd x .
+\]
+To check this, use
+$(\mathbf E\times\mathbf B)_i=E_j\partial_i A_{{\rm phys},j}
+-E_j\partial_j A_{{\rm phys},i}$. Integrate the second term by parts
+using $\nabla\cdot\mathbf E=q\rho$. The terms from differentiating
+$x$ cancel those from the first term, using
+$\mathbf E=-\nabla A^0_{\rm phys}$ and transversality.
+The vanishing total current gives $\mathbf A_{\rm phys}=O(|x|^{-2})$
+at infinity. The field contribution cancels the potential term in
+the mechanical orbital angular momentum.
+
+\subsection{The current moment as a Dirac test}
+
+Set $Z_0=x_1\alpha_2-x_2\alpha_1$ and
+$s=\ip{\psi}{\Sigma_3\psi}$, so $|s|\leq1$.
+The anticommutator is
+\begin{equation}\label{anti}
+ \tfrac12\{H,Z_0\}=L_3+\Sigma_3+a\big(\Phi Z_0-(x\times\bA)_3\big).
+\end{equation}
+In the kinetic term, derivatives acting on $\psi$ give $L_3$.
+Those acting on $x_1,x_2$ give $\Sigma_3$. The mass anticommutes
+with $Z_0$. Taking the real expectation and using symmetry of $H$
+on $\psi,Z_0\psi$ yields
+\begin{align}
+ \omega M &= J+s/2+aD ,\label{M}\\
+ D&=\int\big[\Phi(x)(x\times\bv(x))_3-(x\times\bA(x))_3\big]\,\dd\mu(x)
+    =\E_{\mu\otimes\mu}[(\bn\times\bv(x))_3]. \label{D}
+\end{align}
+The last equality exchanges $x$ and $y$ only in the vector potential
+term. The two position vectors subtract, leaving $(x-y)/|x-y|$.
+This is where using the same source and kernel in both potentials
+matters. The size of the cloud disappears from the estimate.
+
+Apply \eqref{antisym} with $b=\ez\times\bn$ to find
+\begin{equation}\label{Dcap}
+ 2D^2\leq\E_\mu|\bv|^2\leq 1-S^2 .
+\end{equation}
+For later use, \eqref{mom}, \eqref{defect} and \eqref{gap} give the
+coupling-dependent bounds
+\[
+ (P/m)^2<\tfrac{129}{1000}a^2,\qquad
+ 1-S^2<\tfrac{2}{15}a^2,\qquad
+ |\omega|/m>1-\tfrac{21}{100}a^2 .
+\]
+For the last one, $\kappa^2/m^2<0.4a^2$ suffices after squaring.
+In particular $|D|<4a/15$. For $|J|\leq1/2$,
+\begin{equation}\label{quot}
+ \Bp_E\leq\Bp_m<
+ \frac{1+(4/15)a^2}{1-(21/100)a^2}<1+\tfrac12 a^2 .
+\end{equation}
+This proves \eqref{ceiling}. The estimates use no assumed orbit,
+radius, radial ansatz or state-independent magnetic moment.
+The operator calculation and its integration are checked in
+\lean{moment_anticommutator}, \lean{moment_identity},
+\lean{moment_cancellation} and \lean{Balance.field_moment}.
+
+\subsection{Comparison with the electron}
+
+The CODATA 2022 value $a^{-1}=137.035999177(21)$ \cite{CODATA} lies
+in our range. Fan et al.\ measured a magnitude of
+$1.00115965218059(13)$ Bohr magnetons \cite{Fan}. Even rounding the
+observed excess down to $0.00115$ and using $a=1/137$ in the ceiling
+gives $43a^2/2<0.00115$ (\lean{anomaly_comparison}). Thus, for either
+of the two mass conventions, this particular static current mechanism
+cannot account for the observed upward shift. The comparison does
+not identify a current dipole with a full quantum vertex function.
+
+\section{Definite angular projection}\label{axial}
+
+We prove \eqref{strict}. Set $m=1$ by choice of units, so $P$ below
+is the previous $P/m$. Put $E=-S=|\calE|$, $W=-\omega=E-U/2$,
+and let $N_+$ and $N$ be the probabilities in the upper two slots
+and the two down-spin slots respectively. Thus
+$N_+=(1-E)/2$ and $s=1-2N$. With $J_3\psi=\psi/2$ and
+$J_3=L_3+\Sigma_3/2$,
+\begin{equation}\label{signed}
+ W|M|=|1-N+aD|.
+\end{equation}
+Below, $Z=\E_{\mu\otimes\mu}[n_3^2/r]$ and $r=|x-y|$.
+The same nonnegative $Z$ enters two distinct tests.
+
+\subsection{Compression along the axis}
+
+Vary $\psi$ to $\sqrt{\lambda}\,\psi(x_1,x_2,\lambda x_3)$.
+The derivative of the reciprocal separation at $\lambda=1$ is
+$n_3^2/r$ (\lean{squeeze_derivative}). For $\lambda$ near one the
+derivative is bounded by a constant times $1/r$. The kinetic
+derivative is $K_3=\ip{\psi}{-{\ii}\alpha_3\partial_3\psi}$.
+As in Section~\ref{balance},
+\[
+ K_3=-\frac a2\E\left[\frac{n_3^2}{r}
+   (1-\bv(x)\cdot\bv(y))\right]\geq-aZ .
+\]
+The transverse kinetic operator flips $\Sigma_3$. Its expectation
+is twice the cross term between the up and down projections. Its
+norm on the up projection is at most $P$ by squaring that operator.
+Consequently
+\begin{equation}\label{axisbound}
+ U/2=-K\leq 2P\sqrt{N}+aZ\leq P^2/2+2N+aZ .
+\end{equation}
+Together with $(1-2a)P^2\leq WU/2\leq U/2$ this implies
+\begin{equation}\label{force}
+ 2N+aZ\geq(12/25)P^2 .
+\end{equation}
+Thus even if $N$ is tiny, the axial part of the electric integral
+has to compensate.
+
+\subsection{A weighted Gordon test}
+
+For the same kernel define
+\[
+ L(x)=\int |x-y|\,\dd\mu(y),\quad
+ b(x)=\ez\times\nabla L(x)=\int\ez\times\bn\,\dd\mu(y).
+\]
+Here $b$ is a test vector, distinct from the magnetic field.
+We have $|b|\leq1$ and $D=\int b\cdot\bj\,\dd x$.
+In the spin basis $L_3\psi$ is zero on the up slots and equals
+$\psi$ on the down slots. Hence $\rho$ is axially symmetric.
+In cylindrical radius $s_\perp>0$, write
+$b=k(x)(-x_2,x_1,0)$ with $k=(\partial_{s_\perp}L)/s_\perp$.
+The Hessian of distance evaluated on the unit azimuthal tangent
+$e_\varphi$ gives
+\[
+ k=\int\frac{1-(e_\varphi\cdot\bn)^2}{r}\,\dd\mu(y),\qquad
+ 0\leq k\leq\Phi\leq P,\qquad
+ \nabla\times b=\int\frac{\ez+n_3\bn}{r}\,\dd\mu(y).
+\]
+The Hessian has a locally integrable $1/r$ singularity. These
+formulas follow by excising a small sphere and taking the limit.
+The symmetry axis has zero volume, and $b$ is regular there.
+
+The expectation of the commutator $[H,\beta\ba\cdot b]$ vanishes.
+Taking its real part gives
+\begin{equation}\label{weighted}
+ 2D=2\operatorname{Re}\int\psi^\dagger\beta\,
+   b\cdot(-\ii\nabla-a\bA)\psi\,\dd x
+   +\int(\nabla\times b)\cdot s_\beta\,\dd\mu ,
+ \qquad s_\beta=u^\dagger\beta\bS u ,
+\end{equation}
+where $u=\psi/\sqrt\rho$. For example,
+$\{\ba\cdot(-\ii\nabla),\ba\cdot b\}
+=2b\cdot(-\ii\nabla)-\ii\nabla\cdot b+\bS\cdot(\nabla\times b)$.
+The divergence gives a purely imaginary expectation. The mass term
+in the commutator gives $2\ba\cdot b$ in these units.
+Lean expands the weighted matrix identity in \lean{weighted_gordon}.
+
+For the spin term, $|s_\beta|\leq1$.
+Write $p_+(x)$ and $p_d(x)$ for the pointwise upper and down-spin
+probabilities of $u$. Since
+$1+s_{\beta,3}=2(|u_1|^2+|u_4|^2)\leq2(p_++p_d)$ in one-based slot
+numbering,
+\begin{align*}
+ (\ez+n_3\bn)\cdot s_\beta
+ &=s_{\beta,3}-n_3^2+n_3\bn\cdot(s_\beta+\ez)\\
+ &\leq s_{\beta,3}-n_3^2/2+|s_\beta+\ez|^2/2\\
+ &\leq -1-n_3^2/2+4(p_++p_d).
+\end{align*}
+The integrated spin term is at most $-C-Z/2+4P(N_++N)$.
+The orbital term is at most $2PN$, using
+$b\cdot(-\ii\nabla)=kL_3$. Finally
+\[
+ \int|\bA|\,\dd\mu\leq\int\Phi|\bv|\,\dd\mu
+ \leq P\sqrt{1-S^2}\leq 2P^2
+\]
+by exchanging the two points and using \eqref{defect}.
+Combining these estimates gives
+\begin{equation}\label{gordonestimate}
+ 2D\leq-C-Z/2+4PN_++6PN+4aP^2 .
+\end{equation}
+The corresponding results include \lean{weighted_spin},
+\lean{spin_average_bound}, \lean{magnetic_average} and
+\lean{gordon_estimate}.
+
+\subsection{Combining the two directions}
+
+For clarity we give conservative constants. From the preceding bounds,
+$P<1/100$, $0.99<E\leq1$, $N_+\leq P^2$, $U\leq aC<1/1000$.
+Using $aP<1/10000$ and $a^2<1/10000$ in \eqref{gordonestimate},
+\[
+ aD\leq -U/2-aZ/4+P^2/100+N/2 .
+\]
+By \eqref{force}, $1-N+aD\leq 1-U/2-11P^2/100$.
+Also $-(1-N+aD)\leq a|D|<1/100$, below the same ceiling.
+Equation~\eqref{signed} now gives
+\[
+ EW|M|\leq W+(1-E)U/2-11EP^2/100
+ < W(1-P^2/10) .
+\]
+We used $1-E\leq2P^2$, $W\leq1$ and $P>0$ for the strict inequality.
+Division by $W>0$ proves \eqref{strict} and completes
+Theorem~\ref{moment} (\lean{axial_kinetic}, \lean{energy_moment}).
+This last conclusion concerns $\Bp_E$ only.
+
+
+\section{Why the leading correction can disappear}\label{branch}
+
+Here we restrict to a particular small-amplitude regime. Keep $m=1$.
+Use $\epsilon=\sqrt{1-\omega^2}$ and $W=\sqrt{1-\epsilon^2}$ with
+$\omega=-W$. For this section suppose that in the variable
+$y=\epsilon x$ the normalized lower and upper two-spinors have the
+expansions
+\begin{equation}\label{branchinput}
+ \ell=f\chi+O(\epsilon^2),\qquad
+ h=\frac{\epsilon}{2}\bs\cdot(-\ii\nabla)(f\chi)+O(\epsilon^3),\qquad
+ a=b_0\epsilon+O(\epsilon^3),
+\end{equation}
+with $f$ real, radial, $\|f\|_2=1$, $\chi=(1,0)^t$.
+The spatial prefactor $\epsilon^{3/2}$ has been removed.
+Assume remainders controlled in $H^1$ and under $J_3$ in $L^2$.
+The signs of the spatial $\alpha_i$ are those of the repository,
+with off-diagonal blocks $-\sigma_i$. A constant sign change of
+the upper block converts to the other common convention.
+
+These assumptions are motivated by the small-amplitude expansion in
+\cite[Thm.~1.1 and Prop.~2]{Comech}. To compare normalizations,
+an unnormalized solution $\varphi$ at fixed coupling $a_*$ becomes
+$\psi=\varphi/\|\varphi\|_2$ at $a=a_*\|\varphi\|_2^2$ after eliminating
+the potentials. The leading lower block of size $\epsilon^2$ on
+scale $\epsilon^{-1}$ gives squared norm proportional to $\epsilon$.
+We condition the following calculation on \eqref{branchinput}
+and the limiting equation. The general bounds in
+Theorems~\ref{main} and~\ref{moment} use neither of them.
+
+Put $T_0=\int|\nabla f|^2$ and $C_0=\iint f^2(x)f^2(y)/|x-y|\,\dd x\,\dd y$.
+The normalized limiting Choquard equation and its dilation test are
+\[
+ \left(-\tfrac12\Delta-b_0(|\cdot|^{-1}*f^2)\right)f=-\tfrac12 f,
+ \qquad T_0/2-b_0 C_0=-1/2,\qquad T_0-b_0 C_0/2=0 .
+\]
+Thus $T_0=1/3$ and $b_0 C_0=2/3$.
+The leading lower and upper columns are $J_3=1/2$ eigenstates.
+The expectation error is quadratic in the remainder, since the
+cross term with $J_3-1/2$ vanishes. Therefore $J=1/2+O(\epsilon^4)$.
+The spin probabilities satisfy
+\[
+ N_+=\epsilon^2 T_0/4+O(\epsilon^4)=\epsilon^2/12+O(\epsilon^4),
+ \qquad N=\epsilon^2(2T_0/3)/4+O(\epsilon^4)=\epsilon^2/18+O(\epsilon^4).
+\]
+Only the two transverse derivatives enter the second formula
+(\lean{pauli_current}, \lean{choquard_coefficients}).
+
+The scaled number current is
+$\epsilon\,\ez\times\nabla(f^2)/2+O(\epsilon^3)$ in $L^1$.
+Since \eqref{D} has a bounded direction kernel, the density and
+current remainders give $O(\epsilon^3)$ in $D$. Integration by
+parts in its leading term differentiates the two transverse
+components of $\bn$. Their divergence is $(1+n_3^2)/r$, whose
+isotropic mean gives a factor $4/3$. It follows that
+\[
+ D=-\tfrac23\epsilon C_0+O(\epsilon^3),\qquad
+ aD=-\tfrac49\epsilon^2+O(\epsilon^4).
+\]
+The coefficient in bare units now cancels exactly,
+\begin{equation}\label{cancel}
+ \Bp_m-1=\left(\underbrace{\tfrac12}_{1/W}
+         -\underbrace{\tfrac1{18}}_{\text{down spin}}
+         -\underbrace{\tfrac49}_{\text{self-field}}\right)\epsilon^2
+         +O(\epsilon^4)=O(\epsilon^4).
+\end{equation}
+In total-energy units $\Bp_E=(1-2N_+)\Bp_m=1-\epsilon^2/6+O(\epsilon^4)$.
+The coefficient of $\epsilon^4$ in \eqref{cancel} is undetermined
+by this argument.
+
+\paragraph{A finite check.}
+Let $B=-M$, $R=|\calE|$, and bound the errors in
+$J$, $N$, $aD$, $R$ relative to $1/2$, $\epsilon^2/18$,
+$-4\epsilon^2/9$, $1-\epsilon^2/6$ by $r$ each.
+For $W\geq1/2$, $0\leq R\leq1$, \eqref{M} gives
+\[
+ |B-1|\leq\epsilon^4+6r,\qquad
+ |RB-(1-\epsilon^2/6)|\leq\epsilon^4+7r .
+\]
+Use $1-W-\epsilon^2/2=(1-W)^2/2$. Near this branch $B>0$.
+Lean checks the coefficients and finite error propagation
+(\lean{radial_coefficients}, \lean{branch_cancellation}).
+Omitting the entire self-field correction in the leading formula leaves an
+upward term of at least $4\epsilon^2/9$ (\lean{no_field_control}).
+
+\section{Numerical test of the coupled equations}\label{numerics}
+
+We give an independent check of the signs and scales. It is useful here
+to keep both potentials, since setting the vector potential to zero
+changes the quantity under study. The script
+\texttt{scripts/check\_self\_field.py} uses NumPy and SciPy.
+It receives the fine-structure constant and no mass or moment data.
+
+\subsection{Scaling and discretization}
+
+Write $\tau=\epsilon^2$, $\lambda=1/(1+W)$ and use cylindrical
+coordinates $(s_\perp,\varphi,z)$ in $y=\epsilon x$. In this subsection
+$f,h,u,v$ denote real functions of $s_\perp,z$. Write
+\[
+ L=\binom{f}{h e^{\ii\varphi}},\quad
+ H_1=-\ii\binom{u}{v e^{\ii\varphi}},\quad
+ \psi(x)=\frac{\epsilon^{3/2}}{\sqrt{4\pi\mathcal N}}
+          \binom{\epsilon H_1(y)}{L(y)} .
+\]
+Define $d=|L|^2+\tau|H_1|^2$, $j=2(vf-uh)$,
+$\mathcal N=\int d\,\dd y/(4\pi)$, and set $a=\epsilon\mathcal N$.
+With $a\Phi(x)=\tau p(y)$ and $a\bA(x)=\epsilon^3 A(y)e_\varphi$,
+the dimensionless equations are
+\begin{align*}
+ \mathcal D L&=[2+\tau(p-\lambda)]H_1,&
+ \mathcal D H_1&=(p-\lambda)L,&
+ \mathcal D&=\bs\cdot(-\ii\nabla_y-\tau A e_\varphi),\\
+ -\Delta p&=d,& -\Delta(Ae_\varphi)&=j e_\varphi .
+\end{align*}
+The spin projections, azimuthal phase and off-diagonal signs fix
+the sign of $j$. Other phase or spin sectors are outside this test.
+
+Eliminate $H_1$ with the first equation. Expand $f,p$ in even
+Legendre modes through degree $l_{\max}$ and $h$ in even
+$\sin\theta\,P_l'(\cos\theta)$ modes from 2 through $l_{\max}$.
+Use odd modes of the latter type for $A$ through $l_{\max}+1$.
+Project with Gauss--Legendre quadrature and solve the radial
+boundary-value problem by adaptive collocation. The initial radial
+seed solves $\Delta f=(1-2p)f$, $\Delta p=-f^2$.
+The inner boundary matches the regular solid harmonic and its first
+source correction. At the outer edge the spinor vanishes and the
+potentials match vacuum multipoles. Adjust $\epsilon$ using the
+computed $\mathcal N$ to reach the prescribed $a$.
+No adjustment uses the target moment.
+
+\subsection{What the calculation resolves}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$\epsilon$ & $a$ & $\Bp_m-1$ & $(\Bp_m-1)/\epsilon^4$ & $\Bp_E-1$ \\
+\midrule
+0.200 & 0.352782 & $-2.6843\,10^{-5}$ & $-0.016777$ & $-6.7684\,10^{-3}$ \\
+0.100 & 0.175544 & $-1.6450\,10^{-6}$ & $-0.016450$ & $-1.6729\,10^{-3}$ \\
+0.050 & 0.087668 & $-1.0231\,10^{-7}$ & $-0.016370$ & $-4.1706\,10^{-4}$ \\
+0.025 & 0.043821 & $-6.3867\,10^{-9}$ & $-0.016350$ & $-1.0419\,10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Approach to the weak limit using the moment identity, with
+$l_{\max}=4$. These couplings exceed the electron range of
+Theorem~\ref{moment}. The table tests the asymptotic order independently.}
+\label{scaletable}
+\end{table}
+
+The identity calculation evaluates
+$(\tau/(1+W)-N+aD)/W$ and avoids subtracting two numbers close to
+one. A separate direct integral evaluates $-M-1$.
+At $a^{-1}=137.035999177$ we find $\epsilon\simeq0.00416356$.
+The calculated rms radius is $1270.38\,r_0$, the rms speed is
+$0.001963$, and the central ball of radius $r_0$ contains about
+$8.95\cdot10^{-10}$ of the charge. The estimated total-energy
+moment excess is $-2.89\cdot10^{-6}$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$l_{\max}$ & radial interval & tolerance & direct & identity & Maxwell residual \\
+\midrule
+2 & $[0.00031,26]$ & $5\,10^{-10}$ & $-7.05$ & $-4.91$ & $1.56\,10^{-7}$\\
+4 & $[0.00020,30]$ & $1\,10^{-10}$ & $-5.25$ & $-4.91$ & $4.19\,10^{-8}$\\
+6 & $[0.00010,34]$ & $3\,10^{-11}$ & $-4.97$ & $-4.91$ & $9.55\,10^{-9}$\\
+\bottomrule
+\end{tabular}
+\caption{Resolution check at the electron coupling. Both moment
+columns give $10^{12}(\Bp_m-1)$. Residuals are sampled at six
+Cartesian points using fourth-order finite differences of step 0.002
+in scaled coordinates.}
+\label{refine}
+\end{table}
+
+The finest direct and identity estimates differ by about
+$6.2\cdot10^{-14}$. At that resolution the largest sampled Dirac
+residual was $1.5\cdot10^{-11}$. Reversing the Maxwell current
+in the residual increased the discrepancy to $0.177$. These
+checks provide evidence for the sign conventions and the cancellation.
+The residuals are local diagnostics. They give no certified error bars
+on the tiny fourth-order term, and we do not infer its sign as a theorem.
+
+\section{What is verified}\label{verified}
+
+The mathematical statements above concern the stated classical
+model. The Lean development separates the following levels of proof.
+\begin{itemize}
+ \item The mass rescaling acts on the actual matrix equation, Lorenz
+ gauge equation, sourced wave operator and spatial integral.
+ \item The stationary proofs use the real Hilbert-space balance
+ \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
+ The stationary equation, normalization, anticommutation expectation,
+ dilation test and the indicated field estimates are hypotheses.
+ \lean{screened_balance} assembles the stronger estimates. The
+ abstract vector data admit a two-dimensional example at every
+ $0<a\leq 1/137$ (\lean{balance_witness}). This witness checks the
+ inequalities only. It does not solve the PDE.
+ \item Separate modules prove the matrix and product identities,
+ probability inequalities, Coulomb scaling, compression argument,
+ Poisson cancellation, kernel norm, angular identities and numerical
+ constants. The general moment theorem \lean{Balance.field_moment}
+ explicitly combines the matrix equation, its symmetry test, the
+ two potential formulas, the scalar expectation and the balance.
+ \item Translating smooth solutions into all the integral hypotheses
+ remains a written argument. In particular Lean takes the boundary
+ and weak integration-by-parts identities, the differentiated kernel
+ averages, Green representation and small-amplitude profile estimates
+ where indicated. It does not construct a normalized solitary wave,
+ establish its stability or verify the numerical solver.
+\end{itemize}
+
+The stationary calculation therefore constrains a possible source of
+the electron's magnetic moment and tests its spatial scale. It supplies
+no absolute mass in kilograms or MeV. A time-dependent bound state or
+a different law for extracting the magnetic moment would require a
+separate analysis.
+
+\paragraph{Reproduction.}
+The files are in \url{https://github.com/shreeve/zitter}. Run
+\texttt{lake build --wfail}, \texttt{lake env lean scripts/Axioms.lean}
+and \texttt{python3 scripts/check\_names.py}. The theorem index lists
+the modules and the inputs to each estimate. For Tables~\ref{scaletable}
+and~\ref{refine}, run \texttt{python3 scripts/check\_self\_field.py}
+with NumPy and SciPy installed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Lisi} A. G. Lisi, A solution of the Maxwell--Dirac equations
+in $3+1$ dimensions, \href{https://arxiv.org/abs/hep-th/9410244}{hep-th/9410244}.
+\bibitem{Comech} A. Comech and D. Stuart, Small amplitude solitary
+waves in the Dirac--Maxwell system,
+\href{https://doi.org/10.3934/cpaa.2018066}{Commun. Pure Appl. Anal.
+\textbf{17} (2018)}, \href{https://arxiv.org/abs/1210.7261}{arXiv:1210.7261}.
+\bibitem{Nolasco} M. Nolasco, A normalized solitary wave solution of the
+Maxwell--Dirac equations, \href{https://doi.org/10.1016/j.anihpc.2020.12.006}
+{Ann. Inst. H. Poincar\'e C \textbf{38}, 1681--1702 (2021)}.
+\bibitem{Dudnikova} T. V. Dudnikova, Energy-momentum relation for solitary
+waves of nonlinear Dirac equations,
+\href{https://arxiv.org/abs/1404.6941}{arXiv:1404.6941}.
+\bibitem{Sebens} C. T. Sebens, How anomalous is the electron's magnetic
+moment?, \href{https://arxiv.org/abs/2504.21179}{arXiv:2504.21179}.
+\bibitem{CODATA} CODATA recommended values of the fundamental physical
+constants: 2022, \href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}
+{Rev. Mod. Phys. \textbf{97}, 025002 (2025)}.
+\bibitem{Fan} X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse,
+Measurement of the electron magnetic moment,
+\href{https://doi.org/10.1103/PhysRevLett.130.071801}{Phys. Rev. Lett.
+\textbf{130}, 071801 (2023)}.
+\end{thebibliography}
+\end{document}

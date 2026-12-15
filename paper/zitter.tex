@@ -205,7 +205,9 @@ radiation formula, the classical moment $\frac e2\, r\wedge\dot r$ of a point ch
 $\frac12\int x\times j$ of a current, and Dirac's Darwin coefficient. They are hypotheses or
 definitions in the Lean source, never axioms. P1--P5 are stated by Hestenes
 in~\cite{Hestenes1990,Hestenes2010,Hestenes2025}; Table~\ref{tab:results} lists, for each main
-result, which postulates and inputs it uses.
+result, which postulates and inputs it uses. A separate self-field
+comparison below uses sourced Maxwell equations for a commuting Dirac
+wave and specifies its own isolation and regularity conditions.
 
 P1 and P5 are the physical core of the model: they turn a property of a field into the motion
 of a particle. P2 and P3 fix the clock, and P4 says how the clock and the charge respond to a
@@ -551,6 +553,39 @@ isotropic potential-smearing coefficient in units of Dirac's
 flow for two specified unit-normalized Breit amplitudes
 (\lean{spinor_circle}, \lean{no_common_flow}). Neither test constrains an
 arbitrary quantum current.
+
+\paragraph{A wave coupled to its own field.}
+Could the electromagnetic field set the scale? In rationalized units
+$\hbar=c=1$, couple a single commuting spinor minimally to its own
+Lorenz-gauge Maxwell potential, with no external field. For every
+$\lambda>0$, the replacements
+\[
+ \psi(X)\mapsto\lambda^{3/2}\psi(\lambda X),\qquad
+ A(X)\mapsto\lambda A(\lambda X),\qquad m\mapsto\lambda m
+\]
+preserve both field equations and unit spatial normalization
+(\lean{coupled_mass_not_unique}). This works even for time-dependent
+fields. A localized solution at one positive mass would give one at
+each positive mass.
+
+The companion study \emph{Size and magnetic moment of a stationary
+Maxwell--Dirac wave at weak coupling} examines the repulsive electric
+sign, a smooth rapidly decreasing spinor of time dependence
+$e^{-i\omega t}$ and static potentials vanishing at infinity. It derives
+the integral tests used by Lean, including the dilation, weak Poisson
+and Green identities. For $0<a=q^2/(4\pi)\leq 1/137$ they exclude a
+normalized stationary state at $m=0$ (\lean{no_massless_screened}).
+At $m>0$ the rms radius exceeds $1145/(2m)$
+(\lean{electron_spread}) and every ball of radius $1/(2m)$ contains
+at most five billionths of the charge (\lean{electron_peak},
+\lean{peak_ball}). The current dipole along an axis with mean
+angular projection of magnitude at most $1/2$ is smaller in magnitude
+than $1+a^2/2$ units of $|q|/(2m)$ (\lean{Balance.field_moment}).
+At definite projection $1/2$ it is below one unit when the magnitude
+of the total energy sets the magneton mass (\lean{Balance.energy_moment}).
+For a specified weak branch the leading correction in bare units
+cancels (\lean{branch_cancellation}). These tests of a classical
+current use none of P1--P5.
 
 \section{Experimental predictions}\label{sec:experiment}
 

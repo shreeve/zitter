@@ -30,6 +30,17 @@ Lean checks the constituent equations, reduced angular and energy integrals, and
 observables. The spherical reduction, spatial localization and Fourier estimates are
 proved on paper. All wave currents here are bilinears of commuting columns.
 
+**Can the wave's own electric and magnetic fields select a mass or hold the charge
+on that circle?** [*Size and magnetic moment of a stationary Maxwell–Dirac wave at
+weak coupling*](paper/self-field.pdf) ([source](paper/self-field.tex)) studies this
+question without P1–P5. The coupled equations preserve the normalized charge under
+a rescaling to any positive mass. For the stationary states specified below at
+electron coupling, any ball of radius 1/(2m) contains at most five billionths of
+the charge. At mean angular projection of magnitude at most 1/2, the largest
+allowed upward shift of the current moment is less than 1/43 of the observed
+electron excess. Lean checks the rescaling directly and the stationary estimates
+from named integral hypotheses. The paper gives the analytic steps leading to them.
+
 ## The verdict in brief
 
 * **Where the free equation comes from.** [FreeDirac.lean](Zitter/FreeDirac.lean) derives the
@@ -69,6 +80,11 @@ proved on paper. All wave currents here are bilinears of commuting columns.
 | **Positive-energy packet** | Free modes of mass m > 0 in ħ = c = 1 units. Angular weights a + b n_z², ring radius R > 0, energy cutoff with pR ≥ 2 and weight u exp(−u) at excess energy u in units of the chosen spectral scale. | The angular reduction of the three-dimensional packet is the starting point of the Lean trace calculation. |
 | **Probability estimates** | Normalized position and momentum laws, finite mean energy and the scalar Plancherel identity. For tube residence use a temporal Fourier estimate below the spectral split and spatial norm conservation above it. | Explicit hypotheses in Lean, with the Fourier arguments in the companion draft. |
 | **Classical comparisons** | Same-sign normalized charge, bounded speed, integrable moments and Fourier components. Spin projection 1/2 and isotropic potential averaging for the static test. The trial ring has energy 1/(2R) + κR for R > 0 and neutral, spinless support. | Conditional models in ħ = c = 1. The frequency test requires the same distribution and velocity for both transfers. |
+| **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, ∫ψ†ψ = 1 on every slice, no external field or fixed boundary scale. | The dilation uses the full time-dependent equations at fixed ħ and q. The stationary analysis uses rationalized units ħ = c = 1 and a = q²/(4π). |
+| **Stationary states** | Phase exp(−iωt), smooth rapidly decreasing spatial spinor and derivatives, static potentials regular and zero at infinity, repulsive electric sign. Energy includes half the interaction expectation. | Real Hilbert-space equation, anticommutation, positive gradient norm, symmetric differentiable dilation tests, Coulomb representation, weak Poisson and integration-by-parts identities. The paper derives these inputs. |
+| **Localization** | Normalized probability law, logarithmic derivative of √ρ off the nodes with squared mean norm bounded by the gradient energy. Radial divergence tests at every centre, Hardy estimate and decaying Dirac Green representation in the mass gap. | The last two inputs are used for the pointwise ceiling. The radius and speed estimates need fewer hypotheses. |
+| **Magnetic moment** | Static current dipole q∫x × j/2, magneton mass m or magnitude of the signed total energy. Mean canonical angular projection of magnitude ≤ 1/2. The stronger energy bound assumes a definite projection ±1/2. | Symmetry of the Hamiltonian, angular and pair integrals. The definite case uses axial compression and a weighted Gordon test. Comparison to a measured spin moment is an extra identification. |
+| **Weak branch and data** | Normalized radial Choquard leading profile with spin up, Pauli upper component and controlled remainders. The numerical test uses the [2022 CODATA coupling](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf). The comparison uses [Fan et al.](https://doi.org/10.1103/PhysRevLett.130.071801) | The expansion, experimental values and numerical solver are separate from the exact inequalities. |
 
 ## Status of the main results
 
@@ -86,6 +102,12 @@ out every choice in a stated class.
 | A null current forces zero canonical tensor for a massive pair at ±k. Two positive energies allow at most two null phases. | `tensor_factor`, `null_forces_zero_tensor`, `positive_interference`, `positive_null_phases` | Conditional and counterexample | wave bilinears above |
 | A continuum of positive energies gives a null circular current with positive local energy density | `shell_solution`, `match_ring`, `spectrum`, `packet_trace`, `packet_helix` | Construction | Reduced integrals, prescribed radius and cutoff |
 | Probability-weighted mean squared speed is below one, and long-time average probability in a fixed tube goes to zero | `mean_speed_bound`, `residence_bound` | Conditional estimates | Probability and Fourier inputs above |
+| The sourced Maxwell–Dirac equations and charge normalization cannot select one positive mass | `coupled_change_mass`, `coupled_mass_not_unique` | Impossibility | Maxwell–Dirac inputs above |
+| Negative frequency and no normalized massless stationary state for 0 < a < 2^(1/4) | `dilation_test`, `poisson_bounds`, `screened_sign`, `no_massless_screened` | Conditional | stationary identities above, including the scalar gauge at infinity |
+| RMS radius exceeds 1,145 times 1/(2m) and RMS current speed is below 0.002673 | `electron_bounds`, `electron_spread`, `electron_speed` | Conditional | stationary tests at positive m and 0 < a ≤ 1/137 |
+| Any ball of radius 1/(2m) carries at most five parts per billion | `electron_ball`, `green_density`, `electron_peak`, `peak_ball` | Conditional | same regime, localization inputs |
+| Current dipole below 1 + a²/2 magnetons, below one in total-energy units for a definite projection | `Balance.field_moment`, `anomaly_comparison`, `gordon_estimate`, `Balance.energy_moment` | Conditional | same regime, magnetic moment inputs |
+| The order-ε² correction cancels in bare-mass units for ε² = 1 − (ω/m)² | `choquard_coefficients`, `branch_cancellation`, `no_field_control` | Conditional | weak branch inputs and explicit errors |
 | The tension fits any positive mass. A classical current with g = 2 has at least 4/3 of the reference smearing. | `any_mass`, `moment_bound`, `incompatible` | Conditional | classical comparisons |
 | The normalized Breit amplitudes at Q and 2Q violate a common-flow bound | `no_common_flow` | Conditional | nonzero transfer, fixed normalization |
 | At zero mass the dispersion law leaves the mass matrix unconstrained | `massless_beta_free` | Counterexample | |
@@ -141,8 +163,8 @@ lake env lean scripts/Axioms.lean   # every theorem rests only on the standard a
 python3 scripts/check_names.py      # every theorem the docs cite exists
 ```
 
-Build both papers with [Tectonic](https://tectonic-typesetting.github.io) using
-`tectonic paper/zitter.tex` and `tectonic paper/correlations.tex`.
+Build the papers with [Tectonic](https://tectonic-typesetting.github.io) using
+`tectonic paper/zitter.tex`, `tectonic paper/correlations.tex` and `tectonic paper/self-field.tex`.
 
 Run `python3 scripts/mass_checks.py` for the exploratory numerical checks. Inverting
 [Beck’s conjecture](https://arxiv.org/abs/0810.0752) with the stated
@@ -155,6 +177,11 @@ Lean and Mathlib versions are pinned in `lean-toolchain` and `lake-manifest.json
 With NumPy installed, run `python3 scripts/check_ring.py` to compare three-dimensional
 quadrature of the original packet and its time derivative with the analytic ring values.
 It also perturbs one angular weight as a negative control.
+
+With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
+the stationary axisymmetric equations numerically, compare two evaluations of the
+moment under refinement and test the original equations at sample points. These
+residuals give a numerical check only.
 
 ## Files
 
@@ -176,14 +203,22 @@ the free matrix derivation and the main spacetime-algebra development.
 | `CorrelationCircle`, `TwoWavelengths` | Rest correlations, projections, operator moments and a finite-transfer test of classical currents |
 | `BoostedPair`, `PairTensor` | A helical solution, its vanishing tensor, the general tensor factorization and a counterexample |
 | `PositiveRing`, `RingTrace`, `MeanSpeed` | Positive shell modes, reduced packet on the ring and probability bounds |
+| `MaxwellScaling`, `InteractionScaling`, `DilationTest` | Space-time dilation, pair interaction and the stationary compression test |
+| `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
+| `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |
+| `Yukawa`, `DiracGreen`, `PeakDensity` | Kernel integrals, matrix Green estimate and local charge ceiling |
+| `AxialMoment`, `PairMoment`, `MomentCeiling`, `FieldMoment` | Angular identity, cancellation of the origin and current dipole bounds |
+| `WeightedSpin`, `WeightedGordon`, `Directional`, `AxisGordon`, `AxisEnergy` | Definite angular projection, longitudinal compression and energy comparison |
+| `WeakBranch` | Leading radial coefficients and a finite remainder estimate |
 
 ## Scope
 
 Not formalized: the validity of the WKB expansion (its form is assumed), the matrix equivalence
 in representations other than Dirac's, and Hestenes' identification of the Takabayasi angle with
-the duality angle of the ambient field. The anomalous moment `g − 2`, quantum field theory and
-the qualitative parts of Hestenes (2025) are outside the project: none comes with a quantitative
-proposal to check.
+the duality angle of the ambient field. The classical self-field calculation bounds
+a proposed contribution to the magnetic moment. It leaves the QED calculation of
+`g − 2`, the existence and stability of localized states, and the qualitative parts
+of Hestenes (2025) outside the formalization.
 
 ## Citing
 
