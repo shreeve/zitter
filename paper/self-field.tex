@@ -50,6 +50,10 @@ three averages. Even if both rest projections share a freely
 varying phase rate, no nonzero constant difference is possible
 over any open time interval at finite nonzero charge. Two local
 density-matrix readings suffice to reject all such rates.
+With unrestricted real external potentials, a complete
+density-matrix history admits one mass or every mass.
+At a nonzero lightlike current the matrix and its first
+derivatives determine the mass.
 In a prescribed field a visible rigid rate difference instead
 fixes the mass. For an explicit family of magnetic fields we
 recover the zero-mode amplitudes by phase closure and give a
@@ -91,8 +95,9 @@ is lightlike.
 
 We use a commuting four-component spinor, minimal electromagnetic
 coupling and a fixed unit of number charge. The self-field
-problem has no external field. Section~\ref{externalclock}
-considers a prescribed field separately.
+problem has no external field. Sections~\ref{localinverse}
+and~\ref{externalclock} consider real external potentials
+separately.
 The coupled problem has repulsive electric self-interaction. The
 matter is an extended wave. No point orbit or additional binding
 force is imposed. Our moment comparison uses the static current
@@ -1146,7 +1151,8 @@ prescribed. Lean checks \lean{radialWeight_slope_sharp},
 \section{What does a clock tell us about the mass?}\label{fixedrates}
 
 Three levels of time information lead to different conclusions.
-A calibrated wave history determines $m$ exactly. A few averages
+A wave history with calibrated kinetic momentum determines
+$m$ exactly. A few averages
 give bounds. A proposed exact time evolution can be tested against
 the local equations, even before measuring a size or an energy.
 
@@ -1167,6 +1173,135 @@ mass for a given history with fixed coupling and potential
 (\lean{kinetic_mass_reading}, \lean{same_history_same_mass}).
 The time derivative and scalar potential are in external units.
 Under dilation the right side changes in the same way as $m$.
+
+\subsection{When is a mass visible without the potential?}\label{localinverse}
+
+Suppose a detector could determine the unnormalized local density
+matrix $D=\Psi\Psi^\dagger$, including all relative phases, and
+its four first derivatives in calibrated coordinates. These data
+are unchanged by an arbitrary common phase at each event.
+They contain more information than the four-current. We ask what
+they imply in the matrix Dirac equation alone, with an unspecified
+real external potential. All results here concern data of actual
+solutions. There is no proposed quantum measurement protocol.
+
+\begin{theorem}\label{inversemass}
+At an event write $u=\Psi(x)$, $\rho=u^\dagger u$, $\sigma=u^\dagger
+\beta u$ and
+\[
+ P=2\operatorname{Im}(\bar u_0 u_2+\bar u_1 u_3),\qquad
+ j^2=\rho^2-|\bj|^2=\sigma^2+P^2 .
+\]
+If $\rho>0$ and either $P\ne0$ or $\sigma=0$, the data at that
+event determine $m$. In particular every nonzero lightlike
+current gives a reading. Otherwise that event gives no mass
+constraint in the pointwise equation with freely variable real
+potential and nonzero charge.
+
+For a complete history $D$, fix any nonzero target charge.
+The possible masses form a singleton if even one event gives a
+reading. If none does, every real mass is possible, even keeping
+the very same complex spinor. The converse allows arbitrary real
+potentials without boundary conditions.
+\end{theorem}
+
+\begin{proof}
+Use $(v,w)=\operatorname{Re}(v^\dagger w)$.
+Let $C=(\beta,\alpha_1,\alpha_2,\alpha_3)$ and
+$H=(1,\alpha_1,\alpha_2,\alpha_3)$. The four $C_i u$ have real
+Gram matrix $\rho I$ by anticommutation. Their pairings with
+$u$ are $E=(\sigma,\bj)$, with
+$\rho^2-\sum_i E_i^2=P^2$ (\lean{mass_frame_gram},
+\lean{massMoments_gap}, \lean{current_square}).
+
+Form the following matrices and real numbers from the data by setting
+\[
+ L=\ii\sum_\mu H_\mu
+       \left(\partial_\mu D-\tfrac12\operatorname{tr}(\partial_\mu D)I\right),
+ \quad S=LD,\qquad T_i=\operatorname{Re}\operatorname{tr}(C_i S).
+\]
+Here and below the sums use the four displayed matrices, with no
+additional metric sign. The product rule gives
+\[
+ \ii\left(\partial_\mu D-\tfrac12\operatorname{tr}(\partial_\mu D)I\right)u
+ =\rho\,\ii\partial_\mu\Psi+
+       \operatorname{Im}(u^\dagger\partial_\mu\Psi)u .
+\]
+Consequently the Dirac equation implies
+$Lu=b u+\sum_i c_i C_i u$, with all coefficients real and
+$c_0=\rho m$ (\lean{centeredSlope_action},
+\lean{densityOperator_source}). In particular
+\[
+ T_i=b E_i+\rho c_i,\qquad
+ \rho\operatorname{Re}\operatorname{tr} S-\sum_i E_iT_i=bP^2 .
+\]
+At $\sigma=0$ take $m=T_0/\rho^2$ directly, even when $P=0$.
+Otherwise, if $P\ne0$, solve the second identity for $b$ and use
+$m=(T_0-b\sigma)/\rho^2$. Lean uses just the coordinate derivatives
+in the matrix equation (\lean{coherenceMass_dirac},
+\lean{flash_coherence_mass}, \lean{density_jet_unique_mass}).
+
+To see what is lost, compare two equations for exactly the same
+spinor. Put $\delta=m-m'$ and $w=qA-q'A'$ in upper components.
+The change in the right side of the Hamiltonian equation is
+$e=w^0u+\delta\beta u-\sum_{i=1}^3 w^i\alpha_i u$.
+The Gram calculation gives the exact identity
+\begin{equation}\label{gramerror}
+ \rho\|e\|^2=(w^0 P)^2+(w^0\sigma+\delta\rho)^2+
+              |w^0\bj-\rho\mathbf w|^2 .
+\end{equation}
+If $\sigma\ne0$ and $P=0$, take
+\[
+                 q'A'=qA+\delta\,j/\sigma .
+\]
+This makes $e=0$. At a node $u=0$ simply set $q'A'=qA$.
+This gives a potential everywhere if no event gives a reading.
+It inherits the given differentiability away from zeros of
+$\sigma$. Regularity across nodes is a separate issue
+(\lean{same_spinor_iff}, \lean{mass_reassignment},
+\lean{smooth_mass_reassignment}, \lean{density_mass_spectrum}).
+\end{proof}
+
+\paragraph{Sensitivity.}
+Minimizing \eqref{gramerror} over $w$ gives
+\[
+ \min_w\|e\|^2 =
+ \begin{cases}
+    \delta^2\rho\,P^2/j^2 & j^2>0,\\
+    \delta^2\rho & j^2=0 .
+ \end{cases}
+\]
+For $j^2>0$ the minimizer is $w=-\delta\sigma j/j^2$.
+When $\sigma=0$, zero correction already attains the minimum
+(\lean{columnSource_error}, \lean{mass_error_timelike},
+\lean{mass_error_scalar_zero}). This is a residual at a fixed
+column. It does not bound the effect of errors in the column
+itself. Section~\ref{tilt} gives a discontinuity in identifiability.
+
+\paragraph{Which potential is fixed?}
+For exactly the same nonzero spinor at a point, $e=0$ implies
+$w^2=\delta^2$, so $|\delta|\leq |w^0|$
+(\lean{mass_difference_shell}, \lean{mass_difference_bound}).
+Agreement of the effective scalar potentials at one such point,
+or in the limit along any sequence of such points, forces equal
+masses (\lean{same_scalar_potential_mass}, \lean{asymptotic_mass_unique}).
+A fixed phase convention matters in this assertion.
+
+Booth, Legg and Jarvis \cite[eq.~(10)]{BLJ} recover the mass
+by axial divergence when the pseudoscalar is nonzero.
+The lightlike case in Theorem~\ref{inversemass} has vanishing
+pseudoscalar. Corollary~4.2 of Kechriniotis et al.~\cite{KTDT}
+asserts uniqueness for every nonzero solution while allowing
+the potential to vary. Under that quantifier there is a simple
+counterexample. For $q\ne0$, a constant column
+$u=(1,0,0,0)^T$ solves the equation with
+$qA^0=-m$, $\bA=0$ at every mass in our convention.
+The temporal gauge transformation in that proof depends on the
+candidate potential. Applying two different transformations
+generally gives two different spinors in temporal gauge.
+Section~\ref{tilt} gives a normalized example, with the same
+electromagnetic tensor as well. This issue is distinct from
+recovering a potential at a specified mass.
 
 \subsection{Why two constant rates fail}
 
@@ -1672,6 +1807,78 @@ law fails at every point, independently of any gauge condition
 \lean{lossClock_gauss}, \lean{lossClock_not_self}).
 Theorem~\ref{relativezero} also excludes fixing this by changing
 the potential while retaining the clock law at $m\ne0$.
+
+\subsection{One spinor at every mass}\label{tilt}
+
+Keep the upper sector alone in \eqref{losswave} with $a_+=1/\pi$
+and frequency $\mu$. This fixes a nowhere-zero normalized
+spinor, including its phase. For every target mass $m$ it solves
+the equation in the potential
+\[
+          A_m=A+\frac{\mu-m}{q}(1,0,0,0).
+\]
+Indeed $\beta\Psi=\Psi$, so a constant shift of $qA^0$ offsets
+the entire mass change. The electric and magnetic fields coincide
+for all $m$ (\lean{one_spinor_all_masses}, \lean{strength_offset}).
+This construction does not fix $A^0$ at infinity. Alternatively
+keep $A$ itself and set $\mu=m$. Now the phases differ but the
+complete history $D$ is identical (\lean{one_sector_history}).
+The magnetic energy is finite and the electric field cannot
+satisfy Gauss's law for this source (\lean{mass_offset_external}).
+
+\paragraph{An adjustable magnetic field.}
+Consider the time-independent family
+\[
+  \Psi_r=\frac{1}{\pi\sqrt{1+r^2}\,R^{3/2}}\binom{U}{r U},
+  \qquad V_r=(1+r^2,-2r\bn),\qquad r\in\R .
+\]
+Here $r$ is an amplitude ratio. All members have unit charge,
+$\rho=1/(\pi^2R^2)$, $j=\rho V_r/(1+r^2)$,
+$\sigma=\rho(1-r^2)/(1+r^2)$ and $P=0$. This is
+\eqref{losswave} at zero mass. At fixed $q\ne0$, all possible
+real potentials $A'$ and masses $m$ for this same column obey
+exactly
+\[
+       q A'=q A+d V_r,\qquad m=(r^2-1)d
+\]
+pointwise, by \eqref{gramerror} (\lean{tiltWave_inverse}).
+For $r^2\ne1$ any $m$ works, with a unique constant $d$.
+At $r=\pm1$ only $m=0$ works, now with arbitrary real $d(x)$.
+The columns and all four first derivatives of $D$ vary
+continuously through these ratios (\lean{tiltWave_continuous},
+\lean{tiltWave_jet_continuous}, \lean{tiltWave_readout}).
+Mass identifiability changes even though the data are continuous.
+
+For constant $d$ the electric field is still zero. The magnetic
+field obeys
+\[
+ q\mathbf B'=\left(\frac{12}{R^2}-\frac{8rd}{R}\right)\bn
+                   -\frac{4rd}{R}\,\mathbf x\times\bn .
+\]
+Thus even one field component at the center gives
+\[
+             8rm=(r^2-1)\big(12-q B'_3(0)\big).
+\]
+This identity holds for all realizations, trivially so for
+$r^2=1$ when the field exists. It distinguishes the masses for
+$r\ne0$. Holding any $m\ne0$ while $r\to1$ requires an unbounded
+central field (\lean{tilt_field_mass}, \lean{tilt_field_escape}).
+
+The two terms of $q\mathbf B'$ are perpendicular, and
+$\mathbf x\cdot\bn=Z$. Hence
+\[
+ 2q^2 T^{00}_{\rm field} =
+    \left(\frac{12}{R^2}-\frac{8rd}{R}\right)^2+
+    \frac{16r^2 d^2}{R^2}(X^2+Y^2).
+\]
+If $rd\ne0$, the last term $f$ is continuous, positive somewhere
+and satisfies $f(\mathbf x)\leq4f(2\mathbf x)$. A finite integral
+would be at most half itself. For $rd=0$ we recover the original
+field. Thus for this family with $r\ne0$ finite field energy
+forces $m=0$ (\lean{tilt_energy_density},
+\lean{tilt_finite_energy_iff}, \lean{finite_tilt_mass}).
+At $r=0$ every mass remains possible. The constant-$d$ fields
+are prescribed throughout (\lean{tilt_external}).
 
 \subsection{Dipole, energy and magnetic helicity}\label{helicity}
 
@@ -4626,6 +4833,11 @@ model. The Lean development separates the following levels of proof.
  formalized from the coupled equations, $C^2$ regularity and
  a finite nonzero charge integral at one time. Neither a global
  square root nor smoothness of the shared shift is assumed.
+ \item The density-matrix inverse problem with
+ unknown mass and potential uses only the four coordinate
+ derivatives of an actual Dirac solution. Lean checks the
+ pointwise residual, mass spectrum, normalized counterexamples,
+ energy criterion and the singular limit of the ratio.
  \item The inverse clock theorem starts from the Dirac equation
  alone. Lean checks the prescribed magnetic potential, spinor,
  derivatives, normalization, magnetic field, moment, helicity
@@ -4687,7 +4899,19 @@ and~\ref{refine}, run \texttt{python3 scripts/check\_self\_field.py}
 with NumPy and SciPy installed. For Table~\ref{linearcheck},
 run \texttt{python3 -B scripts/check\_response.py}.
 
+Run \texttt{python3 -B scripts/check\_inverse.py} with NumPy for
+direct numerical tests of the mass formula and the static examples.
+
 \begin{thebibliography}{99}\small\raggedright
+\bibitem{BLJ} H. S. Booth, G. Legg and P. D. Jarvis,
+Algebraic solution for the vector potential in the Dirac equation,
+\href{https://arxiv.org/abs/hep-th/0104216}{hep-th/0104216} (2001).
+\bibitem{KTDT} A. I. Kechriniotis, C. A. Tsonos, K. K. Delibasis
+and G. N. Tsigaridas, On the connection between the solutions to
+the Dirac and Weyl equations and the corresponding electromagnetic
+four-potentials, \href{https://doi.org/10.1088/1572-9494/ab690e}
+{Commun. Theor. Phys. \textbf{72}, 045201 (2020)},
+\href{https://arxiv.org/abs/1208.2546v11}{arXiv:1208.2546v11}.
 \bibitem{Blaschke} D. N. Blaschke, F. Gieres, M. Reboud and M. Schweda,
 The energy-momentum tensor(s) in classical gauge theories,
 \href{https://doi.org/10.1016/j.nuclphysb.2016.07.001}{Nucl. Phys. B

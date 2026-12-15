@@ -51,6 +51,27 @@ pairing of the spinor with its kinetic time momentum, giving opposite
 signs to its upper and lower halves. Its spatial integral averaged
 over any finite interval is exactly m. This uses external time data.
 
+**Can the wave tell us its mass if the potential is unknown?**
+Take a local snapshot of the four components, preserving their
+intensities and relative phases. Mathematically this gives the
+unnormalized density matrix D = ψψ†. Include the rates at which
+its entries change in time and in three spatial directions.
+
+At any point where the current reaches light speed at nonzero
+density, those data give m directly. This works for the general
+minimally coupled Dirac equation. It needs no circular path or
+return. The derivatives supply the external units.
+
+For a complete history of D from an actual solution, allow an
+arbitrary real potential and fix a nonzero charge. Either one
+event determines m or **every mass fits**. In the latter case
+even the complex wave can stay identical. A normalized example
+uses just the upper two components. A constant shift in electric
+potential offsets the mass change while the electric and magnetic
+fields stay the same. Fixing the potential and the full complex
+wave restores uniqueness. See [the inverse calculation](paper/self-field.pdf#page=16)
+and [the external examples](paper/self-field.pdf#page=24).
+
 Even when the wave never returns, a normalized charged wave cannot
 assign one constant kinetic time rate to each of those two halves.
 That would force the electric field times the density to have zero
@@ -472,6 +493,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Rate tests** | A fixed kinetic rate in each rest projection means p₀ψ = cψ + dβψ with real constants c,d locally about every point of one normalized slice. Use the C² Dirac and Maxwell inputs with q ≠ 0. | An excluded time law, with no energy, stress decay, duration or size assumption. The strict kinetic bound on a slab also takes finite action. The statements in terms of energy use the time-dependent stress hypotheses. |
 | **Inverse mass measurements** | The calibrated pairing uses the time derivative and scalar potential in fixed units, ħ = 1, known coupling, unit charge and finite spatial action over positive time. The aggregate measurements are the signed energy, mean field energy, rms kinetic time momentum and, without a return, mean scalar. | Exact pairing uses only the Dirac equation. The strict intervals and signed rate comparison use the coupled inputs, q ≠ 0 and the indicated return where required. The interval tests are necessary conditions. |
 | **Relative rate test** | For C² coupled fields, q ≠ 0 and any real mass, test p₀ψ = cψ + dβψ at all spatial points on an open time interval of positive length. Only d ≠ 0 is constant. A real c can be chosen separately at each event. | Integrable density on any one slice, including an endpoint, forces the wave to vanish on the whole slab. A nonzero finite charge integral excludes the law. No stress decay, recurrence, frequency spectrum, finite field energy or spatial moment is required. The optional energy comparison uses the usual stress and return inputs. |
+| **Local inverse problem** | A commuting spinor solves the minimally coupled matrix equation in calibrated units ℏ = c = 1. Use the unnormalized density matrix and its four coordinate derivatives. The target potentials are unrestricted real functions and the target charge is nonzero. | No Maxwell condition. The formula is valid on data from solutions. If a competing potential needs to be smooth, the construction preserves regularity off the nodes, with no general claim across them. Comparing identical complex waves is a separate test. |
+| **Static inverse examples** | Take a real lower-to-upper amplitude ratio r in the time-independent Loss–Yau pair at unit field length. The charge parameter q is nonzero. | Normalization is proved. One optional measurement uses the central magnetic field. The finite-energy test assumes integrability of the field energy density on one slice. The constant-coefficient examples fail Gauss's law. |
 | **Clock in a prescribed field** | Use the minimally coupled matrix Dirac equation with a real four-potential and a C² spinor. Assume integrable density on any one slice of the closed interval, a rigid nonzero relative rate on the open slab and both β sectors present together at least once there. | Then d = m. The equivalent full density-matrix test requires a nonzero commutator somewhere. Neither Maxwell's equation nor a value of the potential is needed to use this test. No single spectral peak implies this law. |
 | **Prescribed magnetic example** | Use the explicit Loss–Yau potential, q ≠ 0, zero scalar potential and equal amplitudes of its two rest sectors. At scale ℓ > 0 the current dipole is q/2 times the axial integral of x × j. Use E_B = ∫ B²/2 and H = ∫ A·B in the displayed gauge. | These are definitions for a classical comparison. Lean checks Dirac, the curl, the integrals and the failure of Gauss. The weak-coupling example uses m > 0 and q²/(4π) ≤ 1/137. No identification with the measured static moment. |
 | **Prescribed Hopf family** | In units with c = ħ = 1 use A⁰ = 0 and q𝐀 = gN/R² at unit length, with R = 1 + ‖x‖² and N as in the companion paper. For necessity assume a C² four-component column, zero spatial Dirac action on one slice and nonzero finite charge integral there. | The potential is defined explicitly, including the totalized q = 0 case. No time equation, spin alignment, decay rate or angular ansatz is assumed for necessity. The sharp dipole test adds Dirac and unit normalization. Use the same moment and field conventions as above. |
@@ -568,6 +591,9 @@ out every choice in a stated class.
 | The norm of every homogeneous monomial in physical volume follows from one integral identity. | `weighted_divergence_zero`, `hopf_weight_balance`, `monomialWeight_exact`, `hopfPair_power_charge` | Theorem | spatial normalization at unit field length |
 | Any two allowed masses can match in all four current components on a moving field line. Comparing any lower winding with k gives exactly two tori and excludes a third mass on the same rotating path. | `fibre_match_spectrum`, `two_tori`, `no_top_triple`, `seven_match_iff` | Theorem | matched detectors |
 | One fixed probe and the first period resolve all candidates. In the unit-speed example at strength magnitude seven it reads speeds zero and one a quarter lap later. | `scaled_flash_speed`, `delayed_mass`, `quarter_lap_test`, `twin_circle` | Theorem | matched detectors and first field-line period |
+| A local density matrix with first derivatives fixes the mass at any lightlike event of positive density. Its entire history allows either one mass or all masses. | `coherenceMass_dirac`, `flash_coherence_mass`, `density_mass_spectrum` | Theorem | Local inverse inputs |
+| The same unit-charge spinor solves Dirac at every mass with a scalar potential offset. The field tensor stays fixed. | `one_spinor_all_masses`, `mass_difference_shell`, `asymptotic_mass_unique`, `mass_offset_external` | Theorem | Real prescribed potentials, nonzero charge for the example |
+| In the static pair the central magnetic field determines m when r ≠ 0. Finite field energy then forces m = 0. | `tiltWave_inverse`, `tilt_field_mass`, `tilt_field_escape`, `finite_tilt_mass` | Theorem | Static inverse examples |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -662,6 +688,8 @@ checks on sliding and current paths.
 Run `python3 -B scripts/check_returns.py` with NumPy for field-line
 periods, axial crossings, physical charge integrals, equal four-currents
 at different masses and the fixed probe that separates them.
+Run `python3 -B scripts/check_inverse.py` with NumPy for the local
+density matrix, potential fit and the static wave and field derivatives.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -761,6 +789,9 @@ the free matrix derivation and the main spacetime-algebra development.
 | `RingPower`, `PowerLock`, `ChargeMatch`, `MatchedModes` | Normalized pairs with equal density on a torus and identical current on the moving fibre |
 | `FixedFlash`, `DelayMass`, `FibreMatch`, `FibreSpectrum` | A delayed speed reading and the possible masses for identical travelling measurements |
 | `CircleModulus`, `RingProfile`, `TopWinding`, `WeightShape`, `TwoTori`, `TwinCircle` | Classification with the highest winding, exclusion of triples and a unit-speed example |
+| `MassFrame`, `DiracInverse`, `MassResolution` | Real Clifford projections, all compatible potentials of one wave and the minimum residual |
+| `DensityJet`, `CoherenceMass`, `MassOffset`, `InverseExamples` | Potential-independent reading from local derivatives, the mass spectrum and a normalized counterexample to uniqueness |
+| `TiltWave`, `TiltPotential`, `TiltEnergy` | Static family at the lightlike limit, central field test and a finite-energy obstruction |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

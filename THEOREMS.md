@@ -1000,3 +1000,40 @@ coupled Maxwell equation. No spin ansatz enters the necessity proof.
 | `ring_constant_modulus`, `UnitHopfMode.represent`, `UnitHopfMode.ring_profile`, `top_winding_compare`, `top_winding_match_iff` | The highest winding has constant upper polynomial. Matching its moving density forces a monomial even allowing arbitrary mixtures. One travelling probe gives the necessary condition. |
 | `ringWeight_step`, `ringWeight_interior`, `ringWeight_half`, `ringWeight_ends`, `top_match_ends`, `two_tori`, `no_top_triple` | A strict interior bound leaves just two possible tori for each comparison with the highest winding and excludes triples that include that winding. |
 | `inner_ratio`, `FibreMatch.equator`, `matched_seven`, `seven_match_iff`, `twin_circle` | At strength magnitude seven the squared chart modulus must be 4 or 2/3. Both occur on unit-speed paths at any field length with common four-current, unit charge and a distinguishing fixed probe. |
+
+## Reading mass from local coherences
+
+Use ℏ = c = 1, a real minimally coupled four-potential and a
+commuting four-component Dirac solution. Write ρ = j⁰, σ = ψ†βψ,
+P = 2 Im(ψ₀*ψ₂ + ψ₁*ψ₃), so Q(j) = σ² + P². The observed matrix
+D = ψψ† includes the density. All derivatives use calibrated
+coordinates. No Maxwell equation, spectral assumption, global
+regularity or specified track enters the general readout.
+
+| Name | Result |
+| --- | --- |
+| `mass_frame_gram`, `massMoments_gap`, `massFrame_remainder`, `massFrame_exact_iff`, `massFrame_pseudoscalar`, `massFrame_examples` | The four columns (β, α)ψ are real-orthogonal. The squared error projecting ρψ on them is ρP². |
+| `massFrame_residual`, `massFrame_kernel`, `columnSource_expand`, `columnSource_kernel`, `source_examples` | Eliminate four unknowns by projection, including at a node. |
+| `dirac_column_iff`, `same_spinor_iff`, `mass_reassignment` | For mass difference δ and upper potential difference w = qA − q′A′ the same spinor solves both equations exactly if w⁰P² = 0, w⁰σ + δρ = 0 and ρw = w⁰j at every event. At σ ≠ 0 and P = 0 use w = −δj/σ. |
+| `mass_difference_shell`, `mass_difference_bound`, `same_scalar_potential_mass`, `fixed_potential_mass`, `asymptotic_mass_unique` | At nonzero density Q(w) = δ². Agreement of the effective scalar potentials once, or in the limit along nonzero events, fixes the mass for identical complex waves. |
+| `columnSource_error`, `mass_error_scalar_zero`, `mass_error_timelike` | The least squared equation residual over all potential shifts is δ²ρP²/Q(j) for timelike current and δ²ρ at σ = 0. |
+| `densityMatrix_entry`, `densityMatrix_phase`, `densityJet_phase`, `densityJet_value`, `centeredSlope_action`, `densityOperator_source`, `zero_density_operator` | A common phase disappears from D and its coordinate derivatives. Centering each derivative by half its trace recovers the mass column up to real potential terms. |
+| `coherenceMass_column`, `coherenceMass_dirac`, `flash_coherence_mass`, `density_jet_unique_mass` | D and its four first derivatives at one event give m if ρ ≠ 0 and either σ = 0 or P ≠ 0. This includes every nonzero null current. |
+| `density_mass_spectrum`, `same_spinor_no_reading`, `smooth_mass_reassignment` | At any nonzero target coupling and with unrestricted real potentials a history of D allows precisely one mass or all masses. In the latter case the same spinor works. The new potential inherits smoothness away from nodes. |
+| `strength_offset`, `upper_mass_offset`, `one_spinor_all_masses`, `one_sector_history`, `mass_offset_external` | A normalized upper mode with positive density everywhere admits every mass with a constant scalar potential offset. With fixed potential a change of phase keeps D identical at all masses. The magnetic field is nonzero and Gauss fails. |
+| `coherenceMass_examples`, `mixed_mass_reading` | A nonzero null example, a reading with both invariants nonzero, a silent upper mode and a node. |
+
+## Static normalized family with real amplitude ratio
+
+Use the above inverse problem at fixed nonzero q. Set r to
+the lower-to-upper amplitude ratio and d to the coefficient of
+the shift in qA along (1 + r², −2r n), with n the unit Hopf direction.
+The length is one. No self-field solution is assumed.
+
+| Name | Result |
+| --- | --- |
+| `tiltWave_base`, `tiltWave_charge`, `tiltWave_density`, `tiltWave_current`, `tiltWave_scalar`, `tiltWave_square`, `tiltWave_examples` | Every ratio gives unit charge, the same everywhere positive density and P = 0. The current is lightlike at r² = 1. |
+| `tiltWave_inverse`, `tiltPotential_dirac`, `tiltPotential_iff`, `tiltPotential_examples` | The potential shift has the stated form and m = (r² − 1)d. Away from equal weights any mass fixes a unique potential. At equal weights m = 0 and d may be any real function. |
+| `tiltWave_continuous`, `tiltWave_jet_continuous`, `tiltWave_readout` | The column and each measured first derivative are continuous through r = 1, where the inverse test changes from no reading to mass zero. |
+| `tiltPotential_magnetic`, `tilt_field_mass`, `tilt_field_escape` | For r ≠ 0 a central field component fixes the mass. Along any sequence r → 1 at fixed nonzero m its magnitude diverges. |
+| `tilt_electric`, `tilt_external`, `tilt_energy_density`, `tilt_finite_energy_iff`, `finite_tilt_mass` | For constant d the field fails Gauss and its energy is finite exactly when rd = 0. At r ≠ 0 even allowing all real potentials, finite field energy on one slice forces m = 0. |

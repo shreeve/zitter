@@ -156,6 +156,16 @@ import Zitter.RootRigidity
 import Zitter.NoRelativeClock
 import Zitter.RelativeControls
 import Zitter.ClockReadout
+import Zitter.MassFrame
+import Zitter.DiracInverse
+import Zitter.MassResolution
+import Zitter.DensityJet
+import Zitter.CoherenceMass
+import Zitter.MassOffset
+import Zitter.InverseExamples
+import Zitter.TiltWave
+import Zitter.TiltPotential
+import Zitter.TiltEnergy
 import Zitter.ClockWitness
 import Zitter.ClockMass
 import Zitter.ClockSpeed
