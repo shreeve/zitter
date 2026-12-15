@@ -3,6 +3,7 @@ Copyright (c) 2026 Steve Shreeve. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Shreeve
 -/
+import Zitter.FreeDirac
 import Zitter.Gauge
 import Zitter.Finite
 
@@ -39,13 +40,6 @@ open CliffordAlgebra
 
 /-! ## The Dirac matrices and the representation -/
 
-/-- The standard Dirac–Pauli matrices `γ̂₀ = diag(1, 1, −1, −1)`, `γ̂ₖ = [[0, σₖ], [−σₖ, 0]]`. -/
-def γhat : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ :=
-  ![!![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1],
-    !![0, 0, 0, 1; 0, 0, 1, 0; 0, -1, 0, 0; -1, 0, 0, 0],
-    !![0, 0, 0, -Complex.I; 0, 0, Complex.I, 0; 0, Complex.I, 0, 0; -Complex.I, 0, 0, 0],
-    !![0, 0, 1, 0; 0, 0, 0, -1; -1, 0, 0, 0; 0, 1, 0, 0]]
-
 /-- The linear map `a ↦ a^μ γ̂_μ` from spacetime vectors to Dirac matrices. -/
 def gammaMap : Spacetime →ₗ[ℝ] Matrix (Fin 4) (Fin 4) ℂ :=
   (LinearMap.proj 0).smulRight (γhat 0) + (LinearMap.proj 1).smulRight (γhat 1) +
@@ -76,9 +70,6 @@ def diracRep : STA →ₐ[ℝ] Matrix (Fin 4) (Fin 4) ℂ := lift Q ⟨gammaMap,
 theorem diracRep_γ (μ : Fin 4) : diracRep (γ μ) = γhat μ := by
   rw [γ, diracRep, lift_ι_apply]
   fin_cases μ <;> simp [gammaMap, basis]
-
-/-- The spin-up rest spinor `(1, 0, 0, 0)`. -/
-def spinUp : Fin 4 → ℂ := ![1, 0, 0, 0]
 
 /-- From the algebra to column spinors: `ψ ↦ ρ(ψ) (1,0,0,0)`. -/
 def fromSTA : STA →ₗ[ℝ] (Fin 4 → ℂ) where
@@ -300,14 +291,6 @@ theorem hasDerivAt_of_hasPartial {Ψ : Spacetime → (Fin 4 → ℂ)} {μ : Fin 
     simpa only [LinearMap.comp_apply, fromSTA_toSTA] using h (ℓ ∘ₗ fromSTA)
 
 /-! ## The two equations -/
-
-/-- The reciprocal matrices `γ̂^μ = η_μμ γ̂_μ`. -/
-def γhatUp (μ : Fin 4) : Matrix (Fin 4) (Fin 4) ℂ := η μ • γhat μ
-
-/-- The free matrix Dirac equation `iħ γ̂^μ ∂_μ Ψ = m Ψ` for a column spinor field `Ψ`. -/
-def DiracMatrix (m ħ : ℝ) (Ψ : Spacetime → (Fin 4 → ℂ)) : Prop :=
-  ∀ x, ∃ D : Fin 4 → (Fin 4 → ℂ), (∀ μ, HasDerivAt (fun t : ℝ => Ψ (x + t • basis μ)) (D μ) 0) ∧
-    Complex.I • ħ • ∑ μ, (γhatUp μ).mulVec (D μ) = m • Ψ x
 
 /-- The matrix operator `iħ γ̂^μ ∂_μ` becomes `ħ ∇ψ iσ₃ γ₀`. -/
 theorem toSTA_diracOp (ħ : ℝ) (D : Fin 4 → (Fin 4 → ℂ)) :

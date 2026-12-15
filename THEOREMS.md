@@ -5,7 +5,26 @@ Every theorem below is proved and rests only on Lean's standard axioms (`propext
 a definition taken from standard physics (`lienard`, `diracDarwin`) say so. All names live in the
 `Zitter` namespace.
 
-## Spacetime algebra — `STA.lean`
+## Free matrix equation — `FreeDirac.lean`
+
+This derivation imports only the Minkowski coordinates and metric from the project. Assume a
+constant-coefficient first-order Hamiltonian on a nonzero finite-dimensional complex amplitude space,
+complete energy modes on the relativistic mass shell, and the quantum energy and momentum
+substitutions. The necessity argument uses one fixed nonzero mass.
+
+| Theorem | Meaning |
+| --- | --- |
+| `derive_free_dirac` | The free equation has Dirac form, its matrices obey the Minkowski Clifford relations, and at least four components are required |
+| `onShellModes_iff` | On-shell modes span at each momentum iff `H(p)² = (m² + ∑ pᵢ²) 1` |
+| `Relativistic.relations`, `DiracRelations.relativistic` | The dispersion identity forces four pairwise anticommuting involutions. These suffice at every mass |
+| `Relativistic.four_dvd`, `scalar_not_relativistic` | The dimension is a multiple of four, excluding scalar Hamiltonians |
+| `Relativistic.clifford`, `Relativistic.dirac_iff` | `γ⁰ = β`, `γⁱ = βαᵢ` have signature `(+−−−)` and turn Hamiltonian evolution into the Dirac equation in both directions |
+| `standard_relations`, `standard_relativistic`, `gammaOf_standard`, `standard_dirac_iff` | Four components suffice and give exactly the project's Dirac–Pauli equation |
+| `massless_beta_free` | At zero mass, replacing the standard β by zero preserves dispersion and breaks the relations |
+| `columnWave_iff` | For `ħ ≠ 0`, a plane wave solves the evolution equation iff `E v = H(p) v` |
+| `standard_rest_iff` | For `m, ħ ≠ 0`, the standard spin-up rest wave solves the matrix equation iff `E = m` |
+
+## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 
 | Theorem | Meaning |
 | --- | --- |
