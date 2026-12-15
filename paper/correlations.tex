@@ -1,0 +1,550 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\psibar}{\overline{\psi}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ks}{\mathord{\not\mathrel{k}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\title{When can a free Dirac current\\ trace a lightlike helix?}
+\author{Working draft \quad $\cdot$ \quad Lean 4 formalization}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a massive free Dirac wave built entirely from positive energies
+support a circular streamline at light speed? We construct a smooth,
+square-integrable packet with such a streamline at any prescribed radius.
+Its local canonical energy density on the circle is strictly positive
+at every finite time and decays at late times. Two positive-energy
+plane waves alone admit at most two null relative phases. For a pair
+at opposite four-momenta, a null current forces the real canonical
+tensor to vanish. We bound the mean squared flow speed and the time-averaged probability
+in a tube around the ring. Lean checks the mode equations, reduced integrals
+and current identities. The spatial Fourier analysis is given on paper.
+\end{abstract}
+
+\section{What rotates?}
+
+Let $c=1$, use signature $(+,-,-,-)$ and take $m,\hbar>0$. In the rest
+frame of its centre the proposed helix and its tangent are
+\begin{equation}\label{helix}
+ z(\tau)=(\tau,r\cos\theta,r\sin\theta,0),\qquad
+ U(\tau)=(1,-\sin\theta,\cos\theta,0),\qquad
+ \theta=2m\tau/\hbar,\quad r=\hbar/(2m).
+\end{equation}
+Here $\tau$ is the centre's proper time. A null curve itself has no
+proper-time parametrization. We compare four realizations of this geometry.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & Energy content & Where the circle appears\\
+\midrule
+Free spin frame & One positive mode & Two spatial axes\\
+Velocity product & Positive external state & Two-time correlations\\
+Coherent pair & Opposite four-momenta & Zero-stress streamline\\
+Localized packet & Positive continuum & Streamline with energy flow\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row is familiar from Hestenes' spacetime algebra. Hestenes also
+discusses singular Majorana projections \cite[eqs.~49--50]{Hestenes}.
+Colin exhibited luminal helical trajectories in a Majorana guidance law
+\cite[Sec.~2.1.1]{Colin}. Solutions with nonzero current and vanishing
+stress tensor have also been studied as ghost spinors \cite{Ghost}.
+We ask how the Fourier support limits the current and the flow of energy.
+The two-mode results below explain why the continuum construction in
+Section~\ref{packet} needs a separate argument. We make no priority claim.
+
+\newpage
+\section{A constraint for two opposite modes}\label{tensor}
+
+Use commuting complex amplitudes, $\psibar=\psi^\dagger\beta$,
+$\alpha^\mu=(1,\boldsymbol{\alpha})$, and $\gamma^\mu=\beta\alpha^\mu$.
+The two quantities compared throughout are
+\begin{equation}\label{definitions}
+ j^\mu=\psibar\gamma^\mu\psi,\qquad
+ T^\mu{}_\nu=\operatorname{Re}\big(\psibar\gamma^\mu\,\ii\hbar
+                       \partial_\nu\psi\big).
+\end{equation}
+The charge factor is omitted. Equation~\eqref{definitions} fixes the real
+free canonical tensor. We do not quantize the field or assign a vacuum energy.
+
+\begin{theorem}[Opposite four-momenta]\label{main}
+Let $u,v$ be arbitrary constant columns and $k$ a real covector. Suppose
+each term of
+\[
+ \psi(x)=u\,e^{-\ii k_\mu x^\mu/\hbar}+v\,e^{\ii k_\mu x^\mu/\hbar}
+        =U_+(x)+U_-(x)
+\]
+solves the same free matrix Dirac equation
+$\ii\hbar\gamma^\mu\partial_\mu\psi=m\psi$. At every event,
+\begin{equation}\label{factor}
+ \boxed{\displaystyle m T^\mu{}_\nu=(\psibar\psi)\,k^\mu k_\nu .}
+\end{equation}
+In particular $j^\mu j_\mu=0$ at one event implies $T^\mu{}_\nu=0$ there
+for every $\mu,\nu$.
+\end{theorem}
+
+\begin{proof}
+Write $\ks=\gamma^\lambda k_\lambda$. The two mode equations give
+$\ks\psi=m(U_+-U_-)$. Direct differentiation gives
+$\ii\hbar\partial_\nu\psi=k_\nu(U_+-U_-)$.
+Taking the real part in~\eqref{definitions} selects the symmetric product,
+since the Dirac adjoint reverses the order of the gamma matrices. Thus
+\[
+ m T^\mu{}_\nu =
+ \tfrac12 k_\nu\psibar(\gamma^\mu\ks+\ks\gamma^\mu)\psi
+ = k_\nu k^\mu\psibar\psi.
+\]
+In the project's Dirac representation, with entries numbered from zero,
+the vector Fierz identity reads
+\begin{equation}\label{fierz}
+ j^\mu j_\mu=(\psibar\psi)^2+
+  4\big[\operatorname{Im}(\psi_0^*\psi_2+\psi_1^*\psi_3)\big]^2 .
+\end{equation}
+Both terms are nonnegative. A zero sum forces $\psibar\psi=0$, and the
+conclusion follows since $m\ne0$.
+\end{proof}
+
+Lean verifies the derivatives (\lean{column_deriv}), the real contraction
+and factorization (\lean{tensor_factor}), the polynomial identity
+(\lean{current_square}) and the implication (\lean{null_forces_zero_tensor}).
+There is no spin alignment or equal-weight assumption. A quantitative
+consequence is $m^2(T^0{}_0)^2\leq k_0^4 j^\mu j_\mu$. A single normalized
+positive rest mode has $T^0{}_0=m$ (\lean{rest_energy_density}).
+
+\newpage
+\section{An explicit wave and its streamline}
+
+Fix the representation $\beta=\operatorname{diag}(1,1,-1,-1)$ and
+$\alpha_i=\left(\begin{smallmatrix}0&-\sigma_i\\-\sigma_i&0\end{smallmatrix}\right)$
+with the Pauli matrices $\sigma_i$. Boost along $x$ with rapidity $\eta$.
+Put $E=m\cosh\eta$, $p=m\sinh\eta$, $\phi=\arctan(\sinh\eta)$,
+$b=\sin\phi=p/E$ and $c_\phi=\cos\phi=m/E$. Define
+\[
+ u(\phi)=(\cos(\phi/2),0,0,-\sin(\phi/2))^{\mathsf T},\qquad
+ v(\phi)=\alpha_y u(-\phi).
+\]
+The unit column $u(\phi)$ has energy $E$ at momentum $p$.
+Since $\alpha_y$ anticommutes with both $\beta$ and $\alpha_x$, $v(\phi)$
+has energy $-E$ at momentum $-p$ (\lean{rotated_eigen}, \lean{flip_energy}).
+For real amplitudes $a,d$, take
+\[
+ \psi=a u(\phi)e^{-\ii\theta/2}+d v(\phi)e^{\ii\theta/2},\qquad
+ \theta=2(Et-px)/\hbar .
+\]
+Removing a common phase and multiplying the matrices gives, with
+$S=a^2+d^2$, $X=-2ad\sin\theta$ and $Y=2ad\cos\theta$,
+\begin{align}
+ j&=(S+bX,\ bS+X,\ c_\phi Y,\ 0), \label{jpair}\\
+ j^\mu j_\mu&=c_\phi^2(a^2-d^2)^2 .\label{norm}
+\end{align}
+Thus equal weights are necessary and sufficient for zero square in this
+polarization family (\lean{pair_current}, \lean{pair_norm}, \lean{pair_null_iff}).
+Both amplitudes zero give the zero wave. At $a=d=1$, $j^0\geq2(1-|b|)>0$.
+
+\paragraph{The entire field.}
+Let $L$ denote the boost and $e_0=(1,0,0,0)$. For the unit pair Lean checks
+the free PDE and the identity at every event $x$,
+\begin{equation}\label{field}
+ j(x)=\frac{2}{\cosh\eta}\,L U\big((L e_0)\cdot x\big)
+ \qquad\text{(\lean{paired_solution}, \lean{paired_current_field}).}
+\end{equation}
+The prefactor reflects the lab normalization of the columns. Since
+$(L e_0)\cdot Lz(\tau)=\tau$, the curve $Z=Lz$ satisfies
+$\dd Z/\dd\tau=(\cosh\eta/2)j(Z(\tau))$ (\lean{helix_tangent}).
+By Theorem~\ref{main} the tensor vanishes everywhere. Lean also checks the cancellation directly (\lean{paired_zero_tensor}).
+
+\paragraph{Which frequency?}
+Along the centre $x=pt/E$, the relative phase advances at
+$2m^2/(E\hbar)$. Flipping energy at fixed spatial momentum instead gives
+$2E/\hbar$. These rates coincide only at rest (\lean{phase_rates}).
+Boosting both rest modes reverses all four components between the two
+modes. A fixed-momentum velocity operator preserves spatial momentum.
+
+\newpage
+\section{How far does the constraint extend?}
+
+\begin{example}[Two positive energies]\label{counter}
+Set $\hbar=1$ and $m=4$. Take
+\[
+ \psi=(-2,0,0,0)^{\mathsf T} e^{-4\ii t}
+       +(3,0,0,-1)^{\mathsf T} e^{-\ii(5t-3x)} .
+\]
+The dispersion check for the second mode is $5^2=4^2+3^2$. Lean verifies
+each mode and their sum against the free PDE. At the origin
+\[
+ \psi=(1,0,0,-1)^{\mathsf T},\quad
+ \ii\partial_t\psi=(7,0,0,-5)^{\mathsf T},\quad
+ j=(2,2,0,0),\quad T^0{}_0=12 .
+\]
+Thus a null current at a point can coexist with positive energy density
+(\lean{positive_interference}). The support here consists of two distinct
+future-directed four-momenta. This example gives no persistent null helix.
+\end{example}
+
+\paragraph{Why two positive energies cannot sustain the rotation.}
+For any two nonzero positive-energy modes of the same positive mass,
+remove a common phase and write $\psi=u+zv$, $|z|=1$.
+A single mode of energy $E>0$ has $\bar u u=(m/E)u^\dagger u>0$.
+By~\eqref{fierz}, a null current requires $\psibar\psi=0$. Multiplying
+this condition by $z$ gives
+\[
+ (\bar u v)z^2+(\bar u u+\bar v v)z+\bar v u=0.
+\]
+The middle coefficient is strictly positive. Thus at most two distinct
+relative phases can give a null current (\lean{positive_null_phases}).
+Consequently there are at most two null current vectors, too few to trace
+the continuously turning direction in~\eqref{helix}.
+
+\section{The circle in a positive rest state}
+
+Consider instead a rest state supported entirely on the upper two components.
+As in the operator treatment of zitterbewegung \cite{Barut}, keep the full
+four-component operators. Set $A_i=\alpha_i$, $K_i=-\ii\beta A_i$ and
+$\theta=2mt/\hbar$. The Heisenberg velocity and an oscillatory displacement are
+\[
+ V_i(\theta)=A_i\cos\theta-K_i\sin\theta,\qquad
+ \xi_i(\theta)=r(K_i\cos\theta+A_i\sin\theta).
+\]
+Direct differentiation gives $\dd V_i/\dd\theta=\tfrac{\ii}{2}[\beta,V_i]$
+and $\dd\xi_i/\dd t=V_i$ (\lean{heisenberg}, \lean{displacement_deriv}).
+For the spin mixture $\rho_s=\operatorname{diag}((1+s)/2,(1-s)/2,0,0)$,
+$|s|\leq1$, every mean velocity vanishes. Yet
+\begin{equation}\label{correlation}
+ C_{ij}(\theta)=\operatorname{Re}\operatorname{tr}(\rho_s V_i(\theta)A_j),
+ \qquad C_{xy\ {\rm plane}}=
+ \begin{pmatrix}\cos\theta&-s\sin\theta\\s\sin\theta&\cos\theta\end{pmatrix}.
+\end{equation}
+For $s=1$ the columns give precisely the two rotating axes of the rest
+frame in the spacetime-algebra model (\lean{rest_axes}). The first column
+scaled by $r$ gives the radius vector (\lean{radial_correlation}). Reversing
+the spin reverses the rotation. At $s=0$ the first column moves along a line.
+
+For $P_+=(1+\beta)/2$, one has $P_+V_iP_+=0$ but
+$P_+A_i^2P_+=P_+$ (\lean{projection}). A velocity insertion passes through
+the other energy sector. The three diagonal correlations at zero lag sum
+to three. A simultaneous classical velocity with speed at most one has
+sum of squared components at most one (\lean{no_classical_velocity}).
+The circle in~\eqref{correlation} therefore offers no direct assignment
+of three simultaneous velocity components to a particle.
+
+\newpage
+\newpage
+\section{A positive-energy packet with a circular streamline}\label{packet}
+
+The two-mode obstruction has a sharp limitation. A continuum of positive
+energies and directions permits an exact circular streamline. We use
+$\hbar=c=1$ and measure energy in units of the spectral width below.
+
+\begin{theorem}[Prescribed circle]\label{prescribed}
+For any $m,R>0$ there exists a smooth positive-energy solution of the free
+Dirac equation with finite nonzero spatial $L^2$ norm and finite mean energy.
+At each point $(R\cos\phi,R\sin\phi,0)$ of the ring, at every finite time,
+\begin{align}
+ j^\mu&=\frac{2|C|^2}{(1+t^2)^2}(1,-\sin\phi,\cos\phi,0),\label{ringj}\\
+ T^\mu{}_0&=\left(E_0+\frac{2}{1+t^2}\right)j^\mu,\qquad
+ E_0=\sqrt{m^2+4/R^2}.\label{ringe}
+\end{align}
+Here $C\ne0$ is an overall normalization. In particular $\phi=t/R$ gives a
+null streamline with strictly positive energy density.
+\end{theorem}
+
+\paragraph{Construction.}
+Write $p=\sqrt{E^2-m^2}$, $s=pR$, $L=(E+m)R$, and let $n$ be a unit
+spatial direction. On each energy shell use the column
+\[
+ U_E(n)=\left(1,0,-\frac{p n_z}{E+m},
+                  -\frac{p(n_x+\ii n_y)}{E+m}\right)^{\mathsf T}.
+\]
+Its plane wave has energy $E>0$ (\lean{shell_solution} checks the column
+multiplied by $E+m$). For $E=E_0+u$ define
+\begin{equation}\label{packetdef}
+ \psi(t,\mathbf x)=C\int_0^\infty u e^{-u}e^{-\ii Et}
+ \int_{S^2}(a+b n_z^2)\,U_E(n)e^{\ii p n\cdot\mathbf x}
+               \frac{\dd\Omega}{4\pi}\,\dd u .
+\end{equation}
+The real coefficients $a,b$ depend on $E$ and the prescribed radius. The
+goal is to make every shell give the same spinor on the ring.
+
+At azimuth $\phi$ set $v=n\cdot(\cos\phi,\sin\phi,0)$. On the sphere
+$\dd\Omega/(4\pi)=(\dd v/2)(\dd\chi/2\pi)$, where $\chi$ runs around the
+radial axis. At fixed $v$, $n_z^2$ has mean $(1-v^2)/2$. Reflection kills
+the weighted $z$ and azimuthal components of $n$. The radial component is
+$v$, so the upper and fourth entries of the angular integral are
+\[
+ U=\int_0^1 w(v)\cos(sv)\,\dd v,\qquad
+ -\ii e^{\ii\phi}\frac{s}{L}V,\quad
+ V=\int_0^1 v w(v)\sin(sv)\,\dd v,
+\]
+where $w(v)=a+b(1-v^2)/2$. The other entries vanish. We need $U=1$
+and $sV=L$.
+
+\newpage
+\subsection{Matching every shell}
+
+Define
+\[
+ f=\frac{\sin s}{s},\qquad
+ g=\frac{\sin s-s\cos s}{s^3},\qquad D=f^2-3fg+s^2g^2 .
+\]
+Integration gives $U=af+bg$ and $sV=as^2g+b(3g-f)$
+(\lean{angular}). The determinant is $-D$. For $s\geq2$,
+\[
+ 4D\geq f^2+s^2g^2,\qquad
+ 1=(sf)^2+(f-s^2g)^2\leq 2s^2(f^2+s^2g^2).
+\]
+Thus $D\geq1/(8s^2)$ (\lean{det_bound}). Our cutoff ensures $s\geq2$.
+Choose
+\[
+ a=\frac{f+(L-3)g}{D},\qquad b=\frac{s^2g-Lf}{D}.
+\]
+These solve both equations (\lean{match_ring}). Omitting the second angular
+component would already fail at $s=\pi$ (\lean{uniform_misses}).
+
+\paragraph{Time dependence and energy.}
+On the entire ring equation~\eqref{packetdef} now becomes
+\begin{align*}
+ \psi&=C A(t)(1,0,0,-\ii e^{\ii\phi})^{\mathsf T},\\
+ A(t)&=\int_0^\infty u e^{-u-\ii(E_0+u)t}\,\dd u
+      =\frac{e^{-\ii E_0t}}{(1+\ii t)^2}.
+\end{align*}
+The envelope never vanishes at finite time. At fixed spatial azimuth,
+$\ii A'(t)/A(t)=E_0+2/(1+\ii t)$. Its real part gives
+\eqref{ringe}, while direct multiplication gives~\eqref{ringj}.
+Lean evaluates the integral and checks the reduced field, tangent,
+and energy identities for $C=1$ (\lean{spectrum}, \lean{packet_trace},
+\lean{packet_helix}, \lean{ring_energy}).
+
+\paragraph{Spatial localization.}
+The coefficients and their first energy derivatives grow at most
+polynomially by the bound on $D$. In momentum measure
+$\dd^3\mathbf p=pE\,\dd E\,\dd\Omega$, the Fourier amplitude is therefore,
+up to a constant,
+\[
+ {\bf1}_{E\geq E_0}\frac{(E-E_0)e^{-(E-E_0)}}{pE}(a+b n_z^2)U_E(n).
+\]
+Here $p\geq2/R>0$ on the support. The amplitude and every polynomial
+multiple belong to $L^1\cap L^2$. Consequently one can differentiate
+under the integral to obtain a smooth free solution, and Plancherel gives
+finite norm and finite mean energy. The factor $E-E_0$ removes a jump at
+the cutoff, so the weak first momentum derivatives are in $L^2$ even after
+time evolution at fixed finite $t$. The spatial second moment is finite.
+Equation~\eqref{ringj} and continuity imply nonzero norm. This completes
+the proof of Theorem~\ref{prescribed}. \hfill$\square$
+
+\newpage
+\section{How much of the packet moves at light speed?}
+
+For a normalized positive-energy packet let $\rho=j^0$,
+$\mathbf v=\mathbf j/\rho$ away from nodes, and let $\overline E$ be its
+finite mean energy. Use $\dd P=\rho\,\dd^3\mathbf x$ in position space and
+$\dd M=\|\widehat\psi\|^2\dd^3\mathbf p$ in unitary Fourier conventions.
+Define $S=\psibar\psi/\rho$. Values at nodes are immaterial.
+
+\begin{theorem}[Mean squared speed]\label{bulk}
+For $m>0$,
+\[
+ \boxed{\displaystyle\int |\mathbf v|^2\,\dd P
+          \leq 1-\left(\frac{m}{\overline E}\right)^2<1 .}
+\]
+\end{theorem}
+\begin{proof}
+For a positive-energy column $u$ the Dirac Hamiltonian satisfies
+$\{H,\beta\}=2m$, so $u^\dagger\beta u=(m/E)u^\dagger u$.
+Plancherel applied to $\beta$ and convexity of $1/E$ give
+\[
+ \int S\,\dd P=\int \frac{m}{E}\,\dd M\geq\frac{m}{\overline E}.
+\]
+Equation~\eqref{fierz} gives $|\mathbf v|^2+S^2\leq1$. Average this and
+use $\int S^2\,\dd P\geq(\int S\,\dd P)^2$.
+\end{proof}
+
+The ring itself has zero probability at a fixed time under any absolutely
+continuous position law. Its tangent field is exceptional. Tausk and
+Tumulka \cite{Tausk} studied the probability of reaching light speed in
+Bohmian mechanics and gave a circular example with mixed frequencies.
+Our construction prescribes a lower-dimensional set with positive
+frequencies alone. It does not establish a positive probability of
+occupying that set, stability, or experimental preparation.
+
+For $R=1/(2m)$ the cutoff here is $\sqrt{17}\,m$. All the constituent
+energies exceed the rest energy by a substantial amount. This is a cost
+of this construction, not a universal lower bound. The envelope decays
+and the ring can be placed at any radius. There is no selection of a
+preferred scale and no self-confinement.
+
+\paragraph{Verification boundary.}
+The sphere reduction, spatial Fourier estimates and Plancherel steps
+are written proofs. Lean checks the free modes, reduced integrals and
+local observables. The theorem \lean{mean_speed_bound} assumes the
+scalar Plancherel identity. An independent NumPy test integrates the
+full directions and energies at five points and perturbs a coefficient
+(\path{scripts/check_ring.py}).
+
+\newpage
+\section{How long can probability stay near the ring?}
+
+The curve has zero spatial volume. For a more robust test, thicken the
+circle to a solid torus $D$ of minor radius $0<\delta<R$. Its volume is
+$2\pi^2 R\delta^2$. Observe it on any interval $I$ of duration
+$T=2\pi RN$, the time for $N>0$ light-speed turns. The time-averaged
+probability of finding the particle in the tube is
+\[
+ P_D=\frac1T\int_I\int_D\|\psi(t,\mathbf x)\|^2\,\dd^3\mathbf x\,\dd t .
+\]
+For a normalized free positive-energy packet, we obtain
+\begin{equation}\label{tube}
+ \boxed{\displaystyle P_D\leq\frac{\delta^2\langle p E\rangle}{N},
+ \qquad P_D\leq\frac{2\delta\overline E}{\sqrt N}.}
+\end{equation}
+The second estimate only requires finite mean energy. In particular a
+fixed positive fraction cannot stay in the tube for arbitrarily many turns.
+
+\paragraph{Proof.}
+Write $F(\mathbf p)$ for the initial Fourier column in the unitary
+convention, and $p=|\mathbf p|$. First use bounded spectral support.
+The inverse spatial transform has factor $(2\pi)^{-3/2}$. Change variables
+using $\dd^3\mathbf p=pE\,\dd E\,\dd\Omega$ and apply one-dimensional
+Plancherel in time at fixed $\mathbf x$. Cauchy--Schwarz on the sphere gives
+\begin{align*}
+ \int_{\mathbb R}\|\psi(t,\mathbf x)\|^2\,\dd t
+ &=\frac1{4\pi^2}\int_m^\infty(pE)^2
+   \left\|\int_{S^2} F(p n)e^{\ii p n\cdot\mathbf x}\,\dd\Omega\right\|^2\dd E\\
+ &\leq\frac1{\pi}\int_{\mathbb R^3}pE\|F(\mathbf p)\|^2\,\dd^3\mathbf p .
+\end{align*}
+Integrating over $D$ and dividing by $T$ gives the first bound. Spectral
+truncation converges in spatial $L^2$ uniformly in time by unitarity,
+so the bound extends whenever the right side is finite.
+
+Split at $K=\sqrt N/\delta$ and let $L,H$ be the low and high contributions
+to $\overline E$. The low part contributes at most $\delta^2 K L/N$
+by the first bound, since $p\leq E\leq K$. The high part contributes
+at most $H/K$ by conservation of its spatial norm. The squared norm of
+the sum is at most twice the sum of squared norms. This gives the second
+bound (\lean{residence_bound} checks the combination given both estimates).
+
+\paragraph{Example.}
+For $R=1/(2m)$, $\delta=R/10$, $\overline E=5m$ and $N=100$, the second
+bound is $0.05$. This is a bound on an average over the interval.
+Instantaneous probability may be larger. The example specifies a mean
+energy for the estimate, without assuming it for~\eqref{packetdef}.
+
+\newpage
+\section{Can one classical current reproduce the moments?}
+
+Use $\hbar=1$ in this section. In the polarized rest state the mixed
+moment and the diagonal displacement moment satisfy
+\[
+ \frac q2\operatorname{Re}\langle\xi_x V_y-\xi_y V_x\rangle
+ =\frac q{2m},\qquad
+ \tfrac12\langle\xi_i^2\rangle=\frac1{8m^2}.
+\]
+These operator identities (\lean{moments}, \lean{at_any_phase}) reproduce
+the numerical coefficients for the Dirac magnetic moment and Darwin term.
+A derivation of the interaction with an external field would require
+additional physics.
+
+\paragraph{Static test.}
+Take a normalized single-sign charge distribution and a classical flow
+with transverse speed squared $u^2+v^2\leq1$. In coordinates measured in
+units $1/(2m)$ about the chosen centre, spin projection $1/2$ and the
+usual current moment give $g=\langle xv-yu\rangle$. The ratio of the
+isotropic potential-smearing coefficient $\langle R^2\rangle/6$ (physical
+radius $R$) to $1/(8m^2)$ is $D=\langle x^2+y^2+z^2\rangle/3$. Hence
+\[
+ g^2\leq\langle(xv-yu)^2\rangle\leq\langle x^2+y^2\rangle\leq 3D.
+\]
+Lean proves the bound under integrability of the moment and squared radius
+(\lean{moment_bound}). At $g=2$ one needs $D\geq4/3$.
+
+\paragraph{Finite transfer.}
+In Breit kinematics take momenta $\pm Q/2$ along $x$, $w=Q/(2m)$ and
+$\phi=\arctan w$. The same $K_x$ produces
+$u(\phi)=(\cos(\phi/2)-\ii K_x\sin(\phi/2))u(0)$. With unit-norm columns,
+\[
+ F(Q)=u(\phi)^\dagger u(-\phi)=\frac1{\sqrt{1+w^2}},\qquad
+ \ii J(Q)=u(\phi)^\dagger\alpha_y u(-\phi)=\frac{\ii w}{\sqrt{1+w^2}}.
+\]
+These are the two entries of the first column of~\eqref{correlation}
+at $s=1$ and angle $\phi$ (\lean{spinor_circle}, \lean{angle}). Here
+$\phi$ is kinematic. The limit $(1-F(Q))/Q^2\to1/(8m^2)$
+(\lean{electric_limit}) depends on this normalization.
+
+If a common probability law for physical position $X$ and transverse
+velocity $|v|\leq1$ gave $J(Q)=\langle v\sin(QX)\rangle$ and
+$F(2Q)=\langle\cos(2QX)\rangle$, then $2J(Q)^2+F(2Q)\leq1$ by the
+variance bound and double-angle formula. The displayed amplitudes give
+\[
+ 2J(Q)^2+F(2Q)=\frac{2w^2}{1+w^2}+\frac1{\sqrt{1+4w^2}}>1
+ \quad(Q\ne0)
+\]
+(\lean{violation}, \lean{no_common_flow}). At $w=1$ the excess is
+$1/\sqrt5$. This tests a common sampling interpretation of the specified
+matrix elements. They are neither Sachs form factors nor a measurement
+of a charge radius.
+
+\newpage
+\section{Mass, interpretation and scope}
+
+The mass in these formulas is an input. Keeping the same coefficient
+matrices, completeness of the relativistic modes at one positive mass
+implies completeness at every positive mass. For each such mass a
+nonzero standard rest solution exists (\lean{change_mass},
+\lean{every_positive_mass}, \lean{free_mass_not_unique}). Measuring an
+oscillation frequency would determine a scale empirically. Deriving a
+frequency proportional to $m$ does not select its value.
+
+A simple attempt at stabilizing a loop illustrates where a new scale
+enters. In natural units assign a light-speed circulating component
+angular momentum $1/2$ and energy $1/(2R)$, and a neutral spinless
+support energy $\kappa R$. Vary only $R>0$. If $m^2=2\kappa$ and $m>0$,
+\[
+ \frac1{2R}+\kappa R-m=\frac{(mR-1)^2}{2R}.
+\]
+The unique radial minimum is at $R=1/m$, with half the total energy
+in the support. This model attains $g=2$ and $D=4/3$, saturating the
+static bound (\lean{moment_and_smear}). But every positive $m$ can be
+fitted by choosing $\kappa$ (\lean{any_mass}). No independent value of
+$\kappa$ or self-consistent field configuration has been supplied.
+
+\paragraph{What remains open.}
+The opposite-mode construction extends through all space. The packet in
+Section~\ref{packet} has finite spatial norm but fading density on the
+chosen circle. The bounds in~\eqref{tube} leave open the optimal
+residence time at fixed mean energy. Neither construction describes a
+point charge bound by its own electromagnetic field.
+
+\paragraph{Reproducibility.}
+The repository \url{https://github.com/shreeve/zitter} contains the matrix
+derivation, \lean{DiracMatrix}, and the companion modules listed in
+\texttt{THEOREMS.md}. Run \texttt{lake build --wfail} and
+\texttt{lake env lean scripts/Axioms.lean}. The proof audit checks the
+logical dependencies. Physical interpretations and the choice of
+observables remain separate inputs.
+
+\begin{thebibliography}{9}\small
+\bibitem{Hestenes} D. Hestenes, Quantum mechanics of the electron particle-clock,
+\href{https://arxiv.org/abs/1910.10478}{arXiv:1910.10478}.
+\bibitem{Colin} S. Colin, Sub-Compton quantum non-equilibrium and Majorana systems,
+\href{https://arxiv.org/abs/1306.0967}{arXiv:1306.0967}.
+\bibitem{Ghost} E. V. Palesheva, Ghost spinors, shadow electrons and the Deutsch
+Multiverse, \href{https://arxiv.org/abs/gr-qc/0108017}{arXiv:gr-qc/0108017}.
+\bibitem{Barut} A. O. Barut and A. J. Bracken, Zitterbewegung and the internal
+geometry of the electron, \href{https://doi.org/10.1103/PhysRevD.23.2454}
+{Phys. Rev. D \textbf{23}, 2454 (1981)}.
+\bibitem{Tausk} D. V. Tausk and R. Tumulka, Can we make a Bohmian electron
+reach the speed of light, at least for one instant?,
+\href{https://arxiv.org/abs/0806.4476}{arXiv:0806.4476}, Sec.~8.
+\end{thebibliography}
+\end{document}

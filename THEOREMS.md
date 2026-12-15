@@ -21,7 +21,7 @@ substitutions. The necessity argument uses one fixed nonzero mass.
 | `Relativistic.clifford`, `Relativistic.dirac_iff` | `γ⁰ = β`, `γⁱ = βαᵢ` have signature `(+−−−)` and turn Hamiltonian evolution into the Dirac equation in both directions |
 | `standard_relations`, `standard_relativistic`, `gammaOf_standard`, `standard_dirac_iff` | Four components suffice and give exactly the project's Dirac–Pauli equation |
 | `massless_beta_free` | At zero mass, replacing the standard β by zero preserves dispersion and breaks the relations |
-| `columnWave_iff` | For `ħ ≠ 0`, a plane wave solves the evolution equation iff `E v = H(p) v` |
+| `column_deriv`, `columnWave_iff` | For `ħ ≠ 0`, a plane wave solves the evolution equation iff `E v = H(p) v` |
 | `standard_rest_iff` | For `m, ħ ≠ 0`, the standard spin-up rest wave solves the matrix equation iff `E = m` |
 
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
@@ -496,3 +496,68 @@ Postulate P4 is the definition `ZitterInField`.
 | `ring_darwin_third` | **At `r = ħ/2m` the ring gives `ħ²/24m²`, a third of Dirac's, and never equals it** |
 | `zitter_phase_decouples` | **Under P4, `R₀ rotor(ωτ)` is a solution ⇔ `Ṙ₀ = (e/2m) F R₀`: the zitter phase drops out (the dilemma's second horn)** |
 | `point_charge_dilemma` | **Every orbit has `g = 1` and none has Dirac's moment; a ring of radius `ħ/2m` smears by a third of the Darwin term, never the full one (the first horn)** |
+
+## Free mass and classical moment tests
+
+The first row lives in `MassFreedom.lean`. The rest use the `MassAndMoment` namespace
+and units ħ = c = 1. The static comparison assumes spin projection 1/2.
+
+| Theorem | Meaning |
+| --- | --- |
+| `change_mass`, `every_positive_mass`, `free_mass_not_unique` | Complete free modes at one positive mass work at any positive mass with the same coefficients. A nonzero standard rest solution exists at each mass for ħ ≠ 0. |
+| `no_minimum_without_support`, `gap`, `radial_minimum`, `any_mass` | The trial ring with neutral support has a unique radial minimum at R = 1/m for m² = 2κ. Setting κ fits any positive mass. Without support, doubling the radius lowers the energy. |
+| `moment_and_smear` | At that minimum half the energy is neutral. A nonzero loop charge gives g = 2 and 4/3 of Dirac's isotropic Darwin coefficient. |
+| `deficit`, `moment_bound`, `incompatible` | Sum of squares and speed bound give g² ≤ 3D for any normalized single-sign flow with the stated integrability. D is the ratio of classical isotropic smearing to the reference coefficient. |
+
+## Rotating correlations and transition amplitudes
+
+In `CorrelationCircle.lean` names are relative to `Zitter.CorrelationCircle`.
+
+| Theorem | Meaning |
+| --- | --- |
+| `heisenberg`, `displacement_deriv`, `energy_shift` | Rest velocity solves the Heisenberg equation in phase, has an oscillatory primitive for nonzero frequency and is insensitive to a scalar Hamiltonian shift. |
+| `kk`, `ak`, `same_correlation`, `at_any_phase`, `displacement_square`, `displacement_anti` | Displacement and velocity share two-phase products. Simultaneous displacement products and mixed moments are phase-independent. |
+| `zero_mean`, `diagonal`, `xy`, `yx`, `polarization` | Mean velocity vanishes. Transverse correlations are cos θ on the diagonal and ±s sin θ off it for polarization s. |
+| `rest_axes`, `radial_correlation` | For spin up the two columns are the rest frame axes. Scaling the first by the inverse frequency gives the model's radial vector. |
+| `project_pos`, `projection`, `no_classical_velocity` | Projecting each velocity to positive rest energy kills it. The three equal-time second moments each equal one, incompatible with simultaneous bounded classical velocity components. |
+| `moments`, `electric_limit` | Operator moments give q/(2m) and 1/(8m²) in natural units. The latter also comes from the small-transfer curvature of the normalized overlap. |
+| `rotated_eq`, `rotated_eigen`, `spinor_circle`, `angle` | The displacement generator yields a normalized eigenvector. Its Breit overlaps give the same circle at a kinematic angle. |
+
+In `TwoWavelengths.lean` names are relative to `Zitter.TwoWavelengths`.
+
+| Theorem | Meaning |
+| --- | --- |
+| `eigen`, `norm_sq`, `transition` | Direct matrix calculation of the charge and transverse current between normalized positive-energy modes at opposite momenta. |
+| `classical`, `violation`, `no_common_flow` | A single positive probability law with bounded transverse speed obeys 2J(Q)² + F(2Q) ≤ 1. The specified free transition amplitudes violate it for every nonzero transfer. |
+
+## Helical currents and energy-momentum
+
+In `BoostedPair.lean` and `PairTensor.lean` names are relative to `Zitter.CorrelationCircle`.
+The tensor uses the real free canonical bilinear of commuting complex waves.
+
+| Theorem | Meaning |
+| --- | --- |
+| `flip_energy`, `pair_current`, `pair_norm`, `pair_null_iff` | For the specified spinors, the Minkowski square of the current is (m/E)² times the squared weight imbalance. |
+| `boosted_pair`, `null_examples`, `phase_rates` | Unit amplitudes give a nonzero null current in the boosted direction. A single mode does not. The rates 2E and 2m²/E agree only at rest. |
+| `paired_solution`, `paired_current_field`, `helix_tangent` | An exact free PDE solution gives a current proportional to the boosted zitter velocity throughout spacetime. The boosted helix is a streamline. |
+| `opposite_flux`, `paired_zero_tensor`, `rest_energy_density` | Interference cancels in the canonical tensor for opposite four-momenta. The balanced example has zero tensor. A positive rest wave has energy density m. |
+| `current_square`, `tensor_factor`, `null_forces_zero_tensor` | The matrix Fierz identity and m T^μ_ν = (ψ̄ψ) k^μ k_ν imply that a null current forces zero tensor for any massive free ±k pair, pointwise. |
+| `positive_interference` | Two positive-energy modes at mass 4 give current (2,2,0,0) and energy density 12 at the origin. The opposite-four-momentum hypothesis matters. |
+| `positive_null_phases` | For two positive-energy modes of positive mass and nonzero individual densities, at most two relative phases of unit modulus give a null current. |
+
+## Positive-energy packet on a prescribed ring
+
+The following names live in `Zitter.PositiveRing`. Units are ħ = c = 1, with energy
+measured in units of the spectral decay scale. The companion draft supplies the
+three-dimensional spherical reduction and spatial Fourier estimates.
+
+| Theorem | Meaning |
+| --- | --- |
+| `shell_solution` | The positive-energy plane-wave column has nonzero upper entry and solves the free matrix PDE at every momentum on the massive shell. |
+| `angular`, `det_bound` | Integrating the reduced angular weight and its radial moment gives a two-by-two system with determinant magnitude at least 1/(8s²) when s = pR ≥ 2. |
+| `match_ring`, `uniform_misses` | The two adjustable coefficients match the required trace at every such shell. A uniform weight alone fails at s = π. |
+| `spectrum`, `envelope_power` | The energy integral gives exp(−iE₀t)/(1+it)² with squared modulus 1/(1+t²)². |
+| `tangent_current`, `tangent_zero_iff`, `ring_energy` | A nonzero envelope gives a nonzero null current. At fixed azimuth the canonical time column for the given envelope is the current times E₀ + 2/(1+t²). |
+| `packet_trace`, `packet_helix`, `cutoff` | The reduced angular and energy integrals on the ring give a current tangent to the helix and positive energy density at all finite times. E₀ = √(m² + 4/R²) works for any m,R > 0. |
+| `mean_speed_bound`, `speed_examples` | Given the scalar Plancherel relation, probability-weighted mean squared speed is at most 1 − (m/mean energy)². Unit columns realize both local speed endpoints. |
+| `residence_bound` | The two spectral estimates in the paper bound the mean probability in a tube of minor radius δ over N light-speed turns by 2δ times mean energy divided by √N. |
