@@ -23,7 +23,7 @@ private abbrev Pot := Spacetime → Spacetime
 
 variable {ψ : Spinor} {a : Pot} {q m P : ℝ}
 
-private theorem real_quadratic (M : CorrelationCircle.M) (u : Col)
+theorem real_quadratic (M : CorrelationCircle.M) (u : Col)
     (adj : star (M.mulVec u) ⬝ᵥ u = star u ⬝ᵥ M.mulVec u) :
     (star u ⬝ᵥ M.mulVec u).im = 0 := by
   rw [Matrix.star_dotProduct] at adj
@@ -31,7 +31,7 @@ private theorem real_quadratic (M : CorrelationCircle.M) (u : Col)
   simp only [Complex.star_def, Complex.conj_im] at h
   linarith
 
-private theorem current_pair (i : Fin 4) (u d : Col) (b : ℝ) :
+theorem current_pair (i : Fin 4) (u d : Col) (b : ℝ) :
     (star u ⬝ᵥ (currentMatrix i).mulVec (Complex.I • d - b • u)).im =
     columnPair u ((currentMatrix i).mulVec d) := by
   rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_smul, dotProduct_sub,
@@ -47,24 +47,54 @@ private theorem current_div (eq : DiracMatrixA m 1 q a ψ) (hψ : Differentiable
     Complex.smul_im, real_quadratic _ _ (beta_adjoint (ψ x) (ψ x)), smul_zero] at h
   rw [← Finset.mul_sum, h, mul_zero]
 
-private theorem current_line (hψ : Differentiable ℝ ψ) (x : Spacetime) (i : Fin 4) :
-    HasDerivAt (fun s : ℝ => waveCurrent (ψ (x + s • basis i)) i)
-      (2 * columnPair (ψ x) ((currentMatrix i).mulVec (firstD ψ i x))) 0 := by
-  have h := first_line hψ x i
+theorem current_line (hψ : Differentiable ℝ ψ) (x : Spacetime) (i j : Fin 4) :
+    HasDerivAt (fun s : ℝ => waveCurrent (ψ (x + s • basis j)) i)
+      (2 * columnPair (ψ x) ((currentMatrix i).mulVec (firstD ψ j x))) 0 := by
+  have h := first_line hψ x j
   have w := inner_line h (mulVec_line (currentMatrix i) h)
-  have s := columnPair_swap (firstD ψ i x) ((currentMatrix i).mulVec (ψ x))
+  have s := columnPair_swap (firstD ψ j x) ((currentMatrix i).mulVec (ψ x))
   unfold columnPair at s
   rw [alpha_adjoint] at s
   simp only [zero_smul, add_zero, Complex.add_re, s, ← two_mul, current_entry] at w
   exact w
 
-theorem smooth_current (i : Fin 4) : ContDiff ℝ 1 (fun v : Col => waveCurrent v i) := by
+theorem smooth_current_order (n : WithTop ℕ∞) (i : Fin 4) :
+    ContDiff ℝ n (fun v : Col => waveCurrent v i) := by
   simp only [← current_entry]
   apply Complex.reCLM.contDiff.comp (f := fun v : Col => star v ⬝ᵥ (currentMatrix i).mulVec v)
   unfold Matrix.mulVec dotProduct
-  have hs (k : Fin 4) : ContDiff ℝ 1 (fun v : Col => star v k) :=
+  have hs (k : Fin 4) : ContDiff ℝ n (fun v : Col => star v k) :=
     Complex.conjCLE.contDiff.comp (contDiff_apply ℝ (fun _ => ℂ) k)
   fun_prop
+
+theorem smooth_current (i : Fin 4) : ContDiff ℝ 1 (fun v : Col => waveCurrent v i) :=
+  smooth_current_order 1 i
+
+theorem current_derivative (hψ : ContDiff ℝ 1 ψ) (x : Spacetime) (i j : Fin 4) :
+    firstD (fun y => waveCurrent (ψ y) i) j x =
+      2 * columnPair (ψ x) ((currentMatrix i).mulVec (firstD ψ j x)) :=
+  (first_line (((smooth_current i).comp hψ).differentiable one_ne_zero) x j).unique
+    (current_line (hψ.differentiable one_ne_zero) x i j)
+
+theorem current_divergence (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ)
+    (x : Spacetime) : ∑ i, firstD (fun y => waveCurrent (ψ y) i) i x = 0 := by
+  simp_rw [current_derivative hψ]
+  exact current_div eq (hψ.differentiable one_ne_zero) x
+
+/-- The time derivative of a conserved four-current has zero divergence.
+Mixed derivatives commute for C² waves. -/
+theorem current_acceleration (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 2 ψ)
+    (x : Spacetime) : ∑ i, firstD (firstD (fun y => waveCurrent (ψ y) i) 0) i x = 0 := by
+  let j (i : Fin 4) (y : Spacetime) := waveCurrent (ψ y) i
+  have c (i) : ContDiff ℝ 2 (j i) := (smooth_current_order 2 i).comp hψ
+  have d := HasDerivAt.fun_sum (u := Finset.univ) fun i _ => second_line (c i) x 0 i
+  have e (y) : ∑ i, firstD (j i) i y = 0 := current_divergence eq (hψ.of_le (by decide)) y
+  simp only [e] at d
+  have f := d.unique (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+  refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) f
+  rw [second_swap (c i)]
+  exact (first_line ((smooth_partial (c i) 0).differentiable one_ne_zero) x i).unique
+    (second_line (c i) x i 0)
 
 private theorem slice_product : ContDiff ℝ 1 (fun z : ℝ × Space => slice z.1 z.2) := by
   rw [contDiff_pi]
@@ -99,10 +129,10 @@ theorem dirac_continuity (eq : DiracMatrixA m 1 q a ψ) (hψ : ContDiff ℝ 1 ψ
       ((smooth_current _).comp hψ).differentiable one_ne_zero
     unfold profile
     rw [pd_slice c]
-    exact (first_line c (slice t x) i.succ).unique (current_line d _ _)
+    exact (first_line c (slice t x) i.succ).unique (current_line d _ _ _)
   simp_rw [p]
   unfold profile
-  rw [ht.unique (current_line d _ _)]
+  rw [ht.unique (current_line d _ _ _)]
   have h := current_div eq d (slice t x)
   rw [Fin.sum_univ_succ] at h
   exact h

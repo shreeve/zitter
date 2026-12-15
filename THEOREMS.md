@@ -797,3 +797,31 @@ return of total momentum density. All measurements use common units.
 | `mass_distance_iff`, `mass_interval_iff`, `recurrent_mass_interval` | On return at positive mass, e = abs(E) gives e+F < Ω and W₊−W₋ < 2m < W₊+W₋ with W± = √((Ω±e)²−F²). This inverts the necessary inequality. |
 | `mass_interval_examples` | In the algebraic test (e,F,Ω) = (1,1,3) admits 3/2 and 2, and excludes 1 and 3. No solution existence assumed. |
 | `beta_sector_entries`, `beta_sector_weights`, `returning_beta_rates` | Upper and lower weights (1±s)/2 are positive. On return their signed kinetic means are ±m − F/(1±s), with difference 2m + 2sF/(1−s²). |
+
+## Can a charged wave keep an exact relative rate?
+
+Set ħ and the speed of light to one. The wave and potential are C². Test
+p₀ψ = cψ + dβψ on all space for 0 < t < P. The real number c can be
+chosen separately at each event, and d is a single nonzero real
+constant. Write ψ = (u,v) for its two halves, z = u†v, s = Im z,
+ρ = ψ†ψ, σ = ψ†βψ, j for the spatial current and L for the displacement
+flux. A dot is a time derivative. The coupled results require q ≠ 0.
+
+| Theorem | Meaning |
+| --- | --- |
+| `current_divergence`, `current_acceleration`, `rate_density`, `rate_current`, `rate_displacement` | Continuity and its time derivative, with ρ̇ = 0, j̇ = −4dL and L̇ = dj under the clock law. |
+| `rate_divergence`, `relative_rate_scalar` | Continuity implies div L = 0 and cσ = (m−d)ρ. |
+| `zero_shift_local`, `shift_annihilator`, `relative_clock_scalar`, `relative_clock_energy` | Zero common rate on a patch forces vacuum by Gauss. At d = m ≠ 0 the scalar is zero. With stress decay and momentum-density return the energy would vanish. |
+| `sectorOverlap_examples`, `overlap_line`, `overlap_turn`, `clock_wronskian` | z rotates at 2d and ṡj − sj̇ is static. |
+| `shifted_overlap`, `smooth_shifted_overlap` | The product g = cs has a C¹ representative, even at zeros. Its time independence follows by exchanging the two sectors in the displacement identity. |
+| `weighted_commutator`, `weighted_projection` | Apply the time-space commutator to a weighted law. Only derivatives of s and g are needed. |
+| `cubic_harmonic`, `harmonic_coefficients`, `gauss_harmonic` | A linear harmonic cubed cannot be built from products of linear and affine harmonics on any open arc unless it vanishes. Three samples give spatial regularity of the coefficients. |
+| `relative_clock_orthogonal`, `relative_clock_null` | With S = qρs the field S²Fᵢ₀ is an affine harmonic, but its divergence test gives a cubic. Thus z = 0 and for d = m the four-current has zero Minkowski square. No spatial integrability needed. |
+| `sectorFlip_examples`, `sectorFlip_twice`, `sector_link`, `sector_ratio`, `local_square_root`, `local_sector_root` | For both weights positive there is a local smooth h with Jv = h²u, J(a,b) = (conj b,−conj a). The fourth power of the norm of hu equals the product of the weights. |
+| `flip_action`, `project_action`, `paired_actions`, `free_intermediate`, `clock_free_patch` | The opposite signs of the connection cancel. The intermediate wave satisfies the free spatial Dirac equation locally. |
+| `laplacian_examples`, `free_harmonic`, `free_density_laplacian` | Each component is harmonic. The density Laplacian is twice the squared gradient. |
+| `test_laplacian`, `scaled_laplacian`, `laplacian_zero`, `laplacian_chain`, `no_integrable_root` | Test √(1+T) − 1 for the product T of sector weights. The local root is subharmonic away from zeros. Its integrability forces T = 0 everywhere. |
+| `clock_product_zero`, `pure_patch_zero`, `clock_closed_density`, `relative_clock_vacuum`, `no_relative_clock` | Integrable density at any one time, including either endpoint, forces vacuum on the slab. This excludes the law at any finite nonzero charge, for any mass and duration P > 0. |
+| `coherence_examples`, `coherence_phase`, `clockSignal_phase`, `clock_readout_iff`, `clock_readout_rates`, `no_density_matrix_clock` | With D = ψψ† the test i∂ₜD = d[β,D] is independent of the shared phase. It implies the kinetic law even at nodes. |
+| `nonzero_clock_arm`, `two_clock_readings` | Two event and entry choices suffice, fixed before trying d. One of the two absolute residuals is at least ε times abs(d) for some solution-dependent ε > 0. |
+| `paired_rest_clock`, `paired_rest_current`, `paired_readout`, `signal_examples`, `normalized_clock_trial` | The free pair passes at d = m and has infinite spatial norm. A smooth normalized envelope can preserve the clock law and fails the coupled test. |

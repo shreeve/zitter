@@ -126,7 +126,7 @@ theorem displacementFlux_smooth (i : Fin 3) : ContDiff ℝ 1 (displacementFlux i
     Complex.conjCLE.contDiff.comp (contDiff_apply ℝ (fun _ => ℂ) k)
   fun_prop
 
-private theorem displacement_line {u : ℝ → Col} {d : Col} (i : Fin 3)
+theorem displacement_line {u : ℝ → Col} {d : Col} (i : Fin 3)
     (h : HasDerivAt u d 0) :
     HasDerivAt (fun s => displacementFlux i (u s)) (columnPair (u 0) ((K i).mulVec d)) 0 := by
   have w := (inner_line h (mulVec_line (K i) h)).div_const 2

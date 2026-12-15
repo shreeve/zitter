@@ -24,7 +24,6 @@ private abbrev Pot := Spacetime → Spacetime
 
 variable {ψ : Spinor} {a : Pot} {q m P : ℝ}
 
-
 private abbrev β₀ := CorrelationCircle.B
 variable {c d : ℝ}
 
@@ -55,7 +54,7 @@ private theorem beta_pair (u v : Col) :
   rw [w, z, columnPair_smul, columnPair_add, columnPair_smul, columnPair_add, columnPair_smul]
   exact ⟨rfl, by ring⟩
 
-private theorem beta_weights (u : Col) :
+theorem beta_weights (u : Col) :
     waveCurrent (plus.mulVec u) 0 = (1/2) * (waveCurrent u 0 + scalarDensity u) ∧
     waveCurrent (minus.mulVec u) 0 = (1/2) * (waveCurrent u 0 - scalarDensity u) := by
   have h := beta_pair u u

@@ -23,7 +23,6 @@ private abbrev Pot := Spacetime → Spacetime
 
 variable {ψ : Spinor} {a : Pot} {q m P : ℝ}
 
-
 private abbrev β₀ := CorrelationCircle.B
 variable {c d : ℝ}
 
@@ -106,7 +105,6 @@ theorem clock_commutator (eq : DiracMatrixA m 1 q a ψ)
   rw [spatialAction, sub_neg_eq_add, ← sub_eq_add_neg]
   exact w
 
-
 /-- A wave that lies locally in a single β eigenspace would have
 zero spatial Dirac action there. The argument works even at nodes. -/
 theorem pure_kinetic_time (eq : DiracMatrixA m 1 q a ψ) (diff : Differentiable ℝ ψ)
@@ -140,5 +138,66 @@ theorem pure_kinetic_time (eq : DiracMatrixA m 1 q a ψ) (diff : Differentiable 
   rw [u] at h ⊢
   linear_combination (norm := module) (1/2:ℝ) • h + (1/2:ℝ) • y
 
+private theorem derivative_contraction (w : Fin 4 → ℝ) (v : Col) :
+    β₀.mulVec (∑ i, (currentMatrix i).mulVec (w i • (Complex.I • v))) =
+      w 0 • (Complex.I • β₀.mulVec v) -
+        ∑ i : Fin 3, w i.succ • (K i).mulVec v := by
+  rw [Fin.sum_univ_succ, current_entries 0, Matrix.cons_val_zero, Matrix.one_mulVec,
+    Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_sum,
+    sub_eq_add_neg, ← Finset.sum_neg_distrib]
+  refine congrArg (fun a : Col => w 0 • (Complex.I • β₀.mulVec v) + a) ?_
+  apply Finset.sum_congr rfl
+  intro i _
+  have z : currentMatrix i.succ = A i := by rw [current_entries]; fin_cases i <;> rfl
+  rw [z, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_smul,
+    Matrix.mulVec_mulVec, K, Matrix.smul_mulVec, neg_smul, smul_neg, neg_neg]
+
+set_option maxHeartbeats 600000 in
+-- The identity contracts the differentiated wave in all four directions.
+/-- A weighted version allows a spatially and temporally varying
+common shift. Here w is the derivative of the shifted product less
+the shift times the derivative of the weight. -/
+theorem weighted_commutator (eq : DiracMatrixA m 1 q a ψ)
+    (ha : ContDiff ℝ 1 a) (hψ : ContDiff ℝ 2 ψ)
+    (p : kineticColumn q a ψ 0 x = c • ψ x + d • β₀.mulVec (ψ x))
+    {s : ℝ} {w : Fin 4 → ℝ}
+    (der : ∀ i, s • kineticColumn q a (kineticColumn q a ψ 0) i x =
+      s • (c • kineticColumn q a ψ i x + d • β₀.mulVec (kineticColumn q a ψ i x)) +
+        w i • (Complex.I • ψ x)) :
+    s • (∑ i : Fin 3, (q * strength a i.succ 0 x) • (K i).mulVec (ψ x)) =
+      s • ((2*d) • spatialAction q a ψ x) +
+      (w 0 • (Complex.I • β₀.mulVec (ψ x)) -
+        ∑ i : Fin 3, w i.succ • (K i).mulVec (ψ x)) := by
+  let T := kineticColumn q a ψ 0 x
+  let H := spatialAction q a ψ x
+  let V := c • (T - H) + d • β₀.mulVec (T + H)
+  have br : β₀.mulVec (V - m • β₀.mulVec T) = (2*d) • H := by
+    refine balance_rates _ _ _ _ p (spatialAction_time eq (hψ.differentiable (by decide)) x) ?_
+    unfold V
+    module
+  have r := congrArg (fun u : Col => s • u) (dirac_transport eq ha hψ x 0)
+  rw [Finset.smul_sum] at r
+  conv_lhs at r =>
+    arg 2
+    ext i
+    rw [← Matrix.mulVec_smul, der, Matrix.mulVec_add]
+  rw [Finset.sum_add_distrib] at r
+  have e : (∑ i, (currentMatrix i).mulVec
+      (s • (c • kineticColumn q a ψ i x + d • β₀.mulVec (kineticColumn q a ψ i x)))) = s • V := by
+    have v := contract_rates (fun i => kineticColumn q a ψ i x) c d
+    have h : (∑ i, (currentMatrix i).mulVec
+        (c • kineticColumn q a ψ i x + d • β₀.mulVec (kineticColumn q a ψ i x))) = V := by
+      rw [v]
+      unfold V T H spatialAction
+      rw [sub_neg_eq_add, ← sub_eq_add_neg]
+    rw [← h, Finset.smul_sum]
+    exact Finset.sum_congr rfl fun i _ => Matrix.mulVec_smul _ _ _
+  rw [e] at r
+  rw [← contracted_field, ← br, ← derivative_contraction, Matrix.mulVec_sub]
+  have r' := congrArg β₀.mulVec r
+  conv_lhs at r' => rw [Matrix.mulVec_add, Matrix.mulVec_smul]
+  conv_rhs at r' => rw [Matrix.mulVec_smul, Matrix.mulVec_add]
+  unfold T
+  linear_combination (norm := module) -r'
 
 end Zitter.SelfField

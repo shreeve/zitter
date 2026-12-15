@@ -45,9 +45,11 @@ measurement gives a quantitative gap under a bound on the spatial
 action. For coupling at most $1/137$, a return with time-averaged
 rms charge radius at most $1/(2m)$ requires rms kinetic time
 momentum above $2.405m$, regardless of the return time.
-Gauss's law excludes two constant kinetic time rates in the
-rest projections. This makes the variance inequality strict
-and yields an open interval for the mass from three time averages.
+A strict variance inequality gives an open mass interval from
+three averages. Even if both rest projections share a freely
+varying phase rate, no nonzero constant difference is possible
+over any open time interval at finite nonzero charge. Two local
+density-matrix readings suffice to reject all such rates.
 At energy magnitude $m$ the accumulated
 trace gap grows at least logarithmically under a uniform bound on
 the mean squared spatial Dirac action. We obtain a strict energy
@@ -1293,6 +1295,243 @@ not be frequencies of a periodic motion. Lean checks
 \lean{beta_sector_entries}, \lean{beta_sector_weights},
 \lean{kinetic_time_mean} and \lean{returning_beta_rates}.
 
+\section{Can both rates drift together?}\label{relativeclock}
+
+Imagine two hands on a dial that is itself turning. One can
+measure their relative rotation without knowing what turns the
+dial. Here the hands are the upper and lower two-component
+columns $u,v$ of $\Psi$ in the standard Dirac representation.
+The proposed law is
+\begin{equation}\label{relativelaw}
+ \forall (t,x)\in(0,\tau)\times\R^3\quad
+ \exists c\in\R,\qquad p_0\Psi=c\Psi+d\beta\Psi .
+\end{equation}
+Each whole column is required to evolve by a phase at that point
+in space. The common shift $c$ may vary arbitrarily with $t,x$.
+Only the difference $2d$ is fixed. A single Fourier component
+of the current would be much weaker information.
+
+\begin{theorem}\label{relativezero}
+Let $\tau>0$, $q\ne0$ and $d\ne0$. For any real $m$, let
+$\Psi,A$ be a $C^2$ solution of \eqref{full}. If
+\eqref{relativelaw} holds and $\rho$ is integrable on one
+spatial slice at any time in $[0,\tau]$, then $\Psi=0$
+throughout the closed slab. In particular no finite nonzero
+charge is possible. This includes $d=m\ne0$.
+\end{theorem}
+
+There is no return condition, bound on the field energy, spatial
+moment or minimum duration. We give the proof in three steps.
+The Maxwell input used in it is Gauss's law.
+
+\subsection{What the clock holds fixed}
+
+Write $z=u^\dagger v$, $s=\operatorname{Im}z$, with $s$ now
+a pointwise quantity. The shared phase cancels from the
+bilinears. Direct differentiation gives
+\begin{equation}\label{relativeflow}
+ \dot\rho=0,\qquad \dot{\bj}=-4d L,\qquad
+ \dot L=d\bj,\qquad \dot z=2\ii d z .
+\end{equation}
+The density at every spatial point is constant up to the
+endpoints by continuity. Thus integrability holds at every time.
+Differentiating charge conservation shows $\nabla\cdot L=0$.
+Substitute $H_s\Psi=c\Psi+(d-m)\beta\Psi$ into \eqref{fluxid}
+to get the balance
+\begin{equation}\label{ratebalance}
+ c\sigma=(m-d)\rho,\qquad
+ \sigma=|u|^2-|v|^2 .
+\end{equation}
+
+Already on a small open patch, $d=m\ne0$ forces $\sigma=0$.
+Otherwise $c=0$ near a point with $\rho>0$. The commutator in
+Theorem~\ref{nofixed} then makes the electric field vanish there,
+inconsistent with Gauss's law. In particular a return under the
+stress hypotheses would require zero total energy. Lean checks
+\lean{relative_rate_scalar}, \lean{relative_clock_scalar} and
+\lean{relative_clock_energy}. The following argument also covers
+zero energy and arbitrary $d\ne0$.
+
+Let $X(u,v)=(v,u)$ and $U=1+\ii X$. The constant matrix $U$
+commutes with every $\alpha^i$. Apply the displacement divergence
+identity to $U\Psi$. The matrices $U^\dagger\mathsf K_i U$ are
+block diagonal, so their expectations are static. Also
+$(U\Psi)^\dagger\beta U\Psi=-4s$ and
+$\operatorname{Re}((\beta U\Psi)^\dagger U\beta\Psi)=0$.
+The divergence is therefore $-4cs$. It follows that
+\[
+ g=cs,\qquad W_i=\dot s\,j^i-s\dot j^i
+\]
+are time independent. For $W_i$ this follows from
+\eqref{relativeflow}, since both factors solve the same
+oscillator equation. The function $g$ has a $C^1$ representative
+even at nodes. Use the imaginary part of $u^\dagger$ paired
+with the lower half of $p_0\Psi-d\beta\Psi$. This construction
+requires no regularity of $c$
+(\lean{overlap_turn}, \lean{smooth_shifted_overlap},
+\lean{clock_wronskian}).
+
+\subsection{A missing third harmonic}
+
+Use the weighted equation
+$s(p_0\Psi-d\beta\Psi)=g\Psi$. The product rule in the
+commutator proof contributes the coefficients
+$w_\mu=\partial_\mu g-c\,\partial_\mu s$. After multiplication
+by $\beta$ the new column is
+$\ii w_0\beta\Psi-\sum_i w_i\mathsf K_i\Psi$.
+Its real projection onto $\mathsf K_i\Psi$ gives
+\[
+ s q F_{i0}\rho=4dcsL_i-w_0 j^i-w_i\rho .
+\]
+Multiplying by $q\rho s$ and using $\dot g=0$ yields, for
+$S=q\rho s$,
+\begin{equation}\label{harmonicfield}
+ V_i:=S^2F_{i0}
+ =q\rho\big[gW_i+\rho(g\partial_i s-s\partial_i g)\big].
+\end{equation}
+The identity holds also at $S=0$. In particular no derivative
+of $c$ and no division by $s$ enters this calculation.
+
+At a fixed spatial point, use $\theta=2d(t-t_*)$ with
+$0<t_*<\tau$. The function $S$ is linear in $\cos\theta$ and
+$\sin\theta$. The $V_i$ are affine functions of the same two
+arguments. Their spatial derivatives have the same form.
+Indeed the three coefficients can be recovered linearly from
+the values at $0,\delta,-\delta$ for any sufficiently small
+$\delta>0$. These values are $C^1$ in space by the left side of
+\eqref{harmonicfield}. Thus we need no second derivative of $g$.
+
+Now apply Gauss's law without dividing out the weight,
+\begin{equation}\label{cubicgauss}
+ -q\rho S^3=\sum_i\big[S\partial_i V_i-2V_i\partial_i S\big].
+\end{equation}
+The right side contains at most second harmonics. A nonzero
+sinusoid cubed always has a third harmonic. Equality on any
+open arc implies equality of the trigonometric polynomials
+everywhere. Only those polynomials are continued. At positive
+density we conclude $S=0$, so $s=0$ throughout the interval.
+Then $\dot s=2d\operatorname{Re}z$ gives $z=0$. At a node the
+same conclusion holds directly. We have proved
+\[
+ u^\dagger v=0
+\]
+without any spatial integrability assumption. For $d=m\ne0$
+the identity $\rho^2-|\bj|^2=\sigma^2+4s^2$ would now make
+the current null. The formal steps include
+\lean{weighted_commutator}, \lean{weighted_projection},
+\lean{cubic_harmonic}, \lean{gauss_harmonic},
+\lean{relative_clock_orthogonal} and \lean{relative_clock_null}.
+
+\subsection{Why the remaining wave cannot be localized}
+
+Set $N_+=|u|^2$, $N_-=|v|^2$ and $T=N_+N_-$. Work near a point
+with $T>0$. For the antilinear map
+$J(a,b)=(\bar b,-\bar a)$, orthogonality gives
+\[
+ Jv=h^2u,\qquad
+ h^2=\frac{\overline{u_1v_2-u_2v_1}}{N_+},\qquad
+ v=-\bar h^2 Ju .
+\]
+A $C^2$ square root $h$ exists locally since the ratio is
+nonzero. No global phase or branch choice is required.
+
+In our representation $\alpha^i$ has off-diagonal blocks
+$-\sigma_i$ with the Pauli matrices $\sigma_i$. Let
+$D_q=\bs\cdot(\ii\nabla+q\bA)$ for the upper spatial components
+$\bA=(A^1,A^2,A^3)$. Flipping by $J$ reverses the sign of the
+connection. The two equations and \eqref{ratebalance} give
+\[
+ D_q u=(c+m-d)v,\quad D_{-q}Jv=(c+d-m)Ju,\quad
+ c+d-m=(c+m-d)|h|^4.
+\]
+Consequently
+\begin{equation}\label{clockcancellation}
+ 2hD_0(hu)=h^2D_q u+D_{-q}(h^2u)=0 .
+\end{equation}
+The first equality cancels opposite connections and the second
+cancels the mass terms. The intermediate column $hu$ is harmonic
+since $D_0^2=-\Delta$. Its density $b=|hu|^2$ satisfies
+$b^2=T$ and $\Delta b=2|\nabla(hu)|^2\geq0$. Lean proves these
+local identities in \lean{local_sector_root}, \lean{paired_actions},
+\lean{free_intermediate}, \lean{clock_free_patch},
+\lean{free_harmonic} and \lean{free_density_laplacian}.
+
+To pass through zeros take the global $C^2$ function
+$G=\sqrt{1+T}-1$. It is integrable because
+$0\leq G\leq\sqrt T\leq\rho/2$. Wherever $T>0$,
+\[
+ \Delta G=\frac{b}{\sqrt{1+b^2}}\Delta b+
+            \frac{|\nabla b|^2}{(1+b^2)^{3/2}}\geq0 .
+\]
+The inequality extends by continuity and is immediate inside the
+zero set. Test against a nonnegative smooth cutoff $\chi(x/R)$
+equal to one near the origin. Two integrations by parts bound
+the integral of $\chi(x/R)\Delta G$ by
+$R^{-2}\|\Delta\chi\|_\infty\|G\|_1$. Letting $R$ increase forces
+$\Delta G=0$ pointwise. Thus $\nabla G=0$ where $T>0$, and also at
+zeros by minimality. The only integrable constant on $\R^3$ is
+zero. Hence $T=0$ everywhere (\lean{laplacian_zero},
+\lean{no_integrable_root}, \lean{clock_product_zero}).
+
+Near any remaining nonzero point only one sector can occur,
+by continuity. The spatial operator exchanges sectors. Hence
+$H_s\Psi=0$ locally and $p_0\Psi=m\beta\Psi$. The fixed-rate
+commutator now forces the electric field to vanish locally,
+again contradicting Gauss's law. This proves
+Theorem~\ref{relativezero}, including the endpoints by continuity
+(\lean{pure_patch_zero}, \lean{relative_clock_vacuum},
+\lean{no_relative_clock}).
+
+\subsection{Two local readings suffice}
+
+Let $D=\Psi\Psi^\dagger$, $Y=\ii\partial_tD$ and $C=[\beta,D]$.
+The proposed law implies $Y=dC$, independently of the potential
+and of any common phase. Conversely, this matrix identity means
+$w\Psi^\dagger=\Psi w^\dagger$ for $w=p_0\Psi-d\beta\Psi$.
+Thus $w$ is a real multiple of $\Psi$ wherever $\Psi\ne0$.
+The diagonal entries are static, so at a node on the interval
+the time derivative also vanishes (\lean{clock_readout_iff},
+\lean{clock_readout_rates}, \lean{no_density_matrix_clock}).
+
+\begin{theorem}\label{tworeadings}
+For $q\ne0$, $\tau>0$, suppose the $C^2$ fields solve
+\eqref{full} and have finite nonzero charge integral on one
+slice in $[0,\tau]$. Then there are two
+choices of event and matrix entry inside the slab and an
+$\epsilon>0$ such that, simultaneously for every real $d$,
+\[
+ \max_{k=1,2}|Y_k-dC_k|\ \geq\ \epsilon |d|.
+\]
+The choices may coincide. They depend on the wave and interval.
+\end{theorem}
+
+\begin{proof}
+Some entry of $C$ is nonzero, since otherwise only pure sectors
+would occur. Pick a real or imaginary component of that entry
+with value $b\ne0$ and denote the same component of $Y$ by $a$.
+If $a=0$, use that entry twice with $\epsilon=|b|$.
+Otherwise Theorem~\ref{relativezero} supplies a second entry
+with $Y_2\ne(a/b)C_2$. Then
+\[
+ d(bY_2-aC_2)=a(Y_2-dC_2)-(a-db)Y_2 .
+\]
+The triangle inequality gives the claim with
+$\epsilon=|bY_2-aC_2|/(|a|+|Y_2|)$
+(\lean{nonzero_clock_arm}, \lean{two_clock_readings}).
+\end{proof}
+
+These readings are values and derivatives of the full classical
+density matrix. The proof supplies no universal instrumental
+resolution. The original free pair at rest really has current
+$2(1,-\sin(2mt),\cos(2mt),0)$ and passes the entry test at
+$d=m>0$. It fills all space. A smooth spatial envelope can give
+that clock unit charge and preserve the rate difference. Such
+a trial cannot solve the coupled equations
+(\lean{paired_rest_current}, \lean{paired_rest_clock},
+\lean{paired_readout}, \lean{normalized_clock_trial}).
+The test does not exclude a $2m$ oscillation in an individual
+observable or a general superposition of two frequencies.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -2394,6 +2633,10 @@ model. The Lean development separates the following levels of proof.
  strict energy theorems. Smoothness, decay and the stated return,
  stress, action or virial conditions enter explicitly where used.
  None of these proofs uses a stationary test.
+ \item The relative-rate proof and the two-entry bound are
+ formalized from the coupled equations, $C^2$ regularity and
+ a finite nonzero charge integral at one time. Neither a global
+ square root nor smoothness of the shared shift is assumed.
  \item The stationary proofs use the real Hilbert-space balance
  \lean{Balance}. In it $\psi,\beta\psi,T\psi,V\psi$ are vectors.
  The stationary equation, normalization, anticommutation expectation,

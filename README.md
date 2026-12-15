@@ -66,6 +66,23 @@ $$(W_+ - W_-)/2 < m < (W_+ + W_-)/2.$$
 The width W− is positive. Setting it to zero would give m² = eΩ.
 The field equations exclude that shortcut under these assumptions.
 
+**What if both hands of the clock drift together?** Let the upper
+and lower two-component waves turn at rates c+d and c−d. Allow c to
+vary freely in space and time. A nonzero constant difference 2d is
+still impossible for the whole wave, even briefly. This uses the
+classical C² Maxwell–Dirac equations, nonzero coupling, and a finite,
+nonzero charge integral at just one time. It covers 2m at positive
+mass and leaves open oscillations of individual observables.
+
+The test can be made using the local density matrix alone. Its
+entries compare pairs of wave components and cancel any shared
+phase. For each wave and interval there exist two entries at
+chosen space-time points whose time derivatives jointly rule out
+every nonzero constant d. The points and sensitivity can depend on
+the wave. The original free pair passes this clock test and fills
+all space. A smooth envelope can give it unit charge and preserve
+its timing, but cannot turn it into a coupled solution.
+
 **A pulsing wave has a test of its own.** If the total momentum density returns once,
 zero bare mass forces zero signed total energy. At positive bare mass m, a charged
 normalized wave with such a return has absolute energy strictly below m. Even without
@@ -189,6 +206,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Spatial action** | The squared Euclidean column norm of Hₛψ = −∑ᵢ αⁱpᵢψ is integrable on the slabs considered. The uniform bound means its integral is at most L times the duration for fixed finite L > 0. | pᵢ is the covariant momentum. This is extra regularity. The weighted growth estimate needs only integrability on finite slabs. The logarithmic growth and moving-ball limit use the uniform bound. The half-charge and single-reading comparisons explicitly impose a mean at most m². |
 | **Rate tests** | A fixed kinetic rate in each rest projection means p₀ψ = cψ + dβψ with real constants c,d locally about every point of one normalized slice. Use the C² Dirac and Maxwell inputs with q ≠ 0. | An excluded time law, with no energy, stress decay, duration or size assumption. The strict kinetic bound on a slab also takes finite action. The statements in terms of energy use the time-dependent stress hypotheses. |
 | **Inverse mass measurements** | The calibrated pairing uses the time derivative and scalar potential in fixed units, ħ = 1, known coupling, unit charge and finite spatial action over positive time. The aggregate measurements are the signed energy, mean field energy, rms kinetic time momentum and, without a return, mean scalar. | Exact pairing uses only the Dirac equation. The strict intervals and signed rate comparison use the coupled inputs, q ≠ 0 and the indicated return where required. The interval tests are necessary conditions. |
+| **Relative rate test** | For C² coupled fields, q ≠ 0 and any real mass, test p₀ψ = cψ + dβψ at all spatial points on an open time interval of positive length. Only d ≠ 0 is constant. A real c can be chosen separately at each event. | Integrable density on any one slice, including an endpoint, forces the wave to vanish on the whole slab. A nonzero finite charge integral excludes the law. No stress decay, recurrence, frequency spectrum, finite field energy or spatial moment is required. The optional energy comparison uses the usual stress and return inputs. |
 | **Magnetic uncertainty** | Unit charge, real minimally coupled potential of class C¹, C² spinor, finite electromagnetic energy and squared spatial Dirac action on the slice or slab. The radius version requires an integrable spatial second moment on the relevant slices. | R bounds the time average of the slice rms radii, using any integrable upper envelope with a center on almost every slice. No equation of motion for the centers. The smooth detector version requires no spatial moment. |
 | **Kinetic time momentum** | Ω² is the mean of the squared norm of p₀ψ on the slab. The time-dependent Dirac equation makes finiteness equivalent to finite mean squared spatial action. Return tests use the time-dependent energy inputs, positive m and return of T⁰ⁱ. | The numerical tests take a ≤ 1/137. The comparisons at R ≤ 1/(2m) separately test return, Ω ≤ 2m or mean squared spatial action ≤ m². The one-instant comparisons assume return by π/m, mean squared action ≤ m² and either U₀(2m) ≥ 1/2 or initial rms radius ≤ 1/(2m). None of these rate or size assumptions follows from a beat frequency. |
 | **Initial reading and elapsed time** | For the mass bound take a normalized wave, m > 0, initial weighted reading at least 1/2 at k > 0, momentum-density return after τ > 0 and mean squared spatial action at most m² on that interval. The nine ppm test also prescribes k = 2m, mτ ≤ π and a ≥ 1/138. | These are comparison inputs. The general finite-time estimate requires only integrable action up to τ. Its linear form uses a bound L ≥ 0 on the separate averages over (t,4t] for t = r,4r,…,4ⁿ⁻¹r, with 0 < r and 4ⁿr ≤ τ. It can use the signed virial change in place of a return. |
@@ -233,6 +251,10 @@ out every choice in a stated class.
 | Strict scalar and variance bounds for charged waves | `pure_kinetic_time`, `mean_scalar_strict`, `kinetic_residual`, `kinetic_variance_strict`, `field_variance_strict` | Theorem | rate tests |
 | A calibrated wave determines m, while aggregate measurements give strict mass bounds | `kinetic_mass_reading`, `same_history_same_mass`, `finite_mass_interval`, `recurrent_mass_interval`, `mass_interval_examples` | Theorem | inverse mass measurements |
 | Both signed sector means fall below their rest values, with difference 2m exactly at E = 0 | `beta_sector_weights`, `kinetic_time_mean`, `returning_beta_rates` | Conditional | positive m and return of the momentum density, q ≠ 0 |
+| A rigid relative clock would force orthogonal sectors, with lightlike or zero current at 2m | `relative_rate_scalar`, `relative_clock_scalar`, `relative_clock_energy`, `relative_clock_orthogonal`, `relative_clock_null` | Theorem | relative rate test, even without spatial integrability |
+| Finite charge rules out a rigid nonzero relative rate even with an arbitrary shared phase | `clock_free_patch`, `free_density_laplacian`, `no_integrable_root`, `clock_product_zero`, `relative_clock_vacuum`, `no_relative_clock` | Theorem | relative rate test |
+| Two local density-matrix readings can reject all nonzero rigid rates | `clock_readout_iff`, `no_density_matrix_clock`, `two_clock_readings` | Theorem | relative rate test, solution-dependent bound |
+| The free pair keeps exact time and a smooth envelope can normalize a trial clock | `paired_rest_current`, `paired_rest_clock`, `paired_readout`, `normalized_clock_trial` | Controls | positive m, coupling omitted for the free pair |
 | Magnetic uncertainty for a whole wave on one slice and over time | `planeSpin_identity`, `pauli_integral`, `density_sobolev_sum`, `magnetic_momentum`, `slice_uncertainty`, `slice_moment`, `mean_radius`, `slab_radius` | Theorem | magnetic uncertainty inputs, no field equations |
 | A returning wave of mean rms radius ≤ 1/(2m) requires Ω > 2.405m | `kinetic_time_square`, `recurrent_time_budget`, `recurrent_time_radius`, `recurrent_size_cost`, `recurrent_zitter_rate` | Conditional | kinetic time momentum and return, no return deadline or action ceiling |
 | Finite-time energy floors above 5.35m or 1.94m without any return | `field_energy_ceiling`, `radius_energy`, `compact_energy_floor`, `compact_clock_floor` | Conditional | same size and coupling, with the respective action or Ω ceiling |
@@ -364,6 +386,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `GaussRigidity`, `DisplacementProjection`, `ClockCommutator`, `NoFixedRates` | Gauss obstruction and fixed kinetic time rates |
 | `StrictSlab`, `StrictVariance`, `MassInterval` | Strict scalar, projected variance and algebraic mass intervals |
 | `KineticMass`, `MassBounds`, `SectorRates` | Mass from a calibrated history, aggregate bounds and signed sector means |
+| `CurrentClock`, `LocalClock`, `SectorOverlap`, `SpinContrast` | Rate identities, local balance and a conserved spin contrast |
+| `ShiftGradient`, `ClockHarmonics`, `ClockField` | Weighted commutator, third harmonic and pointwise orthogonality |
+| `LocalSquareRoot`, `SectorPair`, `PairedActions`, `ChargeCancellation` | Opposite connections and the local free spatial equation |
+| `SpatialLaplacian`, `FreePatch`, `RootRigidity`, `NoRelativeClock` | Local harmonicity, integral rigidity and exclusion on a finite slice |
+| `RelativeControls`, `ClockReadout`, `ClockWitness` | Free and localized trials, phase-independent data and a two-reading bound |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

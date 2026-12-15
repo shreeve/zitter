@@ -41,7 +41,7 @@ private theorem inside_slab {M : Spacetime → Prop}
   exact z ▸ h (y 0) hy (fun i => y i.succ)
 
 open scoped ComplexOrder in
-private theorem density_zero {u : Col} (e : waveCurrent u 0 = 0) : u = 0 := by
+theorem density_zero {u : Col} (e : waveCurrent u 0 = 0) : u = 0 := by
   apply dotProduct_star_self_eq_zero.mp
   apply Complex.ext
   · exact e
