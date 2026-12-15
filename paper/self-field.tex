@@ -2301,6 +2301,180 @@ ambiguity (\lean{round_precision}, \lean{round_precision_attained}).
 The test presupposes the sphere condition. The four samples
 alone do not establish it.
 
+\subsection{Following the current along its line}\label{actualmotion}
+
+Which circles describe motion? For comparison with the question
+of lightlike integral curves in \cite{Tausk}, let
+$\Gamma(t)=(t,\mathbf x(t))$ obey
+\begin{equation}\label{followj}
+ \rho(\Gamma(t))>0,\qquad
+ \dot{\mathbf x}(t)=\bj(\Gamma(t))/\rho(\Gamma(t)).
+\end{equation}
+We use only the current of the given column. Interpreting an
+integral curve as the history of a particle would be additional
+physics.
+
+\begin{theorem}\label{motionresult}
+Use the prescribed field of Theorem~\ref{allowedg}, either
+orientation, with a $C^2$ solution of the full Dirac equation,
+$H_s\Psi=0$ everywhere and finite nonzero charge on one slice.
+Through every positive-density event there is a unique global
+curve \eqref{followj}. It stays on a single field line. There
+is a complex $d$ with $|d|\leq1$ for that line such that
+\begin{equation}\label{travelrate}
+ \dot{\mathbf x}=v(t)\bn(\mathbf x),\qquad
+ v(t)=\operatorname{Re}(d\,e^{2\ii mt}).
+\end{equation}
+For $m>0$ the position repeats after $\pi/m$. No integral curve
+is lightlike on a nonempty open interval.
+\end{theorem}
+
+\begin{proof}
+Parametrize the line through the initial point by arclength $u$
+with unit tangent $\bn$. Off the axis use the orbit of
+Section~\ref{hopfspectrum} and invert $u(s)=\int_0^s R\,\dd s'$.
+Its derivative is at least one, so it covers the real line.
+The axis itself has tangent $\ez$. Along each line $(\xi,\eta)$
+changes by a common phase. On the axis $\xi=0$ and $|\eta|=1$,
+which gives the same statement there
+(\lean{arclength_inverse}, \lean{hopfArc_exists}).
+
+For $g>0$, Theorem~\ref{allforms} makes both $a_\pm$ change
+by the same phase to the power $k$. The time equation preserves
+density, so the choice of initial slice is immaterial. Direct
+substitution gives \eqref{travelrate} with
+\[
+ d=\frac{-2\bar a_+a_-}{|a_+|^2+|a_-|^2}.
+\]
+The denominator stays strictly positive along this line, the
+phase cancels and $2|a_+a_-|\leq |a_+|^2+|a_-|^2$. For the
+other orientation the sector flip negates the current and hence
+$d$. No sphere condition was used (\lean{hopfForm_phase},
+\lean{lossWave_amplitude}, \lean{hopf_line_rate}).
+
+For $m\ne0$ a primitive of the signed speed is
+\begin{equation}\label{primitive}
+ h(t)=\frac{\operatorname{Im}(d\,e^{2\ii mt})}{2m}.
+\end{equation}
+Use $h(t)=t\operatorname{Re}d$ for $m=0$. Run the field line
+from the initial point at time $t_0$ by signed arclength
+$h(t)-h(t_0)$. This solves \eqref{followj} for all real times.
+Near positive density the normalized current is $C^1$, so
+ODE uniqueness applies. For two global curves the times of
+agreement form a closed and open set
+(\lean{hopf_run_exists}, \lean{currentStep_local_unique},
+\lean{hopf_current_exists_unique}).
+
+Periodicity now follows from \eqref{primitive}. At a lightlike
+event $v^2=1$, forcing $|d|=1$ and zero imaginary part of the
+rotated coefficient. That imaginary part has derivative $2mv$,
+which cannot vanish there for nonzero mass. This also rules out
+a lightlike segment of any local solution by local uniqueness
+(\lean{hopf_run_return}, \lean{hopf_no_null_interval},
+\lean{hopf_no_zitterPos}).
+\end{proof}
+
+\paragraph{Geometry and displacement.}
+Along a unit field line put $T=\bn$ and $A=\dd T/\dd u$.
+Differentiation with respect to arclength gives
+\[
+ R'=2Z,\qquad A=\frac{2}{R}(ZT-\mathbf x),\qquad
+ A'=-\kappa^2T,\qquad
+ \kappa^2=|\xi|^2=\frac{2(1-T_3)}{R}.
+\]
+The last expression has zero derivative. Moreover $A\cdot T=0$
+and $|A|=\kappa$. At $\kappa=0$ the line is straight. For
+$\kappa>0$ integrate to get
+\begin{equation}\label{arcshape}
+ \mathbf x(u)-\mathbf x(0)
+ =\frac{\sin(\kappa u)}{\kappa}T(0)
+ +\frac{1-\cos(\kappa u)}{\kappa^2}A(0).
+\end{equation}
+This is a circle of radius $1/\kappa$ centered at
+$\mathbf x(0)+A(0)/\kappa^2$
+(\lean{hopfUnit_deriv}, \lean{hopfBend_deriv},
+\lean{hopfArc_curvature}, \lean{hopfArc_circle},
+\lean{hopfArc_center}).
+
+For $m>0$ take any gap $r$. Subtract \eqref{primitive} at
+the endpoints and take the norm in \eqref{arcshape}. The
+signed arclength $u$ and straight displacement $D$ satisfy
+\begin{equation}\label{displacementrule}
+ u=v(t+r/2)\,\frac{\sin(mr)}m,\qquad
+ D=\begin{cases}
+ |u| & \kappa=0,\\
+ 2|\sin(\kappa u/2)|/\kappa & \kappa>0.
+ \end{cases}
+\end{equation}
+Thus $D\leq|\sin(mr)|/m\leq1/m$. The last upper limit
+on displacement is attained by the normalized equal pair on
+the axis, between times $\pm\pi/(4m)$. On a circle it is
+strictly out of reach since $|\sin z|<|z|$ for nonzero real $z$
+(\lean{hopf_current_chord}, \lean{hopf_current_displacement},
+\lean{lossClock_diameter}, \lean{hopf_displacement_strict}).
+
+\subsection{A spatial measurement from a lightlike event}\label{stoprule}
+
+Suppose $m>0$ and \eqref{followj} reaches light speed at $t_0$.
+Then $v(t_0+r)=\pm\cos(2mr)$ with sign fixed by the initial
+velocity. The first stop is at $t_1=t_0+\pi/(4m)$. The curve
+retraces its path and passes the initial point in the opposite
+direction after $\pi/(2m)$
+(\lean{hopf_light_speed}, \lean{hopf_light_stop_return}).
+The spatial arclength to the first stop is
+\begin{equation}\label{travelmass}
+ L=\int_{t_0}^{t_1}|\dot{\mathbf x}|\,\dd t
+   =\int_0^{\pi/(4m)}\cos(2mr)\,\dd r
+   =\frac{1}{2m}.
+\end{equation}
+In particular $m=1/(2L)$. Even after a $C^1$ change of parameter
+with positive derivative, the null condition on the four-tangent
+and the first zero of the spatial tangent pick out the same events.
+Substitution preserves $L$ (\lean{hopf_first_stop},
+\lean{pathTravel_reparam}, \lean{hopf_spatial_ruler}).
+An identified lightlike crossing and a calibrated spatial length
+are essential to this reading. A separate time calibration is
+unnecessary.
+
+On the axis the straight separation of these events is $L$.
+For $\kappa>0$ and $\kappa L\leq\pi$ the endpoint separation
+$D$ gives $m=\kappa/(4\arcsin(\kappa D/2))$ by
+\eqref{displacementrule}. Without a bound on the angle, endpoints
+can hide whole turns. The spatial locations of the two events
+coincide precisely when
+\begin{equation}\label{stopclosure}
+ \frac{\kappa}{2m}=2\pi n,\qquad n=1,2,\ldots
+\end{equation}
+(\lean{hopf_stop_straight}, \lean{hopf_stop_inverse},
+\lean{hopf_stop_coincides}). This condition fixes the product
+of mass and radius given the number of turns.
+
+For an explicit test, choose the loop radius to be the proposed
+zitter length $1/(2m)$. Then $\kappa=2m$. The travel from light
+speed to rest subtends exactly one radian. The largest distance
+from the lightlike crossing is the chord $\sin(1/2)/m<1/(2m)$,
+attained at the first stop (\lean{hopf_matched_radius}).
+The current on this loop cannot complete a lap.
+
+All three behaviors can be seen with the same prescribed
+$g=3$ field. Use the normalized equal pair starting at
+$(-1,0,0)$ at time zero. Its current curve is
+\[
+ \mathbf x(t)=(-\cos u,-\sin u,0),\qquad
+ u=\begin{cases}
+ -\sin(2mt)/(2m) & m\ne0,\\
+ -t & m=0 .
+ \end{cases}
+\]
+At $m=1/2$ this realizes the one-radian case. At
+$m=1/(4\pi n)$ it makes $n$ full turns before reversing.
+At $m=0$ it follows the exact unit lightlike helix indefinitely
+(\lean{lossClock_equator}, \lean{equator_one_radian},
+\lean{equator_whole_turns}, \lean{massless_equator}).
+These statements concern the spatial kernel of the prescribed
+field. They impose no restriction on the free packet constructed
+in the companion study of circular currents.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
@@ -3489,6 +3663,9 @@ operators on $S^3$ and $\R^3$,
 \bibitem{DunneMin} G. V. Dunne and H. Min, Abelian zero modes in odd
 dimensions, \href{https://arxiv.org/abs/0808.2991}{Phys. Rev. D
 \textbf{78}, 067701 (2008)}.
+\bibitem{Tausk} D. V. Tausk and R. Tumulka, Can we make a Bohmian
+electron reach the speed of light, at least for one instant?,
+\href{https://arxiv.org/abs/0806.4476}{arXiv:0806.4476}, Sec.~8.
 \bibitem{Dain} S. Dain, Bekenstein bounds and inequalities between
 size, charge, angular momentum and energy for bodies,
 \href{https://arxiv.org/abs/1506.04159}{arXiv:1506.04159}.
