@@ -1972,6 +1972,175 @@ This lower bound on the product concerns the balanced examples
 The upper bound \eqref{helicityceiling} allows cancellation
 for general pairs.
 
+\subsection{A silent dipole with a moving current}\label{threeprobes}
+
+Keep $q\ne0$ and set $g=5$. Use the two phases in \eqref{losswave}
+with independent linear forms
+\begin{equation}\label{linearpair}
+ \binom{a_+}{a_-}=\frac{1}{\pi}\binom{\alpha}{\beta_1},
+ \qquad
+ \binom{\alpha}{\beta_1}=
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}\binom{\xi}{\eta}.
+\end{equation}
+The subscript on $\beta_1$ distinguishes it from the Dirac matrix.
+The raising calculation applies separately to the two halves.
+For a unitary matrix we have the same round density
+$\rho_0=(\pi R)^{-2}$ as the normalized $g=3$ wave.
+Conversely, equality with $\rho_0$ on one slice forces unitarity.
+At $(X,Y,Z)=(1,0,0)$ and at the origin the two columns must have
+unit norm. Put $b_0=\sqrt2-1$ and define
+\[
+ P=(b_0,0,0),\qquad Q=(0,b_0,0).
+\]
+There $(\xi,\eta)$ equals $(1,1)/\sqrt2$ and $(\ii,1)/\sqrt2$,
+respectively. The two density values give the vanishing of the
+real and imaginary parts of the column pairing
+(\lean{hopfMix_dirac}, \lean{hopfMix_round_iff}).
+
+Write $s(t,\mathbf x)=\bj\cdot\bn/\rho_0$ for the signed speed
+and collect the three measurements in
+\[
+ S(t)=\big(s(t,0),s(t,P),s(t,Q)\big).
+\]
+The projection uses the known direction $\bn$ at each point.
+The readings never require division by zero.
+
+\begin{theorem}\label{threereadings}
+For every unitary pair \eqref{linearpair} at unit length,
+\begin{align}
+ D_z(t)&=s(t,0)/3, & |D_z(t)|&\leq1/3, \label{centerspeed}\\
+ S(t)\cdot S(r)&=\cos\big(2m(t-r)\big), & |S(t)|&=1 .\label{threecorrelation}
+\end{align}
+The full spatial current is
+\begin{equation}\label{wholecurrent}
+ \bj(t,\mathbf x)=\rho_0\bn\,[S(t)\cdot L(\mathbf x)],\qquad
+ L=\big(|\eta|^2-|\xi|^2,\,
+   2\operatorname{Re}(\bar\xi\eta),\,
+  -2\operatorname{Im}(\bar\xi\eta)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Integration against $\rho_0\,\dd^3x$ gives
+\[
+ \langle\bar\xi\eta\rangle=0,\qquad
+ \langle|\xi|^2\rangle=\tfrac13,\qquad
+ \langle|\eta|^2\rangle=\tfrac23 .
+\]
+A half turn about the third axis proves the first equality.
+For the second, symmetry gives
+$8\int(R^{-3}-R^{-4})\,\dd^3x/(3\pi^2)=1/3$.
+Thus $C(0)=2(\bar a c+2\bar b d)/3=2\bar b d/3$ by
+orthogonality of the rows
+(\lean{hopf_linear_pairing}, \lean{hopfMix_integrated}).
+Since $s=-2\operatorname{Re}(e^{2\ii mt}\bar\alpha\beta_1)$,
+the value at the origin proves the dipole identity by
+\eqref{dipoletrace}.
+
+The complex amplitudes of the three probes form the vector
+\[
+ B=(2\bar b d,\,\bar a d+\bar b c,\,\ii(\bar b c-\bar a d)),
+ \qquad S(t)=-\operatorname{Re}(e^{2\ii mt}B).
+\]
+Unitarity gives $B\cdot B=0$ for the complex bilinear dot product
+and $\bar B\cdot B=2$. Thus the real and imaginary parts of
+$B$ are orthonormal. This gives \eqref{threecorrelation}
+and the dipole bound. Expanding the product shows
+$2\bar\alpha\beta_1=B\cdot L$, where $|L|=1$ by
+\eqref{hopfcoordinates}. At the three probes $L$ gives the
+three coordinate axes in order (\lean{hopfBloch_probes}).
+This proves \eqref{wholecurrent}
+(\lean{unitary_dipole}, \lean{unitary_dipole_bound},
+\lean{unitary_correlation}, \lean{unitary_spatial_current}).
+\end{proof}
+
+For rows $(\cos\theta,\sin\theta)$ and
+$(-\sin\theta,\cos\theta)$,
+\[
+ 3D_z(t)=-\sin(2\theta)\cos(2mt),\qquad
+ s(t,P)=-\cos(2\theta)\cos(2mt).
+\]
+At $\theta=\pi/4$ the initial dipole attains the bound.
+At $\theta=0$ the dipole vanishes identically while
+$s(t,P)=-\cos(2mt)$. The two local sectors at $P$ have
+nonzero overlap at all times, so the relative phase is
+observable there even when this speed crosses zero
+(\lean{rotatedPair_signal}, \lean{hidden_clock}).
+
+\subsection{What a calibrated clock can recover}\label{sampling}
+
+At field length $\ell$ move the probes to $0,\ell P,\ell Q$
+and use the corresponding scaled directions. Dilation multiplies
+density and current by the same factor. Equation
+\eqref{threecorrelation} still holds with the final mass
+(\lean{lengthCorrelation_unitary}). For $m>0$ the first
+right angle from any starting time occurs after
+$\Delta t=\pi/(4m)$. A zero mass gives a constant triple.
+The correlation is insensitive to the sign of $m$
+(\lean{unitary_first_zero}, \lean{unitary_zero_mass},
+\lean{unitary_mass_sign}).
+
+\begin{theorem}\label{threetimes}
+Consider triples satisfying \eqref{threecorrelation}.
+Three exact snapshots at times $0,u,v$ with $u\ne0$ and
+$v/u$ irrational determine $|m|$. In contrast, for every
+unitary pair at unit length and any fixed finite schedule,
+arbitrarily large masses approximate the signed speeds to any
+positive tolerance simultaneously at all spatial positions
+at the given times.
+\end{theorem}
+
+\begin{proof}
+For each gap $w=u,v,v-u$, equality of cosines for masses
+$m,n$ implies that either $(n-m)w$ or $(n+m)w$ lies in
+$\pi\mathbb Z$. Two gaps share a sign. By addition or subtraction
+the same choice works for both $u$ and $v$. Irrationality forces
+the corresponding coefficient to vanish
+(\lean{frequency_three_times}, \lean{correlation_three_times}).
+One can take $v=\sqrt2\,u$.
+
+For a uniform grid of spacing $\tau>0$, adding $\pi/\tau$
+to the mass preserves the entire four-current at all integer
+ticks (\lean{uniform_grid_current}). For arbitrary times $t_j$
+consider the sequence of vectors $(e^{2\ii k t_j})_j$ for
+positive integers $k$. Compactness gives a convergent subsequence.
+Take two close vectors at indices $k,l$ with $k-l$ as large
+as desired. Shifting $m$ by $k-l$ changes the phases by the
+same small distances. The signed speeds change by at most these
+distances since $2|\alpha\beta_1|\leq1$
+(\lean{finite_phase_alias}, \lean{finite_speed_alias}).
+\end{proof}
+
+An independent frequency limit changes the error estimate.
+Let $S,T$ be two candidate triples, possibly with different
+mixing matrices, for masses $m,n$. Take $\tau>0$ short enough
+that $x=m\tau$ and $y=n\tau$ both lie in $[0,\pi/2]$. Put
+\[
+ \delta^2=|S(0)-T(0)|^2+|S(\tau)-T(\tau)|^2 .
+\]
+Then
+\begin{equation}\label{sharpsampling}
+ 8\sin^2\!\big((x-y)/2\big)\leq\delta^2,\qquad
+ |m-n|\tau\leq(\pi/4)\delta .
+\end{equation}
+Indeed $S(\tau)\pm S(0)$ have lengths $2\cos x,2\sin x$,
+respectively, and similarly for $T$. The reverse triangle
+inequality and the parallelogram law give
+\[
+ 2\delta^2\geq4(\cos x-\cos y)^2+4(\sin x-\sin y)^2 .
+\]
+Use the chord bound on sine between $0$ and $\pi/4$.
+The second constant in \eqref{sharpsampling} is sharp.
+With the same matrix take $\tau=1$, $m=0$ and $n=\pi/2$.
+Then the initial triples agree and the final ones are opposite
+(\lean{record_separation}, \lean{correlation_stability},
+\lean{stability_attained}).
+
+These are inverse measurements in a prescribed magnetic field.
+The time unit comes from the observer. The field alone still
+permits every positive mass, and the static magnetic example
+fails the electric source equation.
+
 \section{Stationary data and main estimates}\label{setup}
 
 Write $\Psi(t,x)=e^{-\ii\omega t}\psi(x)$ for a localized spatial
