@@ -14,11 +14,21 @@ The paper, [*What the Dirac equation gives the zitter electron, and what it does
 one-line meaning in [THEOREMS.md](THEOREMS.md).
 
 A companion working draft, [*When can a free Dirac current trace a lightlike helix?*](paper/correlations.pdf)
-([source](paper/correlations.tex)), examines two different appearances of the same circle.
+([source](paper/correlations.tex)), examines how the same circle appears in different observables.
 The rest velocity correlation rotates even with zero mean velocity. A coherent pair at
 opposite four-momenta can reproduce the helix as a current streamline, but its real canonical
-energy-momentum tensor then vanishes. This statement concerns commuting waves. It does not
-assign a trajectory to a quantized electron.
+energy-momentum tensor then vanishes.
+
+**A continuum of positive energies changes the answer.** The draft constructs a smooth,
+normalizable free packet with an exact circular streamline of light speed and positive
+local energy density at every finite time. Its density on the ring fades. Any positive
+radius can be prescribed. The construction fixes neither the electron mass nor a preferred
+radius. The ring has zero spatial volume, and the average probability in a fixed tube
+around it tends to zero over long observation times at finite mean energy.
+
+Lean checks the constituent equations, reduced angular and energy integrals, and local
+observables. The spherical reduction, spatial localization and Fourier estimates are
+proved on paper. All wave currents here are bilinears of commuting columns.
 
 ## The verdict in brief
 
@@ -56,6 +66,8 @@ assign a trajectory to a quantized electron.
 | *Inputs* | Minimal coupling `∇ψ iσ₃ħ − eAψ = mψγ₀`; the vacuum Maxwell equations; Liénard's radiated power; the classical moment `(e/2) r ∧ ṙ` of a point charge and `½∫x × j` of a current; Dirac's Darwin coefficient `ħ²/8m²` | Standard physics, taken as definitions or hypotheses and named where used |
 | **Correlations** | Free Heisenberg evolution with velocity α, positive rest spin mixture of polarization −1 ≤ s ≤ 1, full operators inside the two-time product. Breit spinors have unit Euclidean norm. | Definitions for comparing the rest rotation, operator moments and transition amplitudes. No field response assumed. |
 | **Wave bilinears** | Commuting complex amplitudes, current ψ†(1,α)ψ and real canonical tensor Re ψ†(1,α)iħ∂νψ. The helix uses coherent modes at ±k with matched weights and a specified polarization. | The particular pair is a construction. The general tensor identity requires only that both modes at ±k solve the same free matrix equation with ħ ≠ 0. |
+| **Positive-energy packet** | Free modes of mass m > 0 in ħ = c = 1 units. Angular weights a + b n_z², ring radius R > 0, energy cutoff with pR ≥ 2 and weight u exp(−u) at excess energy u in units of the chosen spectral scale. | The angular reduction of the three-dimensional packet is the starting point of the Lean trace calculation. |
+| **Probability estimates** | Normalized position and momentum laws, finite mean energy and the scalar Plancherel identity. For tube residence use a temporal Fourier estimate below the spectral split and spatial norm conservation above it. | Explicit hypotheses in Lean, with the Fourier arguments in the companion draft. |
 | **Classical comparisons** | Same-sign normalized charge, bounded speed, integrable moments and Fourier components. Spin projection 1/2 and isotropic potential averaging for the static test. The trial ring has energy 1/(2R) + κR for R > 0 and neutral, spinless support. | Conditional models in ħ = c = 1. The frequency test requires the same distribution and velocity for both transfers. |
 
 ## Status of the main results
@@ -72,6 +84,8 @@ out every choice in a stated class.
 | Zero mean velocity and rotating rest correlations | `zero_mean`, `rest_axes`, `spinor_circle` | Identity | specified spin and phase conventions |
 | A free solution whose current follows the boosted helix | `paired_solution`, `paired_current_field`, `helix_tangent` | Construction | equal weights, boost along x |
 | A null current forces zero canonical tensor for a massive pair at ±k. Two positive energies allow at most two null phases. | `tensor_factor`, `null_forces_zero_tensor`, `positive_interference`, `positive_null_phases` | Conditional and counterexample | wave bilinears above |
+| A continuum of positive energies gives a null circular current with positive local energy density | `shell_solution`, `match_ring`, `spectrum`, `packet_trace`, `packet_helix` | Construction | Reduced integrals, prescribed radius and cutoff |
+| Probability-weighted mean squared speed is below one, and long-time average probability in a fixed tube goes to zero | `mean_speed_bound`, `residence_bound` | Conditional estimates | Probability and Fourier inputs above |
 | The tension fits any positive mass. A classical current with g = 2 has at least 4/3 of the reference smearing. | `any_mass`, `moment_bound`, `incompatible` | Conditional | classical comparisons |
 | The normalized Breit amplitudes at Q and 2Q violate a common-flow bound | `no_common_flow` | Conditional | nonzero transfer, fixed normalization |
 | At zero mass the dispersion law leaves the mass matrix unconstrained | `massless_beta_free` | Counterexample | |
@@ -138,6 +152,10 @@ is outside the Lean proofs. No numerical electron mass has been derived.
 
 Lean and Mathlib versions are pinned in `lean-toolchain` and `lake-manifest.json`.
 
+With NumPy installed, run `python3 scripts/check_ring.py` to compare three-dimensional
+quadrature of the original packet and its time derivative with the analytic ring values.
+It also perturbs one angular weight as a negative control.
+
 ## Files
 
 Each file in [`Zitter/`](Zitter) covers one topic. The companion modules branch from
@@ -157,6 +175,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `MassFreedom`, `MassAndMoment` | The free mass parameter, neutral support, and a shape-independent classical moment bound |
 | `CorrelationCircle`, `TwoWavelengths` | Rest correlations, projections, operator moments and a finite-transfer test of classical currents |
 | `BoostedPair`, `PairTensor` | A helical solution, its vanishing tensor, the general tensor factorization and a counterexample |
+| `PositiveRing`, `RingTrace`, `MeanSpeed` | Positive shell modes, reduced packet on the ring and probability bounds |
 
 ## Scope
 

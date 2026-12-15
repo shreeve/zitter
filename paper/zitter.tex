@@ -124,7 +124,7 @@ Barut and Zanghi~\cite{BarutZanghi1984} and Rivas~\cite{Rivas2001}. The gauge de
 spacetime-algebra phase is discussed in~\cite{GullLasenbyDoran1993,DoranLasenby}. What is new here
 is that each piece is machine-checked and aimed at a named postulate.
 
-The development has over 600 theorems in 36 files and is available at \repo{}. Lean names are
+The development has over 600 theorems in 39 files and is available at \repo{}. Lean names are
 given in typewriter type, such as \lean{diracMatrixA_iff}, so that each claim can be found in the
 source.
 
@@ -409,8 +409,16 @@ nonzero mass, wherever its current is null its real canonical energy-momentum
 tensor vanishes (\lean{tensor_factor}, \lean{null_forces_zero_tensor}).
 Two positive-energy waves can have a null current and positive energy density
 at a point (\lean{positive_interference}), but at most two distinct relative
-phases can give null current (\lean{positive_null_phases}). These distinctions are developed
-in the companion note on helical Dirac currents.
+phases can give null current (\lean{positive_null_phases}). The companion note on helical
+Dirac currents also constructs a packet from a continuum of positive
+energies. Its prescribed circular streamline has positive energy density
+at every finite time. Lean checks the modes and the angularly reduced
+calculation (\lean{shell_solution}, \lean{match_ring}, \lean{packet_helix}).
+The spatial Fourier argument is given in the note. The probability-weighted
+mean squared speed stays below one (\lean{mean_speed_bound}, assuming the
+scalar-density Plancherel identity). The average probability in a fixed
+tube about the ring tends to zero at finite mean energy
+(\lean{residence_bound} combines the two frequency estimates in the note).
 
 \section{What is added, and what it costs}\label{sec:added}
 

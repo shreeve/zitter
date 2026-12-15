@@ -19,18 +19,16 @@
 \maketitle
 
 \begin{abstract}
-A free massive Dirac wave can have a current tangent to the lightlike helix
-of the zitter model. We construct such a wave and ask what energy flows
-along the helix. For any two free modes at opposite four-momenta $\pm k$,
-the real canonical tensor of the commuting spinor field obeys
-$mT^\mu{}_\nu=(\psibar\psi)k^\mu k_\nu$. At any event where the current
-is null, this tensor vanishes. We give a two-mode counterexample with
-positive energies outside that hypothesis, and prove that such a positive pair
-allows at most two distinct relative phases with null current. A positive rest state
-also reproduces the rotating axes in its two-time velocity correlations
-while its mean velocity vanishes. The calculations separate three
-questions about a circle in Dirac theory. Which quantity rotates, which
-modes are present, and what carries energy?
+Can a massive free Dirac wave built entirely from positive energies
+support a circular streamline at light speed? We construct a smooth,
+square-integrable packet with such a streamline at any prescribed radius.
+Its local canonical energy density on the circle is strictly positive
+at every finite time and decays at late times. Two positive-energy
+plane waves alone admit at most two null relative phases. For a pair
+at opposite four-momenta, a null current forces the real canonical
+tensor to vanish. We bound the mean squared flow speed and the time-averaged probability
+in a tube around the ring. Lean checks the mode equations, reduced integrals
+and current identities. The spatial Fourier analysis is given on paper.
 \end{abstract}
 
 \section{What rotates?}
@@ -43,7 +41,7 @@ frame of its centre the proposed helix and its tangent are
  \theta=2m\tau/\hbar,\quad r=\hbar/(2m).
 \end{equation}
 Here $\tau$ is the centre's proper time. A null curve itself has no
-proper-time parametrization. We compare three realizations of this geometry.
+proper-time parametrization. We compare four realizations of this geometry.
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -52,7 +50,8 @@ Object & Energy content & Where the circle appears\\
 \midrule
 Free spin frame & One positive mode & Two spatial axes\\
 Velocity product & Positive external state & Two-time correlations\\
-Coherent wave & Opposite four-momenta & Current streamline\\
+Coherent pair & Opposite four-momenta & Zero-stress streamline\\
+Localized packet & Positive continuum & Streamline with energy flow\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -62,10 +61,9 @@ discusses singular Majorana projections \cite[eqs.~49--50]{Hestenes}.
 Colin exhibited luminal helical trajectories in a Majorana guidance law
 \cite[Sec.~2.1.1]{Colin}. Solutions with nonzero current and vanishing
 stress tensor have also been studied as ghost spinors \cite{Ghost}.
-These precedents motivate a narrower question. How much of the vanishing
-tensor follows solely from the Fourier support of the wave and the causal
-character of its current? We give a pointwise answer and check it in Lean.
-No priority claim is made for the helix or for zero-stress solutions.
+We ask how the Fourier support limits the current and the flow of energy.
+The two-mode results below explain why the continuum construction in
+Section~\ref{packet} needs a separate argument. We make no priority claim.
 
 \newpage
 \section{A constraint for two opposite modes}\label{tensor}
@@ -242,6 +240,207 @@ The circle in~\eqref{correlation} therefore offers no direct assignment
 of three simultaneous velocity components to a particle.
 
 \newpage
+\newpage
+\section{A positive-energy packet with a circular streamline}\label{packet}
+
+The two-mode obstruction has a sharp limitation. A continuum of positive
+energies and directions permits an exact circular streamline. We use
+$\hbar=c=1$ and measure energy in units of the spectral width below.
+
+\begin{theorem}[Prescribed circle]\label{prescribed}
+For any $m,R>0$ there exists a smooth positive-energy solution of the free
+Dirac equation with finite nonzero spatial $L^2$ norm and finite mean energy.
+At each point $(R\cos\phi,R\sin\phi,0)$ of the ring, at every finite time,
+\begin{align}
+ j^\mu&=\frac{2|C|^2}{(1+t^2)^2}(1,-\sin\phi,\cos\phi,0),\label{ringj}\\
+ T^\mu{}_0&=\left(E_0+\frac{2}{1+t^2}\right)j^\mu,\qquad
+ E_0=\sqrt{m^2+4/R^2}.\label{ringe}
+\end{align}
+Here $C\ne0$ is an overall normalization. In particular $\phi=t/R$ gives a
+null streamline with strictly positive energy density.
+\end{theorem}
+
+\paragraph{Construction.}
+Write $p=\sqrt{E^2-m^2}$, $s=pR$, $L=(E+m)R$, and let $n$ be a unit
+spatial direction. On each energy shell use the column
+\[
+ U_E(n)=\left(1,0,-\frac{p n_z}{E+m},
+                  -\frac{p(n_x+\ii n_y)}{E+m}\right)^{\mathsf T}.
+\]
+Its plane wave has energy $E>0$ (\lean{shell_solution} checks the column
+multiplied by $E+m$). For $E=E_0+u$ define
+\begin{equation}\label{packetdef}
+ \psi(t,\mathbf x)=C\int_0^\infty u e^{-u}e^{-\ii Et}
+ \int_{S^2}(a+b n_z^2)\,U_E(n)e^{\ii p n\cdot\mathbf x}
+               \frac{\dd\Omega}{4\pi}\,\dd u .
+\end{equation}
+The real coefficients $a,b$ depend on $E$ and the prescribed radius. The
+goal is to make every shell give the same spinor on the ring.
+
+At azimuth $\phi$ set $v=n\cdot(\cos\phi,\sin\phi,0)$. On the sphere
+$\dd\Omega/(4\pi)=(\dd v/2)(\dd\chi/2\pi)$, where $\chi$ runs around the
+radial axis. At fixed $v$, $n_z^2$ has mean $(1-v^2)/2$. Reflection kills
+the weighted $z$ and azimuthal components of $n$. The radial component is
+$v$, so the upper and fourth entries of the angular integral are
+\[
+ U=\int_0^1 w(v)\cos(sv)\,\dd v,\qquad
+ -\ii e^{\ii\phi}\frac{s}{L}V,\quad
+ V=\int_0^1 v w(v)\sin(sv)\,\dd v,
+\]
+where $w(v)=a+b(1-v^2)/2$. The other entries vanish. We need $U=1$
+and $sV=L$.
+
+\newpage
+\subsection{Matching every shell}
+
+Define
+\[
+ f=\frac{\sin s}{s},\qquad
+ g=\frac{\sin s-s\cos s}{s^3},\qquad D=f^2-3fg+s^2g^2 .
+\]
+Integration gives $U=af+bg$ and $sV=as^2g+b(3g-f)$
+(\lean{angular}). The determinant is $-D$. For $s\geq2$,
+\[
+ 4D\geq f^2+s^2g^2,\qquad
+ 1=(sf)^2+(f-s^2g)^2\leq 2s^2(f^2+s^2g^2).
+\]
+Thus $D\geq1/(8s^2)$ (\lean{det_bound}). Our cutoff ensures $s\geq2$.
+Choose
+\[
+ a=\frac{f+(L-3)g}{D},\qquad b=\frac{s^2g-Lf}{D}.
+\]
+These solve both equations (\lean{match_ring}). Omitting the second angular
+component would already fail at $s=\pi$ (\lean{uniform_misses}).
+
+\paragraph{Time dependence and energy.}
+On the entire ring equation~\eqref{packetdef} now becomes
+\begin{align*}
+ \psi&=C A(t)(1,0,0,-\ii e^{\ii\phi})^{\mathsf T},\\
+ A(t)&=\int_0^\infty u e^{-u-\ii(E_0+u)t}\,\dd u
+      =\frac{e^{-\ii E_0t}}{(1+\ii t)^2}.
+\end{align*}
+The envelope never vanishes at finite time. At fixed spatial azimuth,
+$\ii A'(t)/A(t)=E_0+2/(1+\ii t)$. Its real part gives
+\eqref{ringe}, while direct multiplication gives~\eqref{ringj}.
+Lean evaluates the integral and checks the reduced field, tangent,
+and energy identities for $C=1$ (\lean{spectrum}, \lean{packet_trace},
+\lean{packet_helix}, \lean{ring_energy}).
+
+\paragraph{Spatial localization.}
+The coefficients and their first energy derivatives grow at most
+polynomially by the bound on $D$. In momentum measure
+$\dd^3\mathbf p=pE\,\dd E\,\dd\Omega$, the Fourier amplitude is therefore,
+up to a constant,
+\[
+ {\bf1}_{E\geq E_0}\frac{(E-E_0)e^{-(E-E_0)}}{pE}(a+b n_z^2)U_E(n).
+\]
+Here $p\geq2/R>0$ on the support. The amplitude and every polynomial
+multiple belong to $L^1\cap L^2$. Consequently one can differentiate
+under the integral to obtain a smooth free solution, and Plancherel gives
+finite norm and finite mean energy. The factor $E-E_0$ removes a jump at
+the cutoff, so the weak first momentum derivatives are in $L^2$ even after
+time evolution at fixed finite $t$. The spatial second moment is finite.
+Equation~\eqref{ringj} and continuity imply nonzero norm. This completes
+the proof of Theorem~\ref{prescribed}. \hfill$\square$
+
+\newpage
+\section{How much of the packet moves at light speed?}
+
+For a normalized positive-energy packet let $\rho=j^0$,
+$\mathbf v=\mathbf j/\rho$ away from nodes, and let $\overline E$ be its
+finite mean energy. Use $\dd P=\rho\,\dd^3\mathbf x$ in position space and
+$\dd M=\|\widehat\psi\|^2\dd^3\mathbf p$ in unitary Fourier conventions.
+Define $S=\psibar\psi/\rho$. Values at nodes are immaterial.
+
+\begin{theorem}[Mean squared speed]\label{bulk}
+For $m>0$,
+\[
+ \boxed{\displaystyle\int |\mathbf v|^2\,\dd P
+          \leq 1-\left(\frac{m}{\overline E}\right)^2<1 .}
+\]
+\end{theorem}
+\begin{proof}
+For a positive-energy column $u$ the Dirac Hamiltonian satisfies
+$\{H,\beta\}=2m$, so $u^\dagger\beta u=(m/E)u^\dagger u$.
+Plancherel applied to $\beta$ and convexity of $1/E$ give
+\[
+ \int S\,\dd P=\int \frac{m}{E}\,\dd M\geq\frac{m}{\overline E}.
+\]
+Equation~\eqref{fierz} gives $|\mathbf v|^2+S^2\leq1$. Average this and
+use $\int S^2\,\dd P\geq(\int S\,\dd P)^2$.
+\end{proof}
+
+The ring itself has zero probability at a fixed time under any absolutely
+continuous position law. Its tangent field is exceptional. Tausk and
+Tumulka \cite{Tausk} studied the probability of reaching light speed in
+Bohmian mechanics and gave a circular example with mixed frequencies.
+Our construction prescribes a lower-dimensional set with positive
+frequencies alone. It does not establish a positive probability of
+occupying that set, stability, or experimental preparation.
+
+For $R=1/(2m)$ the cutoff here is $\sqrt{17}\,m$. All the constituent
+energies exceed the rest energy by a substantial amount. This is a cost
+of this construction, not a universal lower bound. The envelope decays
+and the ring can be placed at any radius. There is no selection of a
+preferred scale and no self-confinement.
+
+\paragraph{Verification boundary.}
+The sphere reduction, spatial Fourier estimates and Plancherel steps
+are written proofs. Lean checks the free modes, reduced integrals and
+local observables. The theorem \lean{mean_speed_bound} assumes the
+scalar Plancherel identity. An independent NumPy test integrates the
+full directions and energies at five points and perturbs a coefficient
+(\path{scripts/check_ring.py}).
+
+\newpage
+\section{How long can probability stay near the ring?}
+
+The curve has zero spatial volume. For a more robust test, thicken the
+circle to a solid torus $D$ of minor radius $0<\delta<R$. Its volume is
+$2\pi^2 R\delta^2$. Observe it on any interval $I$ of duration
+$T=2\pi RN$, the time for $N>0$ light-speed turns. The time-averaged
+probability of finding the particle in the tube is
+\[
+ P_D=\frac1T\int_I\int_D\|\psi(t,\mathbf x)\|^2\,\dd^3\mathbf x\,\dd t .
+\]
+For a normalized free positive-energy packet, we obtain
+\begin{equation}\label{tube}
+ \boxed{\displaystyle P_D\leq\frac{\delta^2\langle p E\rangle}{N},
+ \qquad P_D\leq\frac{2\delta\overline E}{\sqrt N}.}
+\end{equation}
+The second estimate only requires finite mean energy. In particular a
+fixed positive fraction cannot stay in the tube for arbitrarily many turns.
+
+\paragraph{Proof.}
+Write $F(\mathbf p)$ for the initial Fourier column in the unitary
+convention, and $p=|\mathbf p|$. First use bounded spectral support.
+The inverse spatial transform has factor $(2\pi)^{-3/2}$. Change variables
+using $\dd^3\mathbf p=pE\,\dd E\,\dd\Omega$ and apply one-dimensional
+Plancherel in time at fixed $\mathbf x$. Cauchy--Schwarz on the sphere gives
+\begin{align*}
+ \int_{\mathbb R}\|\psi(t,\mathbf x)\|^2\,\dd t
+ &=\frac1{4\pi^2}\int_m^\infty(pE)^2
+   \left\|\int_{S^2} F(p n)e^{\ii p n\cdot\mathbf x}\,\dd\Omega\right\|^2\dd E\\
+ &\leq\frac1{\pi}\int_{\mathbb R^3}pE\|F(\mathbf p)\|^2\,\dd^3\mathbf p .
+\end{align*}
+Integrating over $D$ and dividing by $T$ gives the first bound. Spectral
+truncation converges in spatial $L^2$ uniformly in time by unitarity,
+so the bound extends whenever the right side is finite.
+
+Split at $K=\sqrt N/\delta$ and let $L,H$ be the low and high contributions
+to $\overline E$. The low part contributes at most $\delta^2 K L/N$
+by the first bound, since $p\leq E\leq K$. The high part contributes
+at most $H/K$ by conservation of its spatial norm. The squared norm of
+the sum is at most twice the sum of squared norms. This gives the second
+bound (\lean{residence_bound} checks the combination given both estimates).
+
+\paragraph{Example.}
+For $R=1/(2m)$, $\delta=R/10$, $\overline E=5m$ and $N=100$, the second
+bound is $0.05$. This is a bound on an average over the interval.
+Instantaneous probability may be larger. The example specifies a mean
+energy for the estimate, without assuming it for~\eqref{packetdef}.
+
+\newpage
 \section{Can one classical current reproduce the moments?}
 
 Use $\hbar=1$ in this section. In the polarized rest state the mixed
@@ -320,14 +519,11 @@ fitted by choosing $\kappa$ (\lean{any_mass}). No independent value of
 $\kappa$ or self-consistent field configuration has been supplied.
 
 \paragraph{What remains open.}
-The wave in Section~3 extends through all space. A streamline of its
-current does not localize a charge on that line. Theorem~\ref{main} concerns
-classical bilinears of commuting spinors with Fourier support at $\pm k$.
-It says nothing about vacuum subtraction, quantized antiparticles or
-the stress tensor of a coupled field. Example~\ref{counter} prevents a
-pointwise extension to arbitrary Fourier support. A more stringent next
-question is whether a localized positive-energy packet with many modes can sustain a
-null current along a helix for an open interval of time.
+The opposite-mode construction extends through all space. The packet in
+Section~\ref{packet} has finite spatial norm but fading density on the
+chosen circle. The bounds in~\eqref{tube} leave open the optimal
+residence time at fixed mean energy. Neither construction describes a
+point charge bound by its own electromagnetic field.
 
 \paragraph{Reproducibility.}
 The repository \url{https://github.com/shreeve/zitter} contains the matrix
@@ -347,5 +543,8 @@ Multiverse, \href{https://arxiv.org/abs/gr-qc/0108017}{arXiv:gr-qc/0108017}.
 \bibitem{Barut} A. O. Barut and A. J. Bracken, Zitterbewegung and the internal
 geometry of the electron, \href{https://doi.org/10.1103/PhysRevD.23.2454}
 {Phys. Rev. D \textbf{23}, 2454 (1981)}.
+\bibitem{Tausk} D. V. Tausk and R. Tumulka, Can we make a Bohmian electron
+reach the speed of light, at least for one instant?,
+\href{https://arxiv.org/abs/0806.4476}{arXiv:0806.4476}, Sec.~8.
 \end{thebibliography}
 \end{document}

@@ -34,3 +34,6 @@ import Zitter.CorrelationCircle
 import Zitter.TwoWavelengths
 import Zitter.BoostedPair
 import Zitter.PairTensor
+import Zitter.PositiveRing
+import Zitter.RingTrace
+import Zitter.MeanSpeed

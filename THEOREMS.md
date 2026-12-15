@@ -544,3 +544,20 @@ The tensor uses the real free canonical bilinear of commuting complex waves.
 | `current_square`, `tensor_factor`, `null_forces_zero_tensor` | The matrix Fierz identity and m T^μ_ν = (ψ̄ψ) k^μ k_ν imply that a null current forces zero tensor for any massive free ±k pair, pointwise. |
 | `positive_interference` | Two positive-energy modes at mass 4 give current (2,2,0,0) and energy density 12 at the origin. The opposite-four-momentum hypothesis matters. |
 | `positive_null_phases` | For two positive-energy modes of positive mass and nonzero individual densities, at most two relative phases of unit modulus give a null current. |
+
+## Positive-energy packet on a prescribed ring
+
+The following names live in `Zitter.PositiveRing`. Units are ħ = c = 1, with energy
+measured in units of the spectral decay scale. The companion draft supplies the
+three-dimensional spherical reduction and spatial Fourier estimates.
+
+| Theorem | Meaning |
+| --- | --- |
+| `shell_solution` | The positive-energy plane-wave column has nonzero upper entry and solves the free matrix PDE at every momentum on the massive shell. |
+| `angular`, `det_bound` | Integrating the reduced angular weight and its radial moment gives a two-by-two system with determinant magnitude at least 1/(8s²) when s = pR ≥ 2. |
+| `match_ring`, `uniform_misses` | The two adjustable coefficients match the required trace at every such shell. A uniform weight alone fails at s = π. |
+| `spectrum`, `envelope_power` | The energy integral gives exp(−iE₀t)/(1+it)² with squared modulus 1/(1+t²)². |
+| `tangent_current`, `tangent_zero_iff`, `ring_energy` | A nonzero envelope gives a nonzero null current. At fixed azimuth the canonical time column for the given envelope is the current times E₀ + 2/(1+t²). |
+| `packet_trace`, `packet_helix`, `cutoff` | The reduced angular and energy integrals on the ring give a current tangent to the helix and positive energy density at all finite times. E₀ = √(m² + 4/R²) works for any m,R > 0. |
+| `mean_speed_bound`, `speed_examples` | Given the scalar Plancherel relation, probability-weighted mean squared speed is at most 1 − (m/mean energy)². Unit columns realize both local speed endpoints. |
+| `residence_bound` | The two spectral estimates in the paper bound the mean probability in a tube of minor radius δ over N light-speed turns by 2δ times mean energy divided by √N. |
