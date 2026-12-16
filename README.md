@@ -83,6 +83,25 @@ See [*What fixes an electron length?*](paper/ruler.pdf)
 proofs and examples. Both the absolute scale and the origin of
 the ratios remain open.
 
+**Can an interaction select a ruler?** Consider a separate quantum
+model with a high-energy cutoff. In a [nonlinear gap equation](paper/gap.pdf)
+([source](paper/gap.tex)) the answer is yes, conditionally. At zero
+bare mass, each fixed finite cutoff has exactly one everywhere-positive
+solution above the model's threshold. Scaling the cutoff scales the
+mass along with it. Ordinary electromagnetism at its laboratory
+strength is far below that threshold.
+
+The proof keeps the full nonlinear denominator of this approximation.
+It bounds the error in the usual exponential formula. As a test,
+set the cutoff to the unreduced Planck energy and identify a Euclidean
+mass crossing with the measured electron rest energy. The required
+interaction is between **144.0001 and 144.014** times the laboratory
+strength. Exactly 144 gives about **0.39046 MeV** numerically.
+Fitting the three leptons requires decreasing increments in the strength.
+The [chart and comparison](paper/gap.pdf#page=6) show what went in.
+Neither the boundary nor a suitable interaction follows from the
+spacetime algebra.
+
 **Can a clock tell us the mass?** In calibrated units, take the real
 pairing of the spinor with its kinetic time momentum, giving opposite
 signs to its upper and lower halves. Its spatial integral averaged
@@ -649,6 +668,9 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, no external field or fixed boundary scale. Normalization means ∫ψ†ψ = 1 on every slice. | The dilation uses the full time-dependent equations at fixed ħ and q. Energy and stationary tests use rationalized units ħ = c = 1 and a = q²/(4π). |
 | **Scale tests** | Compare corresponding times in one frame with a common origin. Use finite slice integrals for the observed moments. The energy scale uses the regularity and decay below, nonzero absolute energy and fixed ratio of bare mass to absolute energy. | The separate calibration test prescribes k in external inverse length units and a weighted charge at time zero. It assumes a given normalized shape. No such measurement is assumed in the field equations. |
 | **Positronium spectroscopy** | Bound-state QED inputs in [the calibration note](paper/ruler.pdf#page=2). With F = mₑc²/h and a = α, take f = (3/16)Fa²U, g = (7/12)Fa⁴V, d = 4(π²−9)Fa⁶W/9. The first two are optical and hyperfine intervals in cycles per second. The last is the triplet decay rate. | Leading order sets U,V,W to 1. The first corrected inverse takes U = 1, V = 1 − ka, k > 0 and 0 < 3ka ≤ 2. QED coefficients, published readings and experimental corrections are external. The numerical second-order calculation is separate. |
+| **Ladder gap** | Euclidean Landau-gauge quenched rainbow truncation, [Roberts and Williams, Eqs. (4.5)–(4.6)](https://arxiv.org/pdf/hep-ph/9403224#page=45). In ℏ = c = 1 units use x = p², L = Λ² > 0, real continuous M,P on [0,L], P(0) = 0, P(L) + LM(L) = LB, M′ = P/x², P′ = −axM/(x+M²) in the interior. For a constant gauge interaction a = 3α/(4π). | `LadderGap` is a separate model. The response theorem can also use a prescribed local a(x). Positive branch means M > 0 on [0,L]. No vacuum stability or identification with a pole mass is proved. |
+| **Hierarchy tests** | At B = 0 the Euclidean crossing M(u)² = u is compared with a measured squared mass. Use one unreduced Planck cutoff, L/uₑ in [560,580] × 10⁴² and log(L/u) in [92.38,92.41] for muon and [86.73,86.76] for tau. Inverse lab α in [137.035999,137.03601]. | [External inputs](paper/gap.pdf#page=8). Optional integer multipliers, common strength unit or fundamental SU(N) with F Dirac flavors and frozen [two-loop fixed point](https://arxiv.org/abs/hep-ph/9806472), D = (13N²−3)F−34N³ > 0, 4aD = 6(N²−1)(11N−2F). |
+| **Contact term** | In the [gauged NJL normalization](https://arxiv.org/abs/hep-ph/9212208) use a = b(1−b), (a+g)r = a and P(L) = −rLM(L). No elementary source. | B now records the contact contribution. Take b in [1/600,1/500] and u/L in [1,2] × 10⁻⁴⁵ for the sensitivity test. |
 | **Lepton mass patterns** | Positive ordered square roots of charged-lepton masses. Koide's condition makes three times their squared norm twice the square of their sum. A fixed phase of 2/9 radians is an additional hypothesis. Use R = mμ/mₑ and a calibrated tau rest energy for the conditional ruler. | No running-mass theory. The [measured ratio](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46) supplies electron information. The [tabulated muon mass](https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf#page=1) already uses it. |
 | **Symmetric potential tests** | Real permutation-invariant polynomials in three variables. Require a strict local minimum at a positive ordered triple along fixed sum and pair sum. For integer tests restrict to homogeneous sextics in the ordinary monomial basis, with a common positive factor allowed. Normalize the first entry to 1. | R in [206.76825, 206.76831] or [206.7682781, 206.7682873]. Either Koide exactly or √(mτ/mₑ) in [58.9676, 58.9708]. The second bracket uses the reference mass. These are chosen tests of a model, with no assumption of a fundamental scalar potential. |
 | **Time-dependent energy** | C² spinor and potential. The total tensor adds the real gauge-covariant canonical matter tensor to the Maxwell tensor. Components are C¹, spatially integrable with first spatial derivatives, and integrable with time derivatives on every finite forward slab. | `Decaying` permits Coulomb tails. The local conservation and trace laws are proved. Total energy is signed and need not be pointwise positive. |
@@ -709,6 +731,9 @@ out every choice in a stated class.
 | Fixing both complete histories in mass or energy units cannot select the scale, even with the rest condition and both moment ratios | `profile_mass_not_unique`, `dilate_magnetons`, `change_energy`, `energy_scale_not_unique` | Impossibility | Maxwell–Dirac and scale tests above |
 | A fixed external ruler and one weighted charge reading select one dilation of a given shape | `one_ruler_selects_scale`, `matched_ruler`, `ruler_controls` | Theorem | unit charge at time zero, k > 0 and reading in (0,1) |
 | The leading frequency pair admits every positive data pair. A lifetime tests the fit, with explicit rejection margins. The corrected cubic has a unique inverse on its increasing branch. | `spectral_ruler`, `spectral_pair_exists`, `spectral_triple_iff`, `spectral_leading_excluded`, `spectral_rescaling`, `hyperfine_inverse` | Conditional | Positronium spectroscopy |
+| Exactly one positive profile above a = 1/4 at fixed finite cutoff and zero source, none at or below it. Dilation transports the cutoff. | `ladder_threshold`, `positive_unique`, `gap_shoot`, `crossing`, `LadderGap.dilate` | Conditional | Ladder gap, nonnegative constant coefficient, a ≤ 2 for crossing |
+| A weak gauge interaction requires a source of at least 83% at the electron test point. A contact term instead requires a coupling within 3 × 10⁻⁴² of critical. | `electron_test`, `slope_window`, `contact_hierarchy` | Conditional | Ladder gap with coefficient ceiling or contact term |
+| The shift in the log squared hierarchy lies between 2.45 and 3.75. A frozen integer multiple of lab α misses. The three required strengths have decreasing steps. | `miransky`, `planck_multiplier`, `multiplier_no_integer`, `charged_spacing`, `charged_integer_cost`, `fundamental_cost` | Conditional | Ladder gap and hierarchy tests |
 | Koide's equality gives an ordered root. Adding phase 2/9 fixes a ratio outside the measurement window at every scale. | `koide_heaviest`, `koide_ruler`, `koide_phase_family`, `fixed_phase_ratio`, `fixed_phase_shift` | Conditional | Lepton mass patterns |
 | Degree five or less leaves arbitrarily close competitors. A sixth-degree sum of squares can select any supplied triple. | `symmetric_five`, `symmetric_flat`, `symmetric_competitor`, `sextic_selection` | Theorem | Symmetric potential tests |
 | Minimum coefficient heights are 1151 or 3343 with exact Koide, and 14 in either relaxed window. All are attained. | `family_vertex_general`, `sextic_coefficient_bound`, `sextic_coefficient_attained`, `tight_coefficient_bound`, `tight_coefficient_attained`, `relaxed_coefficient_bound`, `relaxed_coefficient_attained` | Theorem | Symmetric potential tests, stated windows |
@@ -852,7 +877,9 @@ python3 scripts/check_names.py      # every theorem the docs cite exists
 
 Build the papers with [Tectonic](https://tectonic-typesetting.github.io) using
 `tectonic paper/zitter.tex`, `tectonic paper/correlations.tex`, `tectonic paper/self-field.tex`
-and `tectonic paper/ruler.tex`.
+and `tectonic paper/ruler.tex`. Build the gap-equation note with `tectonic paper/gap.tex`.
+Run `python3 -B scripts/check_gap.py` for two independent forms of the numerical integration,
+the inverse fits and checks of the input ranges. It uses the standard library.
 
 Run `python3 -B scripts/check_spectral_ruler.py` and `python3 -B scripts/check_lepton_ruler.py`
 for the published-frequency reconstruction, lifetime test and the charged-lepton
@@ -928,6 +955,12 @@ the free matrix derivation and the main spacetime-algebra development.
 | `ScaleOrbit`, `ScaleStress`, `ScaleDecay`, `ScaleDynamics` | Classification by the rescaled fields, stress and time-integrated tests |
 | `ScaleObservables`, `AbsoluteRuler`, `ScaleSelection`, `ScaleExamples` | Spin, dipole, angular momentum and the effect of an independent length |
 | `SpectralRuler`, `HyperfineRuler` | Conditional two-frequency calibration and a third observable |
+| `GapComparison`, `LadderGap`, `GapSource`, `GapSelection`, `GapDilation` | Source sensitivity, uniqueness and transport of a finite cutoff |
+| `GapCrossing`, `GapMatching`, `ContactScale` | Euclidean crossing and the contact critical line |
+| `GapAverage`, `GapVolterra`, `GapKernel`, `GapInitial`, `GapSlope`, `GapThreshold` | Regular initial solution, shooting and the exact threshold |
+| `GapPhase`, `PhaseDelay`, `GapTangent`, `GapCompensation`, `GapHierarchy` | Bounds on nonlinear phase delay |
+| `GapLogProfile`, `GapEnvelope`, `GapOscillator`, `MiranskyWindow` | Shifted sine comparison and finite error in exponential scaling |
+| `GapInteger`, `GapFlavor`, `GapGauge` | Integer, flavor-spacing and frozen fixed-point tests |
 | `LeptonRuler`, `LeptonPhase`, `LeptonProduct`, `LeptonWindow` | Conditional charged-lepton relations, phase and product bounds |
 | `SymmetricPowers`, `SymmetricSlice`, `SymmetricFlat`, `OrderedMasses`, `SexticSelection` | Degree threshold for selection of a distinct triple |
 | `FamilySextic`, `ShapeMinimum`, `SexticCoefficients`, `TightSpectrum` | Integer sextic coefficients on the exact Koide circle |

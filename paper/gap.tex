@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\definecolor{ink}{HTML}{163A50}
+\definecolor{teal}{HTML}{00766B}
+\definecolor{rust}{HTML}{A94420}
+\newtheorem{theorem}{Theorem}
+\newcommand{\al}{\alpha}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\st}{\mathord{*}}
+\newcommand{\source}[1]{\par\smallskip\noindent{\small\color{ink}\textbf{Lean.} #1}\par}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title{When can an interaction select a mass?\\[3pt]
+\large Finite bounds for a nonlinear gap equation and three lepton tests}
+\author{Working note \quad $\cdot$ \quad Lean 4 formalization}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed finite cutoff we prove the threshold for an everywhere
+positive solution of the quenched rainbow gap equation. We give
+a uniform bound on the nonlinear correction to Miransky scaling.
+For a long band the shift in log squared momentum lies between
+$2.45$ and $3.75$. The bound separates two nearby proposals that a
+leading exponential alone cannot resolve. With an unreduced Planck
+cutoff, a frozen integer multiple of the low-energy electromagnetic
+coupling misses the electron. Three strengths fitted to the charged
+leptons cannot be equally spaced. All conclusions refer to an
+explicit truncation and a specified Euclidean mass convention.
+Neither the cutoff nor the interaction follows from the free Dirac equation.
+\end{abstract}
+
+\section{What sets the units?}
+Set $\hbar=c=1$. The classical Maxwell--Dirac equations with fixed
+charge allow a simultaneous rescaling of the normalized wave, field and
+mass (\lean{coupled_change_mass}). To test a different mechanism,
+take the Euclidean Landau-gauge rainbow equation with no vacuum
+polarization, as in \cite[Sec.~4]{rw}. Write $x=p_E^2$, $L=\Lambda^2$,
+$a=3\al/(4\pi)$ and $P=x^2 M'$. The input is
+\begin{equation}\label{eq:gap}
+ M'=P/x^2,\qquad P'=-\frac{a x M}{x+M^2},\qquad
+ P(0)=0,\qquad P(L)+LM(L)=LB .
+\end{equation}
+Here $B$ is the bare mass, and $M,P$ are real, continuous on $[0,L]$
+and differentiable in its interior. $0<L<\infty$. A positive branch
+means $M>0$ on the closed interval. The identically zero solution
+persists at $B=0$. No stability criterion selecting a vacuum is assumed.
+
+The dilation $M_s(x)=sM(x/s^2)$, $P_s(x)=s^3P(x/s^2)$ takes
+$(L,B)$ to $(s^2L,sB)$. Fixing $\Lambda$ independently can select
+a ratio $m/\Lambda$. Letting it move restores the freedom. For this
+test define $m=\sqrt u$ by $M(u)^2=u$. Identifying this Euclidean
+crossing with an observed rest energy is a separate hypothesis.
+\source{\lean{LadderGap}, \lean{dilate}, \lean{ladder_zero}, \lean{ladder_free}.}
+
+\newpage
+\section{How much mass must the source supply?}
+
+For this section allow a local coefficient $a(x)$ in \eqref{eq:gap}.
+Such a replacement need not describe a running-coupling integral kernel.
+
+\begin{theorem}[Response at finite cutoff]
+Let two solutions with the same coefficient have sources $B_1,B_2$.
+If $0\le a(x)\le b(1-b)$ with $0\le b<1$, then
+\[
+ (1-b)(x/L)^b |M_1(x)-M_2(x)|\le |B_1-B_2|,\qquad 0<x\le L.
+\]
+In particular a common source gives the same mass function. Zero
+source permits only zero mass for $0\le a(x)\le1/4$.
+\end{theorem}
+\begin{proof}
+Put $D=M_1-M_2$, $J=P_1-P_2$. The secant slope of
+$z\mapsto xz/(x+z^2)$ is at most one. After clearing denominators
+the required sign follows from $x(v^2+vw+w^2)+v^2w^2\ge0$.
+Consequently $J'D+b(1-b)D^2\ge0$. Complete the square to get
+\[
+ (JD+bxD^2)'=(J/x+bD)^2+J'D+b(1-b)D^2\ge0 .
+\]
+The quantity on the left inside parentheses starts at zero.
+It controls the sign of $[(x^bD)^2]'$. At $L$ the source condition
+gives $(1-b)|D(L)|\le|B_1-B_2|$. Continuity recovers $x=0$
+in the uniqueness statement. There was no division by $D$.
+\end{proof}
+\source{\lean{gap_comparison}, \lean{response}, \lean{unique}, \lean{no_gap}.}
+
+\paragraph{An electromagnetic check.}
+Suppose the coefficient is bounded throughout by $3/(4\pi\,137)$.
+Take $b=7/4000$ and $L/x\le10^{45}$. Comparing with zero gives
+$|B|\ge0.83|M(x)|$ by rational bounds on the exponential
+(\lean{electron_test}). With the constant low-energy value of
+$\al$ and the central Planck and electron scales, the smaller root
+of $b(1-b)=a$ gives $0.83394$ for the lower bound. The fraction
+compares the boundary source and the model mass at one momentum.
+It has no interpretation as a decomposition of the physical electron.
+
+\paragraph{Beyond the threshold.}
+For two positive profiles $M,N$ with fluxes $P,Q$, set $W=PN-QM$.
+Then
+\[
+ [W(M/N-1)]'=\frac{W^2}{x^2N^2}+
+ \frac{a(x)x M(M+N)(M-N)^2}{(x+M^2)(x+N^2)}.
+\]
+At zero the product vanishes. At $L$ it is $-LB(M-N)^2/N$
+for a common $B\ge0$, or zero for the same homogeneous slope.
+If $a(x)>0$ throughout the interior, equality forces $M=N$.
+\source{\lean{positive_comparison}, \lean{positive_unique}, \lean{matched_unique}.}
+
+\newpage
+\section{Existence without an imposed mass}
+
+\begin{theorem}[Constant coefficient]
+For $a\ge0$, $B=0$ and fixed $L>0$, an everywhere positive solution
+exists exactly when $a>1/4$. Its mass function is unique on the band.
+For $a\le2$ that solution has exactly one Euclidean mass crossing.
+\end{theorem}
+This is the familiar $\al_c=\pi/3$ threshold of this approximation
+\cite{rw}. Here is a constructive proof of existence for the nonlinear
+denominator. The normalization $M(0)=1$ is used only until the first
+zero of $Y=M+xM'$ is located.
+
+\begin{proof}
+On an arbitrary finite interval $[0,J]$ write
+\[
+ M(x)=\int_0^1 Y(tx)\,\dd t,\qquad
+ Y(x)=1-\int_0^x\frac{a M(t)}{\max(t+M(t)^2,d^2)}\,\dd t,
+ \qquad d=\frac1{1+a}.
+\]
+The regularized driver is Lipschitz with constant $3a/d^2$.
+In the norm $\sup e^{-cx}|Y(x)|$, with $c=6a/d^2$, averaging
+does not increase the norm and integration costs at most $1/c$.
+Thus the integral map contracts by $1/2$. The bound on the driver
+is $a/d$. For $0\le x\le d^2$, both $Y$ and $M$ are at least
+$1-ad=d$. For $x\ge d^2$ the floor is redundant. Hence the fixed
+point solves the unmodified equation with $P=x(Y-M)$.
+
+Until the first zero of $Y$, the average $M$ stays positive and
+decreases from 1. The slope $w=-P/(xM)$ obeys
+\begin{equation}\label{eq:slope}
+ \frac{\dd w}{\dd\log x}
+ =(w-\tfrac12)^2-\tfrac14+\frac{a x}{x+M^2}.
+\end{equation}
+While $Y>0$, $0\le w<1$. Put $\epsilon=(a-1/4)/2>0$
+and $r=(1/4+\epsilon)/\epsilon$. For $x\ge r$ the right side
+is at least $\epsilon$. Positivity of $Y$ up to
+$J=r\exp(1/\epsilon)$ is impossible. At its first zero $R$,
+$M$ is still positive. Dilation by $\sqrt{L/R}$ moves that zero
+to the required cutoff. The preceding section proves the converse
+and uniqueness.
+
+Finally, for $x>0$ monotonicity gives $-P(x)M(x)\le ax^2/2$.
+At $L$ this yields $M(L)^2\le aL/2$ for $B=0$. The intermediate
+value theorem and monotonicity prove the assertion on crossings.
+\end{proof}
+\source{\lean{gapAverage_deriv}, \lean{gap_volterra}, \lean{gap_initial},
+\lean{slope_deriv}, \lean{band_limit}, \lean{gap_shoot}, \lean{ladder_threshold},
+\lean{infrared}, \lean{crossing}.}
+
+\paragraph{Check on the boundary.}
+At $L=1$, $M(x)=1-x/2$ solves the equations with $B=0$ and
+$a(x)=(x+M^2)/M$. This deliberately engineered example selects
+$M(0)=\Lambda$ after rescaling (\lean{ladder_example_selects}).
+It illustrates why choosing the interaction by inversion is so easy.
+\newpage
+\section{How close to criticality?}
+The familiar essential singularity \cite{rw} motivates a more precise
+question. Can a leading exponential decide whether a proposed
+integer works? It needs a bound on its prefactor.
+
+\begin{theorem}[Finite nonlinear window]\label{thm:window}
+Take a constant $a\ge0$, zero source, a positive solution and
+a crossing $u$. If $T=\log(L/u)\ge64$, then $k=\sqrt{a-1/4}>0$ and
+\[
+ \boxed{\quad 2.45\ \le\ \pi/k-T\ \le\ 3.75 .\quad}
+\]
+Thus $m/\Lambda$ lies between $e^{1.225}$ and $e^{1.875}$ times
+$\exp[-\pi/\sqrt{4a-1}]$. The constants are bounds, with no fit.
+\end{theorem}
+
+\paragraph{First bound the phase.}
+Use $t=\log(x/u)$ and a dot for $\dd/\dd t$. Define
+\[
+ \theta=\frac{\arctan((w-1/2)/k)+\pi/2}{k},\quad
+ H=(w-1/2)^2+k^2,\quad
+ \dot\theta=1-\frac{aM^2}{(x+M^2)H}.
+\]
+The derivative follows exactly from \eqref{eq:slope}.
+At $T$, $w=1$ and $\theta(T)=(\pi-\arctan(2k))/k$.
+Since $M^2\le u$ on this interval, the delay $1-\dot\theta$
+is bounded by $ae^{-t}/k^2$. Thus $64\le T\le\pi/k+a/k^2$,
+forcing $k\le0.1$ and $a\le0.26$.
+
+At $x=u$, $w\le a/3$. Indeed for $0<y\le u$ we have
+$M(y)\ge M(u)=\sqrt u$. Hence
+\[
+ -P'(y)M(u)\le\frac{a y u}{y+u}\le\frac{a(u+4y)}9.
+\]
+Integration gives the claim. It implies $\theta(0)\le2.42$.
+Until $x=64u$, $\theta\le2.42+\log64<\pi/(2k)$, so $w\le1/2$.
+On this part $H(1+2w)\le a$ and consequently
+$\dot\theta\le\dd\log(x+M^2)/\dd t$. This saves at least
+$\log 2-\log(1+1/64)$ relative to $\dot\theta\le1$. It follows that
+$\theta(T)\le T+7/4$. Since $\theta(T)\ge\pi/k-2$, the shift
+is at most $15/4$.
+
+For the other side, $1/H=\sin^2(k\theta)/k^2\le\theta^2$.
+With $z=\theta(0)$ the total delay is at most
+$a\int_0^\infty e^{-t}(z+t)^2\,\dd t=a(z^2+2z+2)\le z+3/2$.
+Since $\arctan(2k)\ge3k/2$, this gives $T\le\pi/k$.
+\source{\lean{phase_deriv}, \lean{crossing_slope}, \lean{gapPhase_delay},
+\lean{early_delay}, \lean{phase_delay}, \lean{hierarchy}.}
+
+\newpage
+\section{A shifted oscillator improves the lower bound}
+
+It remains to show $\pi/k-T\ge2.45$ in Theorem~\ref{thm:window}.
+In the same log coordinate set
+\[
+ D(t)=\frac{M(ue^t)}{M(u)},\qquad Z(t)=e^{t/2}D(t),\qquad
+ \ddot D+\dot D=-\frac{ae^t D}{e^t+D^2}.
+\]
+Here $D(0)=1$, $0<D\le1$, $\dot D\le0$ and
+$\dot D(T)=-D(T)$, with one-sided endpoint values read from the
+continuous flux. Since $ae^t/(e^t+D^2)\ge1/8$, the function
+\[
+ e^t\left(\dot D+\tfrac18(1-e^{-t})D\right)
+\]
+is nonincreasing. Divide by $e^t D$ and integrate to get
+$D\le\exp[(1-t-e^{-t})/8]\le\exp[(1-t)/8]$. This supplies a
+uniform majorant for the inhomogeneous oscillator
+\[
+ \ddot Z+k^2 Z=\frac{a e^{t/2}D^3}{e^t+D^2}=U(t),
+ \qquad 0\le U(t)\le\frac{39}{100}e^{-7t/8}.
+\]
+Use a sine shifted by half a unit of log squared momentum. Set
+$\phi=k(t+1/2)$ and
+\[
+ W= Z\cos\phi-\dot Z\,\frac{\sin\phi}{k}.
+\]
+Its derivative is $-U\sin\phi/k$. Therefore
+\[
+ W(T)\ \ge\ W(0)-\frac{39}{100}
+       \int_0^\infty e^{-7t/8}(t+1/2)\,\dd t
+ = W(0)-\frac{39}{100}\left(\frac{64}{49}+\frac47\right)>0.
+\]
+Indeed $W(0)\ge0.99-1/4=0.74$. At the boundary
+$\dot Z(T)=-Z(T)/2$, so this sign implies
+\[
+ \sin\!\big(k(T+1/2)+\arctan(2k)\big)>0 .
+\]
+The earlier estimate $kT\le\pi$ places the argument below $2\pi$.
+It must thus be below $\pi$. For $0<k\le0.1$,
+$\arctan(2k)\ge2k/\sqrt{1+4k^2}\ge1.95k$.
+This proves the lower bound. \hfill$\square$
+
+\source{\lean{log_profile}, \lean{gap_envelope}, \lean{gap_remainder},
+\lean{gap_oscillator}, \lean{miransky}, \lean{excess}.}
+
+\paragraph{Scope of the estimate.}
+The formal proof uses explicit antiderivatives on finite intervals
+for both tail comparisons. It requires no asymptotic expansion of the
+solution. The two constants apply to the Euclidean crossing. Replacing
+it with $M(0)$, changing the ultraviolet matching condition or
+letting the coupling run changes the problem.
+
+\newpage
+\section{Putting one ruler against three masses}
+
+Use $\Lambda=1.220890(14)\times10^{22}$ MeV, the unreduced Planck
+energy. This is an independent dimensional input from gravity
+\cite{codata}. Take the observed lepton energies as test targets.
+With the data in Sec.~\ref{sec:checks}, use the following outward
+windows for $L/u$ or its logarithm. The table reports the required
+excess $\delta=4a-1$ over the critical interaction, in parts per
+million. The fitted excess comes from numerical inversion.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & Lower bound & Fitted excess & Upper bound\\
+\midrule
+Electron & 3459.1 & 3493.1 & 3550.4\\
+Muon & 4269 & 4315.4 & 4391\\
+Tau & 4819 & 4873.8 & 4964\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=0.0075cm,y=0.54cm]
+\begin{scope}[shift={(-3300,0)}]
+\foreach \x in {3400,3800,4200,4600,5000} {
+  \draw[black!16] (\x,0)--(\x,3.5);
+  \node[below,text=ink,font=\small] at (\x,0) {\x};}
+\draw[ink] (3300,0)--(5080,0);
+\foreach \x/\y/\l/\r/\t in {3493.1/3/3459.1/3550.4/electron,4315.4/2/4269/4391/muon,4873.8/1/4819/4964/tau}{
+ \draw[teal,line width=5pt] (\l,\y)--(\r,\y);
+ \fill[ink] (\x,\y) circle[radius=2pt];
+ \node[left,fill=white,inner sep=1pt,text=ink,font=\small] at (\l,\y) {\t\quad};}
+\draw[rust,thick,dashed] (3458.01,0)--(3458.01,3.6);
+\node[right,text=rust,font=\small] at (3458.01,3.9) {$144\al_{\rm lab}$};
+\end{scope}
+\end{tikzpicture}
+
+{\small Required excess in ppm. Bars are necessary intervals.
+Dots are inverse fits.}
+\end{center}
+
+\noindent For the electron take $L/u\in[560,580]\times10^{42}$.
+For muon and tau take $T\in[92.38,92.41]$ and $[86.73,86.76]$.
+Inverting Theorem~\ref{thm:window} gives the bounds.
+At $I=1/\al_{\rm lab}\in[137.035999,137.03601]$ write $4\pi I a=3f$.
+The electron requires
+\[
+                    144.0001<f<144.014.
+\]
+We considered $144=12^2$ after examining the hierarchy.
+The interval excludes that value. Numerically it
+gives $0.390461$ MeV. Inverting the equation instead gives
+$f\simeq144.0050363$. This sensitivity is one reason to retain the
+nonlinear correction. The multiplier is a hypothetical enhancement,
+with no evidence that the electron carries twelve units of charge.
+
+\paragraph{Spacing.}
+For a common cutoff, $a_e<a_\mu<a_\tau$ but
+$a_\tau-a_\mu<a_\mu-a_e$ and $a_e a_\tau<a_\mu^2$.
+Thus neither equal increments nor a common ratio of strengths works.
+If all are integer multiples of a common positive unit, the first
+increment costs at least two units. The bounds then put $a_e$
+above 2100 units. These are conditional restrictions on a fit.
+\source{\lean{log_planck_window}, \lean{electron_window}, \lean{planck_multiplier},
+\lean{multiplier_no_integer}, \lean{charged_spacing}, \lean{charged_integer_cost}.}
+\newpage
+\section{Two ways to try to fix the interaction}
+
+\subsection*{A contact term at weak gauge coupling}
+In the normalization of the gauged Nambu--Jona-Lasinio model
+\cite{njl} let $a=b(1-b)$ with $0<b<1/2$. Add the constant
+$g L^{-1}\int_0^L yM(y)/(y+M(y)^2)\,\dd y$ to the integral
+equation, with no elementary mass. Since the integral equals
+$-P(L)/a$, the new ultraviolet condition reads
+\[
+ P(L)=-rLM(L),\qquad (a+g)r=a .
+\]
+The effective $B$ in \eqref{eq:gap} is now the contact contribution.
+For $s=u/L$ and a positive mass profile one obtains
+\begin{equation}\label{eq:contact}
+ \frac b2 s\le b-r\le s^{1-2b},\qquad
+ r\,[g-(1-b)^2]=(1-b)(b-r).
+\end{equation}
+To see the bounds, put $A=P+bxM$. Then
+\[
+ (x^{-b}A)'=a x^{-b} M^3/(x+M^2).
+\]
+At $u$, $A\ge buM(u)/2$ by the infrared flux bound. On $[u,L]$,
+$x^{-b}A$ increases and $x^{-b}(A+(1-b)M(u)^3)$ decreases.
+As a result $A>0$, so $x^b M$ increases while $M$ decreases.
+Substitution at $L$ gives \eqref{eq:contact}. Throughout
+$1/600\le b\le1/500$ and $10^{-45}\le s\le2\,10^{-45}$ the
+dimensionless coupling must satisfy
+\[
+              4\,10^{-46}<g-(1-b)^2<3\,10^{-42}.
+\]
+This measures distance to the critical line at the specified cutoff.
+It does not estimate a probability or rule out a symmetry enforcing
+a relation among the couplings.
+\source{\lean{flux_window}, \lean{slope_window}, \lean{contact_hierarchy}.}
+
+\subsection*{A fixed point from group data}
+As a distinct test, take $SU(N)$ with $F$ fundamental Dirac flavors.
+Freeze the two-loop infrared value across the band as in the ladder
+estimate of \cite{su}. With the fundamental Casimir included,
+\[
+ D=(13N^2-3)F-34N^3>0,\qquad
+ 4aD=6(N^2-1)(11N-2F).
+\]
+Putting $p=4N-F$ gives $(4a-1)D=(25N^2-15)p-6N$.
+The electron window forces $p\ge1$ and $391p<N$, hence
+$N\ge392$ and $F\ge1567$. The first pair reaches the necessary
+window but gives about $0.769$ MeV numerically. Choosing
+$(398,1591)$ after examining the data moves that to $0.514$ MeV.
+Such integer choices are fits. Running and higher-order effects
+preclude a precision inference from this frozen approximation.
+\source{\lean{fundamental_cost}, \lean{color_window_example}.}
+
+\newpage
+\section{Reproducing the tests}\label{sec:checks}
+
+\paragraph{Physical inputs.}
+We use the 2022 CODATA values \cite{codata} and the PDG tau average
+\cite{pdg}. All energies below are in MeV. Parentheses indicate the
+quoted uncertainty in the last digits.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Unreduced Planck energy $\sqrt{\hbar c^5/G}$ & $1.220890(14)\,10^{22}$\\
+Inverse low-energy fine-structure constant & $137.035999177(21)$\\
+Electron rest energy & $0.51099895069(16)$\\
+Muon to electron mass ratio & $206.7682827(46)$\\
+Tau rest energy & $1776.93(9)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Numerics.}
+Run \texttt{python3 -B scripts/check\_gap.py}. The script verifies
+the rounded input ranges at the two extreme corners under variations
+of five quoted uncertainties in each input. These are deterministic
+checks. The program integrates from $\log x=-26$ in units $M(0)=1$,
+using $M=1-ax/2+O(x^2)$. It uses both $(\log M,w)$ and
+$(\sqrt x M,\sqrt x Y)$, two step sizes and local event bisection
+at $M^2=x$ and $Y=0$. The difference of the event coordinates is $T$.
+The numerical fits invert this computation in $a$. Convergence checks
+are distinct from the interval proofs.
+
+\paragraph{Formal scope.}
+Run these checks from the project root.
+\begin{verbatim}
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 scripts/check_names.py
+\end{verbatim}
+\noindent The kernel checks the
+mathematics starting at \eqref{eq:gap}, the explicit comparison
+intervals and the extra matching and fixed-point hypotheses. The
+diagrammatic truncation, experimental central values, their conversion
+to those intervals and the numerical integration are outside the
+kernel. This note makes no claim about the full renormalized theory.
+In particular, the assumed Planck boundary and the choice of
+interaction still need independent physical justification.
+
+\begin{thebibliography}{9}\small
+\bibitem{rw} C.~D.~Roberts and A.~G.~Williams,
+\href{https://arxiv.org/abs/hep-ph/9403224}{Dyson--Schwinger equations
+and the application to hadronic physics}, Sec.~4, Eqs.~(4.5)--(4.11).
+\bibitem{njl} K.-i.~Kondo, M.~Tanabashi and K.~Yamawaki,
+\href{https://arxiv.org/abs/hep-ph/9212208}{Renormalization in the
+gauged Nambu--Jona-Lasinio model}, Secs.~1--2.
+\bibitem{su} T.~Appelquist, A.~Ratnaweera, J.~Terning and
+L.~C.~R.~Wijewardhana,
+\href{https://arxiv.org/abs/hep-ph/9806472}{The phase structure of an
+$SU(N)$ gauge theory with $N_f$ flavors}, Secs.~2--3.
+\bibitem{codata} NIST,
+\href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}{CODATA
+recommended values of the fundamental physical constants, 2022}.
+\bibitem{pdg} Particle Data Group,
+\href{https://pdg.lbl.gov/2026/listings/rpp2026-list-tau.pdf}{2026
+tau listing}, p.~1.
+\end{thebibliography}
+\end{document}

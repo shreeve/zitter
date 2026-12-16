@@ -1217,3 +1217,26 @@ along the circle with sum and pair sum held fixed.
 | `family_vertex`, `sextic_coefficient_bound`, `sextic_coefficient_attained` | With exact Koide the minimum height in the broad window is 1151. |
 | `tight_coefficient_bound`, `tight_coefficient_attained` | With exact Koide the minimum in the tighter window is 3343. A separate bracket and continuity argument realize 1258/50811 there. |
 | `family_vertex_general`, `spread_window`, `relaxed_coefficient_bound`, `relaxed_coefficient_attained` | Allowing 58.9676 ≤ w ≤ 58.9708 gives minimum height 14 in both windows. The attaining example departs from exact Koide. The calibration of this w interval uses the reference electron mass. |
+
+## A finite scale from a nonlinear gap equation
+
+These results live in `Zitter.MassScale`. See [the working note](paper/gap.pdf).
+In squared momentum x, P = x²M′, P′ = −a x M/(x+M²),
+P(0) = 0 and P(L)+LM(L) = LB. Require continuity of M and P,
+the equations in the open interval and L > 0. The crossing u
+satisfies M(u)² = u. Nonlinear here refers to the specified
+rainbow truncation.
+
+| Name | Result |
+| --- | --- |
+| `LadderGap`, `ladder_zero`, `ladder_free`, `ladder_example`, `ladder_example_selects` | Zero source admits the zero solution. A free constant solution requires the matching bare mass. An engineered interaction has a positive profile with infrared mass Λ. |
+| `gap_comparison`, `LadderGap.response`, `LadderGap.unique`, `no_gap`, `LadderGap.source`, `electron_test` | For 0 ≤ a(x) ≤ b(1−b), 0 ≤ b < 1, the weighted response is bounded by the source difference. Zero source forces zero at and below threshold. A lab strength ceiling and L/x ≤ 10⁴⁵ require source fraction at least 0.83. |
+| `positive_comparison`, `positive_unique`, `matched_unique`, `LadderGap.dilate` | At most one strictly positive solution for a common nonnegative source or common homogeneous slope if a > 0 in the interior. Scaling mass by s takes L to s²L. |
+| `LadderGap.order`, `infrared`, `crossing`, `crossing_slope` | At zero source and 0 ≤ a ≤ 2 a positive profile has a unique Euclidean crossing. For constant a > 0 the negative log slope there is at most a/3. |
+| `flux_window`, `slope_window`, `contact_hierarchy` | b/2 times u/L ≤ b−r ≤ (u/L)^(1−2b) for a = b(1−b), P(L) = −rLM(L). With the stated contact inputs the excess g−(1−b)² lies strictly between 4 × 10⁻⁴⁶ and 3 × 10⁻⁴². |
+| `gapAverage`, `gap_volterra`, `gap_initial`, `slope_deriv`, `band_limit`, `gap_shoot`, `ladder_threshold` | A weighted contraction constructs the regular solution starting at 1. Shooting and dilation give an everywhere-positive profile for zero bare mass exactly when the fixed nonnegative coefficient exceeds 1/4. |
+| `gapPhase`, `phase_deriv`, `phase_advance`, `phase_delay`, `early_delay`, `LadderGap.hierarchy` | The nonlinear delay in log squared momentum has a positive early contribution and a finite upper bound. |
+| `log_profile`, `gap_envelope`, `gap_remainder`, `gap_oscillator`, `miransky`, `LadderGap.excess` | For T = log(L/u) ≥ 64 the phase shift π/√(a−1/4) − T lies in [2.45,3.75]. |
+| `log_planck_window`, `electron_window`, `planck_multiplier`, `multiplier_no_integer` | The electron test requires a frozen strength multiplier strictly between 144.0001 and 144.014. |
+| `charged_spacing`, `charged_integer_cost` | At the shared cutoff the required increments strictly decrease. Any common integer units put the first coefficient above 2100 units. |
+| `fundamental_cost`, `color_window_example` | For the frozen two-loop SU(N) ansatz the necessary window starts at N = 392, F = 1567. This pair passes the window only. |
