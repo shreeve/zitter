@@ -30,9 +30,11 @@
 \newcommand{\UV}{\mathrm{UV}}
 \newcommand{\E}{\mathrm{e}}
 \newcommand{\page}{\newpage}
-\title{Logarithmic corrections to a screened fermion gap\\[3pt]
+\title{\vspace{-22pt}Logarithmic corrections to a screened fermion gap\\[3pt]
 \large An exact linear reduction and a uniform nonlinear scaling law}
-\author{Steve Shreeve\\[2pt]\small Independent Researcher}
+\author{Steve Shreeve\\[2pt]
+  \small Independent Researcher\\
+  \small Logan, Utah, USA}
 \date{\normalsize Working note \quad $\cdot$ \quad 16 December 2026}
 \setlength{\parskip}{3pt}
 \linespread{1.05}
@@ -59,9 +61,16 @@ an input. The result concerns a Euclidean mass function.
 \section{Result in brief}
 Imagine a lamp on a dimmer switch. The dial represents the strength
 of an interaction, and the brightness shows how much mass it generates.
-Near the point where the light goes out, the lamp is only a fraction
-as bright as the usual square-root rule predicts. We show how fast
-that fraction falls to zero.
+Move from four marks above the point where the lamp goes dark to one
+mark above it. With very fine marks, the lamp gives about half as much
+light, just as the square-root rule predicts.
+
+Now match the rule to the lamp at one setting and keep dimming.
+Eventually the lamp gives less than a tenth of the predicted light,
+then less than a hundredth. Why does the estimate drift so far off?
+The mass we seek also affects how much each momentum scale contributes
+to it. We show how this feedback adds up across many scales and derive
+the exponent $-11/4$ on the logarithm in the formula above.
 
 Set $T=\log(\Lambda^2/m^2)$ for energy cutoff $\Lambda$ and reference mass $m$.
 Write $w=3\pi/\al_{\rm eff}$ and denote its value at the cutoff by $w(T)$.
@@ -79,15 +88,6 @@ with $T\ge86$,
 Both $d$ and $w(T)$ lie between $4.71348682572$ and $4.713486828$.
 Consequently $3\pi/d$ and $3\pi/w(T)$ round to the value above.
 \end{theorem}
-
-Section~\ref{sec:root} defines the zero of Tricomi's function $\U$ by real integrals.
-The bound \eqref{eq:error} is sharper than the decimal enclosure.
-Neither bounds the physical error of the truncation.
-Theorem~\ref{thm:leading} on page~\pageref{thm:leading} gives the leading correction.
-Equation~\eqref{eq:bare} on page~\pageref{eq:bare} gives the mass ratio in terms of the bare coupling.
-
-\source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
-\lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
 
 \page
 \section{The radial model}\label{sec:model}
@@ -138,6 +138,16 @@ $w(0)z(0)\le3$ and $z(0)\le0.05$.
 
 \source{\lean{RunningGap}, \lean{running_of_integral}, \lean{RunningGap.integral},
 \lean{screen_ir}, \lean{screen_kernel}, \lean{RunningGap.flux_path}.}
+
+\paragraph{Reading Theorem~\ref{thm:main}.}
+Section~\ref{sec:root} defines the zero of Tricomi's function $\U$ by real integrals.
+The bound \eqref{eq:error} is sharper than the decimal enclosure.
+Neither bounds the physical error of the truncation.
+Theorem~\ref{thm:leading} on page~\pageref{thm:leading} gives the leading correction.
+Equation~\eqref{eq:bare} on page~\pageref{eq:bare} gives the mass ratio in terms of the bare coupling.
+
+\source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
+\lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
 
 \page
 \section{The linearized equation in standard functions}\label{sec:linear}
