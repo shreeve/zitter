@@ -245,6 +245,11 @@ The static optimization tests the final integral only.
 | `Static.integrate`, `Static.magnetic`, `Static.value`, `Static.lower`, `static_best` | Fold through the full static magnetic integral. The second signed density bounds every admissible kernel from below and the folded extremizer reaches that bound |
 | `Static.dual_bound`, `Static.certify`, `simultaneous` | Any test density with the same zero moments and bounded by the absolute spectrum gives a lower bound. One polynomial attains the minimum simultaneously at every positive momentum and after magnetic integration |
 | `cost_least`, `magnetic_iff`, `electron_static`, `magnetic_classification`, `magnetic_strict` | The same classification holds when only the integrated observable must be preserved. There is an attained, strictly larger condition off the list. One mass works at every order |
+| `interior_nodes`, `interpolation`, `subtraction_iff`, `any_samples`, `optimal_nodes` | Subtract the interpolant of the magnetic kernel at n distinct interior roots of an optimal polynomial. Polynomial subtractions are exact precisely below degree n |
+| `linear_bound`, `indistinguishable`, `point_recovery`, `static_recovery`, `universal_recovery` | With observations corrupted within a fixed envelope, a single polynomial supplies minimax estimators for every positive momentum and the magnetic kernel. Opposite inputs with identical data force the error even for nonlinear algorithms |
+| `extra_moments`, `one_more` | For the same envelope, k further exact moments reduce the optimal pointwise error by at least a factor Tₖ(1+8/x) at x > 0 |
+| `ignore_optimal`, `threshold_eq`, `tilted_polynomial`, `tilted_exterior`, `new_nodes` | An observation of moment n with absolute uncertainty τ leaves the optimum unchanged at or above the magnitude of that moment on the extremal input. Below it, a tilted weighted absolute error problem selects an updated polynomial |
+| `add_sample_point`, `add_sample_static`, `calibrated_point`, `calibrated_static`, `when_useful`, `decision_examples` | The updated estimators add a multiple of the new observation. Their sharp worst-case errors improve strictly below the same threshold for every target. Both decisions occur |
 
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 

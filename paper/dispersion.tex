@@ -811,11 +811,100 @@ using logarithmic scaling. The figures depend on the numerical rule
 and platform. Small magnetic terms do not become more observable
 when the numerical route becomes more stable.
 
+\sect{Interpolation and recovery from noisy data}\label{sec:data}
+
+Suppose one observes a signed density $y=g+e$, where
+$g\in\mathcal Z_n$ is unknown and $|e|\le |W|$ on $J$. Here $W$ is
+integrable and nonzero on a set of positive measure. Extend the
+functions by zero above $1/4$. This is a separate error model. The
+envelope is fixed before observing $y$. No restrictions are imposed
+on the moments of $e$.
+
+Use the construction of \S\ref{sec:static} with $W$ in place of $s$.
+Orient $p$ to be positive on $(-\infty,0]$ and put $h=\sgn(p)|W|$.
+Thus $\int v^j h=0$ for $0\le j<n$. All $n$ roots of $p$ are distinct
+and interior to $J$. Indeed, if it had fewer than $n$ sign changes
+there, a polynomial of degree less than $n$ changing sign at exactly
+those points would have a strictly positive pairing with $h$ after
+a choice of sign.
+
+\lead{An interpretation of the nodes.}
+Write $L_p=K_p$ or $L_p(v)=p(v)/[(v+a)p(-a)]$ for any $a=1/x>0$.
+Then $L_1-L_p$ is the polynomial of degree below $n$ interpolating
+$L_1$ at the roots of $p$. For a fixed $a$ this follows by polynomial
+division. For the magnetic kernel integrate the interpolation formula,
+a finite sum, against $(1-r)\dd r$. Take the zero interpolant if $n=0$.
+Thus $\int L_p g=\int L_1 g$.
+
+\begin{theorem}
+Among all estimates $A(y)$ of $\int L_1 g$ the smallest worst-case
+absolute error is
+\[
+ R_n=\int_J |L_p W|=\int_J L_1 h.
+\]
+The estimate $\int L_p y$ attains it, with the same nodes for every target.
+\end{theorem}
+The triangle inequality gives the upper bound. Since $L_p$ has the
+sign of $p$, the two admissible densities $\pm h$ can give identical
+data $y=0$ with answers $\pm R_n$. This is the standard symmetry
+argument of optimal recovery~\cite{Foucart}.
+
+For a fixed $x$, multiply the old weight by the normalized filter
+\eqref{eq:filter} of degree $k$. With $k$ further exact moments
+this shows $D_k(x) R_{n+k}\le R_n$ at the same envelope. For $k=1$
+and $x=0.01$ the factor is 801.
+
+\source{\lean{optimal_nodes}, \lean{universal_recovery}, \lean{extra_moments}.}
+
+\sect{How accurate must one more moment be?}\label{sec:precision}
+
+Keep the observations in \S\ref{sec:data} and add a number
+$M=\int v^n g+\eta$, with $|\eta|\le\tau$. Let $\ell$ be the leading
+coefficient of $p$ and put
+\[
+              \tau_*=\abs{\int v^n h}
+                        =\frac{1}{|\ell|}\int|p W|>0.
+\]
+\begin{theorem}
+At every positive spacelike momentum and for the magnetic kernel,
+the new minimax error is strictly smaller exactly when $\tau<\tau_*$.
+\end{theorem}
+For $\tau\ge\tau_*$ the same pair $\pm h$ can give $y=0$ and $M=0$.
+For $0\le\tau<\tau_*$ put $t=\tau/\tau_*$ and minimize
+\[
+       \int |q W|-t\int qh,\qquad q(v)=-v p(v)+u(v),\quad \deg u\le n.
+\]
+The objective dominates $(1-t)\int|q W|$, so a minimum exists by
+compactness in finite dimension. Differentiation gives, for
+$h_q=\sgn(q)|W|$,
+\[
+              \int v^j(h_q-t h)=0\qquad (0\le j\le n).
+\]
+The difference has the sign of $q$ wherever $W$ is nonzero, up to
+a null set. The preceding sign-change argument gives $n+1$ distinct
+interior roots. By its leading coefficient $q$ is positive to their left.
+
+\lead{An attaining rule.}
+For the fixed momentum put $c=\ell/q(-a)$. For the magnetic target
+put $c=\ell\int_0^1(1-r)/q(-a_r)\,\dd r$. Polynomial division gives
+$\int L_1 g=\int L_q g+c\int v^n g$. Hence
+\[
+            A(y,M)=\int L_q y+cM,\qquad
+            R=\int |L_q W|+|c|\tau .
+\]
+The inputs $\pm h_q$ give zero data with answers $\pm R$ since
+$\int v^n h_q=t\int v^n h$ has the sign of $c$ when $t>0$.
+Finally $R=\int L_p h_q<\int L_p h$.
+Equality would force $h_q=h$ almost everywhere by the sign of $L_p$,
+contradicting the strict decrease of the absolute moment of degree $n$.
+
+\source{\lean{new_nodes}, \lean{calibrated_point}, \lean{calibrated_static}, \lean{when_useful}.}
+
 \sect{Reproduction and scope}\label{sec:scope}
 
 Start in the root of the \href{https://github.com/shreeve/zitter}{source repository}
-with its pinned Lean and Mathlib versions. The last two commands require
-Python~3 with NumPy, SciPy and mpmath.
+with its pinned Lean and Mathlib versions. The Python checks use
+Python 3.10 or newer with NumPy, SciPy and mpmath.
 
 \begin{verbatim}
 lake exe cache get
@@ -824,18 +913,19 @@ lake env lean scripts/Axioms.lean
 python3 scripts/check_names.py
 python3 -B scripts/check_chains.py
 python3 -B scripts/check_chains.py --weights 8
+python3 -B scripts/check_interpolation.py
 \end{verbatim}
 
-The final command prints the roots for the three-lepton example.
+The weights command prints the roots. The last check uses independent
+high-precision quadrature and divided differences at powers 8 and 11.
 Evaluate $w(v,x)=\prod_j\frac{b_j-v}{b_j+1/x}$ directly in factored form. The program supports powers 1--13 for this
 export. The root finder, discrete dual test and plot are independent
 of Lean.
 
 \lead{What the proof does and does not cover.}
-The theorem concerns linear kernels that are exact for an entire
-class of densities. A different dispersion kernel, extra nonzero
-moments, nonlinear reconstruction or a direct evaluation of
-\eqref{eq:P} changes the problem. Scanning powers up to 120 is only
+The classification concerns exact linear kernels. The recovery result
+covers all estimators with the stated observations. A different noise
+model or direct evaluation of \eqref{eq:P} changes the problem. Scanning powers up to 120 is only
 a check. The proof for arbitrarily large powers is in \S\ref{sec:plot}.
 We make no priority claim for the approximation theory, QED
 coefficients or their verification. Armstrong's independent
@@ -861,6 +951,8 @@ companion working paper, \texttt{paper/chains.pdf} (2026).
 \refpaper{https://doi.org/10.1155/2012/435945}{Canonical sets of best $L^1$-approximation}, J. Funct. Spaces Appl. (2012), 435945.
 \bibitem{LogConcave} A. Saumard and J. A. Wellner,
 \refpaper{https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/}{Log-concavity and strong log-concavity}, Stat. Surv. \textbf{8} (2014).
+\bibitem{Foucart} S. Foucart,
+\refpaper{https://arxiv.org/abs/2512.20826}{Optimal Algorithms for Nonlinear Estimation with Convex Models} (2025).
 \bibitem{Morel} L. Morel et al.,
 \refpaper{https://doi.org/10.1038/s41586-020-2964-7}{Determination of the fine-structure constant with an accuracy of 81 parts per trillion}, Nature \textbf{588}, 61 (2020).
 \bibitem{Armstrong} S. Armstrong, \refpaper{https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7}{QED-dev}, revision \texttt{9a2ed7bc} (2026).

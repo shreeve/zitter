@@ -778,3 +778,14 @@ import Zitter.ChainExterior
 import Zitter.ChainStatic
 import Zitter.ChainStaticBest
 import Zitter.ChainStaticCost
+import Zitter.ChainNodes
+import Zitter.ChainRecovery
+import Zitter.ChainRobust
+import Zitter.ChainUpgrade
+import Zitter.ChainData
+import Zitter.ChainTilt
+import Zitter.ChainOriented
+import Zitter.ChainGain
+import Zitter.ChainValue
+import Zitter.ChainPrecision
+import Zitter.ChainDecision

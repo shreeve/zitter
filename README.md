@@ -66,6 +66,13 @@ positive spacelike momentum and to the [integrated magnetic contribution](Zitter
 For electron loops alone every power works. A single optimal polynomial for a
 given spectrum serves at all momenta and for the final integral.
 
+If the spectrum itself is noisy, there is a separate question. How accurate
+must one extra moment be to improve the worst possible error? Under a fixed
+pointwise error bound, [the threshold](Zitter/ChainDecision.lean) is identical
+for the whole family of momenta and for the magnetic integral. The proof
+allows nonlinear estimators. A pair of opposite spectra gives exactly the
+same observations and shows why no procedure can do better.
+
 For example, at eight insertions, [numerical checks](scripts/check_chains.py)
 put the worst-case amplification of relative integrand errors at about
 **492** for the raw magnetic integral and **1.0234** after reweighting.
@@ -815,6 +822,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Graph scope** | Connected trivalent electron vertex, one external photon, proper under deletion of an internal edge. When applying charge reversal, pair triangle orientations with reversed loop routing and identical scalar weights. | A separate graph theorem characterizes the maximal number of closed fermion lines in the absence of triangles. The trace identity cancels matched pairs. Symmetry factors and counterterms for the complete theory remain outside this model. |
 | **Chain benchmarks** | Use 137.035 ≤ 1/α ≤ 137.037, 0.00483633159 ≤ mₑ/mμ ≤ 0.00483633181 and 0.000287566 ≤ mₑ/mτ ≤ 0.000287604. The cutoff test truncates the variable t = −log(1−r) at 24 ≤ T ≤ 400. | Ranges enclose the magnetic benchmarks above. Only the cutoff result uses T. The cancellation classification holds for any α > 0 throughout the mass windows. |
 | **Numerical conditioning** | For a fixed order m a linear weight must preserve the answer for every integrable signed density supported on [0,1/4] whose moments of degrees 0 to m−2 vanish. The error model allows a pointwise relative perturbation of the final integrand. | [Exactness](Zitter/ChainUniversal.lean) and [static optimality](Zitter/ChainStaticBest.lean) are mathematical statements. They do not control errors in the mass inputs, root finding or quadrature. |
+| **Noisy spectra** | The unknown integrable signed density is supported on [0,1/4] and has n exact zero moments starting at degree zero. Its observation has additive error bounded by a fixed integrable envelope, nonzero on a set of positive measure and zero from 1/4 on. The next moment has absolute error at most τ ≥ 0. | [Recovery](Zitter/ChainRecovery.lean) permits every estimator. The model is deterministic and independent of the relative errors above. |
 | **P1** | The charge is a point with velocity `u = e₀ + e₂`, `e_μ = Rγ_μR̃` | Assumed. Needs a no-radiation postulate as well (`circlePower_tendsto`) |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ωτ/2)` | From Dirac for free plane waves (`movingWave_frame`); gauge dependent (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | From Dirac for free plane waves (`movingWave_zitter`); gauge-invariantly as the covariant frequency |
@@ -911,6 +919,7 @@ out every choice in a stated class.
 | Least term, growth, first Borel pole, finite block and cutoff | `electron_certificate`, `three_lepton_certificate`, `first_pole`, `borel_exact_disk`, `pole_divergence` | Conditional | Chain family and benchmark ranges as specified |
 | Signed spectra and the optimal uniform multiplier | `inverse_rules`, `both_signs`, `exact_iff`, `exact_minimum`, `fifth_gain` | Theorem | Pair interval and moment conditions, relative integrand errors |
 | Best absolute integral and exact powers with condition one | `sign_free`, `exact_classification`, `Static.dual_bound`, `Static.certify`, `simultaneous`, `magnetic_classification`, `magnetic_strict` | Theorem | Stated spectra, positive coupling and momentum, mass windows for the three-lepton result |
+| Optimal interpolation, worst-case recovery and precision at which another moment helps | `optimal_nodes`, `universal_recovery`, `extra_moments`, `calibrated_static`, `when_useful`, `decision_examples` | Theorem | Noisy spectra as above, positive spacelike momentum for the pointwise results |
 | Every positive mass admits standard modes and a nonzero solution | `every_positive_mass`, `free_mass_not_unique` | Theorem | ħ ≠ 0 |
 | Zero mean velocity and rotating rest correlations | `zero_mean`, `rest_axes`, `spinor_circle` | Identity | specified spin and phase conventions |
 | A free solution whose current follows the boosted helix | `paired_solution`, `paired_current_field`, `helix_tangent` | Construction | equal weights, boost along x |
@@ -1098,6 +1107,7 @@ threshold levels, independent magnetic integral and conditioning tests.
 The `--plot` option prints the coordinates for the phase figure. Use
 `python3 -B scripts/check_chains.py --weights 8` to export the roots of the
 recommended polynomial for the three-lepton example with eight insertions.
+Run `python3 -B scripts/check_interpolation.py` with Python 3.10 or newer and mpmath for a separate high-precision check of the subtraction formula.
 The script supports powers 1 through 13 at the central inputs.
 
 Build the screening note with `tectonic paper/screening.tex`.
@@ -1180,7 +1190,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `Dressed*` | Analytic continuation, complex Ward cancellation, interchanges with the real-energy vertex, and the nested two-loop calculation |
 | `Pair*`, `Electron*`, `Lepton*`, `Bubble*` | Two-body phase space, spectral and Euclidean polarization, exact two-loop term and heavy-lepton error |
 | `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, leading hadronic term and information from one versus three moments |
-| `Chain*` | Repeated loop insertions, graph topology, growth and cutoff, signed dispersion, optimal kernels and threshold classification |
+| `Chain*` | Repeated loop insertions, graph topology, growth and cutoff, signed dispersion, optimal kernels, threshold classification and recovery from noisy data |
 | `STA`, `Finite`, `Rotor` | The spacetime algebra `Cl(1,3)`, the `sta_norm` tactic, a norm, rotors in the spin plane |
 | `Kinematics`, `Dirac`, `Lorentz`, `Covariance` | The helix; the Dirac–Hestenes equation and plane waves; Lorentz rotors; every frame |
 | `Field`, `Gauge`, `Coupling` | P4 in a field; gauge freedom; minimal coupling and the covariant frequency |

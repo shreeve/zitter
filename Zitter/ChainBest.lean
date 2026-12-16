@@ -23,22 +23,31 @@ namespace Cut
 open Polynomial Metric
 
 private theorem nearest {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (V : Submodule ℝ E) [FiniteDimensional ℝ V] (y : E) :
-    ∃ u : V, ∀ v : V, ‖y - u.val‖ ≤ ‖y - v.val‖ := by
+    (V : Submodule ℝ (E × ℝ)) [FiniteDimensional ℝ V] (z : E × ℝ)
+    (t : ℝ) (ht : t ∈ Ico (0 : ℝ) 1) (proj : ∀ v : V, |v.val.2| ≤ ‖v.val.1‖) :
+    ∃ u : V, ∀ v : V, ‖z.1 + u.val.1‖ - t * (z.2 + u.val.2) ≤
+      ‖z.1 + v.val.1‖ - t * (z.2 + v.val.2) := by
   let _ := FiniteDimensional.proper_real V
-  let B := closedBall (0 : V) (2 * ‖y‖)
-  have z : (0 : V) ∈ B := mem_closedBall_self (by positivity)
-  have c : Continuous (fun v : V => ‖y - v.val‖) :=
-    (continuous_const.sub continuous_subtypeVal).norm
-  obtain ⟨u,_,b⟩ := (isCompact_closedBall _ _).exists_isMinOn ⟨_,z⟩ c.continuousOn
+  let R := 2 * ‖z.1‖ / (1-t)
+  let B := closedBall (0 : V) R
+  have m := sub_pos.mpr ht.2
+  have a : (0 : V) ∈ B := mem_closedBall_self (by unfold R; positivity)
+  let F (v : V) := ‖z.1 + v.val.1‖ - t * (z.2 + v.val.2)
+  have c : Continuous F := by unfold F; fun_prop
+  obtain ⟨u,_,b⟩ := (isCompact_closedBall _ _).exists_isMinOn ⟨_,a⟩ c.continuousOn
   refine ⟨u,fun v => ?_⟩
   by_cases h : v ∈ B
   · exact b h
-  have a : ‖y - u.val‖ ≤ ‖y‖ := by simpa using b z
-  have l : 2 * ‖y‖ < ‖v.val‖ := by
-    simpa [B,mem_closedBall] using h
-  have m := norm_le_norm_sub_add v.val y
-  rw [norm_sub_rev] at m
+  refine le_trans (b a) ?_
+  have l : R < ‖v.val.1‖ := by
+    have y : R < ‖v.val‖ := by simpa [B,mem_closedBall] using h
+    rwa [Prod.norm_def,Real.norm_eq_abs,max_eq_left (proj v)] at y
+  have j := (div_lt_iff₀ m).mp l
+  have k := norm_add_le (z.1+v.val.1) (-z.1)
+  rw [add_right_comm,add_neg_cancel,zero_add,norm_neg] at k
+  have w := mul_le_mul_of_nonneg_left ((le_abs_self _).trans (proj v)) ht.1
+  change ‖z.1 + 0‖ - t * (z.2 + 0) ≤ _
+  rw [add_zero,add_zero]
   linarith
 
 variable {g : ℝ → ℝ} (i : IntegrableOn g (Icc 0 1))
@@ -69,6 +78,34 @@ private theorem norm_embed (p : ℝ[X]) :
   exact (congrArg (fun t => ‖t‖) hv).trans (Real.norm_eq_abs _)
 
 include i in
+/-- Existence for a tilted weighted absolute integral. The linear
+functional is dominated in absolute value by the weighted norm.
+A tilt less than one retains coercivity on the graph of the map. -/
+theorem tilted_minimum (L : ℝ[X] →ₗ[ℝ] ℝ)
+    (bound : ∀ q, |L q| ≤ variation (fun v => q.eval v * g v))
+    {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) (base : ℝ[X]) (n : ℕ) :
+    ∃ u : ℝ[X], u.degree < n ∧ ∀ r : ℝ[X], r.degree < n →
+      variation (fun v => (base + u).eval v * g v) - t * L (base + u) ≤
+        variation (fun v => (base + u + r).eval v * g v) - t * L (base + u + r) := by
+  let G := ((embed i).prod L).domRestrict (degreeLT ℝ n)
+  let _ := Module.Finite.range G
+  have h (v : G.range) : |v.val.2| ≤ ‖v.val.1‖ := by
+    obtain ⟨u,e⟩ := v.property
+    rw [← e]
+    change |L u.val| ≤ ‖embed i u.val‖
+    rw [norm_embed]
+    exact bound _
+  obtain ⟨⟨x,hx⟩,b⟩ := nearest G.range (embed i base,L base) t ht h
+  obtain ⟨u,rfl⟩ := hx
+  refine ⟨u.val,mem_degreeLT.mp u.property,fun r hr => ?_⟩
+  let w : degreeLT ℝ n := u + ⟨r,mem_degreeLT.mpr hr⟩
+  have z := b ⟨G w,LinearMap.mem_range_self G w⟩
+  change ‖embed i base + embed i u.val‖ - t * (L base + L u.val) ≤
+    ‖embed i base + embed i (u.val+r)‖ - t * (L base + L (u.val+r)) at z
+  rw [← map_add,← map_add,← map_add,← map_add,← add_assoc,norm_embed,norm_embed] at z
+  exact z
+
+include i in
 /-- Minimize over every monic polynomial of degree n. This is a
 weighted L1 problem with the absolute density as the weight. -/
 theorem least_monic (n : ℕ) :
@@ -76,19 +113,14 @@ theorem least_monic (n : ℕ) :
       ∀ r : ℝ[X], r.degree < n →
         variation (fun v => p.eval v * g v) ≤
         variation (fun v => (p + r).eval v * g v) := by
-  let L := (embed i).domRestrict (degreeLT ℝ n)
-  let _ := Module.Finite.range L
-  obtain ⟨⟨u,hu⟩,h⟩ := nearest L.range (embed i (X^n))
-  obtain ⟨q,rfl⟩ := hu
-  have d := mem_degreeLT.mp q.property
-  refine ⟨X^n - q.val,monic_X_pow_sub d,?_,?_⟩
-  · rw [degree_sub_eq_left_of_degree_lt (by rw [degree_X_pow];exact d),degree_X_pow]
-  intro r hr
-  let b : degreeLT ℝ n := q - ⟨r,mem_degreeLT.mpr hr⟩
-  have z := h ⟨L b,LinearMap.mem_range_self L b⟩
-  change ‖embed i (X^n) - embed i q.val‖ ≤ ‖embed i (X^n) - embed i (q.val - r)‖ at z
-  rw [← map_sub,← map_sub,sub_sub_eq_add_sub,add_sub_right_comm,norm_embed,norm_embed] at z
-  exact z
+  have h (p : ℝ[X]) : |(0 : ℝ[X] →ₗ[ℝ] ℝ) p| ≤ variation (fun v => p.eval v * g v) := by
+    rw [LinearMap.zero_apply,abs_zero]
+    exact integral_nonneg fun _ => abs_nonneg _
+  obtain ⟨u,d,b⟩ := tilted_minimum i 0 h (show (0:ℝ) ∈ Ico 0 1 by simp) (X^n) n
+  refine ⟨X^n + u,?_,?_,fun r hr => ?_⟩
+  · simpa only [sub_neg_eq_add] using monic_X_pow_sub (p := -u) (by rw [degree_neg]; exact d)
+  · rw [degree_add_eq_left_of_degree_lt (by rw [degree_X_pow];exact d),degree_X_pow]
+  simpa only [zero_mul,sub_zero] using b r hr
 
 end Cut
 
