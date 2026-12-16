@@ -1265,6 +1265,30 @@ the upper boundary is W(exp T). Standard-function names use the
 | `screen_threshold_shift`, `screen_mass_ratio` | With the same s ≥ 107 and cutoff, the two log hierarchies differ by 5/3 within 10⁻²⁰ and the mass ratio is in (0.4345981,0.4345983). |
 | `screen_forward`, `screen_laboratory`, `screen_twelve`, `screen_integer_test` | With external coupling and Planck-scale targets, multiplying the low-energy coupling by 12 puts the two estimates on opposite sides of the electron. Every positive integer misses each lepton for either prescription and for the zero-offset endpoint. |
 
+## How the screened endpoint is approached
+
+The [scaling result](paper/screening.pdf#page=8) uses the preceding
+one-species assumptions. Put C = Γ(p), K = C²/(10 M\_*(d)²), where M\_*
+is `criticalMass`. Write ρ = m/Λ = exp(−T/2) and η = d/W(exp T) − 1.
+The linear problem uses the same log interval T with a hard infrared
+boundary. The numerical value of K is an independent check.
+
+| Name | Result |
+| --- | --- |
+| `tricomi_scale`, `critical_moment_deriv`, `critical_mass_deriv`, `critical_source_deriv`, `critical_moment_limit`, `critical_mass_limit`, `critical_growth` | The two reference functions grow as C w^(9/4), and the scaled residual vanishes simply at d with derivative M\_*(d). |
+| `ScreenBranch`, `screen_branch_exists`, `ScreenBranch.w_terminal`, `ScreenBranch.start_bound`, `ScreenBranch.ref_bounds` | T ≥ 86 branches exist beyond every length. Their endpoint lies in (4.7,5), the initial mass tends to one and the normalized modes have uniform bounds. |
+| `ScreenBranch.det_deriv`, `ScreenBranch.relative_deriv`, `ScreenBranch.det_le`, `ScreenBranch.relative_change`, `ScreenBranch.relative_limit` | The exponential weight converts the small nonlinear deficit to a cubic mass term. Relative to the scaled critical mass the solution tends uniformly to 1/C. |
+| `ScreenBranch.mass_shape`, `ScreenBranch.drift_limit`, `ScreenBranch.forcing_limit`, `ninth_average`, `ScreenBranch.det_limit` | At a fixed interior fraction u of T the mass tends to (1−u)^(9/4). Only C(1−u)⁹ survives in the derivative of the determinant, giving C/10 after averaging. |
+| `ScreenBranch.det_boundary`, `ScreenBranch.mass_cutoff_limit`, `ScreenBranch.leading`, `ScreenBranch.uniform_leading`, `ScreenBranch.below_limit` | Uniformly over the stated profiles, exp(T)(d−W(exp T))/T^(11/2) tends to K > 0. The endpoint lies strictly below d for all sufficiently large T. |
+| `ScreenBranch.scaled_excess`, `ScreenBranch.half_exponent`, `ScreenBranch.pure_ratio_zero`, `ScreenBranch.corrected_ratio` | log ρ / log η tends to 1/2. Yet ρ²/η tends to zero and ρ²(−log η)^(11/2)/η tends to d/K. |
+| `linear_kondo`, `linear_ir`, `linear_mass_pos`, `linear_test`, `linear_above` | For 4.5 ≤ l < r, zero of the explicit finite source is equivalent to a positive solution of the linear equation with both boundaries. At l = d the source is strictly positive. |
+| `primitive_limit`, `linear_source_order`, `linear_root`, `linear_fixed_length`, `linear_endpoint` | For large r the finite linear ultraviolet endpoint l ≥ 4.5 is unique and tends to d. A root also exists for every sufficiently long prescribed interval T = r−l. |
+| `linear_leading`, `ScreenBranch.compare_linear` | At equal T the linear displacement d−l is asymptotic to 10 K exp(−T) T^(9/2). The ratio (d−W(exp T))/(T(d−l)) tends to 1/10. |
+| `ScreenBranch.AtOffset`, `ScreenBranch.atOffset_log`, `ScreenBranch.atOffset_vp`, `ScreenBranch.offset_examples` | For s ≥ 107 each smooth law admits a branch satisfying the offset estimate with its own σ and violating the other estimate. |
+| `ScreenBranch.input_long`, `ScreenBranch.input_limit`, `ScreenBranch.input_leading` | With offset σ and inverse input s → ∞, T−(s+σ−d) is asymptotic to K exp(d−σ−s) s^(11/2). |
+| `ScreenBranch.mass_prefactor`, `ScreenBranch.mass_correction` | The leading reference mass fraction exp((d−σ−s)/2) eventually overestimates the true fraction in the model. The leading relative deficit is K exp(d−σ−s) s^(11/2)/2. |
+| `ScreenBranch.shift_correction`, `ScreenBranch.shift_below` | At the same s, 5/3 minus the difference between massive and regulated log hierarchies is asymptotic to K (exp d − exp(d−5/3)) exp(−s) s^(11/2), hence eventually positive. |
+
 ## Compact geometry, charged modes and lepton levels
 
 See [the compact geometry note](paper/geometry.pdf). The results

@@ -7,7 +7,7 @@ The Planck energy and the low-energy coupling are inputs. Lepton
 masses enter the inverse comparison only.
 """
 from fractions import Fraction as Q
-from math import exp, isclose, log, log1p, pi
+from math import exp, isclose, log, log1p, pi, sqrt
 
 import mpmath as mp
 import numpy as np
@@ -133,6 +133,33 @@ def uv_reference():
         return float(w)
 
 
+def massive_tail(t):
+    """Massive shift, slope and exp(t)*(1-slope), exact form for t >= 0."""
+    assert t >= 0
+    r = exp(-t)
+    g = sqrt(1+4*r)
+    ell = t+2*log1p((g-1)/2)
+    loss = 6*(1-2*r*ell/g)
+    return -5/3+4*r+(1-2*r)*g*ell, 1-r*loss, loss
+
+
+def check_tail():
+    """Cross-check the closed form against the defining integral."""
+    with mp.workdps(40):
+        for t in (0, 1, 4, 8, 14, 30):
+            r = mp.exp(-t)
+            path = [0, mp.mpf('0.5')]
+
+            def integrate(f):
+                return mp.quad(lambda y: 12*y*(1-y)*f(y*(1-y)), path)
+
+            phi = integrate(lambda v: mp.log1p(v/r))
+            loss = integrate(lambda v: 1/(v+r))
+            expected = (phi, 1-r*loss, loss)
+            assert all(isclose(x, y, abs_tol=5e-14, rel_tol=1e-14)
+                       for x, y in zip(expected, massive_tail(t), strict=True))
+
+
 def threshold(mode, order):
     """Return the shift and slope, avoiding overflow even at t > 1200."""
     if mode == "log":
@@ -150,12 +177,10 @@ def threshold(mode, order):
     assert abs(density.sum()-1) < 2e-13
 
     def massive(t):
-        if t <= 8:
-            b = v*exp(t)
-            return density @ np.log1p(b), density @ (b/(1+b))
-        # Evaluate the log moment analytically, quadrature only on the remainder.
-        b = exp(-t)/v
-        return t-5/3+density @ np.log1p(b), density @ (1/(1+b))
+        if t >= 0:
+            return massive_tail(t)[:2]
+        b = v*exp(t)
+        return density @ np.log1p(b), density @ (b/(1+b))
 
     return massive
 
@@ -211,6 +236,7 @@ def shoot(multiplier, mode, direct, crossing=False):
 
 def main():
     certificate()
+    check_tail()
     root = uv_reference()
     print("N    threshold            T               mass/MeV")
     for n in (1, 11, 12, 13):

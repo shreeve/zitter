@@ -115,12 +115,30 @@ is determined by one zero of Tricomi's function. Its value,
 **1.999534168** to nine decimal places, agrees with
 [earlier numerical work](https://arxiv.org/pdf/hep-ph/0208074#page=144)
 at five places. Lean proves a uniform error bound and existence for
-two screening laws. At the same input strength and cutoff, one gives
+two screening laws.
+
+**How does it approach the limit?** Both the linear approximation
+and the nonlinear model give the familiar square-root exponent.
+The [leading correction](paper/screening.pdf#page=8) separates them.
+Write T = log(Λ²/m²) and measure the distance in inverse coupling.
+The nonlinear distance is asymptotic to **K exp(−T) T^(11/2)**.
+The linear problem with a hard infrared cutoff gives **10 K exp(−T) T^(9/2)**
+at equal T. Here K ≈ 0.000564535508 is fixed by the equation.
+A small term in the nonlinear denominator [adds up throughout the
+interval](paper/screening.pdf#page=10). No lepton mass enters this
+theorem. [Kondo's early analysis](https://inspirehep.net/files/a5223ae9e97ba220961d3312dc69e827#page=6)
+already gave the asymptotic linear modes and the mean-field exponent.
+
+The [forward calculation](paper/screening.pdf#page=14) gives
+m/Λ ≈ exp((d−σ−s)/2) and the leading correction as s grows. Here
+s is the low-energy inverse coupling in the same units as d,
+and σ is the screening offset. The cutoff Λ is still an input.
+At the same strength and cutoff, one screening law gives
 **43.46%** of the other's mass. The familiar one-loop shift of 5/3
 survives the nonlinear equation. With the Planck cutoff and twelve
 times the laboratory strength, the two estimates are **0.23834**
 and **0.54842 MeV**. The multiplier was chosen with the answer in view.
-[No integer multiplier fits](paper/screening.pdf#page=9) any of the
+[No integer multiplier fits](paper/screening.pdf#page=15) any of the
 three charged leptons in the tested prescriptions.
 
 **Could charge fix the scale?** A separate [compact geometry test](paper/geometry.pdf)
@@ -729,6 +747,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Hierarchy tests** | At B = 0 the Euclidean crossing M(u)² = u is compared with a measured squared mass. Use one unreduced Planck cutoff, L/uₑ in [560,580] × 10⁴² and log(L/u) in [92.38,92.41] for muon and [86.73,86.76] for tau. Inverse lab α in [137.035999,137.03601]. | [External inputs](paper/gap.pdf#page=8). Optional integer multipliers, common strength unit or fundamental SU(N) with F Dirac flavors and frozen [two-loop fixed point](https://arxiv.org/abs/hep-ph/9806472), D = (13N²−3)F−34N³ > 0, 4aD = 6(N²−1)(11N−2F). |
 | **Screened gap** | [Radial max kernel](paper/screening.pdf#page=2), Landau gauge, bare vertex, unit wave function factor, one active species, zero source. In units of the reference mass use L = exp T ≥ 1, a = 9/(4W), W = 3π/α_eff ≥ 1, W ≥ 50 for x ≤ 1. Continuous W with H = −xW′ in [0,1] except for a possible kink at x = 1, 1−H ≤ 6/x for x > 1. Positive continuous M with M(0) ≥ 1 ≥ M(1). | Truncation and normalization are external. For the separate linear test use the [1992 equation and boundaries](https://doi.org/10.1143/ptp/88.4.737), c = 9/(4N_f), 1 < l < r. [Kummer basis identities](https://dlmf.nist.gov/13) are external. |
 | **Screening profiles** | W = s − log(1+x) or s − Φ(x), where Φ = 6∫₀¹ v log(1+xv) dy, v = y(1−y), using the [one-loop polarization](https://www.slac.stanford.edu/pubs/slacpubs/14250/slac-pub-14479.pdf#page=2) with constant loop mass equal to the reference mass. For existence take s ≥ 107 and M(0) = 1. | General shooting conditions in [Section 7](paper/screening.pdf#page=7). Log bare convention 3π/(s−T). For the lepton test take s = 3π/(n α_lab), the hierarchy inputs above with Tₑ in [103,103.08], and identify the reference scale with the measured mass. Also test W(L) = s−T. This identification is independent of the equation. |
+| **Screened scaling** | Use the screened gap above along positive branches with T → ∞. Define η = d/W(exp T) − 1 for the limiting inverse coupling d. For the linear comparison take c = 9/4, l ≥ 4.5, r = l+T, B > 0 with the displayed derivatives at both endpoints, B′(r) = 0 and zero source at l. | [Equal log interval](paper/screening.pdf#page=11) is the comparison convention. For the forward expansion use s → ∞, fixed σ and 0 ≤ s+σ−T−W(exp T) ≤ 6 exp(−T). The two smooth laws satisfy this with σ = 0 and 5/3. The low-momentum boundary data differ between linear and nonlinear comparisons. Existence of long branches, the coefficient and the logarithmic power are proved. The mass is a reference scale. A pole interpretation would require extra physics. |
 | **Contact term** | In the [gauged NJL normalization](https://arxiv.org/abs/hep-ph/9212208) use a = b(1−b), (a+g)r = a and P(L) = −rLM(L). No elementary source. | B now records the contact contribution. Take b in [1/600,1/500] and u/L in [1,2] × 10⁻⁴⁵ for the sensitivity test. |
 | **Lepton mass patterns** | Positive ordered square roots of charged-lepton masses. Koide's condition makes three times their squared norm twice the square of their sum. A fixed phase of 2/9 radians is an additional hypothesis. Use R = mμ/mₑ and a calibrated tau rest energy for the conditional ruler. | No running-mass theory. The [measured ratio](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46) supplies electron information. The [tabulated muon mass](https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf#page=1) already uses it. |
 | **Symmetric potential tests** | Real permutation-invariant polynomials in three variables. Require a strict local minimum at a positive ordered triple along fixed sum and pair sum. For integer tests restrict to homogeneous sextics in the ordinary monomial basis, with a common positive factor allowed. Normalize the first entry to 1. | R in [206.76825, 206.76831] or [206.7682781, 206.7682873]. Either Koide exactly or √(mτ/mₑ) in [58.9676, 58.9708]. The second bracket uses the reference mass. These are chosen tests of a model, with no assumption of a fundamental scalar potential. |
@@ -797,6 +816,9 @@ out every choice in a stated class.
 | The nonlinear integral and differential formulations agree. Positive branches exist for both smooth profiles, while a weak cutoff excludes positive solutions. | `running_of_integral`, `RunningGap.integral`, `screen_shoot`, `screen_forward`, `running_gap_excluded` | Conditional | Screened gap, screening profiles |
 | One Tricomi zero controls every endpoint to within 300(T+1)⁷ exp(−T) in W. Critical coupling 1.999534168 to nine places. | `screen_limit`, `screen_b_root`, `RunningGap.tricomi_bound`, `tricomi_limit_iff`, `tricomi_critical` | Conditional | Screened gap, T ≥ 86 |
 | Switching profiles shifts T by 5/3 within 10⁻²⁰. No integer strength multiplier hits any of the three hierarchy intervals. | `screen_threshold_shift`, `screen_mass_ratio`, `screen_laboratory`, `screen_twelve`, `screen_integer_test` | Conditional | Screening profiles and specified comparison inputs |
+| The inverse coupling approaches d from below by K exp(−T) T^(11/2) to leading order. The squared mass fraction divided by the coupling excess tends to zero. | `ScreenBranch.uniform_leading`, `ScreenBranch.below_limit`, `ScreenBranch.half_exponent`, `ScreenBranch.pure_ratio_zero`, `ScreenBranch.corrected_ratio` | Conditional | Screened scaling |
+| The exact linear boundary problem has positive solutions at every sufficiently large T. The ratio of nonlinear to linear corrections is asymptotic to T/10. | `linear_test`, `linear_root`, `linear_fixed_length`, `linear_leading`, `ScreenBranch.compare_linear` | Conditional | Screened scaling |
+| For increasing inverse input s the leading reference mass fraction is exp((d−σ−s)/2). The massive and log hierarchy difference approaches 5/3 from below. | `ScreenBranch.offset_examples`, `ScreenBranch.input_leading`, `ScreenBranch.mass_prefactor`, `ScreenBranch.mass_correction`, `ScreenBranch.shift_correction`, `ScreenBranch.shift_below` | Conditional | Screened scaling |
 | One Fourier mode is equivalent to the charged Dirac equation with mass squared M² + k² and charge κk. The boundary fixes kR modulo integers. | `circleMode_iff`, `circleMode_test`, `circleMode_current`, `circle_twist` | Conditional | Product direction, nonzero field for twist necessity |
 | A flat geometric contribution can supply less than 10⁻²¹ of the electron charge in magnitude. | `circle_charge_scale`, `equal_charge_equal_mass`, `flat_charge_scale`, `circle_ruler`, `geometric_fraction` | Conditional | Geometric charge, electron interval |
 | Curved charge bounds the mean spinor amplitude. Concentration forces a small invariant scalar gap. | `kosmann_pairing`, `spin_charge_integral`, `spin_gap`, `geometric_gap`, `spin_orbit`, `spin_flat_control`, `electron_concentration`, `electron_neutral` | Conditional | Curved spinor and geometric charge |
@@ -955,6 +977,9 @@ Run `python3 -B scripts/check_screening.py` with NumPy, SciPy and mpmath
 for the rational certificate, the linear boundary conditions, independent
 quadrature and numerical integrations of the nonlinear problem.
 
+Run `python3 -B scripts/check_screen_scaling.py` in the same environment
+to compare two high-precision Taylor integrations to the determinant
+calculation and check the finite linear correction at the same T.
 Build the compact geometry note with `tectonic paper/geometry.tex`.
 Run `python3 -B scripts/check_geometry.py` for the scale, mode counts and
 example with skipped levels. Use `python3 -B scripts/check_tau.py` to verify
@@ -1053,6 +1078,12 @@ the free matrix derivation and the main spacetime-algebra development.
 | `ScreenTransport`, `ScreenError`, `ScreenDifference`, `ScreenAgreement`, `ScreenLimit` | Uniform agreement and a unique limiting inverse coupling |
 | `ScreenMoment`, `ScreenPolarization`, `ScreenDerivative`, `ScreenStandard`, `ScreenMultiplier` | Massive threshold and lepton tests |
 | `TricomiIntegral`, `TricomiEquation`, `TricomiRoot`, `TricomiPath`, `TricomiLimit` | A real integral formula for the common endpoint |
+| `TricomiScale`, `TricomiMode`, `TricomiGrowth` | Positive integrated and mass modes, normalization and power bounds |
+| `ScreenBranch`, `ScreenData`, `ScreenStart`, `ScreenReference` | Long nonlinear branches, low-momentum estimates and comparison profiles |
+| `ScreenWronskian`, `ScreenCorrection`, `ScreenRelative`, `ScreenProfiles`, `ScreenShape` | Weighted determinant, mass profile and limiting derivative |
+| `ScreenIntegralLimit`, `ScreenLeading`, `ScreenScaling` | Leading correction, mean-field exponent and logarithmic factor |
+| `ScreenLinear`, `ScreenLinearTest`, `ScreenPrimitive`, `ScreenLinearRoot`, `ScreenLinearScale` | Finite linear boundary test, existence and comparison to the nonlinear correction |
+| `ScreenInput`, `ScreenInputMass` | Direct expansion at large inverse input and sign of the offset correction |
 | `LeptonRuler`, `LeptonPhase`, `LeptonProduct`, `LeptonWindow` | Conditional charged-lepton relations, phase and product bounds |
 | `SymmetricPowers`, `SymmetricSlice`, `SymmetricFlat`, `OrderedMasses`, `SexticSelection` | Degree threshold for selection of a distinct triple |
 | `FamilySextic`, `ShapeMinimum`, `SexticCoefficients`, `TightSpectrum` | Integer sextic coefficients on the exact Koide circle |

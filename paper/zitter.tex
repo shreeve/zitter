@@ -1055,6 +1055,26 @@ multiplier reproduces any lepton in the test
 (\lean{screen_integer_test}). This comparison assumes a cutoff and
 an identification of the reference mass with an observed mass.
 
+\paragraph{Approach to the screened limit.}
+Write $d$ for that root, $w_T$ for the inverse coupling and
+$\eta=d/w_T-1$. As $T\to\infty$, uniformly over the stated
+nonlinear branches, $d-w_T\sim K e^{-T}T^{11/2}$ with
+$K>0$ fixed by the reference solution
+(\lean{ScreenBranch.uniform_leading}). The same log interval
+in the linear problem with a hard infrared boundary gives
+$10K e^{-T}T^{9/2}$ to leading order
+(\lean{linear_test}, \lean{linear_fixed_length}, \lean{linear_leading},
+\lean{ScreenBranch.compare_linear}). Thus the nonlinear mass ratio
+has log-log exponent $1/2$ and a multiplicative factor
+$|\log\eta|^{-11/4}$ (\lean{ScreenBranch.half_exponent},
+\lean{ScreenBranch.corrected_ratio}). The comparison uses distinct
+infrared conditions. At large low-energy inverse coupling $s$
+with offset $\sigma$, the leading estimate
+$m/\Lambda\sim e^{(d-\sigma-s)/2}$ has a negative first correction
+(\lean{ScreenBranch.mass_correction}). The hierarchy shift approaches
+$5/3$ from below (\lean{ScreenBranch.shift_below}). An absolute scale
+still has to be supplied.
+
 \paragraph{Geometric charge and lepton levels.}
 The working note \path{paper/geometry.tex} studies an additional
 spatial direction with a prescribed horizontal derivative. Its

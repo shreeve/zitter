@@ -27,8 +27,8 @@
 \newcommand{\UV}{\mathrm{UV}}
 \newcommand{\E}{\mathrm{e}}
 \newcommand{\page}{\newpage}
-\title{A common ultraviolet limit for a screened fermion gap\\[3pt]
-\large Kummer reduction and a uniform error bound for the nonlinear equation}
+\title{Logarithmic corrections to a screened fermion gap\\[3pt]
+\large An exact linear reduction and a uniform nonlinear scaling law}
 \author{Working note \quad $\cdot$ \quad Lean 4 formalization}
 \date{16 December 2026}
 \setlength{\parskip}{3pt}
@@ -41,12 +41,13 @@ We study a radial gap equation in the angular max approximation.
 An integrated variable reduces the linear equation of Kondo and
 Nakatani to Kummer's equation. For one active species we characterize
 the common ultraviolet endpoint of positive nonlinear branches by a
-zero of Tricomi's function. We bound the finite-cutoff error uniformly
-over a class of screening laws and prove existence for two such laws.
-The limiting effective coupling rounds to $1.999534168$. Identical
-ultraviolet limits are compatible with very different inferred
-masses at a fixed cutoff. The model requires a physical scale and a
-low-energy coupling as inputs.
+zero of Tricomi's function. The limiting effective coupling rounds to $1.999534168$.
+At log hierarchy $T=\log(\Lambda^2/m^2)$, the inverse coupling
+differs from its limit by order $\E^{-T}T^{11/2}$. We give the
+leading coefficient uniformly over a class of screening laws and
+prove existence for two of them. The finite linear problem has a
+different power, $9/2$. Both retain the mean-field exponent.
+A physical scale and low-energy coupling remain inputs.
 \end{abstract}
 
 \section{Result in brief}
@@ -72,9 +73,10 @@ Consequently $3\pi/d$ and $3\pi/w(T)$ round to the value above.
 
 Here $\U$ denotes Tricomi's confluent hypergeometric function.
 Section~\ref{sec:root} defines the zero entirely by real integrals.
-The error in \eqref{eq:error} concerns agreement between solutions.
+The finite bound \eqref{eq:error} controls the distance to the limit.
 The separate decimal enclosure is much wider. Neither controls the
-physical error of truncating the field equations.
+physical error of truncating the field equations. Theorem~\ref{thm:leading}
+on page~\pageref{thm:leading} gives the sharp asymptotic result.
 
 \source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
 \lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
@@ -291,7 +293,7 @@ Consequently
 \begin{equation}\label{eq:pair}
  |d_1-d_2|\le300(N+1)^7\E^{-N}<10^{-21}.
 \end{equation}
-The rate is an upper bound. It need not be asymptotically sharp.
+Section~\ref{sec:leading} sharpens this bound for the nonlinear problem.
 
 \source{\lean{ScreenPath.drift}, \lean{ScreenPath.flux_small},
 \lean{screen_difference}, \lean{screen_error}, \lean{ScreenPath.agreement},
@@ -392,7 +394,7 @@ also excludes any zero-source solution ending with $W(L)\ge19.9$.
 
 \paragraph{Two families.}
 For $s\ge107$ the regulated logarithm $W=s-\log(1+x)$ meets these
-hypotheses with $S=s-4.71$. The massive profile on the next page
+hypotheses with $S=s-4.71$. The massive profile in Section~\ref{sec:shift}
 does so with $S=s+5/3-4.71$. The endpoint enclosure forces
 $T\to\infty$ as $s\to\infty$. Thus \eqref{eq:pair} also yields a
 Cauchy construction of the same unique limit using only actual
@@ -401,6 +403,285 @@ nonlinear solutions.
 \source{\lean{causal_volterra}, \lean{screen_initial}, \lean{screen_shoot},
 \lean{log_screen_exists}, \lean{vp_screen_exists}, \lean{screen_limit},
 \lean{not_screen_path}, \lean{running_gap_excluded}.}
+
+\page
+\section{The leading correction}\label{sec:leading}
+
+How fast does the finite problem approach $d$? The power of $T$
+in \eqref{eq:error} can now be determined for the nonlinear kernel.
+Put $C=\Gamma(p)$, $k=p+5/4$ and use the integrals of
+Section~\ref{sec:root} to define
+\[
+ A_*(w)=w^k G(w),\qquad
+ M_*(w)=w^{k-1}\big(\mathcal B(w)+cG(w)\big),\qquad
+ K=\frac{C^2}{10M_*(d)^2}.
+\]
+The normalization cancels in $K\simeq0.000564535508$.
+
+\begin{theorem}\label{thm:leading}
+Uniformly over the branches of Section~\ref{sec:model} as $T\to\infty$,
+\begin{equation}\label{eq:leading}
+ d-w(T)\ \sim\ K\,\E^{-T}T^{11/2}.
+\end{equation}
+In particular $w(T)<d$ for every sufficiently long branch.
+For the positive one-species linear problem of Section~\ref{sec:linear}
+with $l\ge4.5$ and the same interval length $T=r-l$,
+\begin{equation}\label{eq:lin}
+ d-l\ \sim\ 10K\,\E^{-T}T^{9/2}.
+\end{equation}
+Thus the ratio of nonlinear to linear displacements is asymptotic
+to $T/10$. Both displacements tend to zero.
+\end{theorem}
+
+The first limit allows the entire screening profile to change with
+$T$. It also allows either reference mass convention in
+Section~\ref{sec:model}. The second problem uses a hard infrared
+boundary at the reference scale. It need not have the same mass
+data below that scale. We prove existence for every sufficiently
+large linear interval in Section~\ref{sec:finite}.
+
+\paragraph{What a square-root exponent means here.}
+Let $\eta=\al_{\rm eff}(L)/\al_c-1=d/w(T)-1$ with $\al_c=3\pi/d$,
+and $\rho=m/\Lambda=\E^{-T/2}$. By \eqref{eq:leading},
+$\eta\sim(K/d)\E^{-T}T^{11/2}>0$ and $-\log\eta\sim T$. Thus
+\[
+ \frac{\log\rho}{\log\eta}\longrightarrow\frac12,\qquad
+ \frac{\rho^2}{\eta}\longrightarrow0,\qquad
+ \frac{\rho^2(-\log\eta)^{11/2}}{\eta}\longrightarrow\frac dK .
+\]
+Equivalently $\rho\sim\sqrt{d/K}\,\sqrt\eta\,|\log\eta|^{-11/4}$.
+A fit to the exponent alone can miss the entire logarithmic factor.
+This is a ratio of logarithms. No derivative along a family of
+solutions or identification of $m$ with a particle pole is required.
+
+\source{\lean{ScreenBranch.leading}, \lean{ScreenBranch.uniform_leading},
+\lean{ScreenBranch.below_limit}, \lean{ScreenBranch.half_exponent},
+\lean{ScreenBranch.pure_ratio_zero}, \lean{ScreenBranch.corrected_ratio},
+\lean{linear_leading}, \lean{ScreenBranch.compare_linear}.}
+
+\page
+\section{Tracking the nonlinear mass across the interval}\label{sec:track}
+
+\paragraph{Reference pair.}
+Both $A_*$ and $M_*$ are positive for $w\ge4.5$ by their formulas
+and $G\ge F_0$ there. Primes denote derivatives in $w$. We have
+\begin{align*}
+ A_*'&=A_*-M_*, & M_*'&=c(w-1)A_*/w^2,\\
+ R_*(w)&=wM_*(w)/c-A_*(w)=w^k\mathcal B(w)/c, &
+ R_*(d)&=0,\quad R_*'(d)=M_*(d).
+\end{align*}
+Substitute $v=wt$ in $F_j$ and use dominated convergence with
+majorant $\E^{-v}v^{p+j-1}(1+v)^q$ for $w\ge1$. This gives
+$w^p F_0\to C$ and $w^p F_1\to0$. Consequently
+$A_*(w)\sim M_*(w)\sim C w^c$ at infinity. These power bounds,
+with suitable upper and positive lower constants, hold all the
+way down to $4.5$ by compactness.
+
+\paragraph{Rescale at the current coupling.}
+On $[0,T]$ put $N(t)=M(\E^t)$, $A(t)=J(\E^t)/\E^t$,
+$P(t)=A_*(w(t))/T^c$ and $Q(t)=M_*(w(t))/T^c$. The equations are
+\[
+ \dot A=fN-A,\qquad \dot N=-c(w-h)A/w^2,\qquad
+ \dot w=-h .
+\]
+We have $0<N\le1$ and $0\le A\le1$ since $J(1)\le1$ and $J'\le1$
+above $1$. Below $1$, $M\ge0.95$ gives $J(x)\le2x^2$, hence
+$0\le1-N(0)\le M(0)-M(1)\le4.5/w(0)$ by \eqref{eq:diff}.
+From $1-h\le6\E^{-t}$ and the endpoint enclosure,
+$w(t)=T-t+O(1)$ and $T/w(t)\le t+2$. Thus
+$P,Q=O(1)$ and $1/Q=O((t+2)^3)$, uniformly in the branch.
+
+\paragraph{A weighted determinant.}
+Put $D_T=\E^t(NP-AQ)$, $Z=N/Q$ and $\ell=\E^t(1-h)\in[0,6]$
+in the open interval. Direct differentiation gives
+\begin{align}
+ \dot D_T &= fN^3 Q+\ell\big[N(P-Q)-(c/w)AP\big], \label{eq:detdot}\\
+ \dot Z &=\frac{c}{w\E^t Q^2}
+    \big[(1-h/w)D_T-\ell NP\big]. \label{eq:zdot}
+\end{align}
+The first term in \eqref{eq:detdot} comes from
+$\E^t(1-f)N=fN^3$. Multiplying by $\E^t$ has exposed the small
+effect of the nonlinear mass denominator throughout the interval.
+
+\source{\lean{critical_moment_limit}, \lean{critical_mass_limit}, \lean{critical_source_deriv}.
+\lean{ScreenBranch.start_bound}, \lean{ScreenBranch.ref_bounds},
+\lean{ScreenBranch.det_deriv}, \lean{ScreenBranch.relative_deriv}.}
+
+\page
+\section{Why an extra power of the logarithm survives}
+
+The right side of \eqref{eq:detdot} is bounded independently of
+$T$, and so is $D_T(0)$. Thus $|D_T(t)|=O(1+t)$.
+Equation~\eqref{eq:zdot} now gives
+\[
+ |\dot Z(t)|\ \le\ \frac{C_1}{T}(t+2)^8\E^{-t}.
+\]
+A constant times $\E^{-t/2}$ dominates the last two factors.
+Comparison with its antiderivative bounds the change of $Z$ by
+$O(1/T)$ throughout $[0,T]$. Since $N(0)\to1$ and $Q(0)\to C$,
+\begin{equation}\label{eq:relative}
+ Z(t)\longrightarrow 1/C\quad\text{uniformly for }0\le t\le T .
+\end{equation}
+
+\paragraph{Average the forcing.}
+Fix $0<u<1$ and set $t=Tu$. Then $w(t)/T\to1-u$ and
+\[
+ P(t),Q(t)\to C(1-u)^c,\qquad
+ N(t)\to(1-u)^c,\qquad f(t)\to1 .
+\]
+The bracket multiplying $\ell$ in \eqref{eq:detdot} tends to zero,
+even if $\ell$ does not converge. The remaining term tends to
+$C(1-u)^{4c}=C(1-u)^9$. The functions $D_T(Tu)/T$ on $[0,1]$
+are uniformly Lipschitz by the derivative bound. Thus the fundamental
+theorem of calculus and dominated convergence give
+\begin{equation}\label{eq:average}
+ \frac{D_T(T)}{T}
+ = \frac{D_T(0)}T + \int_0^1 \dot D_T(Tu)\,\dd u
+ \ \longrightarrow\ C\int_0^1(1-u)^9\,\dd u=\frac C{10}.
+\end{equation}
+This argument requires no continuity of $H$ inside the interval.
+
+\begin{center}
+\begin{tikzpicture}[x=7.1cm,y=1.23cm,font=\small]
+\fill[teal!16] (0,0) -- (0,1)
+  plot[domain=0:0.1,samples=25] (\x,{(1-\x)^9}) -- (0.1,0) -- cycle;
+\draw[ink!50] (0,1.07) -- (0,0) -- (1,0);
+\draw[teal,line width=1.3pt] plot[domain=0:1,samples=110] (\x,{(1-\x)^9});
+\draw[teal,dashed] (0.1,0) -- (0.1,0.3874);
+\foreach \u in {0,0.1,0.5,1}
+ \draw[ink!70] (\u,0) -- (\u,-0.045) node[below,ink] {\scriptsize $\u$};
+\node[ink,left] at (0,1) {\scriptsize $1$};
+\node[ink,anchor=west] at (0.28,0.79) {$\dot D_T(Tu)/C\ \longrightarrow\ (1-u)^9$};
+\node[teal,anchor=west] at (0.28,0.37) {\footnotesize $65.1\%$ of the area is in the first tenth.};
+\node[ink,anchor=west] at (1.02,0) {$u$};
+\end{tikzpicture}
+\end{center}
+\paragraph{Read off the endpoint.}
+Write $w_T=w(T)$. At the zero source, $A(T)=w_T N(T)/c$. Hence
+\[
+ \frac{D_T(T)}T
+ =\frac{\E^T(d-w_T)}{T^{2c+1}}\,
+   \big[T^c N(T)\big]\,
+   \frac{R_*(w_T)-R_*(d)}{w_T-d}.
+\]
+Use the derivative for the secant at equality. By
+\eqref{eq:error} and \eqref{eq:relative} the last two factors tend
+to $M_*(d)/C$ and $M_*(d)$, respectively. Both are positive. This
+proves \eqref{eq:leading} along any sequence with $T\to\infty$.
+Failure of uniformity would give a contradicting sequence by taking
+one counterexample with $T\ge n$ for each $n$.
+
+\source{\lean{ScreenBranch.relative_change}, \lean{ScreenBranch.mass_shape},
+\lean{ScreenBranch.forcing_limit}, \lean{ninth_average}, \lean{ScreenBranch.det_limit},
+\lean{ScreenBranch.det_boundary}, \lean{ScreenBranch.mass_cutoff_limit}.}
+
+\page
+\section{The finite linear problem at equal length}\label{sec:finite}
+
+A real integral gives the boundary test without assuming a
+special-function basis. For $4.5\le w\le r$ put
+\[
+ F(w)=\int_{4.5}^w\frac{\E^v}{A_*(v)^2}\,\dd v,\qquad
+ A_r=A_*(F(r)-F),\quad B_r=M_*(F(r)-F)+\E^w/A_* .
+\]
+Then $B_r>0$, $A_r'=A_r-B_r$, $B_r'=c(w-1)A_r/w^2$ and
+$A_r(r)=B_r'(r)=0$. For any other solution $B$ satisfying
+$B'(r)=0$, recover $A$ as in Section~\ref{sec:linear}. The derivative
+of $\E^{-w}(B_r A-A_r B)$ vanishes, as does its value at $r$.
+Thus a positive solution satisfies the ultraviolet boundary exactly
+when $S_r(l)=0$, where
+\begin{equation}\label{eq:lin_source}
+ S_r(w)=B_r(w)-cA_r(w)/w
+ =\frac{c}{w}R_*(w)\big(F(r)-F(w)\big)+\frac{\E^w}{A_*(w)} .
+\end{equation}
+
+\paragraph{Existence.}
+We have $S_r'=cB_r/w>0$ and $S_r(d)>0$ when $r\ge d$. Also
+\begin{equation}\label{eq:prim}
+ F(r)\sim\E^r/(C^2r^{2c}).
+\end{equation}
+Indeed the derivative of $F$ divided by $\E^r/r^{2c}$ tends to
+$1/C^2$ and the derivative of $\E^r/r^{2c}$ divided by itself
+tends to $1$. Bounding their derivative ratio above and below and
+integrating gives \eqref{eq:prim}. For each fixed $4.5\le w<d$ we
+have $R_*(w)<0$, so $S_r(w)<0$ eventually. For each sufficiently
+large $r$ there is exactly one root in $[4.5,r]$, and it tends to $d$.
+For prescribed large $T$, the continuous map $w\mapsto S_{w+T}(w)$
+also has opposite signs at $4.5$ and $d$. This gives existence with
+$r=l+T$.
+
+\paragraph{The coefficient.}
+At any such root the exact relation \eqref{eq:lin_source} becomes
+\[
+ (d-l)\frac{R_*(l)-R_*(d)}{l-d}\big(F(l+T)-F(l)\big)
+    =\frac{l\E^l}{c A_*(l)} .
+\]
+Divide the primitive difference by $\E^T/T^{2c}$ to get a limit of
+$\E^d/C^2$. Since $R_*'(d)=M_*(d)$ and $cA_*(d)=d M_*(d)$,
+this proves \eqref{eq:lin}. Here $2c=9/2$. In the nonlinear
+problem the nonzero average in \eqref{eq:average} supplies the
+extra power of $T$ and the factor $1/10$.
+
+\source{\lean{linear_kondo}, \lean{linear_ir}, \lean{linear_test}, \lean{linear_source_order},
+\lean{primitive_limit}, \lean{linear_above}, \lean{linear_root}, \lean{linear_fixed_length},
+\lean{linear_endpoint}, \lean{linear_leading}.}
+
+\page
+\section{Resolving the small difference numerically}\label{sec:numbers}
+
+The root enclosure in Theorem~\ref{thm:main} is too wide to check
+\eqref{eq:leading} by subtracting rounded values. We therefore use
+two different calculations. Here $\Delta=d-w(T)$, $\Delta_0=d-l$,
+and $K$ is defined in Section~\ref{sec:leading}.
+
+\paragraph{Integrate the original mass and moment.}
+Use $W=s-\log(1+x)$ with $M(0)=1$. Start with a regular Taylor
+series at $x=0$ and advance $N,A$ in log momentum. Locate the zero
+of $N-cA/w$. Repeat with 60 and 72 decimal digits, orders 82 and
+102, and different step sizes. The resulting values of $\Delta$
+agree to relative tolerance $10^{-14}$. For $s=25,50,3\pi(137.035999177)/12$
+respectively, solve \eqref{eq:det} separately at the same $T$ with $r=l+T$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$T$ & $\Delta$ & $\E^T\Delta/T^{11/2}$ & $\Delta/\Delta_0$ & $T/10$\\
+\midrule
+20.2865 & $3.6090\cdot10^{-5}$  & 0.00150686 & 2.7458 & 2.0287\\
+45.2865 & $2.5104\cdot10^{-14}$ & 0.00091116 & 5.2794 & 4.5287\\
+102.9143 & $1.6626\cdot10^{-37}$ & 0.00070355 & 11.0646 & 10.2914\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two examples are shorter than the interval required for
+the finite bound. In the last example the actual displacement
+exceeds the leading term by $24.6\%$ of that term. The asymptotic
+equivalence gives no finite relative error at this length.
+
+\paragraph{Avoid the subtraction.}
+Integrate \eqref{eq:detdot} in double precision along with the two
+mass pairs and recover the scaled displacement from the endpoint
+identity on page~\pageref{eq:average}. Evaluate the reference pair
+with its common factor $C$ divided out. Use a high-precision secant
+of $R_*$ at the approximate endpoint. The scaled values above agree
+between methods to relative tolerance $10^{-9}$.
+The table gives $\Delta/(K\E^{-T}T^{11/2})$ at fixed $s$, with
+$T$ determined separately for each model. The sharp profile is
+$W=s-\max(0,\log x)$ with $W(0)=s$. The two smooth profiles
+are defined in Section~\ref{sec:shift}.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$ & Sharp & Regulated log & Massive loop\\
+\midrule
+110  & 1.241855 & 1.240302 & 1.229511\\
+500  & 1.048346 & 1.048277 & 1.047805\\
+1300 & 1.018297 & 1.018287 & 1.018218\\
+6000 & 1.003933 & 1.003933 & 1.003930\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are checks of the limiting formula. The proofs use no
+numerical solution, empirical mass or value of the cutoff.
 
 \page
 \section{The same limiting coupling can give two masses}\label{sec:shift}
@@ -456,6 +737,64 @@ matching the inputs. No ambiguity in a physical pole mass follows.
 \source{\lean{vp_normalization}, \lean{vp_log_moment}, \lean{vp_log_deriv},
 \lean{vp_shift}, \lean{RunningGap.vp_offset}, \lean{screen_threshold_shift},
 \lean{screen_mass_ratio}.}
+
+\page
+\section{From the input coupling to the mass ratio}\label{sec:forward}
+
+Let the input $s$ tend to infinity. Choose a fixed offset $\sigma$
+and any long positive branches with
+\[
+ 0\le s+\sigma-T-w(T)\le 6\E^{-T}.
+\]
+The two smooth laws satisfy this with $\sigma=0,5/3$, respectively.
+For each $s\ge107$ solutions exist for both choices and a given
+branch cannot meet both bounds at the same $s$.
+Write $T_0=s+\sigma-d$ and $K_\sigma=K\E^{d-\sigma}$.
+
+\paragraph{Forward law.}
+The enclosure of $w(T)$ implies $T\to\infty$, then $s-T\to d-\sigma$
+and $T/s\to1$. Subtract the displayed tail from $d-w(T)$ to get
+$T-T_0$. Its leading term survives, since $6\E^{-T}$ is of smaller
+order. Multiplication by $\E^{s-T}(T/s)^{11/2}$ in
+\eqref{eq:leading} yields
+\begin{align*}
+ T-T_0 &\sim K_\sigma\E^{-s}s^{11/2},\\
+ \frac{m}{\Lambda}
+ &= \E^{(d-\sigma-s)/2}\left[1-
+       \frac{K_\sigma}{2}\E^{-s}s^{11/2}(1+o(1))\right].
+\end{align*}
+The second line follows from the derivative of the exponential at
+zero. The leading estimate of $m/\Lambda$ is eventually too large.
+The factor $\Lambda$ remains free. Scaling it at fixed $s$ rescales
+the inferred mass by the same factor.
+
+\paragraph{Which side of $5/3$?}
+For $T$ and $S$ in Section~\ref{sec:shift}, subtracting the first
+corrections gives the sign and size of the shift error,
+\[
+ \frac53-(S-T)\sim(K_0-K_{5/3})\E^{-s}s^{11/2}>0.
+\]
+Consequently the ratio $m_{\VP}/m_{\Log}$ approaches $\E^{-5/6}$
+from above. The side is asserted for sufficiently large $s$, without
+a numerical onset. The table uses the second method in
+Section~\ref{sec:numbers} to estimate the scaled corrections.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$ & $\E^s(T-s+d)/s^{11/2}$ & $\E^s(S-s-5/3+d)/s^{11/2}$ & Difference\\
+\midrule
+110  & 0.0613268 & 0.0125183 & 0.0488085\\
+500  & 0.0626015 & 0.0120390 & 0.0505625\\
+1300 & 0.0627952 & 0.0119439 & 0.0508514\\
+6000 & 0.0628869 & 0.0118959 & 0.0509910\\
+Limit & 0.0629119 & 0.0118825 & 0.0510294\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{\lean{ScreenBranch.offset_examples}, \lean{ScreenBranch.input_leading},
+\lean{ScreenBranch.mass_prefactor}, \lean{ScreenBranch.mass_correction},
+\lean{ScreenBranch.shift_correction}, \lean{ScreenBranch.shift_below}.}
 
 \page
 \section{A diagnostic with the lepton masses}\label{sec:leptons}
@@ -531,46 +870,45 @@ nor a reason for choosing the Planck cutoff.
 Kondo and Nakatani \cite[p.~743]{kn} gave the differential equation
 and boundary conditions in Section~\ref{sec:linear} and reported
 that a general solution in known special functions was unavailable.
-Bloch \cite[p.~55]{bloch} described the same limitation. The integrated
-variable yields such a representation on $1<l<r$.
-The physical mechanism and the approximate critical couplings
-were already known. Bloch \cite[p.~136]{bloch} found $1.99953$ and
+Bloch \cite[p.~55]{bloch} described the same limitation. Kondo \cite[pp.~129--130]{k89} already gave the large-$w$
+asymptotic modes and mean-field exponent. The $9/2$ power follows
+from their leading behaviors and the finite infrared condition.
+The nonlinear coefficient in \eqref{eq:leading} uses the full
+mass denominator. Bloch \cite[p.~136]{bloch} found $1.99953$ and
 $2.75233$ for one and two species in the angular approximation.
 The zero of $\U(k-c-1,2k,w)$ gives $1.999534168180$ and
 $2.752331694832$ numerically, using $3\pi/(N_f w)$.
-Only the one-species nonlinear result has been certified here.
-We make no priority claim for the transformation or bounds.
+The nonlinear theorems here are for one species. We claim no priority.
 
 \paragraph{A discrepancy in the last digits.}
 Bloch \cite[p.~57 and Table~4.1]{bloch} quotes $1.999534163$ for
 Oliensis and Johnson \cite{oj}. With the regulated logarithm and the
 bare convention $3\pi/(s-T)$, the difference from that decimal is
-strictly greater than $4.5\cdot10^{-9}$ for $T\ge86$. This compares
-a quoted number with a specific kernel. Matching every convention,
-boundary prescription and numerical error in the original calculation
-would be needed to diagnose the difference. The size of the discrepancy
-has no practical bearing on the lepton test.
+strictly greater than $4.5\cdot10^{-9}$ for $T\ge86$. Diagnosing the difference
+would require matching the kernel, boundary conventions and numerical
+errors of the original calculation. It has no bearing on the lepton test.
 
 \paragraph{How to check.}
-Run the following from the repository root. The last command uses
-NumPy, SciPy and mpmath.
+The last two commands require NumPy, SciPy and mpmath.
 \begin{verbatim}
 lake build --wfail
 lake env lean scripts/Axioms.lean
 python3 scripts/check_names.py
 python3 -B scripts/check_screening.py
+python3 -B scripts/check_screen_scaling.py
 \end{verbatim}
-\noindent The script reconstructs the rational certificate using exact
-fractions, compares special functions with quadrature, checks the
-finite determinant ($r=20$, $l\simeq4.712829100831$), and integrates
-the nonlinear problem in two sets of variables. The diagrammatic inputs,
-standard-function dictionary and comparison with empirical data are
-external. No claim is made about a continuum limit of full QED.
+\noindent The scripts check the rational bound, determinant, quadrature and
+nonlinear solutions. Diagrammatic inputs, special-function identities and
+empirical comparisons are external. The analysis concerns a truncated kernel.
 
 \source{\lean{log_screen_nine}, \lean{log_screen_rounding_test}.}
 
 \begin{thebibliography}{9}\small
 \setlength{\itemsep}{1pt}
+\bibitem{k89} K.-i.~Kondo,
+\href{https://inspirehep.net/files/a5223ae9e97ba220961d3312dc69e827}{Dynamical
+Chiral Symmetry Breaking and Scaling Law in Strong Coupling Unquenched QED},
+Nagoya workshop (1989), pp.~124--135.
 \bibitem{kn} K.-i.~Kondo and H.~Nakatani,
 \href{https://doi.org/10.1143/ptp/88.4.737}{Strong Coupling Unquenched QED. II},
 Prog.\ Theor.\ Phys.\ \textbf{88}, 737 (1992).
