@@ -46,6 +46,43 @@ given shape, counting the charge with weight 1/(1 + k²|x|²) at fixed k > 0
 selects one size from a single reading strictly between zero and one. Using
 a ruler that shrinks with the wave gives the same reading at every size.
 
+**What does the measured electron mass buy us?** It marks one
+tick on the ruler. Half the reduced Compton wavelength is
+**193.0796 femtometers** using [CODATA 2022](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46).
+This is a unit of length. It says nothing by itself about an orbit.
+
+We then hide the reference and use two measured frequencies of
+positronium, a bound electron and positron. Their ratio gives the
+electromagnetic coupling in a chosen approximation. Their absolute
+frequencies supply the scale. The two leading formulas can fit
+**any** positive pair. A separate lifetime test rejects that
+approximation. Including terms through relative order α² gives
+about **193.08 fm**, with input variations around 0.17 fm, and
+agrees with the lifetime. This is a reconstruction from published
+readings, including their experimental corrections.
+
+**Could a symmetry choose the mass ratios?** Consider just three
+numbers, the square roots of the charged-lepton masses. A polynomial
+energy that treats them interchangeably needs degree at least six
+for an isolated minimum at three different positive values. At
+degree six one can fit any chosen triple. How simple can the
+coefficients be if we require a specific pattern?
+
+Lean checks a narrow version of that question. Give the energy
+only terms of degree six and integer coefficients on the ordinary
+monomials. Fix the sum and spread of the square roots. Use the
+measured muon-to-electron mass ratio within one quoted uncertainty.
+Under Koide’s exact empirical relation, the smallest possible
+largest coefficient magnitude is **3,343**. With the spread
+allowed to vary inside the stated mass intervals, it is **14**.
+These minima are over fitted examples and concern the remaining
+angle. They depend on the basis and the comparison windows.
+
+See [*What fixes an electron length?*](paper/ruler.pdf)
+([source](paper/ruler.tex)) for the measurements, assumptions,
+proofs and examples. Both the absolute scale and the origin of
+the ratios remain open.
+
 **Can a clock tell us the mass?** In calibrated units, take the real
 pairing of the spinor with its kinetic time momentum, giving opposite
 signs to its upper and lower halves. Its spatial integral averaged
@@ -591,6 +628,9 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Classical comparisons** | Same-sign normalized charge, bounded speed, integrable moments and Fourier components. Spin projection 1/2 and isotropic potential averaging for the static test. The trial ring has energy 1/(2R) + κR for R > 0 and neutral, spinless support. | Conditional models in ħ = c = 1. The frequency test requires the same distribution and velocity for both transfers. |
 | **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, no external field or fixed boundary scale. Normalization means ∫ψ†ψ = 1 on every slice. | The dilation uses the full time-dependent equations at fixed ħ and q. Energy and stationary tests use rationalized units ħ = c = 1 and a = q²/(4π). |
 | **Scale tests** | Compare corresponding times in one frame with a common origin. Use finite slice integrals for the observed moments. The energy scale uses the regularity and decay below, nonzero absolute energy and fixed ratio of bare mass to absolute energy. | The separate calibration test prescribes k in external inverse length units and a weighted charge at time zero. It assumes a given normalized shape. No such measurement is assumed in the field equations. |
+| **Positronium spectroscopy** | Bound-state QED inputs in [the calibration note](paper/ruler.pdf#page=2). With F = mₑc²/h and a = α, take f = (3/16)Fa²U, g = (7/12)Fa⁴V, d = 4(π²−9)Fa⁶W/9. The first two are optical and hyperfine intervals in cycles per second. The last is the triplet decay rate. | Leading order sets U,V,W to 1. The first corrected inverse takes U = 1, V = 1 − ka, k > 0 and 0 < 3ka ≤ 2. QED coefficients, published readings and experimental corrections are external. The numerical second-order calculation is separate. |
+| **Lepton mass patterns** | Positive ordered square roots of charged-lepton masses. Koide's condition makes three times their squared norm twice the square of their sum. A fixed phase of 2/9 radians is an additional hypothesis. Use R = mμ/mₑ and a calibrated tau rest energy for the conditional ruler. | No running-mass theory. The [measured ratio](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46) supplies electron information. The [tabulated muon mass](https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf#page=1) already uses it. |
+| **Symmetric potential tests** | Real permutation-invariant polynomials in three variables. Require a strict local minimum at a positive ordered triple along fixed sum and pair sum. For integer tests restrict to homogeneous sextics in the ordinary monomial basis, with a common positive factor allowed. Normalize the first entry to 1. | R in [206.76825, 206.76831] or [206.7682781, 206.7682873]. Either Koide exactly or √(mτ/mₑ) in [58.9676, 58.9708]. The second bracket uses the reference mass. These are chosen tests of a model, with no assumption of a fundamental scalar potential. |
 | **Time-dependent energy** | C² spinor and potential. The total tensor adds the real gauge-covariant canonical matter tensor to the Maxwell tensor. Components are C¹, spatially integrable with first spatial derivatives, and integrable with time derivatives on every finite forward slab. | `Decaying` permits Coulomb tails. The local conservation and trace laws are proved. Total energy is signed and need not be pointwise positive. |
 | **Return** | Total momentum density T⁰ⁱ at each point agrees at times 0 and τ > 0. | No harmonic time dependence or coupling bound. Normalization is used for the speed and strict energy bounds. The latter needs m > 0 and q ≠ 0. |
 | **Confinement without return** | Uniformly bounded L¹ change in momentum density and time-averaged L¹ diagonal stresses. For every c > 0 the mean absolute diagonal stress outside the cube of half-width cτ tends to zero with increasing duration τ. | A fixed integrable spatial envelope suffices. A moving pulse with compact support at each instant fails this test. The vanishing fast-charge conclusion additionally identifies the magnitude of the signed energy with the positive bare mass. |
@@ -647,6 +687,10 @@ out every choice in a stated class.
 | The sourced Maxwell–Dirac equations and charge normalization cannot select one positive mass | `coupled_change_mass`, `coupled_mass_not_unique` | Impossibility | Maxwell–Dirac inputs above |
 | Fixing both complete histories in mass or energy units cannot select the scale, even with the rest condition and both moment ratios | `profile_mass_not_unique`, `dilate_magnetons`, `change_energy`, `energy_scale_not_unique` | Impossibility | Maxwell–Dirac and scale tests above |
 | A fixed external ruler and one weighted charge reading select one dilation of a given shape | `one_ruler_selects_scale`, `matched_ruler`, `ruler_controls` | Theorem | unit charge at time zero, k > 0 and reading in (0,1) |
+| The leading frequency pair admits every positive data pair. A lifetime tests the fit, with explicit rejection margins. The corrected cubic has a unique inverse on its increasing branch. | `spectral_ruler`, `spectral_pair_exists`, `spectral_triple_iff`, `spectral_leading_excluded`, `spectral_rescaling`, `hyperfine_inverse` | Conditional | Positronium spectroscopy |
+| Koide's equality gives an ordered root. Adding phase 2/9 fixes a ratio outside the measurement window at every scale. | `koide_heaviest`, `koide_ruler`, `koide_phase_family`, `fixed_phase_ratio`, `fixed_phase_shift` | Conditional | Lepton mass patterns |
+| Degree five or less leaves arbitrarily close competitors. A sixth-degree sum of squares can select any supplied triple. | `symmetric_five`, `symmetric_flat`, `symmetric_competitor`, `sextic_selection` | Theorem | Symmetric potential tests |
+| Minimum coefficient heights are 1151 or 3343 with exact Koide, and 14 in either relaxed window. All are attained. | `family_vertex_general`, `sextic_coefficient_bound`, `sextic_coefficient_attained`, `tight_coefficient_bound`, `tight_coefficient_attained`, `relaxed_coefficient_bound`, `relaxed_coefficient_attained` | Theorem | Symmetric potential tests, stated windows |
 | The two stress exchanges cancel and the total trace is mψ̄ψ | `matter_exchange`, `radiation_exchange`, `coupled_conserved`, `coupled_trace` | Theorem | smooth coupled equations |
 | One return gives zero energy at zero bare mass or with a null current almost everywhere | `recurrent_stress`, `recurrent_energy`, `massless_recurrent`, `null_recurrent` | Conditional | time-dependent energy and return, any coupling |
 | Absolute energy is strictly less than m for a charged returning wave | `recurrent_split`, `recurrent_speed`, `recurrent_strict` | Conditional | same inputs, normalization, m > 0 and q ≠ 0 |
@@ -784,7 +828,12 @@ python3 scripts/check_names.py      # every theorem the docs cite exists
 ```
 
 Build the papers with [Tectonic](https://tectonic-typesetting.github.io) using
-`tectonic paper/zitter.tex`, `tectonic paper/correlations.tex` and `tectonic paper/self-field.tex`.
+`tectonic paper/zitter.tex`, `tectonic paper/correlations.tex`, `tectonic paper/self-field.tex`
+and `tectonic paper/ruler.tex`.
+
+Run `python3 -B scripts/check_spectral_ruler.py` and `python3 -B scripts/check_lepton_ruler.py`
+for the published-frequency reconstruction, lifetime test and the charged-lepton
+calculations. Both use only the Python standard library.
 
 Run `python3 scripts/mass_checks.py` for the exploratory numerical checks. Inverting
 [Beck’s conjecture](https://arxiv.org/abs/0810.0752) with the stated
@@ -853,6 +902,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `MaxwellScaling`, `InteractionScaling`, `DilationTest` | Space-time dilation, pair interaction and the stationary compression test |
 | `ScaleOrbit`, `ScaleStress`, `ScaleDecay`, `ScaleDynamics` | Classification by the rescaled fields, stress and time-integrated tests |
 | `ScaleObservables`, `AbsoluteRuler`, `ScaleSelection`, `ScaleExamples` | Spin, dipole, angular momentum and the effect of an independent length |
+| `SpectralRuler`, `HyperfineRuler` | Conditional two-frequency calibration and a third observable |
+| `LeptonRuler`, `LeptonPhase`, `LeptonProduct`, `LeptonWindow` | Conditional charged-lepton relations, phase and product bounds |
+| `SymmetricPowers`, `SymmetricSlice`, `SymmetricFlat`, `OrderedMasses`, `SexticSelection` | Degree threshold for selection of a distinct triple |
+| `FamilySextic`, `ShapeMinimum`, `SexticCoefficients`, `TightSpectrum` | Integer sextic coefficients on the exact Koide circle |
+| `FamilySpread`, `SpreadWindow`, `SpreadBound`, `SpreadExample` | Sensitivity of the integer bound to a change of spread |
 | `MaxwellStress`, `MatterStress`, `TotalStress` | Pointwise stress exchange, trace, total conservation and energy on return |
 | `Recurrent`, `RecurrentSpeed`, `StrictEnergy` | Virial theorem for integrable stresses, charge-weighted speed and strict bound |
 | `FiniteVirial`, `StressEscape`, `TravellingStress`, `ConfinedMotion`, `StressEnvelope` | Nonperiodic bounds on stress and motion, travelling pulse and a sufficient localization test |

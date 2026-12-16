@@ -993,6 +993,25 @@ None of this is a prediction of the model. By Theorem~\ref{thm:horn2}, P1--P5 wi
 resonance at all; a signal needs an extra coupling at the charge, such as Hestenes' rotating
 dipole, which is the first horn of the dilemma.
 
+\paragraph{Calibrating a length.}
+The separate working note \emph{What fixes an electron length?}
+(\path{paper/ruler.tex}) distinguishes reading $r_0=\hbar/(2m_ec)$
+from explaining its value. Given the leading bound-state QED formulas,
+two measured positronium intervals determine $r_0$ and the electromagnetic
+coupling. Every positive pair fits. A third rate rejects this truncation
+(\lean{spectral_ruler}, \lean{spectral_triple_iff},
+\lean{spectral_leading_excluded}). A separate conditional test uses
+the square roots of the three charged-lepton masses. Combining Koide's
+empirical equality with the proposed exact phase $2/9$ gives a mass
+ratio outside the measurement window (\lean{fixed_phase_ratio}).
+A symmetric polynomial in these three real variables needs degree
+at least six to have a strict local minimum at a positive distinct
+triple (\lean{symmetric_competitor}, \lean{sextic_selection}).
+For homogeneous sextics the integer coefficient bounds are sensitive
+to imposing Koide's equality exactly
+(\lean{tight_coefficient_bound}, \lean{relaxed_coefficient_bound}).
+None of these extra assumptions follows from the Dirac equation.
+
 \section{Discussion}\label{sec:discussion}
 
 The audit leaves a ledger. On the credit side, the spacetime-algebra formalism is equivalent to

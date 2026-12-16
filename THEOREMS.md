@@ -1164,3 +1164,39 @@ can vary with the desired accuracy.
 | `bend_spin_limit`, `bend_second_limit`, `bend_target`, `sharp_partial_width` | At fixed bend distance a the normalized limits are 1 − exp(−a) and 2[1 − (1+a)exp(−a)]. Adjusting a gives the target s exactly at finite rounding. |
 | `side_dirac`, `side_normalization` | Spin along x gives zero projection along z and X = 1/(2b) for every b > 0. |
 | `sharp_spin_width` | For each s in [0,1] and δ > 0 a positive density with zero spatial current has exact spin fraction s and X within δ of the logarithmic lower bound. None of these waves sources its own field. |
+
+## Reading a length and testing a lepton mass pattern
+
+All results here are in Zitter.Spectroscopy. The input equations and
+numerical sources appear in [the working note](paper/ruler.pdf). No
+external spectroscopy formula or charged-lepton relation is derived
+from the classical Dirac equation.
+
+| Name | Result |
+| --- | --- |
+| `spectral_ruler`, `spectral_pair_exists` | Conditional on the leading triplet 1S–2S and ground hyperfine formulas, every positive frequency pair f,g fits and gives r₀ = 27cg/(1792πf²). |
+| `spectral_triple_iff`, `spectral_leading_excluded` | The leading triplet decay rate d fits exactly iff fd/g² = 12(π²−9)/49. The displayed measurement margins give a strict contradiction. |
+| `spectral_corrections`, `spectral_rescaling` | Exact effect of arbitrary multiplicative corrections. A common calibration factor leaves both ratios fixed and divides the inferred length by that factor. |
+| `hyperfine_increasing`, `hyperfine_inverse`, `hyperfine_ruler`, `hyperfine_two_roots` | With the first relative hyperfine correction 1 − ka, k > 0, the scaled ratio a²(1 − ka) has a unique inverse up to the turn at a = 2/(3k). Extending beyond it can give two positive roots. |
+| `koide_heaviest`, `koide_ruler`, `koide_controls` | For ordered positive square roots the exact Koide relation picks the larger root. A measured ratio and a calibrated tau rest energy then give a conditional length. |
+| `koide_phase_family`, `fixed_phase_ratio`, `fixed_phase_shift` | The cyclic family satisfies the quadratic identity at every phase. The extra phase 2/9 predicts a muon-to-electron mass ratio between 206.7703159 and 206.7703161. A decrease of 9.7 to 10 ppm is needed in the broad test window. |
+| `symmetric_monomial`, `symmetric_five` | A symmetric polynomial of total degree at most five in three variables is affine in the product when the sum and pair sum are fixed. |
+| `triple_variation`, `symmetric_flat`, `symmetric_competitor` | At a strictly ordered triple the product is a local coordinate. Under the degree bound, local minimality forces a constant value on the entire level set. Every positive ordered triple has different ordered competitors arbitrarily close. |
+| `ordered_triple`, `sextic_selection` | The sum, pair sum and product determine the ordered triple. A nonnegative symmetric polynomial of degree exactly six can have any prescribed ordered positive triple as its unique ordered zero. |
+
+### Coefficients under a chosen symmetry and degree
+
+With first square root 1 write the others v,w in increasing order.
+Take R = v² in [206.76825,206.76831] or the tighter
+[206.7682781,206.7682873]. Height is the largest absolute integer
+coefficient on ordinary monomials. The two minima concern the shape
+along the circle with sum and pair sum held fixed.
+
+| Name | Result |
+| --- | --- |
+| `koide_product`, `product_denominator`, `product_mediant`, `koide_mediant_exists` | Under exact Koide the normalized product 12vw/(1+v+w)³ lies between Farey neighbors. Denominators are at least 17489, and 433/17489 is attained in the broad interval. |
+| `familySextic`, `family_symmetric`, `family_elementary`, `family_quadratic` | Expansion of the seven symmetric homogeneous sextic orbit sums. On the circle only a quadratic function of the product remains. |
+| `StrictShapeMin`, `shape_minimum_iff`, `shape_minimum_controls` | A quadratic in the product selects a distinct triple strictly iff its slope vanishes there and its curvature is positive. A square supplies a minimum and a constant fails. |
+| `family_vertex`, `sextic_coefficient_bound`, `sextic_coefficient_attained` | With exact Koide the minimum height in the broad window is 1151. |
+| `tight_coefficient_bound`, `tight_coefficient_attained` | With exact Koide the minimum in the tighter window is 3343. A separate bracket and continuity argument realize 1258/50811 there. |
+| `family_vertex_general`, `spread_window`, `relaxed_coefficient_bound`, `relaxed_coefficient_attained` | Allowing 58.9676 ≤ w ≤ 58.9708 gives minimum height 14 in both windows. The attaining example departs from exact Koide. The calibration of this w interval uses the reference electron mass. |
