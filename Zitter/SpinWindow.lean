@@ -19,7 +19,8 @@ open MeasureTheory Set Filter Topology Real
 
 variable {a u : ℝ}
 
-private theorem join_derivatives {f g f' g' : ℝ → ℝ}
+/-- Glue real functions across a point where value and derivative match. -/
+theorem join_derivatives {f g f' g' : ℝ → ℝ}
     (hf : ∀ t, HasDerivAt f (f' t) t) (hg : ∀ t, HasDerivAt g (g' t) t)
     (eq : f a = g a) (de : f' a = g' a) (t : ℝ) :
     HasDerivAt (fun v => if v ≤ a then f v else g v) (if t ≤ a then f' t else g' t) t := by

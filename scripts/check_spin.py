@@ -5,10 +5,10 @@ linear program. The last test relaxes the wave equation to two scalar
 inequalities, so it cannot certify realization by a Dirac wave.
 """
 
-from math import atan, cos, exp, hypot, log1p, sin
+from math import atan, copysign, cos, exp, hypot, log, log1p, pi, sin, sqrt
 
 import numpy as np
-from scipy.integrate import quad_vec
+from scipy.integrate import quad, quad_vec
 from scipy.optimize import brentq, linprog
 from scipy.sparse import diags, eye, hstack, vstack
 
@@ -77,8 +77,119 @@ def check_readings():
             print(f"m={m}, b={b}, Fourier reading {-a/(2*p):.9f}, X={width/n:.9f}")
 
 
+def check_side():
+    def side(b, position):
+        x, y, z = position
+        r = hypot(1, x)
+        t = -atan(x)/2
+        u = exp(-b*(y*y+z*z)/2 - r/2) * np.kron([cos(t), 1j*sin(t)], [1, 1])
+        return u, -1/(2*r) - 1/(2*r*r), np.array([0, -b*z, b*y])
+
+    for b in (0.1, 1.0, 25.0):
+        for point in (np.zeros(3), np.array([0.3, 0.2, -0.1])):
+            assert residual(lambda p: side(b, p), point, 0.5, 1e-5) < 1e-8
+
+        def data(z):
+            u = side(b, (0, 0, z))[0]
+            rho = np.vdot(u, u).real
+            spin = np.vdot(u, H @ ALPHA[2] @ u).real
+            return np.array([rho, spin, z*z*rho])
+
+        (n, s, w), _ = quad_vec(data, 0, np.inf, epsrel=1e-12)
+        assert abs(s/n) < 1e-12 and abs(w/n - 1/(2*b)) < 1e-12
+    print("Perpendicular channel, zero axial spin and X = 1/(2b) at three strengths")
+
+
 def lower(s):
     return 2 * (s + (1-s)*log1p(-s))
+
+
+def half_angle(t):
+    a, b = max(1 + t, 0)**4, max(1 - t, 0)**4
+    return -pi/4 * (a-b)/(a+b)
+
+
+def rounded_abs(e, z):
+    v = min(abs(z)/e, 1)
+    return e*quad(lambda t: -sin(2*half_angle(t)), 0, v, epsabs=3e-14,
+                  epsrel=3e-14)[0] + max(abs(z) - e, 0)
+
+
+def bend(e, length, position):
+    """Set 2m = q = 1. The centroid shifts along x."""
+    x, y, z = position
+    dz = max(abs(z) - length, 0)
+
+    def tilt(v):
+        b = v*v / e**3
+        return b * sqrt(2 + b*b)
+
+    shift = copysign(quad(tilt, 0, dz, epsabs=1e-13, epsrel=1e-13)[0], z)
+    b = dz*dz/e**3
+    c = 1 + b*b
+    slope = tilt(dz)
+    h = atan(slope)/2
+    nx, nz = sin(2*h), cos(2*h)
+    hp = copysign(2*dz/e**3/(c * sqrt(2 + b*b)), z)
+    theta = half_angle(z/e)
+    r = (x-shift)**2 + y*y + rounded_abs(e, z) + dz**5 / (5*e**6)
+    chi = np.array([cos(h), sin(h)])
+    spinor = sqrt(c)*exp(-r/2)*np.kron([cos(theta), 1j*sin(theta)], chi)
+    lx, ly = shift - x, -y
+    lz = -slope * lx + slope * hp + c * sin(2*theta)/2
+    a = np.array([nz*ly, -nz*lx + nx*lz + nz*hp, -nx*ly])
+    u, v = max(1+z/e, 0), max(1-z/e, 0)
+    thp = -2*pi * u**3 * v**3 * (u + v) / (e*(u**4 + v**4)**2)
+    return spinor, thp - cos(2*theta)/2, a
+
+
+def bend_moments(e, s):
+    # Position the start of the bend so the polarization equals s.
+    d = e**1.2
+    # In y=(z-L)/d the extra exponent is y**5/5. At y=5 it is
+    # 625, so direct tail integration through 5 resolves the layer.
+    j = d*quad(lambda u: exp(-d*u-u**5/5), 0, 5, epsabs=1e-13)[0]
+    def f(z):
+        return exp(-rounded_abs(e, z))
+
+    n = quad(f, 0, e)[0] + f(e)
+    length = log((1-j) * f(e) * exp(e) / (n*(1-s)))
+    assert length > e
+
+    def measure(z):
+        dz = max(z - length, 0)
+        c = 1 + dz**4/e**6
+        w = f(z) * exp(-dz**5/(5*e**6))
+        return w * np.array([c, 1, c*z*z])
+
+    head = quad_vec(measure, 0, length, points=[e], epsrel=1e-12)[0]
+    tail = quad_vec(lambda u: d*measure(length+d*u), 0, 5, epsrel=1e-12)[0]
+    total, spin, width = head + tail
+    assert abs(total/n - 1) < 1e-9 and abs(spin/n - s) < 1e-9
+    return length, width/total
+
+
+def check_bends():
+    errors = []
+    for e, length in [(0.3, 1.2), (0.1, 0.5)]:
+        for z in (0.0, 0.3*e, -0.7*e, 0.9*e, -1.2*e, length - 0.3*e,
+                  length + 0.1*e, -length - 0.4*e, length + 1.3*e**1.2):
+            for x, y in ((0.0, 0.0), (-0.3, 0.7)):
+                point = np.array([x, y, z])
+                def wave(p):
+                    return bend(e, length, p)
+
+                u = wave(point)[0]
+                assert np.linalg.norm((ALPHA @ u) @ np.conjugate(u)) < 1e-13 * np.vdot(u, u).real
+                errors.append(residual(wave, point, 0.5, 3e-5 * e**1.2))
+    print(f"Bent channel, maximum relative equation residual {max(errors):.3g}")
+    assert max(errors) < 1e-7
+    for s in (0.2, 0.5, 0.81331, 0.985):
+        widths = [bend_moments(e, s)[1] for e in (0.10, 0.01, 0.001, 0.0001)]
+        print(f"s={s:.5f}, target {lower(s):.10f}, X", np.round(widths, 10))
+        assert min(widths) >= lower(s) - 1e-10
+        assert np.all(np.diff(widths) < 0)
+        assert widths[-1] < lower(s) + 1e-6
 
 
 def check_relaxation():
@@ -121,4 +232,6 @@ def check_relaxation():
 if __name__ == "__main__":
     check_channel()
     check_readings()
+    check_side()
+    check_bends()
     check_relaxation()

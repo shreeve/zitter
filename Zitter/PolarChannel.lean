@@ -173,4 +173,12 @@ theorem channel_overlap (m : ℝ) (hb : 0 < b) (k : ℝ) (x : Spacetime) :
   rw [channel_density, channelWave, h, polar_line_overlap m hb, mul_pow, e]
   ring
 
+theorem channel_rest (m b k : ℝ) (x : Spacetime) (i : Fin 3) :
+    waveCurrent (channelWave m b k x) i.succ = 0 := by
+  rw [channelWave, current_smul, Pi.smul_apply, smul_eq_mul]
+  apply mul_eq_zero_of_right
+  fin_cases i <;>
+    simp [aligned, waveCurrent, A, standardCoeffs, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_four, Complex.mul_re, Complex.mul_im]
+
 end Zitter.SelfField

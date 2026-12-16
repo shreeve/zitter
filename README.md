@@ -70,7 +70,7 @@ uses just the upper two components. A constant shift in electric
 potential offsets the mass change while the electric and magnetic
 fields stay the same. Fixing the potential and the full complex
 wave restores uniqueness. See [the inverse calculation](paper/self-field.pdf#page=16)
-and [the external examples](paper/self-field.pdf#page=33).
+and [the external examples](paper/self-field.pdf#page=34).
 
 **How thin can a cloud with spin be?** Imagine a stack of
 transparent sheets. Each shows how much of the wave is there
@@ -106,11 +106,19 @@ condition, net spin guarantees a working pair of bounded
 sine and cosine weights. Without the condition, a single exact
 starting wave in one fixed field can fit every mass.
 
-At full alignment a family of normalized waves in prescribed
-fields comes arbitrarily close to the thickness limit. The
-wave is a case of [Campos et al., equations (11)–(12)](https://arxiv.org/pdf/1705.02001#page=4).
-It fails the Maxwell source equation for its own field.
-See [the estimates and examples](paper/self-field.pdf#page=25).
+**Is that thickness limit really the best possible?** Yes, if
+we may choose the outside field. At every chosen spin fraction
+there are normalized waves with zero spatial current arbitrarily
+close to the limit. At half alignment the limiting thickness is
+√(1 − log 2) r₀, about 0.554 r₀. Imagine tilting the arrows
+sideways near the two ends of the stack. At zero projection
+every arrow can point sideways and the stack can be as thin
+as we like.
+
+The fully aligned example is a case of
+[Campos et al., equations (11)–(12)](https://arxiv.org/pdf/1705.02001#page=4).
+The fields in these examples fail the Maxwell source equation
+for their waves. See [the estimates and examples](paper/self-field.pdf#page=25).
 
 **What changes if the wave must generate its own field?**
 The same local matrix D can reveal both the mass and the magnitude
@@ -595,7 +603,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Local self-field data** | In ℏ = c = 1 take a C² commuting solution of the real minimally coupled Dirac equation. Use σ = ψ†βψ ≠ 0, a nonzero component on the patch and D = ψψ† in calibrated coordinates. The field measurement uses a differentiable prescribed potential. For the sourced test impose Lorenz gauge and □A = qj with a C² potential and no external source. Check the indicated coefficient or determinant before division. |
 | **Stationary current inverse problem** | Use the C² coupled equations above in ℏ = c = 1. The reference solution has q ≠ 0, an everywhere-positive, integrable number density on a slice and time-independent four-current on spacetime. The compared solution is C² and coupled. It may have any real charge. | Observe D on open spacetime neighborhoods in calibrated coordinates. To infer q² as well, require σ ≠ 0 somewhere. In the calibration test compare D′(x) = g D(rx), with common g,r > 0. No spatial symmetry, boundary values, stationarity of D or finite field energy required. |
 | **Axial measurements** | A C¹ commuting column solves the minimally coupled Dirac equation in a real potential with ℏ = c = 1. L is the axial current, ζ twice the imaginary part of the upper-lower overlap. Use calibrated windows. A local reading requires ζ ≠ 0 somewhere. The error estimate assumes absolute error bars and a measured denominator clear of zero. | A snapshot requires ∂ₜL⁰ = 0 on the slice. Global balances use integrable ρ and, for movies of finite positive duration, integrable endpoint difference ΔL⁰. Net spin guarantees the movie reading at ΔL⁰ = 0. Dipoles require the signed first moment to be integrable. |
-| **Spin and thickness** | Same snapshot or a movie with ΔL⁰ = 0. Nonzero m, finite positive integrated number and finite second moment along one axis about any fixed center. The sharpness example at m = 1/2 and unit coupling allows arbitrary prescribed fields. | Only the additional energy inequality uses the normalized C² coupled solution, stress decay and total momentum return above. Its sine version retains ΔL⁰. No postulated spin orbit or gyromagnetic ratio. |
+| **Spin and thickness** | Same snapshot or a movie with ΔL⁰ = 0. Nonzero m, finite positive integrated number and finite second moment along one axis about any fixed center. Sharpness at m = 1/2 and q = 1 allows the continuous prescribed potential to vary with the target s and accuracy. | Only the additional energy inequality uses the normalized C² coupled solution, stress decay and total momentum return above. Its sine version retains ΔL⁰. No postulated spin orbit or gyromagnetic ratio. |
 | **Stationary sheets** | Use the same minimal coupling and Maxwell source with q ≠ 0, a wave (f,0,0,ig) and potential (A⁰,0,A²,0) depending only on x¹, f and g real. For scalar recovery take m > 0, nonzero upper amplitude, zero lower amplitude and zero field strength at the center. Require nonzero density slope or vanishing second derivative. Examples choose calibrated initial values. No finite number or field energy assumption. |
 | **Static inverse examples** | Take a real lower-to-upper amplitude ratio r in the time-independent Loss–Yau pair at unit field length. The charge parameter q is nonzero. | Normalization is proved. One optional measurement uses the central magnetic field. The finite-energy test assumes integrability of the field energy density on one slice. The constant-coefficient examples fail Gauss's law. |
 | **Clock in a prescribed field** | Use the minimally coupled matrix Dirac equation with a real four-potential and a C² spinor. Assume integrable density on any one slice of the closed interval, a rigid nonzero relative rate on the open slab and both β sectors present together at least once there. | Then d = m. The equivalent full density-matrix test requires a nonzero commutator somewhere. Neither Maxwell's equation nor a value of the potential is needed to use this test. No single spectral peak implies this law. |
@@ -701,7 +709,7 @@ out every choice in a stated class.
 | A common gain on D leaves m fixed. For D′(x) = g D(rx) the exact alternatives are m′ = rm and q′²g = q²r³ if σ ≠ 0 somewhere. | `coupled_gain`, `coupled_sign`, `stationary_gain_comparison`, `stationary_calibration_iff` | Theorem | Stationary current inverse problem |
 | Two local weighted integrals of D identify m where ζ ≠ 0. Common gain cancels. A measured error margin bounds the mass error. | `axial_divergence`, `local_axial_mass`, `local_snapshot_mass`, `axialRatio_gain`, `axialRatio_error` | Theorem | Axial measurements |
 | Net spin forces a reading at every sufficiently small nonzero wave number. A fixed initial wave without the timing condition admits all masses. | `polarized_snapshot_mass`, `spin_dipole_rule`, `movie_sine_balance`, `polarized_movie_mass`, `moving_snapshot_alias` | Theorem | Axial measurements |
-| Spin fraction s and squared axial width X satisfy X ≥ 2[s + (1 − s) log(1 − s)]. X ≤ 1 gives s < 0.81332. The full-alignment constant 2 is sharp in prescribed fields. | `spin_test`, `spin_width_bound`, `snapshot_spin_width`, `movie_spin_width`, `sharp_aligned_width`, `channel_reading` | Theorem | Spin and thickness |
+| Spin fraction s and squared axial width X satisfy X ≥ 2[s + (1 − s) log(1 − s)]. X ≤ 1 gives s < 0.81332. The entire curve is sharp in prescribed fields. | `spin_test`, `spin_width_bound`, `snapshot_spin_width`, `movie_spin_width`, `sharp_aligned_width`, `sharp_spin_width`, `channel_reading` | Theorem | Spin and thickness |
 | On return, a spin measurement and width further constrain the coupled energy and speed gap. | `recurrent_axial_projection`, `recurrent_spin_sine`, `recurrent_spin_width` | Theorem | Spin and thickness, coupled hypotheses |
 | Global sheets realize the simultaneous reading even at zero field. The wave and all first and second derivatives can agree for different masses and charges. | `planar_global`, `planar_perturbed_global`, `exists_planar_reading`, `planar_two_jet_alias` | Theorem | Stationary sheets, no normalization |
 | In the scalar sheet test, three derivatives generically determine m. Six recover both parameters on the stated domain, and five can fail. | `sheet_third`, `sheet_read_correct`, `sheet_sixth_sharp`, `sheet_five_solution`, `sheet_symmetric_control` | Theorem | Stationary sheets, calibrated density |
@@ -811,8 +819,8 @@ spatial Maxwell comparison. It integrates a rotating Gaussian flow
 at two positions, varying the width and adding a gradient. This tests
 the flow lemma independently of any spinor.
 Run `python3 -B scripts/check_spin.py` with NumPy and SciPy for the
-channel equation, the two mass readings and a linear programming
-test of the thickness inequality on successively finer grids.
+three channel equations, both mass readings, fixed-spin width
+limits and a linear programming test on successively finer grids.
 
 With NumPy and SciPy installed, run `python3 scripts/check_self_field.py` to solve
 the stationary axisymmetric equations numerically, compare two evaluations of the
@@ -930,6 +938,9 @@ the free matrix derivation and the main spacetime-algebra development.
 | `TimeIntegrated`, `AxialTransport`, `AxialMovie`, `MovieDipole`, `AxialProjection`, `SpinBudget` | Endpoint correction and the energy estimate on a time interval |
 | `SpinWindow`, `SpinLimit`, `SpinTest`, `SpinEnvelope`, `SpinWidth` | Spatial divergence tests and the logarithmic spin bound |
 | `PolarLine`, `PolarChannel`, `LaplaceCylinder`, `RoundedCylinder`, `ChannelData`, `ChannelSharp`, `SnapshotControls` | Confined prescribed-field solutions, full polarization and the snapshot counterexample |
+| `BentColumn`, `BendData`, `BendSign`, `BendCore`, `BendGeometry`, `BendExponent`, `BendDirection`, `BendAmplitude`, `BentWave`, `BentField` | Static channels with a varying spin direction and zero spatial current |
+| `TranslatedGaussian`, `BendProfiles`, `BentIntegrals`, `BendMoments`, `BendLimit`, `ClippedExponential`, `BendIntegralLimit`, `BendTarget`, `SharpPartial` | Transverse integration, sharp axial moments and exact targeting of the spin |
+| `TransverseWidth`, `SideChannel`, `SideWidth`, `SharpSpin` | Zero spin projection and sharpness at every polarization |
 | `EnergyDefect`, `FieldIncrement`, `TransportField`, `ActionWeight`, `LogGrowth`, `ActionAlternative` | Interval field costs, logarithmic growth and sparse observations |
 | `SelfField`, `CoulombBounds`, `StationaryBounds` | Stationary balance, pair estimates, speed and concentration |
 | `StaticPotential`, `PoissonTests`, `Screening` | Potential matrix, magnetic cancellation and gap identities |

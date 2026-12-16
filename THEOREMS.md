@@ -1148,3 +1148,19 @@ Take m ≠ 0 and finite X. Any coordinate and any center work.
 | `polar_line_deriv`, `polar_voltage_explicit`, `channel_dirac`, `channel_smooth`, `channel_density`, `channel_polarized`, `channel_pseudoscalar`, `channel_external` | Direct verification of the rounded confining profile of Campos et al. with a transverse Gaussian. At every b > 0 it solves the prescribed Dirac equation, with L³ = ρ. Nonzero amplitudes fail Maxwell sourcing. |
 | `gaussian_cross_section`, `laplace_cylinder_moments`, `rounded_cylinder_bounds`, `channel_normalization`, `sharp_aligned_width` | At m = 1/2 the normalized static family has 2 ≤ X ≤ 2 exp(b), proving optimality at s = 1 for prescribed fields. |
 | `channel_reading`, `moving_snapshot_alias` | The channel gives the exact dipole reading 1/2. With ∂ₜL⁰ unrestricted one fixed field and one normalized initial spinor with ζ = ρ > 0 everywhere fit every mass. |
+
+## Sharp axial thickness at every polarization
+
+Take m = 1/2, q = 1, a prescribed continuous real potential and
+a static normalized C¹ spinor. Here s is the integrated axial
+component L³ and X the second moment of z about zero. The potential
+can vary with the desired accuracy.
+
+| Name | Result |
+| --- | --- |
+| `bend_action`, `bent_dirac`, `bent_rest`, `bent_external` | A channel with tilted spin solves the Dirac equation with zero spatial current. The potential fails the Maxwell equation for nonzero amplitude. |
+| `shift_cross_section`, `bent_spin`, `bent_width` | A z-dependent transverse translation leaves slice integrals unchanged, reducing both readings to one dimension. |
+| `bend_mass_balance`, `bend_width_balance` | The total number before normalization is independent of the bend location. A second identity keeps the contribution of both ends to the width. |
+| `bend_spin_limit`, `bend_second_limit`, `bend_target`, `sharp_partial_width` | At fixed bend distance a the normalized limits are 1 − exp(−a) and 2[1 − (1+a)exp(−a)]. Adjusting a gives the target s exactly at finite rounding. |
+| `side_dirac`, `side_normalization` | Spin along x gives zero projection along z and X = 1/(2b) for every b > 0. |
+| `sharp_spin_width` | For each s in [0,1] and δ > 0 a positive density with zero spatial current has exact spin fraction s and X within δ of the logarithmic lower bound. None of these waves sources its own field. |

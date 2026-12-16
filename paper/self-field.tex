@@ -52,8 +52,8 @@ over any open time interval at finite nonzero charge. Two local
 density-matrix readings suffice to reject all such rates.
 For single slices with steady axial time component or intervals
 on which that component returns, a logarithmic inequality ties
-net spin to axial thickness. At full alignment the sharp rms
-lower bound in prescribed fields is $\sqrt{2}/(2|m|)$ for $m\ne0$.
+net spin to axial thickness. In prescribed fields static waves with
+zero spatial current show sharpness at every spin fraction.
 With unrestricted real external potentials, a complete
 density-matrix history admits one mass or every mass.
 At a nonzero lightlike current the matrix and its first
@@ -2148,6 +2148,139 @@ prescribed fields. No bound on the field strengths is imposed
 (\lean{laplace_cylinder_moments}, \lean{rounded_cylinder_bounds},
 \lean{channel_normalization}, \lean{channel_reading},
 \lean{sharp_aligned_width}).
+
+\subsection{Sharpness for every spin fraction}\label{bentchannel}
+
+It is possible to bend the spin direction near the two ends of
+the cloud, keeping the number current at rest. In this way the
+logarithm in Theorem~\ref{logspin} can be tested at each fixed
+polarization.
+
+\begin{theorem}\label{exactwidth}
+For every $s\in[0,1]$ and $\delta>0$, there is a static $C^1$
+Dirac wave with $m=1/2$, $q=1$ in a continuous real prescribed
+potential, normalized on each slice, such that $\rho>0$ and
+$\bj=0$ everywhere, $\int L^3=s$, and
+\[
+ B(s)\le\int z^2\rho<B(s)+\delta,\qquad
+ B(s)=2[s+(1-s)\log(1-s)] .
+\]
+Use $0\log0=0$. The potential fails the Maxwell source equation for this wave.
+\end{theorem}
+
+\begin{proof}
+The preceding example treats $s=1$. For $s=0$ put the spin
+along $x$ instead. With $r=\sqrt{1+x^2}$,
+$\theta=-\tfrac12\arctan x$ and $b>0$, use
+\[
+ \Psi=k e^{-[r+b(y^2+z^2)]/2}
+     (\cos\theta,\cos\theta,\ii\sin\theta,\ii\sin\theta)^T,\quad
+ (A^0,\bA)=\left(-\frac1{2r}-\frac1{2r^2},0,-bz,by\right).
+\]
+Direct substitution works as before. The normalized Gaussian
+second moment in $z$ is $1/(2b)$. This tends to zero while
+$L^3$ is identically zero.
+
+For $0<s<1$ first consider the column
+\[
+ \Psi=R\binom{\cos\theta\,\chi}{\ii\sin\theta\,\chi},\quad
+ \chi=\binom{\cos h}{\sin h},\quad
+ \bn=(\sin(2h),0,\cos(2h)).
+\]
+Here $R>0$, $\ell=\nabla\log R$, and both angles depend only
+on $z$. The number and axial currents are $(R^2,0)$ and
+$(0,R^2\bn)$, respectively, and $\zeta=R^2\sin(2\theta)$.
+The sufficient conditions and potential are
+\begin{align}
+ \theta'\sin h&=0,\qquad
+ n_x(\ell_x-h')+n_z\ell_z=\tfrac12\sin(2\theta), \label{bentcond}\\
+ A^0&=\theta'-\tfrac12\cos(2\theta),\qquad
+ \bA=(n_z\ell_y,-n_z(\ell_x-h')+n_x\ell_z,-n_x\ell_y).
+ \label{bentpot}
+\end{align}
+Indeed, projecting onto $\chi$ and $(-\sin h,\cos h)^T$ gives
+$\bs\cdot(\nabla-\ii\bA)(R\chi)=\tfrac12\sin(2\theta)R\chi$.
+Also $\theta'\sigma_3\chi=\theta'\chi$. Substituting in the
+two Pauli blocks gives the Dirac equation in our convention.
+
+Fix $0<\epsilon\le a$, where $\epsilon$ denotes a rounding length in this
+proof. Write $u_+=\max(u,0)$. For the central transition take
+\[
+ \theta(z)=-\frac{\pi}{4}
+   \frac{(\epsilon+z)_+^4-(\epsilon-z)_+^4}{(\epsilon+z)_+^4+(\epsilon-z)_+^4},
+ \quad p=-\sin(2\theta),\qquad Q(z)=\int_0^z p(v)\,\dd v .
+\]
+The odd function $p$ equals $\operatorname{sgn}z$ for
+$|z|\ge\epsilon$ and $|p|\le1$. In particular $Q$ is even and
+$|Q(z)-|z||\le2\epsilon$. Bend the two ends by setting
+\begin{align*}
+ w&=(|z|-a)_+,\qquad D_b=w^2/\epsilon^3,\qquad
+ C=1+D_b^2,\qquad T=D_b\sqrt{2+D_b^2},\\
+ h&=\tfrac12\arctan T,\qquad \xi(z)=\int_0^z T(v)\,\dd v,\qquad
+ U(z)=Q(z)+w^5/(5\epsilon^6),\\
+ R&=k\sqrt C\,\exp\!\left(-\frac{(x-\xi(z))^2+y^2+U(z)}{2}\right),
+ \qquad k>0 .
+\end{align*}
+The curve $(\xi(z),0,z)$ has tangent $(T,0,1)$ and length
+element $C\,\dd z$ because $C^2=1+T^2$. Thus $n_z=1/C$
+and $n_x=T/C$. Differentiating $C\cos(2h)=1$ gives
+$C'/(2C)=Th'$. Since $U'=Cp$ and $\theta'$ vanishes on
+the bends,
+\[
+ \ell_z=T(h'-\ell_x)-Cp/2 .
+\]
+This proves \eqref{bentcond}, including the joins. The scalar
+potential depends on $z$ alone while the density depends on $x$,
+excluding Maxwell sourcing.
+
+It remains to hit the desired spin \emph{exactly}. Integrating the
+translated Gaussian over $x,y$ gives a common factor $\pi k^2$.
+By evenness we can work on $z>0$. Write
+\[
+ F=e^{-U},\quad G=CF,\quad N=\int_0^\infty G,\quad
+ S=\int_0^\infty F,\quad M=\int_0^\infty z^2 G .
+\]
+Thus $\int L^3=S/N$ and $\int z^2\rho=M/N$ after normalization.
+The growing stretch $C$ matters even in the limit. To keep its
+contribution use $G=-F'+J$ with $J=(1-p)e^{-Q}$, since outside
+the central interval $p=1$ and inside it $C=1$. Hence
+\begin{equation}\label{bendbalance}
+ N=1+\int_0^\infty J,\qquad
+ M=2\int_0^\infty z F+\int_0^\infty z^2J .
+\end{equation}
+In particular $N$ is independent of $a\ge\epsilon$.
+
+At fixed $a>0$ as $\epsilon\downarrow0$, $J$ tends to zero for $z>0$
+and $F$ tends to $e^{-z}\mathbf{1}_{z\le a}$. For $\epsilon\le1$ both functions
+are bounded by $2\exp(2-z)$ on the positive axis. Dominated
+convergence in \eqref{bendbalance} and in $S$ gives
+\[
+ N\longrightarrow1,\qquad S\longrightarrow1-\exp(-a),\qquad
+ M\longrightarrow2[1-(a+1)\exp(-a)].
+\]
+Set $a_*=-\log(1-s)$. Choose $0<a_-<a_*<a_+$ with $a_+$
+so close to $a_*$ that the limiting $M$ there is less than
+$B(s)+\delta$. For all sufficiently small $\epsilon$, $S/N$ at the
+two endpoints brackets $s$ and $M/N$ at $a_+$ is below the
+desired upper bound. Now vary $a$ at that fixed $\epsilon$. The function
+$S$ is continuous by domination, and $M$ is nondecreasing since
+$F$ is nondecreasing in $a$. The intermediate value theorem gives
+the exact $s$ with the required width.
+\end{proof}
+
+Lean checks the two endpoints, \eqref{bentcond}--\eqref{bentpot},
+the shift of each section, \eqref{bendbalance}, the limits and
+the choice of parameters
+(\lean{side_dirac}, \lean{side_normalization}, \lean{bend_action},
+\lean{bent_dirac}, \lean{bent_rest}, \lean{bent_external},
+\lean{shift_cross_section}, \lean{bent_spin}, \lean{bent_width},
+\lean{bend_mass_balance}, \lean{bend_width_balance},
+\lean{bend_spin_limit}, \lean{bend_second_limit},
+\lean{bend_target}, \lean{sharp_partial_width},
+\lean{sharp_spin_width}). This is an infimum over prescribed
+fields. The construction does not keep the potential fixed or
+give a uniform bound on its derivatives.
+
 
 \section{Can both rates drift together?}\label{relativeclock}
 
@@ -5536,10 +5669,11 @@ model. The Lean development separates the following levels of proof.
  stress, action or virial conditions enter explicitly where used.
  None of these proofs uses a stationary test.
  \item Lean checks the axial measurements and the width bound in
- Section~\ref{spinwidth}, including normalization and the sharp
- full-alignment constant in a prescribed field. A separate numerical
- check tests the equation by finite differences, computes both
- mass readings, and minimizes the second moment for piecewise
+ Section~\ref{spinwidth}, including sharpness at every polarization
+ in prescribed fields. A separate numerical check tests all three
+ channel equations by finite differences, computes both mass
+ readings, integrates the tilted examples at fixed polarization,
+ and minimizes the second moment for piecewise
  linear axial flux and piecewise constant density on a half-line.
  That last check uses only the divergence constraint and the two
  pointwise bounds.
