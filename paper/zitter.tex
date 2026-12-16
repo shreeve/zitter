@@ -28,7 +28,7 @@
 
 \title{What the Dirac equation gives Hestenes' zitter electron,\\ and what it does not:
 a machine-checked audit}
-\author{Steve Shreeve\\[2pt] \small Independent researcher, North Logan, Utah, USA}
+\author{Steve Shreeve\\[2pt] \small Independent Researcher, Logan, Utah, USA}
 \date{December 2026}
 
 \begin{document}
@@ -960,6 +960,62 @@ and BMT precession, is also a prediction of Dirac theory, and agrees with experi
 radiative corrections of QED (the anomaly $a_e \approx \alpha/2\pi$), which neither Dirac theory
 nor P1--P5 supply.
 
+\paragraph{How large is the first correction?}
+A separate QED calculation~\cite{MomentLean} supplies the Feynman-gauge vertex,
+spin sums and $e^2=4\pi\alpha$. Lean extracts the magnetic coefficient
+from spin and charge (\lean{read_currents}, \lean{pauli_read}), rotates
+the energy contour (\lean{rotate_triangle})
+and recovers Schwinger's~\cite{Schwinger1948} $\alpha/(2\pi)$
+(\lean{axis_schwinger}). Either transverse spin direction gives the
+same answer after integration (\lean{axis_spectrum}). With unit charge this adds to the Dirac value of
+$g/2$ (\lean{causal_spin}). For $0<\alpha\leq1/137$ the correction exceeds
+43 times any positive excess allowed by the stationary estimate above
+(\lean{classical_vs_quantum}).
+
+For one polarization insertion the inner loop is evaluated first. Its
+charge-subtracted analytic continuation enters the vertex. Lean checks
+the longitudinal cancellation (\lean{complex_ward}) and spectral reduction
+(\lean{from_bubble}). For all positive masses the nested and reduced answers
+agree (\lean{axis_nested}, \lean{shift_iff}, \lean{insertion_iff}). At equal masses this diagram
+contributes $(\alpha/\pi)^2(119/36-\pi^2/3)$ (\lean{electron_shift}).
+The companion also bounds the muon term (\lean{muon_shift}), a positive
+vector spectrum from one spacelike reading (\lean{unique_probe}) and the
+leading hadronic term from three moments (\lean{sharp_interval},
+\lean{causal_hadron}). With a common two-pion threshold, fixed masses
+and coupling, and independent 2018 error intervals, adding two moments
+to the first narrows the allowed range by $1.37\%$ to $1.45\%$
+(\lean{extra_moments_gain}). These calculations require physics beyond P1--P5.
+
+\paragraph{Repeated pair insertions.}
+For one specified diagram family we concatenate subtracted
+unit-charge lepton tensors on the photon line and take the inner
+regulator limit first~\cite{ChainsLean}. With the same analytic continuation
+and outer prescription either spin axis yields one sequence
+(\lean{reading_iff}). At the three-lepton benchmark the unique minimum
+occurs at 861 insertions. Terms of orders 6 through 862 together add
+between $5$ and $6$ times $10^{-20}$ (\lean{three_lepton_certificate}).
+The series diverges (\lean{terms_grow}, \lean{first_pole}). No bound on
+the omitted diagram families follows.
+
+The spectral integral of a power $m$ has $m-1$ vanishing moments
+(\lean{signed_moments}). A second note~\cite{DispersionLean} asks
+which kernels preserve the answer for every signed density with this
+support and these cancellations. Lean proves a sharp uniform
+bound (\lean{exact_minimum}) and constructs a polynomial minimizing
+the absolute integral at all spacelike momenta and after magnetic
+integration (\lean{simultaneous}). A second test density supplies a
+lower bound and a certificate of optimality (\lean{Static.dual_bound},
+\lean{Static.certify}).
+For the three-lepton mass intervals the static integral can be made
+nonnegative term by term exactly for $m=1,\ldots,5$ and $m=11$
+(\lean{static_best}, \lean{magnetic_classification}).
+The result concerns a method of evaluating this contribution.
+For noisy observations of a signed spectrum with a fixed pointwise error
+envelope, the same nodes give optimal worst-case recovery even among
+nonlinear rules (\lean{universal_recovery}). One additional moment improves
+the optimum strictly below a common absolute error threshold for every
+spacelike momentum and the final magnetic integral (\lean{when_useful}).
+
 \paragraph{Resonance searches.}
 Hestenes proposes to read the electron clock by driving it resonantly~\cite{Hestenes2008}. Two
 clock frequencies are on offer: de Broglie's $m/\hbar$ and the zitter frequency $2m/\hbar$. We
@@ -1126,7 +1182,7 @@ the Dirac representation only; and Hestenes' identification of the Takabayasi an
 duality (``zilch'') angle of the ambient field~\cite{Hestenes2025} is not tested here.
 
 \section*{Data availability}
-The Lean source, with a table of every theorem and its meaning, is at \repo{} (release v1.0).
+The Lean source and a guide to the results are at \repo{}.
 It builds with Lean~4 v4.37.0-rc2 and Mathlib at the commit pinned in the repository's
 \texttt{lake-manifest.json}. Every theorem rests
 only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, which the
@@ -1134,11 +1190,28 @@ repository's axiom check confirms.
 
 \section*{Acknowledgments}
 The Lean development and the text of this paper were prepared with substantial assistance from
-Claude Opus 5.5, an AI system made by Anthropic, which drafted Lean proof scripts and text. Every
-proof is checked by the Lean kernel; the author reviewed the statements and the text and takes
-full responsibility for them.
+Claude Opus 5.5 from Anthropic. OpenAI Codex assisted with the additional QED proofs and
+text. The Lean kernel checks the formal proofs. The physical inputs and their interpretation
+remain the author's responsibility.
 
 \begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{1.8pt plus 0.5pt minus 0.5pt}
+
+\bibitem{MomentLean}
+S. Shreeve, \emph{The electron magnetic moment in Lean}, companion working paper (2026),
+\texttt{paper/moment.pdf} in the repository.
+
+\bibitem{ChainsLean}
+S. Shreeve, \emph{Vacuum-polarization chains in the electron magnetic moment},
+companion working paper (2026), \texttt{paper/chains.pdf}.
+
+\bibitem{DispersionLean}
+S. Shreeve, \emph{Removing cancellation from a dispersion integral},
+companion working paper (2026), \texttt{paper/dispersion.pdf}.
+
+\bibitem{Schwinger1948}
+J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
+and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen

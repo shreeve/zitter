@@ -1,0 +1,40 @@
+Independent review request
+
+Try to disprove the main claims in shreeve/zitter on the
+codex/electron-moment branch. Start with paper/dispersion.pdf,
+paper/chains.pdf and the Zitter.BubbleChain declarations. Give a
+counterexample, a missing assumption or a verdict on each claim.
+Recompute the examples before using scripts/check_chains.py.
+
+1. The target is the contribution from m one-loop insertions in the
+photon line of the electron's one-loop magnetic vertex. Take unit
+charges, d_i=(m_e/M_i)^2 and positive alpha. Put x=Q^2/m_e^2,
+P(x)=(alpha/(3 pi)) sum_i integral_0^1 6y(1-y) log(1+d_i x y(1-y)) dy.
+Can either spin measurement in ChainReading.lean give anything besides
+T_m=(alpha/pi) integral_0^1 (1-r) P(r^2/(1-r))^m dr?
+Test the tensor normalization, analytic continuation and order of
+limits. Distinguish graph counting from the diagram prescription.
+
+2. Use v=m_e^2/s in J=[0,1/4] and the ordinary Cauchy representation
+P(x)^m=integral_J s_m(v)/(v+1/x) dv. A competing kernel must be exact
+for all integrable signed densities on J with moments of degree
+0 through m-2 equal to zero. Can a non-polynomial multiplier beat the
+claimed optimal weight? Can requiring exactness only after the final
+magnetic integration help? Try to break the dual argument in
+ChainStaticBest.lean, including null sets and the endpoint v=0.
+
+3. With d=(1,u^2,w^2), u in [0.00483633159,0.00483633181] and
+w in [0.000287566,0.000287604], is the minimum relative condition
+one exactly for m=1,2,3,4,5,11? Attack the threshold bounds, the proof
+for 11 and the exclusion of all m>=12. Independently estimate the
+optimized and raw magnetic conditions at m=8. Check whether the
+improvement is useful when the positive spacelike route is available.
+
+4. With 137.035 <= 1/alpha <= 137.037, can the least term occur away
+from m=861? Check 5 < 10^20 sum_{m=5}^{861} T_m < 6, the separate
+cutoff comparison, and the pole normalization. Do any statements
+mistake this finite result for a bound on all omitted QED diagrams?
+
+Find the closest published and machine-checked antecedents, including
+Armstrong's QED-dev. Separate familiar physics from any original
+mathematics or verification. Report the checks actually run.

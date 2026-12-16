@@ -1,0 +1,54 @@
+Independent review request
+
+Review "The electron magnetic moment in Lean" in the shreeve/zitter
+repository, branch codex/electron-moment. Work from paper/moment.tex,
+THEOREMS.md and the Lean declarations. Recompute before reading the
+numerical script. Try to falsify the physical definitions as well as
+the mathematics.
+
+1. With metric (+---), spacelike t=(k-p)^2 and on-shell spin sums,
+do the two traces isolate F2 with the sign and normalization of a_e?
+Build the external spinors independently. For arbitrary complex
+vertex matrices, do both transverse spin differences and the charge
+reading in Zitter/BreitProjector.lean reproduce the trace projector?
+Test the actual triangle at l=(0,0,1,0). Can F1 and F2 fit it there?
+Check the proof that each spin direction works after integration in
+Zitter/BreitAxis.lean, including convergence of the difference term.
+Trace Zitter/BreitMeasurement.lean back to Zitter/CausalIntegral.lean.
+Check the real-energy contour, changes of integration order, radial
+cancellation and the order of epsilon, mass and static limits.
+
+2. Recompute the crossed spin sum, two-body density and logarithm cut.
+Independently integrate the twice-subtracted Euclidean fermion loop.
+Check transversality and the zero-momentum charge subtraction. Trace
+the inputs of Zitter.Dressed.IsShift and Zitter.Dressed.shift_iff.
+Can one derive the spectral representation from the specified analytic
+continuation? Test the absolute bounds at high spectral masses, then
+compare with Zitter.Polarization.insertion_iff. Which steps still depend
+on physical input? Does the manuscript overstate the scope?
+
+3. For d=(m/M)^2, reproduce the equal-mass polarization coefficient
+and try to break the signed remainder bound on 0<d<=1/4. Compare
+the muon and tau terms with CODATA 2022 Table XVIII, keeping the
+other two-loop diagrams separate.
+
+4. For K(s) = integral from 0 to 1 of 2r^2(1-r)/(r^2+s(1-r)) dr,
+can any c>0 beat the stated optimal ratio using c/(c+s)? Try signed
+spectra and check all three rational certificate integrals.
+
+5. Reconstruct the leading electron hadronic contribution from only
+the first three KNT moments in Charles et al. (2018), Table II.
+Check the powers of alpha and the units. Distinguish variation at
+fixed moments, moment errors, and a stricter support threshold.
+Reproduce de Rafael (2020), Eq. 3.8, using the paper's constants.
+With the same two-pion threshold for both classes, can two extra
+intervals cut the full width by more than 1.45%? Check the two-atom
+example, its allowed rescalings and the effect of correlations.
+Which conclusions survive if the spectrum extends below threshold?
+
+Give a verdict and the smallest counterexample or correction for
+each failed claim. Identify any earlier equivalent results and
+separate familiar physics from genuinely useful formal verification.
+If possible run the build, axiom audit, name check and numerical
+cross-check described in the reproducibility section.
+State which checks you executed.

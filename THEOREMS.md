@@ -24,6 +24,233 @@ substitutions. The necessity argument uses one fixed nonzero mass.
 | `column_deriv`, `columnWave_iff` | For `ħ ≠ 0`, a plane wave solves the evolution equation iff `E v = H(p) v` |
 | `standard_rest_iff` | For `m, ħ ≠ 0`, the standard spin-up rest wave solves the matrix equation iff `E = m` |
 
+## Electron magnetic moment
+
+The [paper](paper/moment.pdf) states the conventions and scope. The vertices use the free
+matrix theory, independently of P1–P5. The Feynman rules, electromagnetic coupling, charge prescription and
+analytic continuation for the photon line are physical inputs. All displayed decimals in the proofs are exact rationals.
+The names below are grouped by namespace.
+
+### Spin and one loop in `Vertex`
+
+| Names | Result |
+| --- | --- |
+| `photon_reduce`, `magnetic_gordon` | Contract the two internal vector indices and express the magnetic tensor between on-shell spin sums |
+| `pauli_read`, `pauli_transfer`, `static_tensor_zero` | The two-trace formula returns the Pauli coefficient at spacelike transfer, kills a pure transfer term and loses discrimination at zero |
+| `ward_shell`, `pauli_gauge` | Longitudinal photon numerators and real Dirac counterterms leave this projection unchanged |
+| `angular_triangle`, `loop_pauli`, `center_pauli` | The projected numerator at the shifted center is −4m²r(1−r), before or after symmetrizing the two parameters |
+| `three_propagators`, `vertex_shift`, `offset_pos` | Combine three complex denominators with common positive imaginary part, translate and prove strict positivity inside the parameter domain |
+| `radial_quadratic`, `wick_cancel`, `four_ball` | Reflections and permutations remove the unwanted Wick numerator terms on each ball, with an exact radial integral |
+| `cutoff_kernel`, `cutoff_band`, `cutoff_removed` | Finite-radius kernel and explicit error control up to infinite Euclidean radius |
+| `vertex_radial`, `vertex_kernel`, `vertex_shape` | Reduce to two parameters for any vector mass and one for the photon |
+| `shape_derivative`, `shape_bounds` | The photon response at spacelike x equals 1 − x(1 − xL′(x))/6, between 1 − x/6 and 1 |
+| `schwinger_limit`, `schwinger_iff`, `schwinger_nonzero` | The static correction is α/(2π), with an explicit nonzero Breit realization for positive coupling |
+| `joint_limit`, `schwinger_four_ball`, `schwinger_path` | The ball radius, vector mass and spacelike transfer can vary together |
+| `breit_reference`, `spin_response`, `schwinger_spin` | An explicit transverse matrix element reads F₁ + F₂ in Dirac units. The limit uses F₁(0) = 1 |
+| `schwinger_separation`, `classical_vs_quantum`, `schwinger_test` | For 0 < α ≤ 1/137 the leading quantum term exceeds 43 times any positive excess allowed by the stationary estimate. Compare separately with recoil and trap data |
+
+### Normalized spin measurements in `Breit`
+
+Use the standard four-component matrices at spatial momenta ±b along x with b > 0.
+The [measurement definitions](Zitter/BreitMeasurement.lean) use matrix elements
+between the [external states](Zitter/BreitStates.lean). Charge and spin amplitudes
+are combined pointwise, before either integration. The same QED inputs and order
+of limits as in `Causal` and `Dressed` apply.
+
+| Names | Result |
+| --- | --- |
+| `states_dirac`, `states_mass`, `states_energy`, `states_sum` | Construct the two positive-energy states, verify their Dirac and Euclidean normalizations 2m and 2E, and derive the external spin sum |
+| `transition_eq`, `y_difference`, `transverse_free` | Extract spin amplitudes from the external legs and fix both transverse signs and scales |
+| `read_currents` | For any four complex matrices, the magnetic projector equals (m²/E²)(Gₘ − Gₑ) with Gₘ the mean transverse spin response and Gₑ the charge response |
+| `electric_basis`, `transverse_basis`, `excess_basis` | For complex Dirac and Pauli factors F and H the three readings give F − b²H/m², F + H and H respectively |
+| `measured_ward`, `sample_eq`, `reading_eq` | Longitudinal and charge terms drop out. The explicit spin and charge prescription matches the causal diagram for any photon function before taking either limit |
+| `schwinger_reading_iff`, `nested_reading_iff` | Existence and uniqueness of the successive limits using the direct readings, both for Schwinger's term and for a single lepton polarization loop |
+
+The [one-direction calculation](Zitter/BreitAxis.lean) goes further. In the next rows
+G_z uses spin along z and current in y, and G_y uses spin along y and current in z.
+Either choice still uses the charge amplitude.
+
+| Names | Result |
+| --- | --- |
+| `channels_basis`, `directional_basis` | Both magnetic readings give F + H on a Dirac plus Pauli vertex. Each returns H after combining with charge |
+| `triangle_difference`, `triangle_not_two_terms` | The difference G_z − G_y in the actual loop numerator is 4(ℓ_y² − ℓ_z²). At a unit y-directed momentum, no two complex form factors fit the on-shell numerator |
+| `directional_split`, `difference_integrable`, `difference_cancels` | For spectral masses squared bounded below by a positive constant and finite absolute inverse moment the extra term is integrable in the stated order and cancels by exchanging the transverse coordinates |
+| `axis_spectrum`, `axis_vector`, `axis_bubble` | Either direction gives the same answer at finite causal regulator with one ultraviolet subtraction, including the continued polarization loop |
+| `axis_schwinger`, `axis_nested` | The successive limits exist uniquely with just one spin direction and the charge, for the leading term and the nested two-loop contribution |
+
+### Real-energy integral in `Causal`
+
+| Names | Result |
+| --- | --- |
+| `pole_free`, `opposite_pole`, `rotate`, `wick_energy` | Contour for a quadratic numerator over a cubed propagator, with a pole in the wrong prescription |
+| `project_real`, `time_quadratic`, `real_time`, `imaginary_time` | One complex polynomial continues the actual projected spin product to imaginary loop energy |
+| `combine`, `point_integral`, `line_formula`, `rotated_line` | At fixed spatial momentum combine the original three propagators, exchange parameters and energy, shift and rotate |
+| `numerator_growth`, `pv_bound`, `spatial_fubini` | Quadratic growth, uniform integrable majorant after one subtraction and justified spatial translation |
+| `rotate_triangle`, `causal_limit`, `feynman_vertex` | The subtracted real-energy integral exists. Its +iε boundary value is the difference of two reduced vertices |
+| `boundary_eq`, `regulator_error`, `causal_moment` | Error ≤ α/(2π) times 2/(2+3U) for regulator increment U in mass-squared units of m². The static answer is αK(s)/(2π) |
+| `schwinger_causal`, `causal_spin` | Unique Breit limit from three real-time propagators, with normalized g/2 equal to 1 + α/(2π) |
+| `spectrum_limit` | After the boundary value, pass the joint limit through a spectral integral with integrable weighted static kernel |
+| `causal_lepton`, `causal_lepton_iff`, `causal_pair`, `causal_muon` | Fold that vertex against the pair spectrum. Obtain the general coefficient, exact equal-mass answer and muon interval |
+| `causal_hadron` | Three central moments bound the full static limit of the spectral integral of the regulated vertex |
+
+### The lepton pair in `ElectronLoop` and `Vertex`
+
+| Names | Result |
+| --- | --- |
+| `pair_trace`, `pair_transverse` | The contracted crossed spin sum is n(s + 2M²) and the pair current is transverse |
+| `phase_closed`, `phase_derivative`, `outgoing_shell` | Differentiate two-particle phase volume in the center-of-mass energy, obtaining z/(8π) for unit weight |
+| `no_pair`, `pair_open`, `density_cut`, `density_weight` | Threshold and spin-weighted density with the optical normalization and logarithmic Jacobian |
+| `pair_invariant`, `jacobian`, `pair_cut`, `pair_weight` | At speed z the weight per dz is α/(3π) times z²(3−z²)/(1−z²) |
+| `spacelike_log`, `logarithm_closed`, `logarithm_cut`, `optical_check` | The complex logarithm has the same absorptive density above threshold and no cut below |
+| `polarization_dispersion`, `spectral_log`, `pair_integrable` | Prove the dispersion identity, Fubini step and endpoint integrability for all positive squared mass ratios |
+| `polarization_series`, `series_sum`, `insertion_exact`, `spectral_exact` | Both integrals give 119/36 − π²/3 for equal masses |
+| `two_loop_lepton`, `two_loop_pair`, `lepton_iff`, `pair_iff`, `pair_nonzero`, `cut_lepton_limit` | Unique static limits for the parameter and four-ball vertices, with a nonzero pair term |
+| `lepton_reduced`, `weight_remainder`, `log_profile_values` | Express the coefficient through the hadronic weight and evaluate the moments of the logarithm |
+| `heavy_bound`, `below_leading` | For 0 < d = (m/M)² ≤ 1/4 the coefficient lies below d/45. Adding d²(log d/140 + 9/19600) gives an upper bound with error ≤ d³(2 − log d)/125 |
+| `muon_coefficient`, `muon_central`, `tau_coefficient` | CODATA mass-ratio intervals and a relative muon truncation error below 2.5 parts per billion |
+| `muon_prediction`, `tau_prediction`, `muon_scale` | Shifts in 10⁻¹² for recoil α are [2.80424483, 2.80424511] and [0.0099149, 0.0099177]. The muon term is 21.57 to 21.58 times the quoted uncertainty on the measured total |
+
+### Four-dimensional inner loop in `Polarization`
+
+| Names | Result |
+| --- | --- |
+| `bubble_trace`, `translated_trace` | Reduce the signed spin trace of the two Euclidean propagators for any test vectors |
+| `radial_surface`, `radial_log`, `finite_bubble` | Separate a nontransverse surface term and a transverse logarithm on each centered ball |
+| `single_surface`, `double_surface`, `double_log` | A first mass difference leaves a surface term. A second cancels it and retains the logarithmic difference |
+| `centered_bound`, `centered_int`, `regulated_formula`, `bubble_fubini` | Prove convergence, parameterization and translation for the regulated unshifted integral |
+| `bubble_tensor`, `bubble_ward` | Exact transverse tensor and both Ward contractions at finite regulator |
+| `reference_limit`, `charge_subtraction`, `polarization_limit` | Subtract the measured scalar reference at zero and remove both auxiliary masses |
+| `screening_limit`, `cut_representation`, `screening_positive` | The resulting spacelike scalar is the integral of the independently calculated pair density |
+| `folded_value`, `folded_limit`, `insertion_iff`, `muon_both` | The spacelike fold and dispersive vertex give the same unique limit at every positive mass ratio and the same muon enclosure |
+
+### Analytic continuation and nested vertex in `Dressed`
+
+The starting point of [the nested calculation](Zitter/DressedMoment.lean) is `IsShift`.
+Its definition asks for a continuation matching the regulated Euclidean loop after charge
+subtraction and regulator removal, and for actual iterated limits of the real-energy
+diagram. The incoming and outgoing momenta are on shell in the standard Breit frame.
+
+| Names | Result |
+| --- | --- |
+| `complex_read`, `complex_ward`, `tensor_insertion` | Project arbitrary complex Dirac and Pauli coefficients. A longitudinal tensor and a charge counterterm with complex coefficients drop out at each real loop momentum |
+| `connected_domain`, `Continues.unique`, `Continues.shift_fails` | Agreement at all negative real invariants fixes the analytic line on the union of the left and upper half-planes. Adding one violates the condition |
+| `analytic_resolvent`, `continues_resolvent` | The mass integral is analytic if its first inverse moment is absolutely integrable, even with infinite total spectral weight |
+| `fermions_bound`, `energy_decay`, `energy_exchange` | At fixed spatial momentum, the absolute energy integral falls at least as fast as the inverse squared spectral mass. Interchange with the spectrum is valid before rotation |
+| `Causal.radial_value`, `Causal.pv_mass_bound`, `Causal.spatial_norm`, `Causal.spatial_decay` | The integrated absolute bound after rotation has the same mass decay, uniformly in the causal regulator for masses above a positive threshold |
+| `spatial_exchange`, `diagram_limit` | The inserted photon line gives the spectral integral of regulated vertices at each ε > 0. The limit ε → 0⁺ can follow the spectral integral |
+| `mass_threshold`, `inverse_moment`, `photon_continues`, `zero_line_fails` | Construct a continuation of the four-dimensional charge-subtracted loop and exclude the zero line for positive coupling |
+| `diagram_eq`, `from_bubble` | The causal integral is independent of continuation and its boundary is the pair-density fold at every spacelike transfer |
+| `nested`, `shift_iff` | Any on-shell spacelike approach gives the common coefficient. In the standard frame the nested prescription admits exactly this answer |
+| `electron_shift`, `zero_excluded`, `muon_shift` | Recover the equal-mass coefficient, exclude a zero result at positive coupling and certify the muon term from the two original loops |
+
+### One spacelike reading in `VectorMoment`
+
+| Names | Result |
+| --- | --- |
+| `moment_factor`, `ratio_continuous`, `ratio_heavy`, `moment_tail` | Compactify the vector mass and control both extremes of the normalized kernel K |
+| `vector_limit`, `spacelike_band`, `spectral_band`, `spectral_limit`, `cut_spectrum_limit` | Transfer suppression is at most the photon fraction, including positive superpositions. The finite-radius version has the same static limit |
+| `light_check`, `heavy_check`, `upper_check`, `ratio_lower`, `ratio_test` | Exact rational areas of three polynomials certify the uniform lower and sample upper bounds |
+| `best_attained`, `best_bracket`, `one_probe` | C P ≤ K ≤ P with P = 2/(2+3s) and sharp 0.5096691413 < C < 0.5096691414 |
+| `unique_probe`, `spectral_probe`, `point_probe`, `signed_counterexample` | Q²/m² = 2/3 uniquely maximizes the worst-case ratio among proportional bounds. The estimate integrates over every positive spectrum with finite reading and can fail for a signed difference |
+
+### Three moments in `Hadronic`
+
+| Names | Result |
+| --- | --- |
+| `weight_moment`, `weight_formula`, `lower_line`, `upper_parabola` | H(y) = 3K(1/y)/(2y) = 1 − yJ(y) has a tangent lower bound and quadratic upper bound for y > 0 |
+| `moments_iff`, `two_atoms`, `three_moments` | For a probability law on y ≥ 0 with positive mean a and second moment ac, 0 < a ≤ c and 1 − aJ(a) ≤ E H ≤ 1 − aJ(c) |
+| `sharp_interval`, `interior_attained` | At 0 < a < c this is the exact closure for y > 0, and every interior value has a two-point realization |
+| `spectrum_reduction`, `spectrum_realization`, `box_realized` | Pass between the raw dispersion measure and a normalized law in both directions. Each triple in the benchmark box has a positive realization |
+| `correction_log`, `correction_bounds`, `input_region`, `shape_ppm` | Certified logarithmic estimates give less than 0.86 ppm relative spread at any one fixed triple in the box |
+| `electron_hvp`, `electron_central`, `electron_box` | Leading electron contribution in 10⁻¹² lies in [1.8619212, 1.8619229] for the central moments, [1.85517, 1.86867] over the full input box |
+| `hvp_limit`, `electron_diagram` | Same central enclosure from the spacelike vertex followed to the static limit |
+
+For the comparison below impose 0 < x ≤ 1 in both classes, with x the two-pion
+threshold squared divided by the spectral mass squared. The masses and coupling
+are fixed. Widths are suprema minus infima in units of 10⁻¹².
+
+| Names | Result |
+| --- | --- |
+| `bell_de_rafael`, `first_bounds`, `first_extremes` | For the first interval alone, the minimum occurs at threshold. A single mass tending to infinity approaches the supremum |
+| `first_minimum`, `threshold_excluded` | The one-interval minimum is positive and impossible with all three intervals |
+| `central_spectrum`, `normalization_band`, `normalization_floor` | Two finite masses realize the central data. Scaling the weights by 275/276 through 277/276 stays inside all three intervals and spans more than 0.01349218 |
+| `first_width`, `three_width` | 0.013688 < D₁ < 0.013690 and 0.01349218 < D₃ ≤ 0.0135 for the independent 2018 error intervals |
+| `extra_moments_gain`, `gain_vs_trap` | 1.37% < 1 − D₃/D₁ < 1.45%. The decrease in full width is less than 0.153% of the 2023 quoted uncertainty on the total g/2 |
+
+## Vacuum-polarization chains
+
+See [the diagram and large-order analysis](paper/chains.pdf) and
+[the conditioning paper](paper/dispersion.pdf). The namespace is
+`Zitter.BubbleChain` with subnamespaces `Diagram`, `ChargeReversal`, `Cut`,
+`Mixed` and `Static`. Here m counts insertions, so the power of α is m + 1.
+For spectral reweighting m ≥ 1 and n = m − 1. The external electron has
+positive mass. Set dᵢ = (mₑ/Mᵢ)² ∈ (0,1], x = Q²/mₑ² and v = mₑ²/s.
+The Euclidean response P includes α/(3π) and the sum over all species.
+
+### From the diagram to a positive spacelike power
+
+| Theorem | Meaning |
+| --- | --- |
+| `component_bound`, `saturated`, `placement`, `maximal_chain` | A proper trivalent vertex with 2L + 1 vertices and L > 0 has at most L − 1 closed fermion components. At equality, excluding a closed triangle, the external photon is between the open ends and an alternating traversal visits every fermion component once |
+| `example_proper`, `sharp`, `disconnected` | Cyclic chains realize the bound at every order. Matching the vertex counts does not imply the graph passes the cut test |
+| `triangle_cancel`, `triangle_nonzero` | Matched triangle orientations cancel for equal scalar weights and reversed momenta. One oriented numerator can be nonzero |
+| `transverse_product`, `tensor_chain`, `euclidean_eq` | Contracting the regulated, subtracted tensors in series and taking their common regulator limit gives P(x)ᵐ |
+| `speed_range`, `pair_ends`, `pair_modulus`, `pair_area`, `pair_dispersion` | The inverse-mass pair density is half-Hölder, ends at d/4, has area d/5 and gives the subtracted logarithm |
+| `split_product`, `face_limit`, `cauchy_bound`, `envelope_int`, `power_formula`, `dispersion` | Split Cauchy factors at distinct heights, control both boundary values and pass to the coincident limit for every positive integer power |
+| `linear_dispersion`, `chain_dispersion`, `spectral_int`, `spectral_support` | P(x)ᵐ is the integral of sₘ(v)/(v + 1/x). The signed jump sₘ is integrable and vanishes from v = 1/4 onwards |
+| `inverse_moment`, `line_continues`, `chain_boundary`, `spectral_moment` | The continued photon line has mass squared mₑ²/v and weight sₘ/v. Absolute estimates justify the two outer integrations, causal limit and static fold |
+| `causal_chain`, `diagram_iff`, `axis_chain`, `reading_iff`, `reading_examples` | Either spin projection with charge has the unique prescribed limit for every finite chain. A shifted answer fails |
+| `magnetic_integral`, `chain_rule`, `bare`, `single_bubble`, `electron_bubble` | Tₘ = (α/π)∫(1−r)P(r²/(1−r))ᵐ dr. At m = 0 this gives Schwinger. At m = 1 it gives the sum of the individual lepton corrections |
+
+### Growth, smallest term and a finite comparison
+
+Write t = −log(1−r), g = Nα/(3π), P = gL, Mₘ = ∫ exp(−2t)L(t)ᵐ dt.
+The profile constants are b = 5/3 − mean(log dᵢ), C = 6 mean(1/dᵢ).
+These results are restricted to the specified chain contribution.
+
+| Theorem | Meaning |
+| --- | --- |
+| `ratio_exclusions`, `mean_bounds`, `curve_step` | L is between (t−b)₊ and t, differs from the lower curve by at most C exp(−t), and increases by at most h over a positive step h |
+| `moment_int`, `moment_pos`, `moment_band` | At m ≥ 1 the excess of Mₘ over exp(−2b)m!/2ᵐ⁺¹ lies between zero and C m!/3ᵐ |
+| `moment_log_convex`, `moment_step`, `ratio_mono`, `ratio_bounds` | The successive ratios increase weakly. Twice Mₘ₊₁ is at most (m+1)Mₘ. A relative bound pins down the late ratios |
+| `tail_constant`, `turn`, `global_turn`, `unique_minimum`, `electron_turn`, `three_turn` | At the benchmark coupling the unique least term is m = 2583 for electron loops or m = 861 for three species with every dᵢ ≥ 10⁻⁸ |
+| `terms_grow`, `no_sum`, `vanishing_coupling` | At every strictly positive coupling the terms grow without bound. They vanish at zero coupling |
+| `borel_series`, `borel_exact_disk`, `regular_analytic`, `first_pole` | The series ∑ Mₘ zᵐ/m! converges exactly for ‖z‖ < 2. Subtracting exp(−2b)/(2−z) leaves a function analytic for ‖z‖ < 3 |
+| `electron_profile`, `polynomial_integral`, `fifth_electron`, `fifth_leptons`, `order_six` | Elementary functions sandwich the profile. Exact rational quadrature and the heavy-species bound give 5.09 < 10²⁰ T₅ < 5.93 |
+| `lepton_step`, `after_five` | The full block T₅ through T₈₆₁ has sum strictly between 5 and 6 times 10⁻²⁰ |
+| `pole_location`, `pole_divergence`, `cutoff_series`, `cutoff_comparison`, `cutoff_after_five` | The geometric replacement has one pole and fails integrability from below. At 24 ≤ T ≤ 400 the series cut at t = T converges and exceeds the first five uncut terms by between 5 and 6 times 10⁻²⁰ |
+| `electron_certificate`, `three_lepton_certificate` | Connect those statements to the same spin readings at the physical inputs. No uncut infinite sum or estimate on the complete QED remainder follows |
+
+### Signed spectra, conditioning and the exact powers
+
+A universal weight must preserve the answer for every integrable density
+supported on [0,1/4] with n prescribed zero moments. The condition number
+is the integral of the absolute value divided by the magnitude of the result.
+The static optimization tests the final integral only.
+
+| Theorem | Meaning |
+| --- | --- |
+| `cancellations`, `combined_area`, `inverse_rules`, `signed_moments`, `both_signs` | Every representing density has moments zero below n and moment n equal to (−1)ⁿ Aᵐ, where A = lim(x→0⁺) P(x)/x = α∑dᵢ/(15π). For m > 1 both signs occur on sets of positive measure |
+| `at_polynomial`, `annihilator`, `forced_polynomial`, `exact_iff` | The universal multipliers at x > 0 are exactly the polynomials of degree at most n normalized at −1/x, up to null sets on the pair interval |
+| `condition_lower`, `fifth_condition`, `filter_identity`, `filtered_dispersion`, `minimax`, `exact_minimum` | The optimal essential bound is 1/Tₙ(1+8/x), attained by normalizing the Chebyshev polynomial Tₙ(1−8v). Its reciprocal lower-bounds the raw condition |
+| `worst_error`, `variation_reduction`, `gain`, `fifth_gain` | Attained worst-case error under pointwise relative perturbations. At m = 5 the Chebyshev multiplier reduces this bound by at least 51,841 at x = 1 and 3,293,209,612,801 at x = 0.01 |
+| `jump`, `power_im`, `signed_phase`, `level_product` | The jump is the imaginary part of a power divided by π. Its interior sign comes from the Chebyshev polynomial Uₙ of the cosine of the boundary phase |
+| `hilbert_order`, `phase_order`, `pair_order`, `align_sign_at`, `sign_free`, `sign_free_pair`, `electron_condition_one` | Ordered translation ratios suffice for cancellation removal at every power. In particular this holds for any single pair threshold |
+| `active`, `inactive_floor`, `inactive_step`, `inactive_secant`, `hilbert_cont`, `phase_ends` | Closed real part above the pair threshold, one-sided bounds below it, continuity and both limiting phases |
+| `early`, `late`, `ordered`, `below_high_level`, `high_order`, `eleven_ordered` | For all physical mass ratios in the input box, the relevant phase levels are ordered at powers 1–5 and 11 even though the full phase reverses |
+| `muon_window`, `tau_window`, `muon_level`, `tau_level`, `passage`, `root_injective`, `no_multiplier` | Explicit reversals force too many distinct polynomial roots at every other positive power, including the whole infinite tail |
+| `condition_one`, `classification`, `exact_classification` | Complete list for the three-lepton mixture at any x > 0, any α > 0 and every mass triple in the box, including non-polynomial candidates and null-set exceptions |
+| `least_monic`, `best_all`, `optimum`, `strict_gap` | One weighted L¹ extremal polynomial minimizes actual conditioning at all positive momenta after normalization. For excluded powers the minimum strictly exceeds one |
+| `dual_test`, `dual_moments`, `exterior`, `exterior_floor` | The sign of an extremal polynomial times the absolute spectrum has the required zero moments. Orient the polynomial strictly positive on the closed negative axis |
+| `Static.integrate`, `Static.magnetic`, `Static.value`, `Static.lower`, `static_best` | Fold through the full static magnetic integral. The second signed density bounds every admissible kernel from below and the folded extremizer reaches that bound |
+| `Static.dual_bound`, `Static.certify`, `simultaneous` | Any test density with the same zero moments and bounded by the absolute spectrum gives a lower bound. One polynomial attains the minimum simultaneously at every positive momentum and after magnetic integration |
+| `cost_least`, `magnetic_iff`, `electron_static`, `magnetic_classification`, `magnetic_strict` | The same classification holds when only the integrated observable must be preserved. There is an attained, strictly larger condition off the list. One mass works at every order |
+| `interior_nodes`, `interpolation`, `subtraction_iff`, `any_samples`, `optimal_nodes` | Subtract the interpolant of the magnetic kernel at n distinct interior roots of an optimal polynomial. Polynomial subtractions are exact precisely below degree n |
+| `linear_bound`, `indistinguishable`, `point_recovery`, `static_recovery`, `universal_recovery` | With observations corrupted within a fixed envelope, a single polynomial supplies minimax estimators for every positive momentum and the magnetic kernel. Opposite inputs with identical data force the error even for nonlinear algorithms |
+| `extra_moments`, `one_more` | For the same envelope, k further exact moments reduce the optimal pointwise error by at least a factor Tₖ(1+8/x) at x > 0 |
+| `ignore_optimal`, `threshold_eq`, `tilted_polynomial`, `tilted_exterior`, `new_nodes` | An observation of moment n with absolute uncertainty τ leaves the optimum unchanged at or above the magnitude of that moment on the extremal input. Below it, a tilted weighted absolute error problem selects an updated polynomial |
+| `add_sample_point`, `add_sample_static`, `calibrated_point`, `calibrated_static`, `when_useful`, `decision_examples` | The updated estimators add a multiple of the new observation. Their sharp worst-case errors improve strictly below the same threshold for every target. Both decisions occur |
+
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 
 | Theorem | Meaning |

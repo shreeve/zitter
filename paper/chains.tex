@@ -1,0 +1,659 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.03in,bottom=1.02in,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,url,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193E55}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{clay}{HTML}{9C442B}
+\definecolor{rulegray}{HTML}{B8CBCD}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Vacuum-polarization chains in the electron magnetic moment},
+  pdfauthor={Steve Shreeve},
+  pdfsubject={Finite QED chains, least terms, a Borel pole and an explicit cutoff comparison}}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily\small}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\slsh}[1]{\not\!#1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\av}{\mathbb{E}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\HVP}{\mathrm{HVP}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\Ph}{\Phi}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\source}[1]{\par\medskip\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}\par\nobreak
+  \vspace{-3pt}\noindent{\raggedright\small\color{ink}{\sffamily\bfseries Lean}\quad #1\par}}
+\newcommand{\sect}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\refpaper}[2]{\href{#1}{\emph{#2}}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}ELECTRON VACUUM-POLARIZATION CHAINS}
+\fancyhead[R]{\small\sffamily\color{sea}SHREEVE}
+\fancyfoot[L]{\small\sffamily\color{ink}16 December 2026 \quad / \quad Working paper}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\e}{\mathrm{e}}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\small\bfseries MATHEMATICAL PHYSICS \hfill WORKING PAPER \quad 16 DECEMBER 2026}
+
+\vspace{14pt}
+{\LARGE\bfseries\color{ink}Vacuum-polarization chains in the\\electron magnetic moment\par}
+\vspace{3pt}
+{\large From two spin projections to a finite bound and the least term in Lean~4\par}
+\vspace{11pt}
+{\bfseries Steve Shreeve}\\
+Independent Researcher\\
+Logan, Utah, USA
+
+\vspace{10pt}
+
+\tagline{Abstract}
+We study the electron magnetic anomaly from a one-loop vertex
+with $m$ one-loop lepton polarizations on its photon line. Starting
+with regulated tensors, a specified analytic continuation and two
+Breit-frame spin measurements, we derive the finite-order spacelike
+integral. An explicit bound on its factorial growth locates the
+unique smallest term. Throughout the input intervals in
+\S\ref{sec:model}, it occurs at 2583 insertions for the electron alone
+and 861 for the three charged leptons. In the latter case the sum of
+orders six through 862 lies strictly between $5$ and $6$ times $10^{-20}$.
+A separate comparison gives the same bounds for a range of cutoffs.
+Lean verifies these statements, including the order of the limits.
+
+\medskip
+\tagline{Results in brief}
+Imagine adjusting a scale by adding a row of smaller and smaller
+weights. At first each new weight matters less. In this calculation
+the trend eventually reverses. With all three leptons we can point
+to the lightest weight and prove how much the whole row adds from
+the sixth step through that point. The sum is over two million times
+smaller than the uncertainty in a recent measurement~\cite{Fan}.
+
+\medskip
+\tagline{What this tells us}
+This particular family cannot explain a discrepancy as large as that
+uncertainty by adding those orders. Other diagram families require
+their own estimates. The infinite series here diverges, and the
+finite bound assigns it no value. The masses and coupling are inputs.
+
+\medskip
+{\small A companion paper~\cite{Dispersion} studies the numerical stability
+of the same finite integrals and gives the exact powers for which all
+cancellation can be removed using their known zero moments.}
+
+\sect{The observable and the inputs}\label{sec:model}
+
+Write $a_e=g_e/2-1$. Consider one selected contribution $T_m$ to
+$a_e$ at order $\alpha^{m+1}$. Here $m$ counts insertions. There is
+always one more loop than there are insertions. We take $m_e>0$
+and a nonempty list of $N$ Dirac species of unit charge magnitude
+with $d_i=(m_e/M_i)^2\in(0,1]$. Repetitions in this list count with
+multiplicity. The benchmark uses either $d_1=1$ alone or
+$(d_1,d_2,d_3)=(1,u^2,w^2)$, with
+\begin{align*}
+137.035 &\le R=1/\alpha\le137.037,\\
+0.00483633159 &\le u=m_e/m_\mu\le0.00483633181,\\
+0.000287566 &\le w=m_e/m_\tau\le0.000287604 .
+\end{align*}
+These are convenient closed intervals around the values
+in~\cite{Morel,CODATA}. They describe a parameter box, with no
+probability distribution or assumed independence in the data.
+
+\begin{theorem}\label{thm:formula}
+For each integer $m\ge0$, the regulated readings specified in
+\S\S\ref{sec:tensor}--\ref{sec:outer} exist and agree on the value
+\begin{equation}\label{eq:spacelike}
+ T_m=\frac{\alpha}{\pi}\int_0^1(1-r)\,P(x_r)^m\,\dd r,\qquad
+ x_r=\frac{r^2}{1-r}.
+\end{equation}
+Here $x=Q^2/m_e^2$ is dimensionless, $h=y(1-y)$ and
+\begin{equation}\label{eq:P}
+ \Phi(z)=\int_0^1 6h\log(1+zh)\,\dd y,\qquad
+ P(x)=\frac{\alpha}{3\pi}\sum_{i=1}^N\Phi(d_i x).
+\end{equation}
+\end{theorem}
+
+As checks, $T_0=\alpha/(2\pi)$ and $T_1$ adds the individual
+one-polarization terms. With just an electron in the loop this gives
+$(\alpha/\pi)^2(119/36-\pi^2/3)$. Equation~\eqref{eq:spacelike}
+is familiar~\cite{Peris,SLK}. The proof below specifies the connection
+to a causal vertex and the estimates used at large $m$.
+
+\source{\lean{Species}, \lean{ratio_exclusions}, \lean{chain_rule}, \lean{bare},
+\lean{single_bubble}, \lean{electron_bubble}, \lean{reading_iff}.}
+
+\sect{Why this particular family?}\label{sec:graph}
+
+At fixed loop order $\ell>0$ a trivalent three-point graph has
+$2\ell+1$ vertices. Let one external photon and two fermion ends
+be distinguished. Store the fermion lines as a permutation by adding
+one artificial step from the sink to the source. The photon pairing
+is an involution with one fixed point, the external photon vertex.
+Test connectivity after deletion of each internal propagator,
+always ignoring the artificial step.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,ink]
+\draw (-4.6,0)--(4.6,0);
+\draw[sea] (0,0)--(0,-.65);
+\draw[sea] (-3.15,0)--(-3.15,1.22)--(-2.18,1.22)
+(-1.02,1.22)--(1.02,1.22) (2.18,1.22)--(3.15,1.22)--(3.15,0);
+\foreach \x in {-1.6,1.6}{
+\draw (\x,1.22) ellipse (.58 and .45);
+\fill (\x-.58,1.22) circle (.055) (\x+.58,1.22) circle (.055);}
+\foreach \x in {-3.15,0,3.15}{\fill (\x,0) circle (.055);}
+\node[below,font=\small] at (0,-.65) {external photon};
+\node[below,font=\small] at (-3.8,0) {incoming};
+\node[below,font=\small] at (3.8,0) {outgoing};
+\end{tikzpicture}
+
+{\small Two closed loops on one photon line at $\ell=3$.
+Fermions in blue, photons in green.}
+\end{center}
+
+\lead{A sharp count.}
+A fermion component with at most one internal photon end could be
+isolated by cutting one photon. There are $2\ell$ internal photon
+ends, so there are at most $\ell$ fermion components including the
+open one. At equality each has two such ends. If the signal sits on
+a closed component, that component is a triangle. Excluding this case,
+cutting either adjacent fermion propagator forces the signal between
+the two ends of the open line. Alternately follow a photon and exchange
+the two ports of its component. The resulting traversal visits every
+component exactly once before returning. A cycle realizes the bound
+at every order. A disconnected example passes the count alone.
+
+\lead{The triangle qualification.}
+Charge reversal gives a minus sign for the three vector currents.
+The paired traces cancel for equal scalar weights, reversed loop
+momenta and opposite orientation. A single oriented trace can be
+nonzero. Pairing and equality of the weights are physical inputs.
+We do not enumerate counterterms or derive symmetry factors.
+
+\source{\lean{component_bound}, \lean{maximal_chain}, \lean{sharp},
+\lean{disconnected}, \lean{triangle_cancel}, \lean{triangle_nonzero}.}
+
+\sect{From a regulated tensor to a scalar power}\label{sec:tensor}
+
+Let $q$ be a nonzero Euclidean four-momentum. For test vectors $a,b$
+put $D_i=M_i^2$, $Q^2=\|q\|^2$ and
+\[
+ B_q(a,b)=Q^2(a\cdot b)-(a\cdot q)(b\cdot q).
+\]
+For each species start with the four-dimensional Euclidean Dirac
+loop of~\cite{Moment}. At the level of the integrand take the
+second difference in squared mass,
+$\Delta_U^2F(D)=F(D)-2F(D+U)+F(D+2U)$. Subtract the scalar
+coefficient at zero momentum. The single-loop calculation gives the
+sum of the renormalized tensors
+\[
+ B_U(a,b)=B_q(a,b)\,\frac{\alpha}{3\pi}
+ \sum_i \left.\Delta_U^2\Phi(Q^2/D)\right|_{D=D_i}.
+\]
+The subtraction removes the momentum-independent logarithm. In
+particular $B_U\to B_qP(Q^2/m_e^2)$ as $U\to\infty$.
+
+\lead{Joining two links.}
+With $e_j$ an orthonormal basis, the diagram prescription is
+\[
+ C_0(a,b)=a\cdot b,\qquad
+ C_{m+1}(a,b)=\frac{1}{Q^2}\sum_{j=0}^3 C_m(a,e_j)B_U(e_j,b).
+\]
+It includes one free photon denominator per new insertion.
+Since $B_q(q,b)=0$, completeness gives
+$\sum_j B_q(a,e_j)B_q(e_j,b)=Q^2 B_q(a,b)$.
+Induction at fixed $m>0$ with the common regulator yields
+\[
+ \lim_{U\to\infty}C_m(a,b)
+     =\frac{B_q(a,b)}{Q^2}P(Q^2/m_e^2)^m .
+\]
+Choose $a=b=e_0$ and $q=Q e_1$. The remaining tensor factor is
+one. This fixes the spacelike data for the photon line. For unequal
+masses the power of a sum counts all ordered assignments to the
+links. The prescription joins subtracted tensors in series, with
+no irreducible higher-loop corrections inside a link.
+
+\source{\lean{polarization_limit}, \lean{contracted},
+\lean{transverse_product}, \lean{tensor_chain}, \lean{euclidean_eq}.
+The proof uses the relativistic matrix identities and positive
+masses. It requires no assumption about internal electron motion.}
+
+\sect{The signed density of a power}\label{sec:power}
+
+Use the inverse spectral variable $v=m_e^2/s$. For $0\le v\le1$ let
+\[
+ z_i=\sqrt{\max(0,1-4v/d_i)},\qquad
+ f(v)=\frac{\alpha}{3\pi}\sum_i\frac{z_i(3-z_i^2)}{2},\qquad
+ C(z)=\int_0^1\frac{f(u)}{u-z}\,\dd u.
+\]
+Integration by parts in \eqref{eq:P} followed by
+$v=d_i(1-z_i^2)/4$ gives $P(x)=C(-1/x)$. The density vanishes on
+$[1/4,1]$ and satisfies $|f(u)-f(v)|\le K\sqrt{|u-v|}$ with $K$
+also bounding $|f|$. Inside $(0,1)$ the two boundary values are
+$C_\pm(v)=H(v)\pm\ii\pi f(v)$, where
+\[
+ H(v)=\int_0^1\frac{f(u)-f(v)}{u-v}\,\dd u+
+            f(v)\log\frac{1-v}{v}.
+\]
+Indeed the subtracted integrand is dominated by $K/\sqrt{|u-v|}$.
+The remaining constant-density integral is elementary.
+
+\lead{Separating the factors before taking the limit.}
+For $a=1/x>0$, take $\zeta_j=-a+\ii j\epsilon$, $0\le j<m$.
+A partial fraction identity and Fubini give
+\[
+ \prod_j C(\zeta_j)=
+ \sum_k\int_0^1\frac{f(v)}{v-\zeta_k}
+          \prod_{j\ne k}C(v+\zeta_j-\zeta_k)\,\dd v.
+\]
+For $\epsilon>0$ all shifted factors are bounded by
+$K(4+|\log v|+|\log(1-v)|+\pi)$. Every fixed power of this bound
+is integrable. As $\epsilon\downarrow0$ the sum in the numerator
+tends to $f\sum_{k=0}^{m-1} C_-^k C_+^{m-1-k}$. Telescoping gives
+\begin{equation}\label{eq:cut}
+ P(x)^m=\int_0^1\frac{s_m(v)}{v+1/x}\,\dd v,\qquad
+ s_m(v)=\frac{\Im(C_+(v)^m)}{\pi},\quad m\ge1 .
+\end{equation}
+No division by $f$ occurs at a threshold. The signed density
+$s_m$ is integrable and supported in $[0,1/4]$.
+
+\source{\lean{pair_dispersion}, \lean{split_product}, \lean{face_limit},
+\lean{cauchy_bound}, \lean{envelope_int}, \lean{power_formula},
+\lean{chain_dispersion}, \lean{spectral_int}, \lean{spectral_support}.}
+
+\sect{Continuation, spin and the static limit}\label{sec:outer}
+
+For $m>0$ take a scalar photon line $G$ analytic on
+$\{\Re Z<0\}\cup\{\Im Z>0\}$ and require
+$(-Q^2)G(-Q^2)=P(Q^2/m_e^2)^m$. Equation~\eqref{eq:cut}
+constructs such a line. The identity theorem makes it unique there.
+\[
+ G(Z)=\int_0^1\frac{s_m(v)/v}{Z-m_e^2/v}\,\dd v,\qquad
+ \int_0^1\frac{|s_m(v)/v|}{m_e^2/v}\,\dd v<\infty.
+\]
+The last estimate supplies the inverse mass moment in the outer
+vertex theorem of~\cite{Moment}. The spectral weight alone can be
+singular at zero.
+
+\lead{The measurement.}
+In the Breit frame the electron momenta are $(E,\mp b,0,0)$ with
+$b>0$ and $E^2=m_e^2+b^2$. For on-shell spin matrices $J^\mu$
+use the charge $\tr J^0/(4m_e)$ and either transverse reading
+$-\ii\Delta_z J^2/(4b)$ or $\ii\Delta_y J^3/(4b)$, where $\Delta_i$
+is the difference of diagonal amplitudes for the two spins along $i$.
+Subtract the charge from the transverse reading and multiply by
+$m_e^2/E^2$. With unit static charge this projects the anomaly.
+The two spin projections agree after integration.
+
+\lead{Order of operations.}
+After the inner limit use the Feynman-gauge vertex of~\cite{Moment}
+with $G(Z)-G(Z-V)$, $Z=\ell^2+\ii\epsilon$. Integrate in real
+energy and spatial momentum before taking $\epsilon\downarrow0$.
+Then let $b\downarrow0$ with $V=m_e^2 A(b)$ and $A(b)\to\infty$.
+The massive-photon result gives
+\[
+ \frac{\alpha}{\pi}\int_0^1 s_m(v)
+   \int_0^1\frac{(1-r)r^2}{1-r+v r^2}\,\dd r\,\dd v .
+\]
+The inner integrand is bounded by one. Fubini and \eqref{eq:cut}
+give \eqref{eq:spacelike}. For $m=0$ use $G(Z)=1/(Z-b^2)$
+and $V=m_e^4/b^2$ as in the Schwinger calculation.
+
+\source{\lean{inverse_moment}, \lean{line_continues}, \lean{chain_boundary},
+\lean{spectral_moment}, \lean{causal_chain}, \lean{axis_chain},
+\lean{IsReading}, \lean{reading_iff}, \lean{reading_examples}.}
+
+\sect{A bound valid at every positive order}\label{sec:ramp}
+
+Put $r=1-\e^{-t}$, so $x_r=\e^t+\e^{-t}-2$. The measure
+$(1-r)\,\dd r$ becomes $\e^{-2t}\dd t$. Define
+\begin{align*}
+ g&=\frac{N\alpha}{3\pi},&
+ L(t)&=\frac1N\sum_i\Phi(d_i x_r),\\
+ M_m&=\int_0^\infty\e^{-2t}L(t)^m\,\dd t,&
+ T_m&=\frac{\alpha}{\pi}g^m M_m .
+\end{align*}
+Here $g$ is an expansion parameter, distinct from the electron
+$g$-factor. Write $B=5/3-N^{-1}\sum_i\log d_i$ and
+$C=6N^{-1}\sum_i d_i^{-1}$. Large mass ratios can make $C$ large,
+so we will separately control the early terms.
+
+\begin{theorem}\label{thm:band}
+For every allowed list of masses and every integer $m\ge1$,
+\begin{equation}\label{eq:band}
+ \boxed{\displaystyle
+ 0\le M_m-\e^{-2B}\frac{m!}{2^{m+1}}\le C\,\frac{m!}{3^m}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $0<h=y(1-y)\le1/4$ and $0<d\le1$,
+\[
+ d h\e^t\le 1+d h x_r\le\e^t,\qquad
+ \log(1+d h x_r)\le \log(d h\e^t)+\frac{\e^{-t}}{d h}.
+\]
+Integrate with weight $6h$. Its integral is one, and
+$\int_0^1 6h\log h\,\dd y=-5/3$. Thus $D(t)=\max(0,t-B)$ satisfies
+\[
+ 0\le D(t)\le L(t)\le t,\qquad L(t)-D(t)\le C\e^{-t}.
+\]
+Now $0\le L^m-D^m\le m C\e^{-t} t^{m-1}$. Multiply by $\e^{-2t}$
+and integrate. The $D^m$ term is a translated gamma integral,
+and the error integrates to $m C (m-1)!/3^m$.
+\end{proof}
+
+At $m=0$ the exact value is $M_0=1/2$. Positive coupling is
+essential for growth. At $\alpha=0$ every $T_m$ vanishes.
+
+\source{\lean{magnetic_integral}, \lean{profile_bounds}, \lean{mean_bounds},
+\lean{moment_int}, \lean{moment_zero}, \lean{moment_pos},
+\lean{moment_band}, \lean{vanishing_coupling}.}
+
+\sect{Finding the least term from two ratios}\label{sec:turn}
+
+Let $\alpha>0$ and $\rho_m=T_{m+1}/T_m$. Cauchy--Schwarz gives
+$M_{m+1}^2\le M_m M_{m+2}$, so these ratios are nondecreasing.
+It suffices to put \emph{two} successive ratios strictly on opposite
+sides of one.
+
+\lead{Controlling adjacent terms.}
+The relative excess over the leading term in \eqref{eq:band} is at
+most $2C\e^{2B}(2/3)^m$. For $d_i\ge10^{-8}$ one has $B\le22$,
+$C\le6\cdot10^8$. Already at $m=256$ this excess is bounded by
+$\delta=10^{-6}$. Consequently for $m\ge256$,
+\[
+ \frac{N(m+1)}{6\pi R(1+\delta)}
+ \le \rho_m \le
+ \frac{N(m+1)(1+\delta)}{6\pi R}.
+\]
+At our coupling $2583.04<6\pi R<2583.1$. To test the candidate
+minimum $k$, the upper bound for $\rho_{k-1}$ uses $Nk$.
+The lower bound for $\rho_k$ uses $N(k+1)$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Loop species & $Nk$ & $N(k+1)$ & Least $m=k$ & Loop order \\
+\midrule
+Electron & 2583 & 2584 & 2583 & 2584 \\
+Electron, muon, tau & 2583 & 2586 & 861 & 862 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both rows give $\rho_{k-1}<1<\rho_k$. The monotonicity therefore
+proves strict decrease up to the unique minimum and strict increase
+after it. This argument also works for other lists of the same
+lengths satisfying the mass floor. The exponent $B$ affects the size
+of the minimum dramatically, but cancels in the leading ratio.
+
+\lead{Interpretation.}
+The proof covers a fixed list of species at every order. It does
+not assume that the same field content describes nature at arbitrarily
+large energy. For any fixed allowed list and positive coupling,
+the factorial lower bound forces $T_m\to+\infty$.
+
+\source{\lean{moment_log_convex}, \lean{ratio_mono}, \lean{ratio_bounds},
+\lean{tail_constant}, \lean{coupling_window}, \lean{global_turn},
+\lean{unique_minimum}, \lean{electron_turn}, \lean{three_turn},
+\lean{terms_grow}, \lean{no_sum}.}
+
+\sect{Two obstructions to an infinite sum}\label{sec:poles}
+
+\lead{Dividing the coefficients by factorials.}
+Remove the overall factor $\alpha/\pi$ and expand in $g$. The Borel
+transform in this normalization is
+\[
+ \calB(z)=\sum_{m=0}^\infty\frac{M_m}{m!}z^m
+       =\frac{\e^{-2B}}{2-z}+\mathcal R(z),\qquad |z|<2.
+\]
+The coefficients of $\mathcal R$ for $m\ge1$ have absolute value
+at most $C/3^m$ by \eqref{eq:band}. Its constant term is
+$(1-\e^{-2B})/2$. Thus $\mathcal R$ is analytic on $|z|<3$.
+This gives a continuation with
+\[
+             \lim_{z\to2}(2-z)\calB(z)=\e^{-2B}>0 .
+\]
+The original Borel series converges exactly for $|z|<2$, since its
+terms fail to approach zero anywhere on or outside that circle.
+The singularity on the positive real axis is the familiar
+large-order phenomenon for this chain~\cite{Lautrup,Peris}.
+Changing the perturbative variable changes its coordinate.
+
+\lead{Summing at each momentum first.}
+Consider instead the geometric expression
+\[
+ F(t)=\frac{\alpha}{\pi}\,\frac{\e^{-2t}}{1-gL(t)}.
+\]
+For $\alpha>0$ the continuous function $gL(t)$ strictly increases
+through one at a unique $p\in[1/g,1/g+B]$. This follows from
+the monotonicity of the logarithm and the bounds on $L$.
+For every $h>0$, $L(t+h)\le L(t)+h$, since each argument
+$1+d_i y(1-y)x_r$ grows by a factor at most $\e^h$. Hence for
+$0<t<p$,
+\[
+ F(t)\ \ge\ \frac{\alpha\,\e^{-2p}}{\pi g(p-t)}.
+\]
+The integral fails even from below. A value assigned at $p$ would
+make no difference. A prescription for crossing the pole or a
+change in the ultraviolet physics would require additional input.
+
+\source{\lean{borel_series}, \lean{borel_exact_disk},
+\lean{regular_analytic}, \lean{first_pole}, \lean{curve_step},
+\lean{pole_location}, \lean{pole_divergence}.}
+
+\sect{Bounding the first term after five loops}\label{sec:fifth}
+
+The estimate \eqref{eq:band} is effective late in the sequence.
+For $T_5$ use a different bound. Abbreviate
+$\Phi_i=\Phi(d_i x_r)$, with $r=1-\e^{-t}$. For the electron the
+convergent logarithmic series gives
+\[
+ t-\Phi_e=\sum_{k\ge1} a_k r^k,\qquad
+ a_k=\frac{12}{k(k+2)(k+3)}.
+\]
+Here $a_1=1$, $a_2=3/10$, $\sum_{k\ge2}a_k=2/3$ and
+$\sum_{k\ge2}k a_k=3$, by telescoping. For $k\ge3$, $r^k\le r^3$.
+For integer $k\ge2$ convexity gives
+$r^k\ge r^4+(k-4)(r^5-r^4)$. Substitution bounds the full response
+without a small-$t$ approximation,
+\[
+ t-r-\tfrac3{10}r^2-\tfrac{11}{30}r^3
+ \ \le\ \Phi_e\ \le\ t-r-\tfrac13(r^4+r^5).
+\]
+Raise both bounds to the fifth power. The lower one can be negative,
+which is harmless for this odd exponent. Expand using
+$r=1-\e^{-t}$ and integrate each monomial with the magnetic weight,
+\[
+ \int_0^\infty t^j\e^{-(2+k)t}\,\dd t=\frac{j!}{(2+k)^{j+1}}.
+\]
+Rational arithmetic checked by the Lean kernel gives
+$0.0788<M_5^{(e)}<0.0871$.
+
+\lead{Adding the two heavier species.}
+For each species $\Phi_i\le\min(t,d_i\e^t/4)$. In the fifth power
+add the muon, then the tau. Bound one new factor by $d_i\e^t/4$
+and every other factor by $t$. The increase over $\Phi_e^5$ is
+at most
+\[
+ \frac{31u^2+211w^2}{4}\e^t t^4\le 0.000186\,\e^t t^4,
+\]
+where $31=2^5-1$ and $211=3^5-2^5$. Integrating adds at most
+$0.000186\cdot4!$. Thus $0.0788<3^5M_5<0.0916$ for three
+species and $5.09<10^{20}T_5<5.93$.
+
+\source{\lean{electron_profile}, \lean{polynomial_integral},
+\lean{fifth_electron}, \lean{small_mass_ratio}, \lean{fifth_leptons},
+\lean{order_six}.}
+
+\sect{Two finite questions with the same bounds}\label{sec:cutoff}
+
+\begin{theorem}\label{thm:block}
+For the three leptons in \S\ref{sec:model},
+\begin{align}
+ 5 &< 10^{20}\sum_{m=5}^{861}T_m < 6,\label{eq:block}\\
+ 5 &< 10^{20}\left[\int_0^T F(t)\,\dd t-\sum_{m=0}^4T_m\right]<6
+         \qquad(24\le T\le400).\label{eq:cutoff}
+\end{align}
+In \eqref{eq:cutoff} the series of terms integrated only up to $T$
+converges to the integral of $F$. The five subtracted terms use the
+full range $0<t<\infty$.
+\end{theorem}
+
+\begin{proof}
+Extend $L$ by zero for $t\le0$. The step bound in \S\ref{sec:poles}
+gives $L(t)-L(t-h)\le h$. Comparing powers at $t$ and $t-h$ and
+integrating against $\e^{-2t}$ yields
+\[
+ (1-\e^{-2h})M_{m+1}\le (m+1)h M_m .
+\]
+Let $h\downarrow0$. It follows that
+$T_{m+1}\le (m+1)T_m/861$. The block of 857 terms lies between
+$T_5$ and $T_5+T_6+T_7+854\,T_8$ by \S\ref{sec:turn}. Three
+applications of the step estimate and \S\ref{sec:fifth} prove
+\eqref{eq:block}.
+
+For the second comparison, $gL(t)\le400/430<1$ below the cutoff,
+so the geometric series can be integrated there. Its integral is
+at most $\sum_{m=0}^6 T_m+15T_7$ by the geometric remainder.
+For a lower bound keep the first six terms. For $t\ge T$ their
+combined integrand satisfies
+\[
+ \frac{\alpha}{\pi}\e^{-2t}\sum_{j=0}^5(gL)^j
+ \le \frac{1}{400}\e^{-2t+5gt}
+ \le 5\cdot10^{-23}\e^{-0.08t}.
+\]
+The loss is at most $6.25\cdot10^{-22}$. Subtracting the five full
+terms and using the same step estimate proves \eqref{eq:cutoff}.
+\end{proof}
+
+\source{\lean{moment_step}, \lean{lepton_step}, \lean{after_five},
+\lean{cutoff_series}, \lean{cutoff_comparison}, \lean{cutoff_after_five},
+\lean{benchmark}. The cutoff is on the dimensionless variable
+$t=-\log(1-r)$.}
+
+\sect{Numerical checks and physical scale}\label{sec:numerics}
+
+Here we set $R=137.035999206$, $u=0.00483633170$,
+$w=0.000287585$. The numbers below are diagnostics separate from
+the Lean inequalities. Direct quadrature of \eqref{eq:spacelike}
+uses $t$ and computes the logarithm of the integrand to retain terms
+too small for ordinary floating-point arithmetic.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Species & $k$ & $T_k/T_{k-1}$ & $T_{k+1}/T_k$ & $\log_{10} T_k$\\
+\midrule
+Electron &2583 & 0.999973779 & 1.000360916 & $-1124.090$\\
+Three leptons &861 & 0.999973779 & 1.001135189 & $-384.262$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the electron alone a low-order check compares $T_2/(\alpha/\pi)^3$
+to $8\zeta(3)/3-4\pi^2/135-943/324$~\cite{AFG}. For three leptons
+we subtract the first five terms inside the cutoff integral and
+account for the part beyond $T$ separately. This avoids subtracting
+two quantities of order $10^{-3}$ to resolve a difference near $10^{-20}$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Three-lepton contribution & Value in units of $10^{-20}$\\
+\midrule
+$T_5$ alone & 5.42100966\\
+$T_5$ through $T_{861}$ & 5.43267773\\
+Cutoff difference, $T=24$ & 5.43250671\\
+Cutoff difference, $T=100$ & 5.43267773\\
+Cutoff difference, $T=400$ & 5.43267773\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What can affect the measurement?}
+The 2023 measurement~\cite{Fan} quotes an uncertainty of
+$1.3\cdot10^{-13}$ on $g_e/2$. The single muon polarization alone
+contributes about $2.80\cdot10^{-12}$~\cite{Moment}. The upper bound in \eqref{eq:block} is less than $5\times10^{-7}$ times
+the quoted uncertainty. These comparisons use absolute units of
+the anomaly. A small term in one family gives no information about
+the size of the other diagrams at the same order.
+
+\source{\lean{electron_certificate}, \lean{three_lepton_certificate}.
+These results concern the readings, minimum and large-order growth.
+The three-lepton certificate includes both finite bounds.
+All tables on this page use \texttt{scripts/check\_chains.py}.}
+
+\sect{Reproduction and related work}\label{sec:reproduce}
+
+Use the pinned versions in the
+\href{https://github.com/shreeve/zitter}{source repository}.
+The final command requires Python~3 with NumPy, SciPy and mpmath.
+\begin{verbatim}
+lake exe cache get
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 scripts/check_names.py
+python3 -B scripts/check_chains.py
+\end{verbatim}
+The main namespace is \texttt{Zitter.BubbleChain}.
+Start with \texttt{Zitter/ChainCertificate.lean} and
+\texttt{Zitter/ChainReading.lean}. The graph count in
+\S\ref{sec:graph} motivates the family independently of the
+analytic theorem. A graph-to-amplitude expansion of QED lies outside
+this calculation.
+
+\lead{Prior work.}
+The high-order mechanism and the positive Borel singularity were
+studied long ago~\cite{Lautrup,Peris}. Insertion formulas and
+low-order coefficients appear in~\cite{SLK,AFG}. Armstrong's
+separate Lean project~\cite{Armstrong} also treats the one-loop
+and two-loop Pauli coefficients. We have not established equivalence
+of the regulator prescriptions. The focus here is the explicit
+passage from the specified regulated integrals to finite inequalities
+that hold throughout the input intervals. We make no priority claim.
+
+\lead{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, Lean proofs, programming
+and text. Physical assumptions and interpretations require human review.
+
+\begingroup\fontsize{9.6}{11.1}\selectfont
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1.8pt}
+\bibitem{Fan} X. Fan et al.,
+\refpaper{https://doi.org/10.1103/PhysRevLett.130.071801}{Measurement of the Electron Magnetic Moment}, Phys. Rev. Lett. \textbf{130}, 071801 (2023).
+\bibitem{Dispersion} S. Shreeve, \emph{Removing cancellation from a dispersion integral}, companion working paper, \texttt{paper/dispersion.pdf} (2026).
+\bibitem{Morel} L. Morel et al.,
+\refpaper{https://doi.org/10.1038/s41586-020-2964-7}{Determination of the fine-structure constant with an accuracy of 81 parts per trillion}, Nature \textbf{588}, 61 (2020).
+\bibitem{CODATA} NIST, \refpaper{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{2022 CODATA constants}, electron--muon and electron--tau mass ratios.
+\bibitem{Peris} S. Peris and E. de Rafael, \refpaper{https://arxiv.org/abs/hep-ph/9603359}{On renormalons and Landau poles in gauge field theories} (1996), Eqs.~(1)--(6).
+\bibitem{SLK} O. P. Solovtsova, V. I. Lashkevich and L. P. Kaptari,
+\refpaper{https://arxiv.org/abs/2210.11071}{Lepton anomaly from QED diagrams with vacuum polarization insertions within the Mellin--Barnes representation} (2022).
+\bibitem{Moment} S. Shreeve, \emph{The electron magnetic moment in Lean}, companion working paper, \texttt{paper/moment.pdf} (2026).
+\bibitem{Lautrup} B. Lautrup, \refpaper{https://www.lautrup.nbi.dk/main/public.html}{On high order estimates in QED}, Phys. Lett. \textbf{69B}, 109 (1977).
+\bibitem{AFG} B. Ananthanarayan, S. Friot and S. Ghosh,
+\refpaper{https://arxiv.org/abs/2003.12030}{Three-loop QED contributions to the $g-2$ of charged leptons with two internal fermion loops}, Phys. Rev. D \textbf{101}, 116008 (2020).
+\bibitem{Armstrong} S. Armstrong, \refpaper{https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7}{QED-dev}, revision \texttt{9a2ed7bc} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
