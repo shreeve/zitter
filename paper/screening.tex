@@ -7,6 +7,7 @@
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{pdftitle={Logarithmic corrections to a screened fermion gap},
+  pdfauthor={Steve Shreeve},
   pdfsubject={An exact linear reduction and a uniform nonlinear scaling law}}
 \DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
 \definecolor{ink}{HTML}{163A50}
@@ -31,8 +32,8 @@
 \newcommand{\page}{\newpage}
 \title{Logarithmic corrections to a screened fermion gap\\[3pt]
 \large An exact linear reduction and a uniform nonlinear scaling law}
-\author{Working note \quad $\cdot$ \quad Lean 4 formalization}
-\date{16 December 2026}
+\author{Steve Shreeve\\[2pt]\small Independent Researcher}
+\date{\normalsize Working note \quad $\cdot$ \quad 16 December 2026}
 \setlength{\parskip}{3pt}
 \linespread{1.05}
 \begin{document}
@@ -56,11 +57,14 @@ an input. The result concerns a Euclidean mass function.
 \end{abstract}
 
 \section{Result in brief}
-Set $T=\log(\Lambda^2/m^2)$, where $\Lambda$ is the upper energy
-cutoff and $m$ a reference mass. Measure inverse effective coupling
-in units $w=3\pi/\al_{\rm eff}$. The endpoint $w(T)$ is the value
-at the cutoff. The normalization and admissible profiles are specified
-on the next page.
+Imagine a lamp on a dimmer switch. The dial represents the strength
+of an interaction, and the brightness shows how much mass it generates.
+Near the point where the light goes out, the lamp is only a fraction
+as bright as the usual square-root rule predicts. We show how fast
+that fraction falls to zero.
+
+Set $T=\log(\Lambda^2/m^2)$ for energy cutoff $\Lambda$ and reference mass $m$.
+Write $w=3\pi/\al_{\rm eff}$ and denote its value at the cutoff by $w(T)$.
 
 \begin{theorem}\label{thm:main}
 Let $p=(2\sqrt{10}-3)/4$. There is exactly one $d\ge4.5$ with
@@ -76,12 +80,10 @@ Both $d$ and $w(T)$ lie between $4.71348682572$ and $4.713486828$.
 Consequently $3\pi/d$ and $3\pi/w(T)$ round to the value above.
 \end{theorem}
 
-Here $\U$ denotes Tricomi's confluent hypergeometric function.
-Section~\ref{sec:root} defines the zero entirely by real integrals.
-The finite bound \eqref{eq:error} controls the distance to the limit.
-The separate decimal enclosure is much wider. Neither controls the
-physical error of truncating the field equations. Theorem~\ref{thm:leading}
-on page~\pageref{thm:leading} gives the leading correction.
+Section~\ref{sec:root} defines the zero of Tricomi's function $\U$ by real integrals.
+The bound \eqref{eq:error} is sharper than the decimal enclosure.
+Neither bounds the physical error of the truncation.
+Theorem~\ref{thm:leading} on page~\pageref{thm:leading} gives the leading correction.
 Equation~\eqref{eq:bare} on page~\pageref{eq:bare} gives the mass ratio in terms of the bare coupling.
 
 \source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
@@ -980,8 +982,13 @@ truncation, special-function conventions and empirical inputs are external.
 
 \source{\lean{log_screen_nine}, \lean{log_screen_rounding_test}.}
 
+\paragraph{Acknowledgment.}
+The author used OpenAI Codex to help derive the results, write the
+Lean 4 proofs, run numerical checks and prepare the manuscript.
+
 \begin{thebibliography}{10}\small
 \setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
 \bibitem{rw} C.~D.~Roberts and A.~G.~Williams,
 \href{https://arxiv.org/abs/hep-ph/9403224}{Prog.\ Part.\ Nucl.\ Phys.\ \textbf{33},
 477 (1994)}, arXiv version 2, pp.~47--48.
