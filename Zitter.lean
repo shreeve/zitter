@@ -633,6 +633,8 @@ import Zitter.HadronLog
 import Zitter.HadronAccuracy
 import Zitter.HadronSpectrum
 import Zitter.HadronTest
+import Zitter.HadronFirst
+import Zitter.HadronResolution
 import Zitter.HadronRealization
 import Zitter.HadronDiagram
 import Zitter.ElectronSeries

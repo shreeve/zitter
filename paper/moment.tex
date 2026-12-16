@@ -81,7 +81,9 @@ For positive vector spectra we determine the optimal momentum for a single
 proportional estimate and the sharp range given three inverse moments.
 Applied to published hadronic moments, the latter bounds the residual
 spectral dependence below $0.86$ parts per million of the leading hadronic
-contribution at fixed inputs.
+contribution at fixed inputs. With independent error intervals and a common
+two-pion threshold, two extra moments reduce the allowed width by
+$1.37\%$ to $1.45\%$.
 
 \medskip
 \tagline{Results in brief}
@@ -102,9 +104,9 @@ Leading correction & A unique static limit from three real-time propagators
 (\S\S\ref{sec:spin}--\ref{sec:limit}).\\
 Muon in the electron & $[2.80424483,\,2.80424511]\times10^{-12}$ from mass-ratio
 and coupling intervals (\S\ref{sec:numbers}).\\
-Hadronic vacuum & $[1.8619212,\,1.8619229]\times10^{-12}$ with three central
-moments fixed. Their experimental errors give a much wider interval
-(\S\ref{sec:data}).\\
+Hadronic vacuum & Rescaling a single spectrum accounts for almost the
+entire range allowed by the three measured sums
+(\S\S\ref{sec:data}--\ref{sec:resolution}).\\
 \bottomrule
 \end{tabular*}
 \medskip
@@ -160,7 +162,7 @@ analytic continuation and the photon insertion rule as physical inputs, we
 derive the dispersive representation. We evaluate the inner loop first.
 The result makes no claim of absolute convergence for a simultaneous
 unregulated eight-dimensional integral. Sections
-\ref{sec:probe}--\ref{sec:data} also study spectra without a lepton model.
+\ref{sec:probe}--\ref{sec:resolution} also study spectra without a lepton model.
 
 \lead{Evidence.}
 The known coefficients test the formalization. The estimates ask a different
@@ -1047,6 +1049,63 @@ than reconstructing the detailed spectrum from the same three numbers.
 \lean{electron_central}, \lean{electron_box}, \lean{box_realized},
 \lean{causal_hadron}.}
 
+\sect{What do the two extra moments buy?}\label{sec:resolution}
+
+Compare two ways of using the same data. Allow $M_0$ to vary in its
+quoted interval. Then add the two other intervals of \S\ref{sec:data}.
+In both cases impose $0<x\le1$, the two-pion threshold
+of~\cite[Eqs.~2.2--2.3]{Charles}. This extra condition matters.
+Compilations that include $\pi^0\gamma$ can extend below that
+threshold~\cite[Table~2]{KNT18}. The bounds in \S\ref{sec:data}
+do not need this condition.
+
+\begin{theorem}[Reduction in the allowed width]
+Write $A=10^{12}a_e^{\mathrm{LO},\HVP}$ and let $D_1$ and $D_3$ be
+$\sup A-\inf A$ over the positive spectra satisfying one and three
+intervals, respectively. With the fixed constants of \S\ref{sec:data}
+and the common threshold,
+\[
+ \boxed{1.37\% < 1-D_3/D_1 < 1.45\%.}
+\]
+\end{theorem}
+
+\lead{One interval.}
+Put $S=10^{12}\alpha b/(3\pi)$. Since $H$ decreases from $H(0)=1$,
+the Bell--de Rafael bounds~\cite{Bell,Rafael} give
+\[
+ S\,M_0\,H(b)\le A\le S\,M_0 .
+\]
+For a single atom at $x$ with weight $M_0/x$, taking $x=1$ attains the
+lower value and $x\downarrow0$ approaches the upper one. Varying $M_0$ gives
+the endpoints $1.8550$ and $1.8687$ to four decimal places,
+as in~\cite[Eq.~3.8]{Rafael}. Using unrounded expressions, Lean proves
+$0.013688<D_1<0.013690$.
+
+\lead{Three intervals.}
+How much can the answer change with the shape held exactly fixed?
+Take the central moments and put two atoms at $x=1/10$ and
+$z=(M_2-xM_1)/(M_1-xM_0)=9383/22340$. Their positive weights are
+\[
+ \frac{M_0 z-M_1}{x(z-x)},\qquad
+ \frac{M_1-M_0x}{z(z-x)}.
+\]
+Multiply both weights by the same factor. Every factor from $275/276$
+to $277/276$ keeps all three moments in their intervals, since the
+smallest relative error is $1/276$ for $M_0$. The prediction scales by
+that same factor. The two extremes differ by $A/138$, where $A$ is
+the central prediction for this spectrum. Thus \S\ref{sec:data} gives
+\[
+ 0.01349218<1.8619212/138\le D_3\le1.86867-1.85517=0.0135 .
+\]
+Dividing the width bounds proves the claim. The entire reduction
+$D_1-D_3$ is less than $0.153\%$ of the uncertainty quoted for the
+total $g/2$ in~\cite{Fan}. This comparison of scales assigns no
+probability to either interval.
+
+\source{\lean{bell_de_rafael}, \lean{first_extremes}, \lean{first_width},
+\lean{central_spectrum}, \lean{normalization_band}, \lean{normalization_floor},
+\lean{three_width}, \lean{extra_moments_gain}, \lean{gain_vs_trap}.}
+
 \sect{Reproducing and challenging the calculation}\label{sec:audit}
 
 \tagline{A short certificate for Theorem~\ref{thm:probe}}
@@ -1094,6 +1153,8 @@ at noncollinear momenta, real-energy quadrature
 with and without the continued polarization, all 16 entries of a
 finite-ball polarization tensor, two parameterizations of the insertion
 and the independent dilogarithm formula of Passera~\cite[Eq.~4]{Passera}.
+It also rebuilds the two-atom spectrum and checks both widths in
+\S\ref{sec:resolution} numerically.
 These are diagnostics. The Lean proofs use only \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}.
 
@@ -1114,9 +1175,9 @@ OpenAI Codex assisted with the mathematics, Lean proofs, numerical checks
 and manuscript. Physical assumptions, attribution and interpretation
 require human review.
 
-\begingroup\small
+\begingroup\fontsize{9.5}{11}\selectfont
 \begin{thebibliography}{99}\raggedright
-\setlength{\itemsep}{4pt}
+\setlength{\itemsep}{2pt}
 \bibitem{Schwinger} J. Schwinger,
 \refpaper{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
 and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
@@ -1172,6 +1233,16 @@ polarization}, Phys. Lett. B \textbf{736}, 522 (2014).
 \bibitem{Pion} Particle Data Group,
 \refpaper{https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-plus-minus.pdf}{Charged pion
 listing}, Review of Particle Physics (2024).
+\bibitem{Bell} J. S. Bell and E. de Rafael,
+\refpaper{https://doi.org/10.1016/0550-3213(69)90250-8}{Hadronic vacuum
+polarization and $g_\mu-2$}, Nucl. Phys. B \textbf{11}, 611 (1969).
+\bibitem{Rafael} E. de Rafael,
+\refpaper{https://doi.org/10.1103/PhysRevD.102.056025}{Constraints between
+$\Delta\alpha_{\rm had}(M_Z^2)$ and $(g_\mu-2)_{\rm HVP}$},
+Phys. Rev. D \textbf{102}, 056025 (2020).
+\bibitem{KNT18} A. Keshavarzi, D. Nomura and T. Teubner,
+\refpaper{https://arxiv.org/pdf/1802.02995\#page=26}{The muon $g-2$ and
+$\alpha(M_Z^2)$: a new data-based analysis}, arXiv:1802.02995 (2018), Table~2.
 \bibitem{KNT} A. Keshavarzi, D. Nomura and T. Teubner,
 \refpaper{https://arxiv.org/abs/1911.00367}{The $g-2$ of charged leptons,
 $\alpha(M_Z^2)$ and the hyperfine splitting of muonium},

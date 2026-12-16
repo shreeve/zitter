@@ -34,15 +34,18 @@ from that calculation.
 With published mass ratios and a coupling from rubidium recoil, the muon loop adds
 **2.80424483 to 2.80424511 × 10⁻¹²** to the electron's anomaly. That is about 21.6
 times the quoted experimental uncertainty on the *whole* magnetic ratio. The
-experiment measures the sum. The calculation uses no magnetic-moment measurement
-to set its answer.
+experiment measures the sum. We use that measurement only to compare scales.
 
 A separate test asks how much of the leading hadronic contribution can be recovered
 from three weighted sums of collision data. At each fixed triple in a published
 range, the unknown spectral shape can change the answer by **less than 0.86 parts
 per million of that contribution**. Uncertainty in the sums themselves is much
-larger. The [theorem guide](THEOREMS.md#electron-magnetic-moment) separates these
-bounds from the known QED coefficients and describes the assumptions behind both.
+larger. How much do two more sums help beyond [de Rafael's one-sum estimate](https://journals.aps.org/prd/pdf/10.1103/PhysRevD.102.056025#page=4)?
+With the same two-pion cutoff and the 2018 errors treated as independent
+intervals, [Lean proves](Zitter/HadronResolution.lean) that the tightest range
+shrinks by **1.37% to 1.45%**. Changing only the overall strength of a single
+spectrum already spans nearly the entire remaining range. The
+[theorem guide](THEOREMS.md#electron-magnetic-moment) lists the assumptions.
 
 A companion working draft, [*When can a free Dirac current trace a lightlike helix?*](paper/correlations.pdf)
 ([source](paper/correlations.tex)), examines how the same circle appears in different observables.
@@ -769,6 +772,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **One polarization insertion** | Four-component Dirac field with unit charge magnitude, positive internal mass. The inputs to [the nested calculation](Zitter/DressedMoment.lean) are the Euclidean fermion loop with a second mass difference, zero-momentum charge subtraction, analytic continuation of the scalar photon line, and insertion into the Feynman-gauge vertex with one translated ultraviolet subtraction. | The inner regulator goes first. The causal boundary value follows both outer integrations, then the static limit and ultraviolet removal are joint. Lean derives the spectral representation including both interchanges. No simultaneous unregulated eight-dimensional integration is asserted. |
 | **Independent insertion checks** | The two-body calculation uses single-particle measures, optical normalization and transverse projection. The [two reduced prescriptions](Zitter/BubbleInsertion.lean) separately use the dispersive insertion and the spacelike static folding rule. | The spin trace, integrated phase space, cut density, complex logarithm jump and charge-subtracted scalar agree. The nested proof provides a derivation of the spectral insertion in this model. |
 | **Spectra** | For the optimal single reading, vector components have nonnegative squared mass, positive weights and finite integrated response. For the leading hadronic term take the standard once-subtracted dispersion formula, with positive measure and three inverse moments. | The magnetic kernel and inequalities are checked. The sharp interval uses positivity alone. A signed difference of two spectra need not satisfy the single-reading bound. |
+| **One versus three moments** | For this comparison alone set the squared mass cutoff in both classes to 4mπ², as in [Charles et al., Eqs. 2.2–2.3](https://inspirehep.net/files/784b79df1351daeb300517c56972edc0#page=2). Allow any positive measure above or at the cutoff, including atoms. | One class uses just the first interval, the other uses all three. The cutoff is a benchmark assumption. The [π⁰γ channel](https://arxiv.org/pdf/1802.02995#page=26) can extend below it. |
 | **Magnetic benchmarks** | Use [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) electron mass and mass ratios, [Morel et al.](https://doi.org/10.1038/s41586-020-2964-7) inverse coupling, [PDG 2024](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-plus-minus.pdf) charged pion mass and [Charles et al., Table II](https://inspirehep.net/files/784b79df1351daeb300517c56972edc0#page=15) KNT moments. Compare with [Fan et al.](https://doi.org/10.1103/PhysRevLett.130.071801). | External data as decimal intervals. The hadronic test fixes masses and coupling. Its independent one-error box ignores correlations and has no assigned coverage probability. The classical comparison retains all the stationary balance and moment hypotheses below. |
 | **P1** | The charge is a point with velocity `u = e₀ + e₂`, `e_μ = Rγ_μR̃` | Assumed. Needs a no-radiation postulate as well (`circlePower_tendsto`) |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ωτ/2)` | From Dirac for free plane waves (`movingWave_frame`); gauge dependent (`zitter_gauged_away`) |
@@ -860,6 +864,7 @@ out every choice in a stated class.
 | Unique optimal momentum for one proportional bound on a vector spectrum | `best_bracket`, `unique_probe`, `spectral_probe`, `signed_counterexample` | Theorem and counterexample | positivity and finite reading |
 | Sharp closed range for three moments, with realizations | `three_moments`, `sharp_interval`, `interior_attained`, `spectrum_realization` | Theorem | positive finite inverse masses and stated moments |
 | Leading electron hadronic term and sensitivity to the unknown spectrum | `shape_ppm`, `electron_central`, `electron_box`, `causal_hadron`, `box_realized` | Conditional | dispersive input, three moments and frozen scale |
+| Reduction in allowed width from one to three moment intervals | `bell_de_rafael`, `first_extremes`, `normalization_floor`, `extra_moments_gain`, `gain_vs_trap` | Conditional | common two-pion cutoff, 2018 error intervals, fixed masses and coupling |
 | Every positive mass admits standard modes and a nonzero solution | `every_positive_mass`, `free_mass_not_unique` | Theorem | ħ ≠ 0 |
 | Zero mean velocity and rotating rest correlations | `zero_mean`, `rest_axes`, `spinor_circle` | Identity | specified spin and phase conventions |
 | A free solution whose current follows the boosted helix | `paired_solution`, `paired_current_field`, `helix_tangent` | Construction | equal weights, boost along x |
@@ -1119,7 +1124,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `Breit*` | Normalized Dirac states, charge and spin readings, and the direct one-loop and nested limits |
 | `Dressed*` | Analytic continuation, complex Ward cancellation, interchanges with the real-energy vertex, and the nested two-loop calculation |
 | `Pair*`, `Electron*`, `Lepton*`, `Bubble*` | Two-body phase space, spectral and Euclidean polarization, exact two-loop term and heavy-lepton error |
-| `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, moment inequalities and leading hadronic term |
+| `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, leading hadronic term and information from one versus three moments |
 | `STA`, `Finite`, `Rotor` | The spacetime algebra `Cl(1,3)`, the `sta_norm` tactic, a norm, rotors in the spin plane |
 | `Kinematics`, `Dirac`, `Lorentz`, `Covariance` | The helix; the Dirac–Hestenes equation and plane waves; Lorentz rotors; every frame |
 | `Field`, `Gauge`, `Coupling` | P4 in a field; gauge freedom; minimal coupling and the covariant frequency |

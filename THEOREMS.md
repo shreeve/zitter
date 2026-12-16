@@ -165,6 +165,18 @@ diagram. The incoming and outgoing momenta are on shell in the standard Breit fr
 | `electron_hvp`, `electron_central`, `electron_box` | Leading electron contribution in 10⁻¹² lies in [1.8619212, 1.8619229] for the central moments, [1.85517, 1.86867] over the full input box |
 | `hvp_limit`, `electron_diagram` | Same central enclosure from the spacelike vertex followed to the static limit |
 
+For the comparison below impose 0 < x ≤ 1 in both classes, with x the two-pion
+threshold squared divided by the spectral mass squared. The masses and coupling
+are fixed. Widths are suprema minus infima in units of 10⁻¹².
+
+| Names | Result |
+| --- | --- |
+| `bell_de_rafael`, `first_bounds`, `first_extremes` | For the first interval alone, the minimum occurs at threshold. A single mass tending to infinity approaches the supremum |
+| `first_minimum`, `threshold_excluded` | The one-interval minimum is positive and impossible with all three intervals |
+| `central_spectrum`, `normalization_band`, `normalization_floor` | Two finite masses realize the central data. Scaling the weights by 275/276 through 277/276 stays inside all three intervals and spans more than 0.01349218 |
+| `first_width`, `three_width` | 0.013688 < D₁ < 0.013690 and 0.01349218 < D₃ ≤ 0.0135 for the independent 2018 error intervals |
+| `extra_moments_gain`, `gain_vs_trap` | 1.37% < 1 − D₃/D₁ < 1.45%. The decrease in full width is less than 0.153% of the 2023 quoted uncertainty on the total g/2 |
+
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 
 | Theorem | Meaning |

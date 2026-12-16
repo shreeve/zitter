@@ -426,6 +426,37 @@ def hvp_check():
     assert mp.mpf("1.85517") <= lo < hi <= mp.mpf("1.86867")
     print(f"  Input box enclosure before rounding: {mp.nstr(lo, 12)} to {mp.nstr(hi, 12)}")
 
+    # For the comparison only, impose 0 < x <= 1 in both problems.
+    # Bell and de Rafael, evaluated with the same masses and coupling.
+    one_lo, one_hi = scale*(m0-e0)*weight(b), scale*(m0+e0)
+    width = one_hi-one_lo
+    assert one_lo < lo and hi < one_hi
+    assert mp.mpf("0.013688") < width < mp.mpf("0.013690")
+
+    # Solve the two-atom equations without using the weights from Lean.
+    x = mp.mpf("0.1")
+    z = (m2-x*m1)/(m1-x*m0)
+    u, v = (m0*z-m1)/(x*(z-x)), (m1-m0*x)/(z*(z-x))
+    assert 0 < x < z < 1 and min(u, v) > 0
+    central = scale*(u*x*weight(b*x)+v*z*weight(b*z))
+    assert scale*m0*low < central < scale*m0*high
+    for j, (m, err) in enumerate(((m0, e0), (m1, e1), (m2, e2)), 1):
+        moment = u*x**j+v*z**j
+        assert mp.almosteq(moment, m)
+        for sign in (-1, 1):
+            f = 1+sign*e0/m0
+            change = abs(f*moment-m)
+            assert change <= err or mp.almosteq(change, err)
+            assert lo <= f*central <= hi
+    floor = 2*(e0/m0)*central
+    assert mp.mpf("0.01349218") < floor < hi-lo < mp.mpf("0.0135")
+    gain_lo, gain_hi = 1-(hi-lo)/width, 1-floor/width
+    assert mp.mpf("0.0137") < gain_lo < gain_hi < mp.mpf("0.0145")
+    assert width-floor < mp.mpf("0.00153")*mp.mpf("0.13")
+    print(f"  One interval at threshold: {mp.nstr(one_lo, 13)} to {mp.nstr(one_hi, 13)}")
+    print(f"  Width from rescaling alone: {mp.nstr(floor, 11)}")
+    print(f"  Width reduction bracket (%): {mp.nstr(100*gain_lo, 8)} to {mp.nstr(100*gain_hi, 8)}")
+
 
 if __name__ == "__main__":
     mp.dps = 80

@@ -40,6 +40,11 @@ spectra and check all three rational certificate integrals.
 the first three KNT moments in Charles et al. (2018), Table II.
 Check the powers of alpha and the units. Distinguish variation at
 fixed moments, moment errors, and a stricter support threshold.
+Reproduce de Rafael (2020), Eq. 3.8, using the paper's constants.
+With the same two-pion threshold for both classes, can two extra
+intervals cut the full width by more than 1.45%? Check the two-atom
+example, its allowed rescalings and the effect of correlations.
+Which conclusions survive if the spectrum extends below threshold?
 
 Give a verdict and the smallest counterexample or correction for
 each failed claim. Identify any earlier equivalent results and
