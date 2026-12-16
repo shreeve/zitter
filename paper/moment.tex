@@ -1,0 +1,977 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.03in,bottom=1.02in,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,url,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193E55}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{clay}{HTML}{9C442B}
+\definecolor{rulegray}{HTML}{B8CBCD}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={The electron magnetic moment in Lean},
+  pdfauthor={Steve Shreeve},
+  pdfsubject={A verified QED vertex, vacuum polarization and bounds for positive spectra}}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily\small}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\slsh}[1]{\not\!#1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\av}{\mathbb{E}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\HVP}{\mathrm{HVP}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\Ph}{\Phi}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\source}[1]{\par\medskip\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}\par\nobreak
+  \vspace{-3pt}\noindent{\raggedright\small\color{ink}{\sffamily\bfseries Lean}\quad #1\par}}
+\newcommand{\sect}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\refpaper}[2]{\href{#1}{\emph{#2}}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}THE ELECTRON MAGNETIC MOMENT IN LEAN}
+\fancyhead[R]{\small\sffamily\color{sea}SHREEVE}
+\fancyfoot[L]{\small\sffamily\color{ink}16 December 2026 \quad / \quad Working paper}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\small\bfseries MATHEMATICAL PHYSICS \hfill WORKING PAPER \quad 16 DECEMBER 2026}
+
+\vspace{14pt}
+{\LARGE\bfseries\color{ink}The electron magnetic moment in Lean\par}
+\vspace{3pt}
+{\large From the real-energy QED vertex to vacuum polarization\\
+and bounds for positive spectra\par}
+\vspace{11pt}
+{\bfseries Steve Shreeve}\\
+Independent Researcher\\
+Logan, Utah, USA
+
+\vspace{10pt}
+\tagline{Abstract}
+We formalize the first radiative correction to the electron magnetic moment
+in Lean~4. Starting with the regulated Feynman-gauge vertex, we prove the
+spin projection, energy contour rotation and limits giving
+$a_e^{(1)}=\alpha/(2\pi)$. For a single vacuum-polarization insertion we
+prove agreement of a real-time vertex folded with a pair spectrum and a
+Euclidean fermion loop folded with a static kernel. The agreement holds for
+all positive lepton masses. We recover the equal-mass coefficient
+$119/36-\pi^2/3$ and certify the error in a heavy-lepton approximation.
+For positive vector spectra we determine the optimal momentum for a single
+proportional estimate and the sharp range given three inverse moments.
+Applied to published hadronic moments, the latter bounds the residual
+spectral dependence below $0.86$ parts per million of the leading hadronic
+contribution at fixed inputs.
+
+\medskip
+\tagline{Results in brief}
+An electron behaves like a tiny magnet. The simplest calculation gives its
+strength as one in natural magnetic units. The first quantum correction
+adds about $0.00116$. Imagine checking a very sensitive scale with a
+collection of tiny weights. We can calculate even the part added by a
+virtual pair of heavier cousins of the electron, the muons. That part is
+about 22 times the quoted uncertainty of the measurement of the whole.
+The experiment weighs everything together. Lean checks how the equations
+produce each of the contributions studied here.
+
+\medskip
+\tagline{Three results to check}
+\begin{tabular*}{\linewidth}{@{}p{0.30\linewidth}@{\extracolsep{\fill}}p{0.64\linewidth}@{}}
+\toprule
+Leading correction & A unique static limit from three real-time propagators
+(\S\S\ref{sec:spin}--\ref{sec:limit}).\\
+Muon in the electron & $[2.80424483,\,2.80424511]\times10^{-12}$ from mass-ratio
+and coupling intervals (\S\ref{sec:numbers}).\\
+Hadronic vacuum & $[1.8619212,\,1.8619229]\times10^{-12}$ with three central
+moments fixed. Their experimental errors give a much wider interval
+(\S\ref{sec:data}).\\
+\bottomrule
+\end{tabular*}
+\medskip
+
+{\small The QED rules, coupling and measured mass ratios are inputs. The results
+cover selected diagrams. They do not determine the electron mass or the full anomaly.}
+
+\sect{What is assumed and what is checked}\label{sec:scope}
+
+Use $\hbar=c=1$, metric $(+---)$, positive mass $m$, and the positive
+convention for $g$. Write $a_e=g/2-1$. We study a dimensionless observable.
+Even an exact value for $a_e$ could not set an absolute unit of mass by itself.
+
+\lead{Free particle.}
+The starting point in the repository is a constant matrix Hamiltonian
+affine in spatial momentum on a nonzero finite-dimensional complex space.
+For every momentum the modes on $E^2=m^2+|\mathbf p|^2$ span that space.
+These hypotheses imply the Clifford relations for the associated matrices
+$\gamma^\mu$. The standard four-component matrices supply an example.
+This part uses neither a classical orbit nor a choice of geometric-algebra
+interpretation. The interaction requires additional physics.
+
+\lead{Interaction.}
+Use the standard on-shell spin sums, vector coupling $e^2=4\pi\alpha$
+with $\alpha\geq0$, the one-loop Feynman rule in \S\ref{sec:energy} and
+the normalization of electric charge at zero transfer. The energy integral
+is taken first. We specify the regulator and the order of its removal.
+The resulting Schwinger term is well known~\cite{Schwinger,Vertex}.
+The focus here is the chain of implications from this rule.
+
+\lead{Single insertion.}
+For a virtual pair of mass $M>0$ we use two conventional representations
+of the diagram~\cite{Review,Passera}. Their inputs differ.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (0,2.6) {Dispersive calculation};
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (7.3,2.6) {Spacelike calculation};
+\node[anchor=west] at (0,2.0) {Two-body measures and optical rule};
+\node[anchor=west] at (7.3,2.0) {Four-dimensional Euclidean loop};
+\draw[->,sea,thick] (3,1.76)--(3,1.34);
+\draw[->,sea,thick] (10.35,1.76)--(10.35,1.34);
+\node[anchor=west] at (0,1.02) {Pair density with real-time vertex};
+\node[anchor=west] at (7.3,1.02) {Charge subtraction and static kernel};
+\draw[->,sea,thick] (3,.76)--(3,.36)--(5.1,-.02);
+\draw[->,sea,thick] (10.35,.76)--(10.35,.36)--(8.25,-.02);
+\node[text=ink] at (6.68,-.38) {$(\alpha/\pi)^2\,\calC((m/M)^2)$};
+\end{tikzpicture}
+\end{center}
+
+Each route keeps one loop in its original momentum variables. Lean proves
+the common limit and an identity between the two inner responses.
+We take the respective insertion rules as inputs. We have not derived
+them by renormalizing a single eight-dimensional integral. Sections
+\ref{sec:probe}--\ref{sec:data} also study spectra without a lepton model.
+
+\lead{Evidence.}
+The known coefficients test the formalization. The estimates ask a different
+question. How much can a magnetic response vary when only a little is
+known about its spectrum? Positivity is essential to those estimates.
+No priority claim for the identities or the methods is needed.
+
+\source{\lean{derive_free_dirac}, \lean{onShellModes_iff}, \lean{standard_relativistic}.
+The code uses the namespaces \texttt{Zitter.Vertex}, \texttt{Causal},
+\texttt{ElectronLoop}, \texttt{Polarization}, \texttt{VectorMoment} and
+\texttt{Hadronic} under \texttt{Zitter}.}
+
+\sect{Reading the magnetic coefficient}\label{sec:spin}
+
+Take $p^2=k^2=m^2$, $q=k-p$, $t=q^2<0$ and $S=4m^2-t$. For
+$\slsh p=\gamma^\mu p_\mu$ write
+\[
+ \calS(X)=(\slsh k+m)X(\slsh p+m),\qquad
+ B^\mu=\frac{[\slsh q,\gamma^\mu]}{4m}.
+\]
+The on-shell Gordon identity gives
+$\calS(B^\mu)=\calS(\gamma^\mu)-(k+p)^\mu\calS(1)/(2m)$.
+At $q=0$ the magnetic tensor vanishes for \emph{every} coefficient.
+Projection must precede the static limit.
+
+For a vector of matrices $X^\mu$ in dimension $n>0$, set
+\[
+ A=\Re\tr\big(\gamma_\mu\calS(X^\mu)\big),\qquad
+ D=\Re\tr\big((p+k)_\mu\calS(X^\mu)\big).
+\]
+Here and below repeated vector indices are contracted. Define
+\begin{equation}\label{eq:proj}
+ \pa(X)=-\frac{4m}{n\,tS^2}\big[(2m^2+t)D-mSA\big].
+\end{equation}
+Direct Clifford contraction gives
+$\pa(F\gamma+H B)=H$ for real $F,H$. A term $q^\mu$ times the
+identity also drops out. On complex numerators use the
+complex-linear extension $\pa_{\mathbb C}(X)=\pa(X)-\ii\pa(\ii X)$.
+It has real part $\pa(X)$.
+
+\lead{A check on longitudinal terms.}
+Let $N_p(\ell)=\slsh p-\slsh\ell+m$. Then
+\[
+ \calS\big(\slsh\ell N_k(\ell)\gamma^\mu N_p(\ell)\slsh\ell\big)
+ =\big[m^2-(k-\ell)^2\big]\big[m^2-(p-\ell)^2\big]\calS(\gamma^\mu).
+\]
+Thus at the real numerator level both this longitudinal change and an
+added charge counterterm have zero magnetic projection. No pole was
+cancelled to get the identity. This is a check at one loop, with no claim
+about gauge independence at every order.
+
+\lead{A spin measurement.}
+Choose the standard matrices, $p=(E,-b,0,0)$, $k=(E,b,0,0)$,
+$E=\sqrt{m^2+b^2}$, $b>0$. Use the upper spin-up entry, indexed by 0.
+The point charge has $\Re\calS(\gamma^0)_{00}=2m(E+m)$ and the transverse
+current has $\Im\calS(\gamma^2)_{00}=2b(E+m)$. In Dirac units the ratio is
+\[
+ \frac{m}{b}\frac{\Im\calS(F\gamma^2+HB^2)_{00}}
+                       {\Re\calS(\gamma^0)_{00}}=F+H .
+\]
+The conventional identification with $g/2$ in the static limit therefore
+reads out $1+H(0)$ when the charge form factor tends to one.
+
+\source{\lean{magnetic_gordon}, \lean{pauli_read}, \lean{pauli_transfer},
+\lean{static_tensor_zero}, \lean{project_real}, \lean{ward_shell},
+\lean{pauli_gauge}, \lean{breit_reference}, \lean{spin_response}.}
+
+
+\sect{From real energy to a Euclidean integral}\label{sec:energy}
+
+Let $\ell=(E,\boldsymbol\ell)$ and take squared vector masses $0<w\le W$
+and $\epsilon>0$. With the incoming and outgoing labels of
+\S\ref{sec:spin}, the Feynman-gauge inputs are
+\[
+ \begin{aligned}
+ A_p&=(p-\ell)^2-m^2+\ii\epsilon,\qquad
+ A_k=(k-\ell)^2-m^2+\ii\epsilon,\\
+ C_w&=\ell^2-w+\ii\epsilon,\qquad
+ T^\mu(\ell)=\gamma^\lambda N_k(\ell)\gamma^\mu N_p(\ell)\gamma_\lambda .
+ \end{aligned}
+\]
+The real part of the amplitude with the factor $-\ii$ is
+\begin{equation}\label{eq:energy}
+ \calA_\epsilon(w,W)=\frac{e^2}{(2\pi)^4}
+ \Im\int_{\R^3}\dd^3\boldsymbol\ell\int_\R\dd E\,
+ \frac{\pa_{\mathbb C}(T(\ell))}{A_p A_k}
+ \left(\frac{1}{C_w}-\frac{1}{C_W}\right).
+\end{equation}
+One heavy Pauli--Villars vector regulates the ultraviolet region.
+The order of integration is part of the definition.
+
+\lead{At fixed spatial momentum.}
+Set $x=rv$, $y=r(1-v)$ with $0<r,v<1$ and $h=xp+yk$. Two elementary
+integrations along complex segments of imaginary part $\epsilon$ give
+\[
+ \frac{1}{A_p A_k C_w}=\int_0^1\!\!\int_0^1
+ \frac{2r\,\dd r\,\dd v}{[(\ell-h)^2-D_w+\ii\epsilon]^3},
+ \qquad D_w=m^2r^2-txy+(1-r)w .
+\]
+In particular $D_w\ge d_0=\min(m^2/4,w/2)>0$ by splitting at $r=1/2$.
+The numerator grows at most quadratically in energy. On a bounded
+interval each combined denominator has modulus at least $\epsilon$.
+In the tails its modulus grows quadratically, uniformly over the parameter
+square at this fixed $\boldsymbol\ell$. These bounds justify the energy
+and parameter interchange.
+
+\lead{Rotation.}
+Shift the energy by $h^0$ and set $B=|\boldsymbol\ell-\mathbf h|^2+D_w$.
+The continued numerator $P$ is a quadratic polynomial or lower. Lean
+proves
+\[
+ \int_{\R}\frac{P(u)\,\dd u}{(u^2-B+\ii\epsilon)^3}
+ =-\ii\int_{\R}\frac{P(\ii u)\,\dd u}{(u^2+B-\ii\epsilon)^3}.
+\]
+After pairing the positive and negative halves, use a first-quadrant
+rectangle. For $z=a+\ii b$ there, the imaginary part $2ab+\epsilon$
+is positive. The distant sides have integrals $O(R^{-3})$ as the side
+length $R$ tends to infinity. Changing the sign is consequential.
+For $B=3$ and $\epsilon=4$ the opposite prescription has a pole at $2+\ii$.
+
+\source{\lean{amplitude}, \lean{three_propagators}, \lean{vertex_shift},
+\lean{delta_lower}, \lean{time_quadratic}, \lean{line_formula},
+\lean{pole_free}, \lean{opposite_pole}, \lean{wick_energy}, \lean{rotated_line}.}
+
+\sect{Why the shifts and limits are legitimate}\label{sec:rotation}
+
+Write $l=(u,\boldsymbol\ell-\mathbf h)$ in Euclidean coordinates and
+$V(l)=\ii\gamma^0 u-\sum_{j=1}^3\gamma^j l_j$. Replace $\slsh\ell$ in
+the numerator by $\slsh h+V(l)$ and call the resulting product $T_h(l)$.
+For $d=D_w$ put $Z_d=\|l\|^2+d-\ii\epsilon$. The rotated subtraction is
+\[
+ 2r\,\pa_{\mathbb C}(T_h(l))\left(Z_{D_w}^{-3}-Z_{D_W}^{-3}\right).
+\]
+
+\lead{An integrable bound.}
+The numerator is bounded by $C(1+\|l\|^2)$ uniformly over the parameter
+square. Factoring the difference of inverse cubes bounds its modulus by
+$3(W-w)/(\|l\|^2+d_0)^4$. Thus a constant times
+$(\|l\|^2+d_0)^{-3}$ dominates the product in four dimensions, independently
+of $\epsilon$. After rotation the spatial translations and Fubini step are
+legitimate. Dominated convergence removes $\epsilon$ at fixed $w,W$.
+There is no appeal to absolute convergence of the unrotated integral
+over all four real coordinates.
+
+\lead{Perform the cancellation on a finite ball.}
+For any continuous radial weight on $\|l\|<R$, reflections kill the linear
+and mixed quadratic terms. Coordinate permutations give the same integral
+for each squared coordinate. The Clifford contraction gives zero trace
+for the projected quadratic part. The surviving center value is
+\[
+ \pa(T(h))=-4m^2(1-r)r .
+\]
+This statement needs no averaging of $v$ with $1-v$. The radial factor is
+\begin{equation}\label{eq:ball}
+ \int_{\|l\|<R}\frac{\dd^4 l}{(\|l\|^2+D)^3}
+ =\frac{\pi^2}{2D}\left(\frac{R^2}{R^2+D}\right)^2,\qquad D>0 .
+\end{equation}
+The two masses may now be treated separately on the ball. Radius removal
+gives
+\begin{align}
+ \lim_{\epsilon\downarrow0}\calA_\epsilon(w,W)&=F(t,w)-F(t,W),
+ \label{eq:boundary}\\
+ F(t,w)&=\frac{\alpha}{\pi}\int_0^1\!\!\int_0^1
+ \frac{m^2 r^2(1-r)}{m^2 r^2-t r^2v(1-v)+(1-r)w}\,\dd r\,\dd v .
+ \label{eq:F}
+\end{align}
+The positive sign comes from the negative center value and the factor
+$-\ii$ in the rotation. At finite radius the retained fraction of the
+positive single-mass integral lies between
+$[R^2/(R^2+m^2-t+w)]^2$ and one.
+
+\source{\lean{numerator_growth}, \lean{pv_bound}, \lean{spatial_fubini},
+\lean{rotate_triangle}, \lean{causal_limit}, \lean{center_pauli},
+\lean{wick_cancel}, \lean{four_ball}, \lean{cutoff_band}, \lean{feynman_vertex}.}
+
+\sect{The static limit and the Schwinger term}\label{sec:limit}
+
+Define the dimensionless vector kernel~\cite{Pospelov,Width} and the photon
+shape by
+\begin{equation}\label{eq:K}
+ K(s)=\int_0^1\frac{2r^2(1-r)}{r^2+s(1-r)}\,\dd r,\qquad
+ \Ph(x)=\int_0^1\frac{\dd v}{1+xv(1-v)}.
+\end{equation}
+Here $s$ is a squared mass in units of $m^2$ and $x=-t/m^2$. Both functions
+are continuous on $[0,\infty)$ and $K(0)=\Ph(0)=1$. Comparing denominators
+in \eqref{eq:F} proves
+\begin{equation}\label{eq:band}
+ \Ph(x)\frac{\alpha}{2\pi}K(s)
+ \ \le\ F(t,m^2s)\ \le\ \frac{\alpha}{2\pi}K(s),
+ \qquad 1-\frac{x}{6}\le\Ph(x)\le1 .
+\end{equation}
+At $s=0$ the lower bound is exact. With $L$ the normalized one-loop
+polarization in \eqref{eq:L}, for $x>0$ the same integral also yields
+$\Ph(x)=1-x(1-xL'(x))/6$.
+
+\begin{theorem}[Static vector response]\label{thm:causal}
+Suppose the free modes span the nonzero complex space, $m>0$,
+$\alpha\ge0$, and both external momenta remain on shell. Let
+$t\to0^-$, $w/m^2\to s\ge0$ through positive masses, and
+$U=(W-w)/m^2\to\infty$ jointly. Then
+\[
+ \lim\left[\lim_{\epsilon\downarrow0}\calA_\epsilon(w,W)\right]
+   = \frac{\alpha}{2\pi}K(s).
+\]
+\end{theorem}
+
+Indeed, the heavy residual $F(t,W)$ lies between zero and
+$\alpha/(2\pi)\cdot 2/(2+3U)$ by \S\ref{sec:probe}. Apply \eqref{eq:band}
+to the light mass. No relation between the three outer rates is needed.
+
+In the Breit frame choose $w=b^2$, $W=b^2+m^4/b^2$, $t=-4b^2$.
+The boundary value converges as $b\downarrow0$ to $a$ if and only if
+\[
+ \boxed{\displaystyle a=\frac{\alpha}{2\pi}.}
+\]
+With the charge condition in \S\ref{sec:spin} the corresponding spin
+response tends to $1+\alpha/(2\pi)$ at this order.
+
+For the spectral version let $s(\xi)>0$ almost everywhere and assume
+$|f(\xi)|K(s(\xi))$ is integrable. Fold the boundary value with weight
+$f$ and a common increment $U$. The joint ultraviolet and static limit
+passes through the integral by domination. This includes spectra of
+infinite total weight. The causal boundary value still precedes the fold.
+
+\source{\lean{shape_derivative}, \lean{spacelike_band}, \lean{regulator_error},
+\lean{causal_moment}, \lean{schwinger_causal}, \lean{causal_spin},
+\lean{spectrum_limit}.}
+
+
+\sect{Production of a lepton pair}\label{sec:pair}
+
+Let $M>0$ be the mass in the inner loop, and $u$ the timelike invariant
+mass squared carried by a pair. Write
+\[
+ z=\sqrt{1-4M^2/u},\qquad u=\frac{4M^2}{1-z^2},\qquad
+ \frac{\dd u}{u}=\frac{2z\,\dd z}{1-z^2}.
+\]
+In this section $0<z<1$. The electron and positron spin sums use opposite
+signs for the mass. Contraction of the crossed trace with the negative
+metric gives $4(u+2M^2)$ in a four-component representation. Contraction
+with the total momentum vanishes.
+
+\lead{Where the density comes from.}
+Put $E_{\mathbf p}=\sqrt{M^2+|\mathbf p|^2}$. Use the single-particle
+momentum measures in the center-of-mass frame~\cite{Kinematics}.
+After conserving spatial momentum, define a cumulative phase volume
+for any continuous radial weight $f$ by
+\[
+ \Omega_f(E)=
+ \int_{2E_{\mathbf p}< E}
+ \frac{(2\pi)^4\, f(|\mathbf p|)\,\dd^3\mathbf p}
+      {(2\pi)^6(2E_{\mathbf p})^2}.
+\]
+It is zero for $E\le2M$. Radial integration and differentiation give
+\[
+ \Omega_f'(\sqrt u)=\frac{z}{8\pi}
+ f\!\left(\frac{Mz}{\sqrt{1-z^2}}\right).
+\]
+The optical rule supplies $e^2/(2\pi)$ and the transverse projection supplies
+$1/(3u)$. Combining them with the spin sum, the density per $\dd u/u$ is
+\[
+ \rho_M(u)=\frac{4\pi\alpha}{2\pi}\frac{z}{8\pi}
+          \frac{4(u+2M^2)}{3u}=\frac{\alpha}{6\pi}z(3-z^2).
+\]
+Thus the measure per $\dd z$ is $\alpha\,\sigma(z)/(3\pi)$, where
+$\sigma(z)=z^2(3-z^2)/(1-z^2)$. It is positive above threshold for
+positive coupling. Its total weight diverges at $z=1$.
+
+\lead{An independent sign check.}
+Take the principal logarithm and write
+\[
+ \Lambda(\xi,\epsilon)=
+ \int_0^1 6v(1-v)\log[1-\xi v(1-v)-\ii\epsilon]\,\dd v .
+\]
+At $\xi=u/M^2$ the imaginary part tends to $-\pi$ in the logarithm
+precisely between $(1-z)/2$ and $(1+z)/2$, apart from the endpoints.
+It is bounded by $\pi$ in magnitude. Lean proves that
+$-\alpha\Im\Lambda/(3\pi^2)$ tends to the spin-weighted density just
+computed. At and below threshold the limiting imaginary part vanishes.
+
+\source{\lean{pair_trace}, \lean{pair_transverse}, \lean{phase_closed},
+\lean{phase_derivative}, \lean{density_cut}, \lean{no_pair}, \lean{pair_open},
+\lean{density_weight}, \lean{logarithm_cut}, \lean{logarithm_closed},
+\lean{optical_check}.}
+
+\sect{A direct four-dimensional polarization loop}\label{sec:bubble}
+
+For Euclidean test vectors $a,b$ and momentum $q$ define
+$P=q^2(a\cdot b)-(a\cdot q)(b\cdot q)$, now with $q^2=\|q\|^2$.
+Let $D=M^2$ and $\Delta_U^2 f(D)=f(D)-2f(D+U)+f(D+2U)$, where
+$U\ge0$ here has units of mass squared. With $V$ from \S\ref{sec:rotation},
+the signed trace is
+\begin{align*}
+ N_D(x,y)&=-\Re\tr\big[V(a)(\sqrt D+V(x))V(b)(\sqrt D+V(y))\big]\\
+ &=4\big[(a\cdot b)(D+x\cdot y)-(a\cdot x)(b\cdot y)
+                              -(a\cdot y)(b\cdot x)\big].
+\end{align*}
+The Euclidean input, with sign chosen for positive spacelike screening, is
+\begin{equation}\label{eq:bubble}
+ \calT_U(a,b,q)=\frac{e^2}{(2\pi)^4}\int_{\R^4}\dd^4p\,
+ \Delta_U^2\left[\frac{N_D(p,p-q)}
+ {(\|p\|^2+D)(\|p-q\|^2+D)}\right].
+\end{equation}
+The difference acts on the whole integrand. The separate terms need
+not be integrable.
+
+Combine the denominators with parameter $v$, set $l=p-vq$,
+$h=v(1-v)$ and $D_v=D+h q^2$. The second difference gives an integrable
+majorant uniform in $v$ at fixed $D,U,q,a,b$. This justifies the shift and
+interchange. On each centered ball the single-mass integral at fixed $v$,
+before the loop prefactor, is
+\begin{align*}
+ &(a\cdot b)\,S_R(D_v)-8hP\,J_R(D_v),\\
+ &S_R(d)=\frac{2\pi^2 R^4}{R^2+d},\qquad
+ J_R(d)=\pi^2\left[\log\left(\frac{R^2+d}{d}\right)
+                         -\frac{R^2}{R^2+d}\right].
+\end{align*}
+
+\lead{A diagnostic for a bad subtraction.}
+The difference $S_R(d)-S_R(d+U)$ tends to $2\pi^2 U$. Thus a single
+difference in this calculation would leave a nontransverse surface term.
+The second difference kills it, while $\Delta_U^2J_R(d)$ tends to
+$-\pi^2\Delta_U^2\log d$. This establishes both Ward contractions, for
+arbitrary $a,b$ and at every finite $U$, once the ball has been removed.
+No angular term has been discarded in a divergent integral.
+
+\source{\lean{bubble_trace}, \lean{translated_trace}, \lean{centered_bound},
+\lean{centered_int}, \lean{bubble_fubini}, \lean{finite_bubble},
+\lean{single_surface}, \lean{double_surface}, \lean{double_log}, \lean{bubble_ward}.}
+
+\sect{Where the two calculations meet}\label{sec:meet}
+
+Introduce the subtracted logarithm
+\begin{equation}\label{eq:L}
+ L(x)=\int_0^1 6v(1-v)\log[1+xv(1-v)]\,\dd v,\qquad x\ge0 .
+\end{equation}
+Integrating the last result of \S\ref{sec:bubble} gives the exact tensor
+\[
+ \calT_U(a,b,q)=P\,\frac{\alpha}{3\pi}
+ \Delta_U^2\big[\log D+L(q^2/D)\big].
+\]
+Any reference scale making the logarithm dimensionless cancels. To read
+the scalar take $a=b=e_0$, $q=\sqrt{T}\,e_1$ and divide by $T>0$.
+Subtract its limit at $T\downarrow0$, the charge prescription. The
+renormalized scalar $\Pi_U(T)$ then tends as $U\to\infty$ to
+$\alpha L(T/M^2)/(3\pi)$. This sign convention gives positive screening.
+
+Put $z=|2v-1|$ in \eqref{eq:L} and integrate by parts using the primitive
+$(3z-z^3)/2$ of $3(1-z^2)/2$. The boundary terms vanish, giving
+\begin{equation}\label{eq:disp}
+ L(x)=\int_0^1\frac{xz^2(3-z^2)}{4+x(1-z^2)}\,\dd z .
+\end{equation}
+At $x=T/M^2$ the right side times $\alpha/(3\pi)$ is exactly the
+integral of $T/(T+u)$ against the measure of \S\ref{sec:pair}.
+
+\begin{theorem}[One insertion]\label{thm:both}
+For $m,M>0$, $\alpha\ge0$, set $d=(m/M)^2$, $\tau(r)=r^2/(1-r)$. The
+spacelike fold $\frac{\alpha}{\pi}\int_0^1(1-r)\Pi_U(m^2\tau(r))\,\dd r$
+and the dispersive fold of the vertex in \S\ref{sec:limit} against the
+pair measure in \S\ref{sec:pair} converge under their respective
+prescriptions to the same number $(\alpha/\pi)^2\calC(d)$, where
+\begin{align}
+ \calC(d)&=\frac16\int_0^1 \sigma(z)
+        K\!\left(\frac4{d(1-z^2)}\right)\dd z \label{eq:lepton}\\
+ &=\frac13\int_0^1(1-r)L(d\,\tau(r))\,\dd r . \label{eq:fold}
+\end{align}
+\end{theorem}
+Indeed, \eqref{eq:disp} and Fubini give the equality. The $K$ factor
+controls the divergent spectral weight at $z=1$. At finite $U$ the
+spacelike fold equals $(\alpha/\pi)^2\Delta_U^2[\calC(m^2/D)]$. The
+auxiliary terms tend to zero by \S\ref{sec:coeff}. The dispersive route
+uses Theorem~\ref{thm:causal} with a common ultraviolet increment.
+
+\source{\lean{bubble_tensor}, \lean{reference_limit}, \lean{charge_subtraction},
+\lean{polarization_limit}, \lean{cut_representation}, \lean{spectral_log},
+\lean{folded_value}, \lean{causal_lepton}, \lean{insertion_iff}.}
+
+
+\sect{Exact coefficient and a signed error bound}\label{sec:coeff}
+
+\tagline{Equal masses}
+When $d=1$ the logarithm in \eqref{eq:fold} factorizes because
+\[
+ 1+\tau(r)v(1-v)=\frac{(1-rv)(1-r(1-v))}{1-r}.
+\]
+Expansion for $0<r<1$ followed by the $v$ integral gives nonnegative
+coefficients. The first vanishes. Integrating the series with weight
+$(1-r)/3$ gives
+\begin{equation}\label{eq:equal}
+ \calC(1)=
+ \sum_{k=1}^\infty \frac{1-12/[(k+2)(k+3)]}{3k(k+1)(k+2)}
+ =\frac{119}{36}-\frac{\pi^2}{3}.
+\end{equation}
+To check the last equality, the summand is $T_k-T_{k+1}-2/k^2$ with
+\[
+ T_k=-\frac{1}{6k}+\frac{3}{2(k+1)}+\frac{2}{3(k+2)}
+      +\frac2{k^2}+\frac2{(k+1)^2}.
+\]
+Now $T_1=119/36$ and $T_k\to0$. The Basel sum supplies $\pi^2/6$.
+This gives the familiar positive contribution $0.01568742186\ldots$
+in units of $(\alpha/\pi)^2$~\cite{Review}. The complete mass-independent
+two-loop coefficient is negative, about $-0.328479$~\cite{CODATA}.
+
+\medskip
+\tagline{A heavy lepton in the loop}
+Introduce a normalized kernel $H$ with $H(0)=1$. For $y>0$,
+\begin{equation}\label{eq:H}
+ H(y)=\int_0^1\frac{3r^2(1-r)}{1-r+yr^2}\,\dd r
+     =\frac{3}{2y}K(1/y).
+\end{equation}
+Put $y=d(1-z^2)/4$ in \eqref{eq:lepton}. The factor $1-z^2$ cancels and
+$\calC(d)=\tfrac{d}{36}\int_0^1 z^2(3-z^2) H(y)\,\dd z$.
+For $0<y\le1/16$ the logarithmic estimate in \S\ref{sec:data} implies
+\[
+ 0\le 1-3y(-\log y-25/12)-H(y)\le 21y^2(-\log y).
+\]
+Polynomial and logarithmic moments of the weight yield the uniform bound
+\begin{equation}\label{eq:remainder}
+ \boxed{0\le
+ \frac d{45}+d^2\left(\frac{\log d}{140}+\frac9{19600}\right)-\calC(d)
+ \le \frac{d^3(2-\log d)}{125}},\qquad 0<d\le\frac14 .
+\end{equation}
+In particular the leading estimate $d/45$ always overstates this term
+for $M\ge 2m$. The explicit remainder allows a decimal enclosure without
+trusting a numerical integral.
+
+\source{\lean{polarization_series}, \lean{series_sum}, \lean{insertion_exact},
+\lean{causal_pair}, \lean{lepton_reduced}, \lean{weight_remainder},
+\lean{log_profile_values}, \lean{heavy_bound}, \lean{below_leading}.}
+
+\sect{Numerical predictions and the experimental scale}\label{sec:numbers}
+
+Take the rubidium recoil determination $\alpha^{-1}=137.035999206(11)$
+from Morel et al.~\cite{Morel}. Use the 2022 CODATA ratios~\cite{NIST}
+\[
+ m_e/m_\mu=0.00483633170(11),\qquad
+ m_e/m_\tau=0.000287585(19).
+\]
+We turn one reported uncertainty on either side of each central value
+into a closed interval of rational inputs. All combinations of values
+inside those intervals are allowed. No assumption about their joint
+probability distribution enters the theorems.
+
+\medskip
+\tagline{One virtual pair at order \texorpdfstring{$\alpha^2$}{alpha squared}}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Internal lepton & Lean enclosure for $\calC(d)$ & CODATA, Table XVIII~\cite{CODATA}\\
+\midrule
+Muon & $[5.19738652,5.19738701]\,10^{-7}$ & $5.19738676(23)\,10^{-7}$\\
+Tau & $[1.83764,1.83814]\,10^{-9}$ & $1.83790(25)\,10^{-9}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The right column is a comparison. The proof uses the mass ratios in
+\eqref{eq:remainder}. At the central muon ratio alone the certified
+coefficient is in $[5.197386757,5.197386771]\,10^{-7}$. Across its whole
+input interval the truncation error is below $2.5$ parts per billion
+\emph{of the muon contribution}. Multiplication by $(\alpha/\pi)^2$
+gives
+\[
+ \begin{aligned}
+ 10^{12} a_e^{\VP,\mu}&\in[2.80424483,\,2.80424511],\\
+ 10^{12} a_e^{\VP,\tau}&\in[0.0099149,\,0.0099177].
+ \end{aligned}
+\]
+
+\lead{What the trap measures.}
+Fan et al.~\cite{Fan} report $g/2=1.00115965218059(13)$. The muon
+insertion is between $21.57$ and $21.58$ times the reported uncertainty
+$1.3\times10^{-13}$ on the total. This scale comparison supplies neither
+a separate detection of that diagram nor a discrepancy with experiment.
+
+The one-loop result alone is between $0.001161409731$ and
+$0.001161409733$. It exceeds the measured \emph{anomaly} by between
+$0.151\%$ and $0.152\%$ in the indicated input windows. The higher orders
+are essential at the precision of the trap measurement.
+
+\lead{A classical comparison.}
+Under the repository's stationary Maxwell--Dirac balance, interaction,
+spin, angular and moment hypotheses, the positive excess over one Dirac
+magneton is at most $\alpha^2/2$. Thus for $0<\alpha\le1/137$ even
+43 times that excess is below $\alpha/(2\pi)$. This conditional inequality
+neither establishes existence of the classical states nor applies to every
+classical model.
+
+\source{\lean{muon_coefficient}, \lean{muon_central}, \lean{tau_coefficient},
+\lean{muon_both}, \lean{tau_prediction}, \lean{muon_scale},
+\lean{schwinger_test}, \lean{classical_vs_quantum}.}
+
+\sect{The best single spacelike reading}\label{sec:probe}
+
+Suppose different vector masses contribute with nonnegative weights.
+At spacelike momentum magnitude $Q$ set $c=Q^2/m^2$. The propagator
+relative to massless exchange per unit squared coupling is
+$P_c(s)=c/(c+s)$, $s=M^2/m^2$. This is an amplitude factor before
+squaring. To bound $K$ using one such reading, compare all constants
+$L,U$ and $c>0$ for which $L P_c(s)\le K(s)\le U P_c(s)$ for every $s\ge0$.
+
+\begin{theorem}\label{thm:probe}
+The largest ratio $L/U$ is $C$ with
+$0.5096691413<C<0.5096691414$. Only $c=2/3$, $L=C$, $U=1$ attain it.
+Consequently, for any positive measure with a finite reading,
+\[
+ C\int P_{2/3}\,\dd\mu\ \le\ \int K\,\dd\mu\ \le\ \int P_{2/3}\,\dd\mu .
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=2.03cm,y=4.8cm, font=\small]
+ \foreach \y in {0.5,0.75,1} {
+   \draw[rulegray] (-3,\y)--(3,\y);
+   \node[anchor=east] at (-3.04,\y) {$\y$};}
+ \foreach \x/\z in {-3/0.001,-2/0.01,-1/0.1,0/1,1/10,2/100,3/1000}{
+  \draw[ink] (\x,0.47)--(\x,0.455);
+  \node[anchor=north] at (\x,0.447) {$\z$};}
+ \node[anchor=west,text=ink] at (-3,1.07) {$K(s)/P_{2/3}(s)$};
+ \node[anchor=east,text=ink] at (3,1.07) {vector mass $M/m$ on a logarithmic scale};
+ \draw[sea,very thick] plot coordinates {
+   (-3.00,0.996887) (-2.95,0.996510) (-2.90,0.996088) (-2.85,0.995616) (-2.80,0.995087)
+   (-2.75,0.994495) (-2.70,0.993833) (-2.65,0.993092) (-2.60,0.992263) (-2.55,0.991336)
+   (-2.50,0.990301) (-2.45,0.989144) (-2.40,0.987851) (-2.35,0.986409) (-2.30,0.984800)
+   (-2.25,0.983005) (-2.20,0.981005) (-2.15,0.978777) (-2.10,0.976298) (-2.05,0.973541)
+   (-2.00,0.970477) (-1.95,0.967077) (-1.90,0.963305) (-1.85,0.959127) (-1.80,0.954505)
+   (-1.75,0.949397) (-1.70,0.943761) (-1.65,0.937552) (-1.60,0.930724) (-1.55,0.923228)
+   (-1.50,0.915018) (-1.45,0.906043) (-1.40,0.896259) (-1.35,0.885619) (-1.30,0.874084)
+   (-1.25,0.861619) (-1.20,0.848195) (-1.15,0.833797) (-1.10,0.818418) (-1.05,0.802069)
+   (-1.00,0.784780) (-0.95,0.766602) (-0.90,0.747610) (-0.85,0.727910) (-0.80,0.707636)
+   (-0.75,0.686957) (-0.70,0.666078) (-0.65,0.645238) (-0.60,0.624711) (-0.55,0.604805)
+   (-0.50,0.585853) (-0.45,0.568212) (-0.40,0.552247) (-0.35,0.538328) (-0.30,0.526812)
+   (-0.25,0.518030) (-0.20,0.512270) (-0.15,0.509766) (-0.10,0.510680) (-0.05,0.515094)
+   (0.00,0.522999) (0.05,0.534292) (0.10,0.548779) (0.15,0.566177) (0.20,0.586130)
+   (0.25,0.608218) (0.30,0.631981) (0.35,0.656935) (0.40,0.682597) (0.45,0.708498)
+   (0.50,0.734204) (0.55,0.759329) (0.60,0.783542) (0.65,0.806577) (0.70,0.828230)
+   (0.75,0.848358) (0.80,0.866879) (0.85,0.883758) (0.90,0.899005) (0.95,0.912667)
+   (1.00,0.924816) (1.05,0.935545) (1.10,0.944957) (1.15,0.953166) (1.20,0.960286)
+   (1.25,0.966430) (1.30,0.971708) (1.35,0.976221) (1.40,0.980066) (1.45,0.983329)
+   (1.50,0.986089) (1.55,0.988417) (1.60,0.990373) (1.65,0.992014) (1.70,0.993387)
+   (1.75,0.994533) (1.80,0.995487) (1.85,0.996281) (1.90,0.996940) (1.95,0.997486)
+   (2.00,0.997938) (2.05,0.998312) (2.10,0.998620) (2.15,0.998875) (2.20,0.999084)
+   (2.25,0.999257) (2.30,0.999398) (2.35,0.999514) (2.40,0.999608) (2.45,0.999684)
+   (2.50,0.999747) (2.55,0.999797) (2.60,0.999837) (2.65,0.999870) (2.70,0.999896)
+   (2.75,0.999917) (2.80,0.999934) (2.85,0.999947) (2.90,0.999958) (2.95,0.999967)
+   (3.00,0.999974)
+ };
+ \fill[clay] (-0.1381,0.50966914) circle[radius=2.15pt];
+ \draw[clay] (-.10,.52)--(.37,.61)--(.56,.61);
+ \node[anchor=west,text=clay] at (.56,.61) {minimum $\simeq0.50967$};
+\end{tikzpicture}
+\end{center}
+
+\lead{Proof.}
+Compactify with $z=s/(s+2/3)$. The plotted ratio is
+$R(z)=\int_0^1 w(r)/D_z(r)\,\dd r$ where $w=2r^2(1-r)$,
+$D_z=(1-z)r^2+z(2/3)(1-r)$. The reciprocal chord inequality gives
+$R(z)\le1$, with both endpoints equal to one. Domination gives continuity.
+The rational certificate in \S\ref{sec:audit} puts the minimum $C$ in the
+stated interval, hence at a finite positive $s_*$.
+
+Since $K(0)=1$ and $sK(s)\to2/3$, $U\ge\max(1,2/(3c))$. Meanwhile
+$L\le C P_{2/3}(s_*)/P_c(s_*)$. The ratio multiplying $C$ lies strictly
+between $1$ and $2/(3c)$ for $c\ne2/3$. This proves uniqueness. Point
+masses test sharpness, and a signed difference can give zero exchange
+with a negative moment.
+
+For electrons the optimum is $Q\simeq417.23$ keV in natural units. An
+upper bound on a separately isolated positive exchange would bound the
+whole corresponding magnetic term. No such isolated reading is assumed.
+
+\source{\lean{moment_tail}, \lean{best_attained}, \lean{best_bracket},
+\lean{one_probe}, \lean{unique_probe}, \lean{spectral_probe},
+\lean{signed_counterexample}.}
+
+
+\sect{How much do three moments determine?}\label{sec:sharp}
+
+In the conventional dispersive expression for leading hadronic vacuum
+polarization~\cite{Review,Charles}, let $u$ be squared spectral mass,
+$\dd\nu=\rho(u)\,\dd u/u$ with electromagnetic normalization included,
+and $u_0$ a reference scale. The argument extends to positive measures
+with atoms. Define
+\[
+ x=u_0/u,\quad b=m_e^2/u_0,\qquad M_j=\int x^{j+1}\dd\nu,\quad j=0,1,2 .
+\]
+Assume finite positive moments and $x>0$ almost everywhere. Normalize
+$x\,\dd\nu/M_0$ to a probability measure and put $Y=bx$. Then
+\[
+ \av Y=a=bM_1/M_0,\qquad
+ \av Y^2=ac,\qquad c=bM_2/M_1 .
+\]
+As a consequence $0<a\le c$. In terms of \eqref{eq:H},
+\begin{equation}\label{eq:hvp}
+ a_e^{\mathrm{LO},\HVP}
+ =\frac{\alpha}{2\pi}\int K(1/(bx))\,\dd\nu
+ =\frac{\alpha b M_0}{3\pi}\av H(Y).
+\end{equation}
+
+\begin{theorem}[Range with only positivity]\label{thm:sharp}
+For $y>0$ put $J(y)=\int_0^1 3r^4/(1-r+yr^2)\,\dd r$. Then
+\[
+ \boxed{1-aJ(a)\le\av H(Y)\le1-aJ(c).}
+\]
+For $0<a<c$ this is the exact closure of the possible responses over
+strictly positive $Y$. Every interior value occurs for a two-point law.
+If $c=a$, the bounds coincide.
+\end{theorem}
+
+\lead{Proof.}
+For each $r$, the reciprocal of the positive affine denominator is convex
+in $y$. The tangent lower bound for $H$ at $a$ gives $\av H\ge H(a)$.
+For the upper bound use $H(y)=1-yJ(y)$ and a tangent lower bound for
+$J$ at $c$. Its slope contributes zero because $\av[Y(Y-c)]=0$.
+Equivalently these are the elementary lower and upper rational bounds
+for a Stieltjes transform, integrated over $r$~\cite{Pade,Moments}.
+
+Choose $0<l<a$ and let $h=a+a(c-a)/(a-l)$. Put probability
+$(a-l)/(h-l)$ at $h$ and the rest at $l$. The first two moments are
+$a,ac$. As $l\downarrow0$ the upper value is approached. As $l\uparrow a$
+the lower is approached. Continuity fills the interior. Reweighting by
+$M_0/x$ realizes the raw moments. Adding a support restriction, such as a
+specified production threshold, may shrink this range. Both inequalities
+remain valid.
+
+\source{\lean{moments_iff}, \lean{spectrum_reduction}, \lean{three_moments},
+\lean{sharp_interval}, \lean{interior_attained}, \lean{spectrum_realization}.}
+
+\sect{Separating spectral uncertainty from data error}\label{sec:data}
+
+Use the first three KNT moments as tabulated by Charles, Greynat and
+de Rafael~\cite[Table II]{Charles}. We set $u_0=4m_{\pi^\pm}^2$ and
+freeze $m_e=0.51099895069$ MeV, $m_{\pi^\pm}=139.57039$ MeV and
+$\alpha^{-1}=137.035999206$~\cite{NIST,Pion,Morel}. This is a benchmark
+with stated decimal inputs.
+
+\begin{center}
+\begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Input & $10^3 M_0$ & $10^3 M_1$ & $10^3 M_2$\\
+\midrule
+Central & $0.7176$ & $0.11644$ & $0.03041$\\
+Quoted error & $0.0026$ & $0.00063$ & $0.00029$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{A bound using elementary functions.}
+For $0<y<1/2$ let $B=\log((1+y)/y)$. Direct comparison with the
+denominator $1-r+y$ gives
+\[
+ B-\frac{25}{12}\ \le\ \frac{J(y)}{3}\
+ \le\ \frac{(1+4y)B-25/12}{1-2y}.
+\]
+Here $25/12$ is the integral of $1+r+r^2+r^3$. Throughout the one-error
+box the scaled moments obey
+$5.38\le10^7a\le5.49$ and $8.62\le10^7c\le8.90$. Outward bounds give
+\[
+ M_0-37.071\,bM_1\ \le\ M_0\av H\ \le\ M_0-35.51\,bM_1 .
+\]
+At any \emph{fixed} triple in this box the larger of two admissible
+responses is less than $1.00000086$ times the smaller.
+
+\medskip
+\tagline{Two different questions, in units of \texorpdfstring{$10^{-12}$}{10 to the minus 12}}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Allowed variation & Lower bound & Upper bound\\
+\midrule
+Shape only, central moments fixed & 1.8619212 & 1.8619229\\
+Shape and all three moment intervals & 1.85517 & 1.86867\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The wider box ignores the correlations in Table III of~\cite{Charles}.
+It has no assigned confidence level. Every triple in it admits a positive
+spectrum in our relaxed class. The scale is consistent with the later KNT
+evaluation $1.861(7)\times10^{-12}$~\cite{KNT}, which uses related data.
+
+Charles et al.~\cite{Charles} already remarked that their first-moment
+approximation should work especially well for electrons. The interval
+above quantifies the worst variation over an entire positive class.
+At this precision, refining the measured moments would buy much more
+than reconstructing the detailed spectrum from the same three numbers.
+
+\source{\lean{correction_log}, \lean{input_region}, \lean{shape_ppm},
+\lean{electron_central}, \lean{electron_box}, \lean{box_realized},
+\lean{causal_hadron}.}
+
+\sect{Reproducing and challenging the calculation}\label{sec:audit}
+
+\tagline{A short certificate for Theorem~\ref{thm:probe}}
+For $D=D_z(r)>0$ and any polynomial $p$ the exact identity
+\[
+ \frac1D=2p-Dp^2+\frac{(1-Dp)^2}{D}
+\]
+turns a lower bound on the integrated ratio into two rational checks.
+Indeed $A(z)=\int_0^1w(2p-D_zp^2)\,\dd r$ is affine in $z$.
+For $p=10^{-13}\sum_{i=0}^8 p_i r^i$, use the following integers in
+increasing powers, reading across the rows.
+\[
+ \begin{array}{rrr}
+ 33866447781255&35058687411734&-48823260879405\\
+ 53126716132340&-681404088123708&1749809057757185\\
+ -1938589198002150&1034351258054046&-219457806643090
+ \end{array}
+\]
+At $z_0=44257819/10^8$, completing a square gives $D_{z_0}\ge1/4$.
+Thus the required checks are
+\[
+ \begin{aligned}
+ \min(A(0),A(1))&>0.5096691413,\\
+ A(z_0)+4\int_0^1w(1-D_{z_0}p)^2\dd r&<0.5096691414.
+ \end{aligned}
+\]
+Numerical fitting chose the coefficients. Lean evaluates all three
+polynomial integrals by exact rational arithmetic. The plot in
+\S\ref{sec:probe} illustrates the ratio and has no role in the proof.
+
+\medskip
+\tagline{Proof and independent checks}
+The \href{https://github.com/shreeve/zitter}{source repository} pins Lean
+and Mathlib. In the version accompanying this paper run
+\begin{verbatim}
+lake exe cache get
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 scripts/check_names.py
+python3 -B scripts/check_moment.py
+\end{verbatim}
+The last script requires NumPy and mpmath. It uses matrix fits at
+noncollinear momenta, direct real-energy quadrature, all 16 entries of a
+finite-ball polarization tensor, two parameterizations of the insertion
+and the independent dilogarithm formula of Passera~\cite[Eq.~4]{Passera}.
+These are diagnostics. The Lean proofs use only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+
+\lead{What to audit first.}
+Check the signs and normalization of \eqref{eq:energy} and \eqref{eq:bubble},
+the order of the limits, the factors in the phase space, and the units of
+$M_j$. The kernel verifies logical consequences of definitions. A mistaken
+physical definition could still pass every proof.
+
+\source{\lean{light_check}, \lean{heavy_check}, \lean{upper_check},
+\lean{ratio_lower}, \lean{ratio_test}. See also \texttt{THEOREMS.md} and
+\texttt{paper/moment-review.txt}.}
+
+
+\newpage
+\tagline{Acknowledgment}
+OpenAI Codex assisted with the mathematics, Lean proofs, numerical checks
+and manuscript. Physical assumptions, attribution and interpretation
+require human review.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{Schwinger} J. Schwinger,
+\refpaper{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
+and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
+\bibitem{Vertex} V. Kaplunovsky,
+\refpaper{https://web2.ph.utexas.edu/~vadim/Classes/2020f/vertex.pdf}{QED Vertex Correction},
+University of Texas at Austin lecture notes, Eqs.~43--52.
+\bibitem{Review} F. Jegerlehner and A. Nyffeler,
+\refpaper{https://arxiv.org/abs/0902.3360}{The Muon $g-2$},
+Phys. Rep. \textbf{477}, 1 (2009).
+\bibitem{Passera} M. Passera,
+\refpaper{https://arxiv.org/abs/hep-ph/0606174}{Precise mass-dependent QED
+contributions to leptonic $g-2$ at order $\alpha^2$ and $\alpha^3$},
+Phys. Rev. D \textbf{75}, 013002 (2007).
+\bibitem{Pospelov} M. Pospelov,
+\refpaper{https://arxiv.org/abs/0811.1030}{Secluded U(1) below the weak scale},
+Phys. Rev. D \textbf{80}, 095002 (2009).
+\bibitem{Width} A. Crivellin and M. Hoferichter,
+\refpaper{https://arxiv.org/abs/2211.12516}{Width effects of broad new
+resonances in loop observables and application to $(g-2)_\mu$},
+Phys. Rev. D \textbf{108}, 013005 (2023).
+\bibitem{Kinematics} Particle Data Group,
+\refpaper{https://pdg.lbl.gov/2025/reviews/rpp2025-rev-kinematics.pdf}{Kinematics},
+Review of Particle Physics, 2025 update.
+\bibitem{CODATA} P. J. Mohr et al.,
+\refpaper{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}{CODATA recommended
+values of the fundamental physical constants: 2022},
+Rev. Mod. Phys. \textbf{97}, 025002 (2025), Table XVIII.
+\bibitem{Morel} L. Morel, Z. Yao, P. Clad\'e and S. Guellati-Kh\'elifa,
+\refpaper{https://doi.org/10.1038/s41586-020-2964-7}{Determination of the
+fine-structure constant with an accuracy of 81 parts per trillion},
+Nature \textbf{588}, 61 (2020).
+\bibitem{NIST} NIST,
+\refpaper{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{2022 CODATA
+adjustment, complete listing}. Electron mass energy equivalent and
+electron-to-muon and electron-to-tau mass ratios.
+\bibitem{Fan} X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse,
+\refpaper{https://doi.org/10.1103/PhysRevLett.130.071801}{Measurement of the Electron
+Magnetic Moment}, Phys. Rev. Lett. \textbf{130}, 071801 (2023).
+\bibitem{Charles} J. Charles, D. Greynat and E. de Rafael,
+\refpaper{https://doi.org/10.1103/PhysRevD.97.076014}{The Mellin--Barnes approach
+to hadronic vacuum polarization and $g_\mu-2$},
+Phys. Rev. D \textbf{97}, 076014 (2018), Tables II and III.
+\bibitem{Pade} C. Aubin, T. Blum, M. Golterman and S. Peris,
+\refpaper{https://arxiv.org/abs/1205.3695}{Model-independent parametrization of
+the hadronic vacuum polarization and $g-2$ for the muon on the lattice},
+Phys. Rev. D \textbf{86}, 054509 (2012).
+\bibitem{Moments} E. de Rafael,
+\refpaper{https://arxiv.org/abs/1406.4671}{Moment analysis of hadronic vacuum
+polarization}, Phys. Lett. B \textbf{736}, 522 (2014).
+\bibitem{Pion} Particle Data Group,
+\refpaper{https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-plus-minus.pdf}{Charged pion
+listing}, Review of Particle Physics (2024).
+\bibitem{KNT} A. Keshavarzi, D. Nomura and T. Teubner,
+\refpaper{https://arxiv.org/abs/1911.00367}{The $g-2$ of charged leptons,
+$\alpha(M_Z^2)$ and the hyperfine splitting of muonium},
+Phys. Rev. D \textbf{101}, 014029 (2020).
+\end{thebibliography}
+\endgroup
+\end{document}

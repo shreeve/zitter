@@ -28,7 +28,7 @@
 
 \title{What the Dirac equation gives Hestenes' zitter electron,\\ and what it does not:
 a machine-checked audit}
-\author{Steve Shreeve\\[2pt] \small Independent researcher, North Logan, Utah, USA}
+\author{Steve Shreeve\\[2pt] \small Independent Researcher, Logan, Utah, USA}
 \date{December 2026}
 
 \begin{document}
@@ -960,6 +960,28 @@ and BMT precession, is also a prediction of Dirac theory, and agrees with experi
 radiative corrections of QED (the anomaly $a_e \approx \alpha/2\pi$), which neither Dirac theory
 nor P1--P5 supply.
 
+\paragraph{How large is the first correction?}
+A companion calculation~\cite{MomentLean} starts independently of P1--P5. Supply the
+QED vertex rule, on-shell spin sums, $e^2=4\pi\alpha$ and a regulated real-energy
+integral in Feynman gauge. At spacelike transfer two traces extract the magnetic
+coefficient (\lean{pauli_read}). Lean checks the contour rotation
+(\lean{rotate_triangle}) and regulator limits, recovering
+Schwinger's~\cite{Schwinger1948} $\alpha/(2\pi)$ (\lean{schwinger_causal}).
+The transverse spin response tends to $1+\alpha/(2\pi)$ with unit charge at zero
+transfer (\lean{causal_spin}). For $0<\alpha\leq 1/137$ this correction exceeds
+43 times any positive excess allowed by the stationary Maxwell--Dirac estimate
+under its balance and moment hypotheses (\lean{classical_vs_quantum}).
+
+For a single vacuum-polarization insertion, two standard prescriptions give the
+same limit for every positive internal lepton mass (\lean{insertion_iff}).
+At equal masses this part of the anomaly is
+$(\alpha/\pi)^2(119/36-\pi^2/3)$ (\lean{causal_pair}). The companion paper
+gives the muon-loop enclosure (\lean{muon_both}), an optimal bound for one
+spacelike reading of a positive vector spectrum (\lean{unique_probe}) and
+bounds on the leading hadronic term from three moments
+(\lean{sharp_interval}, \lean{causal_hadron}). These results depend on QED
+inputs beyond the free Dirac equation. Other two-loop diagrams also contribute.
+
 \paragraph{Resonance searches.}
 Hestenes proposes to read the electron clock by driving it resonantly~\cite{Hestenes2008}. Two
 clock frequencies are on offer: de Broglie's $m/\hbar$ and the zitter frequency $2m/\hbar$. We
@@ -1126,7 +1148,7 @@ the Dirac representation only; and Hestenes' identification of the Takabayasi an
 duality (``zilch'') angle of the ambient field~\cite{Hestenes2025} is not tested here.
 
 \section*{Data availability}
-The Lean source, with a table of every theorem and its meaning, is at \repo{} (release v1.0).
+The Lean source and a guide to the results are at \repo{}.
 It builds with Lean~4 v4.37.0-rc2 and Mathlib at the commit pinned in the repository's
 \texttt{lake-manifest.json}. Every theorem rests
 only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, which the
@@ -1134,11 +1156,20 @@ repository's axiom check confirms.
 
 \section*{Acknowledgments}
 The Lean development and the text of this paper were prepared with substantial assistance from
-Claude Opus 5.5, an AI system made by Anthropic, which drafted Lean proof scripts and text. Every
-proof is checked by the Lean kernel; the author reviewed the statements and the text and takes
-full responsibility for them.
+Claude Opus 5.5 from Anthropic. OpenAI Codex assisted with the additional QED proofs and
+text. The Lean kernel checks the formal proofs. The physical inputs and their interpretation
+remain the author's responsibility.
 
 \begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{1.8pt plus 0.5pt minus 0.5pt}
+
+\bibitem{MomentLean}
+S. Shreeve, \emph{The electron magnetic moment in Lean}, companion working paper (2026),
+\texttt{paper/moment.pdf} in the repository.
+
+\bibitem{Schwinger1948}
+J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
+and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen

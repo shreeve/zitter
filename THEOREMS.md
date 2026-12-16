@@ -24,6 +24,98 @@ substitutions. The necessity argument uses one fixed nonzero mass.
 | `column_deriv`, `columnWave_iff` | For `ħ ≠ 0`, a plane wave solves the evolution equation iff `E v = H(p) v` |
 | `standard_rest_iff` | For `m, ħ ≠ 0`, the standard spin-up rest wave solves the matrix equation iff `E = m` |
 
+## Electron magnetic moment
+
+The [paper](paper/moment.pdf) states the conventions and scope. The vertices use the free
+matrix theory, independently of P1–P5. The Feynman rules, electromagnetic coupling and insertion
+prescriptions are physical inputs. All displayed decimals in the proofs are exact rationals.
+The names below are grouped by namespace.
+
+### Spin and one loop in `Vertex`
+
+| Names | Result |
+| --- | --- |
+| `photon_reduce`, `magnetic_gordon` | Contract the two internal vector indices and express the magnetic tensor between on-shell spin sums |
+| `pauli_read`, `pauli_transfer`, `static_tensor_zero` | The two-trace formula returns the Pauli coefficient at spacelike transfer, kills a pure transfer term and loses discrimination at zero |
+| `ward_shell`, `pauli_gauge` | Longitudinal photon numerators and real Dirac counterterms leave this projection unchanged |
+| `angular_triangle`, `loop_pauli`, `center_pauli` | The projected numerator at the shifted center is −4m²r(1−r), before or after symmetrizing the two parameters |
+| `three_propagators`, `vertex_shift`, `offset_pos` | Combine three complex denominators with common positive imaginary part, translate and prove strict positivity inside the parameter domain |
+| `radial_quadratic`, `wick_cancel`, `four_ball` | Reflections and permutations remove the unwanted Wick numerator terms on each ball, with an exact radial integral |
+| `cutoff_kernel`, `cutoff_band`, `cutoff_removed` | Finite-radius kernel and explicit error control up to infinite Euclidean radius |
+| `vertex_radial`, `vertex_kernel`, `vertex_shape` | Reduce to two parameters for any vector mass and one for the photon |
+| `shape_derivative`, `shape_bounds` | The photon response at spacelike x equals 1 − x(1 − xL′(x))/6, between 1 − x/6 and 1 |
+| `schwinger_limit`, `schwinger_iff`, `schwinger_nonzero` | The static correction is α/(2π), with an explicit nonzero Breit realization for positive coupling |
+| `joint_limit`, `schwinger_four_ball`, `schwinger_path` | The ball radius, vector mass and spacelike transfer can vary together |
+| `breit_reference`, `spin_response`, `schwinger_spin` | An explicit transverse matrix element reads F₁ + F₂ in Dirac units. The limit uses F₁(0) = 1 |
+| `schwinger_separation`, `classical_vs_quantum`, `schwinger_test` | For 0 < α ≤ 1/137 the leading quantum term exceeds 43 times any positive excess allowed by the stationary estimate. Compare separately with recoil and trap data |
+
+### Real-energy integral in `Causal`
+
+| Names | Result |
+| --- | --- |
+| `pole_free`, `opposite_pole`, `rotate`, `wick_energy` | Contour for a quadratic numerator over a cubed propagator, with a pole in the wrong prescription |
+| `project_real`, `time_quadratic`, `real_time`, `imaginary_time` | One complex polynomial continues the actual projected spin product to imaginary loop energy |
+| `combine`, `point_integral`, `line_formula`, `rotated_line` | At fixed spatial momentum combine the original three propagators, exchange parameters and energy, shift and rotate |
+| `numerator_growth`, `pv_bound`, `spatial_fubini` | Quadratic growth, uniform integrable majorant after one subtraction and justified spatial translation |
+| `rotate_triangle`, `causal_limit`, `feynman_vertex` | The subtracted real-energy integral exists. Its +iε boundary value is the difference of two reduced vertices |
+| `boundary_eq`, `regulator_error`, `causal_moment` | Error ≤ α/(2π) times 2/(2+3U) for regulator increment U in mass-squared units of m². The static answer is αK(s)/(2π) |
+| `schwinger_causal`, `causal_spin` | Unique Breit limit from three real-time propagators, with normalized g/2 equal to 1 + α/(2π) |
+| `spectrum_limit` | After the boundary value, pass the joint limit through a spectral integral with integrable weighted static kernel |
+| `causal_lepton`, `causal_lepton_iff`, `causal_pair`, `causal_muon` | Fold that vertex against the pair spectrum. Obtain the general coefficient, exact equal-mass answer and muon interval |
+| `causal_hadron` | Three central moments bound the full static limit of the spectral integral of the regulated vertex |
+
+### The lepton pair in `ElectronLoop` and `Vertex`
+
+| Names | Result |
+| --- | --- |
+| `pair_trace`, `pair_transverse` | The contracted crossed spin sum is n(s + 2M²) and the pair current is transverse |
+| `phase_closed`, `phase_derivative`, `outgoing_shell` | Differentiate two-particle phase volume in the center-of-mass energy, obtaining z/(8π) for unit weight |
+| `no_pair`, `pair_open`, `density_cut`, `density_weight` | Threshold and spin-weighted density with the optical normalization and logarithmic Jacobian |
+| `pair_invariant`, `jacobian`, `pair_cut`, `pair_weight` | At speed z the weight per dz is α/(3π) times z²(3−z²)/(1−z²) |
+| `spacelike_log`, `logarithm_closed`, `logarithm_cut`, `optical_check` | The complex logarithm has the same absorptive density above threshold and no cut below |
+| `polarization_dispersion`, `spectral_log`, `pair_integrable` | Prove the dispersion identity, Fubini step and endpoint integrability for all positive squared mass ratios |
+| `polarization_series`, `series_sum`, `insertion_exact`, `spectral_exact` | Both integrals give 119/36 − π²/3 for equal masses |
+| `two_loop_lepton`, `two_loop_pair`, `lepton_iff`, `pair_iff`, `pair_nonzero`, `cut_lepton_limit` | Unique static limits for the parameter and four-ball vertices, with a nonzero pair term |
+| `lepton_reduced`, `weight_remainder`, `log_profile_values` | Express the coefficient through the hadronic weight and evaluate the moments of the logarithm |
+| `heavy_bound`, `below_leading` | For 0 < d = (m/M)² ≤ 1/4 the coefficient lies below d/45. Adding d²(log d/140 + 9/19600) gives an upper bound with error ≤ d³(2 − log d)/125 |
+| `muon_coefficient`, `muon_central`, `tau_coefficient` | CODATA mass-ratio intervals and a relative muon truncation error below 2.5 parts per billion |
+| `muon_prediction`, `tau_prediction`, `muon_scale` | Shifts in 10⁻¹² for recoil α are [2.80424483, 2.80424511] and [0.0099149, 0.0099177]. The muon term is 21.57 to 21.58 times the quoted uncertainty on the measured total |
+
+### Four-dimensional inner loop in `Polarization`
+
+| Names | Result |
+| --- | --- |
+| `bubble_trace`, `translated_trace` | Reduce the signed spin trace of the two Euclidean propagators for any test vectors |
+| `radial_surface`, `radial_log`, `finite_bubble` | Separate a nontransverse surface term and a transverse logarithm on each centered ball |
+| `single_surface`, `double_surface`, `double_log` | A first mass difference leaves a surface term. A second cancels it and retains the logarithmic difference |
+| `centered_bound`, `centered_int`, `regulated_formula`, `bubble_fubini` | Prove convergence, parameterization and translation for the regulated unshifted integral |
+| `bubble_tensor`, `bubble_ward` | Exact transverse tensor and both Ward contractions at finite regulator |
+| `reference_limit`, `charge_subtraction`, `polarization_limit` | Subtract the measured scalar reference at zero and remove both auxiliary masses |
+| `screening_limit`, `cut_representation`, `screening_positive` | The resulting spacelike scalar is the integral of the independently calculated pair density |
+| `folded_value`, `folded_limit`, `insertion_iff`, `muon_both` | The spacelike fold and dispersive vertex give the same unique limit at every positive mass ratio and the same muon enclosure |
+
+### One spacelike reading in `VectorMoment`
+
+| Names | Result |
+| --- | --- |
+| `moment_factor`, `ratio_continuous`, `ratio_heavy`, `moment_tail` | Compactify the vector mass and control both extremes of the normalized kernel K |
+| `vector_limit`, `spacelike_band`, `spectral_band`, `spectral_limit`, `cut_spectrum_limit` | Transfer suppression is at most the photon fraction, including positive superpositions. The finite-radius version has the same static limit |
+| `light_check`, `heavy_check`, `upper_check`, `ratio_lower`, `ratio_test` | Exact rational areas of three polynomials certify the uniform lower and sample upper bounds |
+| `best_attained`, `best_bracket`, `one_probe` | C P ≤ K ≤ P with P = 2/(2+3s) and sharp 0.5096691413 < C < 0.5096691414 |
+| `unique_probe`, `spectral_probe`, `point_probe`, `signed_counterexample` | Q²/m² = 2/3 uniquely maximizes the worst-case ratio among proportional bounds. The estimate integrates over every positive spectrum with finite reading and can fail for a signed difference |
+
+### Three moments in `Hadronic`
+
+| Names | Result |
+| --- | --- |
+| `weight_moment`, `weight_formula`, `lower_line`, `upper_parabola` | H(y) = 3K(1/y)/(2y) = 1 − yJ(y) has a tangent lower bound and quadratic upper bound for y > 0 |
+| `moments_iff`, `two_atoms`, `three_moments` | For a probability law on y ≥ 0 with positive mean a and second moment ac, 0 < a ≤ c and 1 − aJ(a) ≤ E H ≤ 1 − aJ(c) |
+| `sharp_interval`, `interior_attained` | At 0 < a < c this is the exact closure for y > 0, and every interior value has a two-point realization |
+| `spectrum_reduction`, `spectrum_realization`, `box_realized` | Pass between the raw dispersion measure and a normalized law in both directions. Each triple in the benchmark box has a positive realization |
+| `correction_log`, `correction_bounds`, `input_region`, `shape_ppm` | Certified logarithmic estimates give less than 0.86 ppm relative spread at any one fixed triple in the box |
+| `electron_hvp`, `electron_central`, `electron_box` | Leading electron contribution in 10⁻¹² lies in [1.8619212, 1.8619229] for the central moments, [1.85517, 1.86867] over the full input box |
+| `hvp_limit`, `electron_diagram` | Same central enclosure from the spacelike vertex followed to the static limit |
+
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 
 | Theorem | Meaning |

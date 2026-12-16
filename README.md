@@ -13,6 +13,28 @@ The paper, [*What the Dirac equation gives the zitter electron, and what it does
 ([source](paper/zitter.tex)), tells the story for physicists. The results are listed with a
 one-line meaning in [THEOREMS.md](THEOREMS.md).
 
+**How much does the quantum vacuum change the electron's magnetism?**
+[*The electron magnetic moment in Lean*](paper/moment.pdf) ([source](paper/moment.tex),
+[review questions](paper/moment-review.txt)) follows the QED calculation independently
+of the zitter model. Supply the interaction rule and coupling. Lean takes the real
+loop-energy integral with its three propagators to Schwinger's leading correction
+**α/(2π)**. It also checks a two-loop contribution in two ways. One keeps the inner
+loop as a four-dimensional integral. The other keeps the outer vertex as a real-time
+integral and uses the spectrum for creation of a lepton pair.
+
+With published mass ratios and a coupling from rubidium recoil, the muon loop adds
+**2.80424483 to 2.80424511 × 10⁻¹²** to the electron's anomaly. That is about 21.6
+times the quoted experimental uncertainty on the *whole* magnetic ratio. The
+experiment measures the sum. The calculation uses no magnetic-moment measurement
+to set its answer.
+
+A separate test asks how much of the leading hadronic contribution can be recovered
+from three weighted sums of collision data. At each fixed triple in a published
+range, the unknown spectral shape can change the answer by **less than 0.86 parts
+per million of that contribution**. Uncertainty in the sums themselves is much
+larger. The [theorem guide](THEOREMS.md#electron-magnetic-moment) separates these
+bounds from the known QED coefficients and describes the assumptions behind both.
+
 A companion working draft, [*When can a free Dirac current trace a lightlike helix?*](paper/correlations.pdf)
 ([source](paper/correlations.tex)), examines how the same circle appears in different observables.
 The rest velocity correlation rotates even with zero mean velocity. A coherent pair at
@@ -733,6 +755,10 @@ those inputs. We have no certified interval reaching the electron coupling.
 | | Statement | Status |
 | --- | --- | --- |
 | **Free equation** | At one fixed `m ≠ 0`, use a nonzero finite-dimensional complex amplitude space and a constant-coefficient Hamiltonian affine in momentum. At every momentum the energy modes with `E² = m² + ∑ pᵢ²` span this space. Use `E ↦ iħ∂₀`, `pᵢ ↦ −iħ∂ᵢ`. | Inputs to `derive_free_dirac`. Special relativity supplies the dispersion law. The wave ansatz, completeness and quantum substitution are additional assumptions. |
+| **QED vertex** | Free modes as above, positive mass, nonzero dimension, on-shell external legs with spacelike transfer. Use the Feynman-gauge one-loop rule, external spin sums, charge squared 4πα, common +iε, real energy first, a positive vector mass and one Pauli–Villars subtraction. See [the integral](Zitter/CausalIntegral.lean). | Physical inputs. The magnetic projector, contour, convergence and limit are checked. Take ε to zero at fixed masses before the joint static, photon-mass and ultraviolet limit. Interpreting the transverse Breit response as g/2 uses unit charge at zero transfer. |
+| **One polarization insertion** | Four-component Dirac field with unit charge magnitude, positive internal mass. Use either the optical rule, two single-particle measures, transverse projection and dispersion insertion, or the Euclidean fermion loop with a second mass difference, charge subtraction at zero and spacelike insertion. | The [two prescriptions](Zitter/BubbleInsertion.lean) agree after the indicated limits. The spin trace, integrated phase space, spectral density, transverse tensor and magnetic kernel are derived. No construction of quantized QED or raw eight-dimensional two-loop amplitude is assumed proved. |
+| **Spectra** | For the optimal single reading, vector components have nonnegative squared mass, positive weights and finite integrated response. For the leading hadronic term take the standard once-subtracted dispersion formula, with positive measure and three inverse moments. | The magnetic kernel and inequalities are checked. The sharp interval uses positivity alone. A signed difference of two spectra need not satisfy the single-reading bound. |
+| **Magnetic benchmarks** | Use [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) electron mass and mass ratios, [Morel et al.](https://doi.org/10.1038/s41586-020-2964-7) inverse coupling, [PDG 2024](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-plus-minus.pdf) charged pion mass and [Charles et al., Table II](https://inspirehep.net/files/784b79df1351daeb300517c56972edc0#page=15) KNT moments. Compare with [Fan et al.](https://doi.org/10.1103/PhysRevLett.130.071801). | External data as decimal intervals. The hadronic test fixes masses and coupling. Its independent one-error box ignores correlations and has no assigned coverage probability. The classical comparison retains all the stationary balance and moment hypotheses below. |
 | **P1** | The charge is a point with velocity `u = e₀ + e₂`, `e_μ = Rγ_μR̃` | Assumed. Needs a no-radiation postulate as well (`circlePower_tendsto`) |
 | **P2** | In the rest frame of the mean motion, `R(τ) = exp(−iσ₃ωτ/2)` | From Dirac for free plane waves (`movingWave_frame`); gauge dependent (`zitter_gauged_away`) |
 | **P3** | `ω = 2m/ħ` | From Dirac for free plane waves (`movingWave_zitter`); gauge-invariantly as the covariant frequency |
@@ -810,6 +836,17 @@ out every choice in a stated class.
 | Result | Theorems | Kind | Rests on |
 | --- | --- | --- | --- |
 | Free Dirac equation, Clifford relations and minimum of four components | `derive_free_dirac`, `standard_dirac_iff` | Conditional | Free equation inputs above, no P1–P5 |
+| Spin response from a nonzero spacelike transfer | `pauli_read`, `static_tensor_zero`, `pauli_gauge`, `spin_response` | Identity | Clifford relations, on-shell spin sums and specified spin channel |
+| Real-time vertex, contour rotation, regulator removal and Schwinger term | `rotate_triangle`, `feynman_vertex`, `causal_moment`, `schwinger_causal`, `causal_spin` | Conditional | QED vertex, charge normalization for the spin result |
+| Finite transfer, cutoff and arbitrary vector spectra | `shape_derivative`, `cutoff_band`, `spacelike_band`, `regulator_error`, `spectrum_limit` | Conditional | QED vertex, integrable weighted static response |
+| Comparison with a classical bound and with the measured anomaly | `classical_vs_quantum`, `schwinger_test` | Conditional | stationary moment hypotheses for the first, data for the second |
+| Pair production density and the discontinuity of the logarithm | `phase_derivative`, `density_cut`, `optical_check`, `polarization_dispersion` | Conditional | single-particle measures and optical rule |
+| Transverse four-dimensional polarization tensor and charge subtraction | `single_surface`, `bubble_tensor`, `bubble_ward`, `polarization_limit`, `cut_representation` | Conditional | regulated Euclidean loop |
+| Same two-loop polarization contribution in two representations at every positive mass ratio | `causal_lepton`, `causal_pair`, `folded_limit`, `insertion_iff` | Conditional | one polarization insertion |
+| Explicit heavy-lepton remainder and muon and tau contributions | `heavy_bound`, `muon_both`, `tau_prediction`, `muon_scale` | Conditional | one insertion and benchmark intervals |
+| Unique optimal momentum for one proportional bound on a vector spectrum | `best_bracket`, `unique_probe`, `spectral_probe`, `signed_counterexample` | Theorem and counterexample | positivity and finite reading |
+| Sharp closed range for three moments, with realizations | `three_moments`, `sharp_interval`, `interior_attained`, `spectrum_realization` | Theorem | positive finite inverse masses and stated moments |
+| Leading electron hadronic term and sensitivity to the unknown spectrum | `shape_ppm`, `electron_central`, `electron_box`, `causal_hadron`, `box_realized` | Conditional | dispersive input, three moments and frozen scale |
 | Every positive mass admits standard modes and a nonzero solution | `every_positive_mass`, `free_mass_not_unique` | Theorem | ħ ≠ 0 |
 | Zero mean velocity and rotating rest correlations | `zero_mean`, `rest_axes`, `spinor_circle` | Identity | specified spin and phase conventions |
 | A free solution whose current follows the boosted helix | `paired_solution`, `paired_current_field`, `helix_tangent` | Construction | equal weights, boost along x |
@@ -984,6 +1021,11 @@ and `tectonic paper/ruler.tex`. Build the gap-equation note with `tectonic paper
 Run `python3 -B scripts/check_gap.py` for two independent forms of the numerical integration,
 the inverse fits and checks of the input ranges. It uses the standard library.
 
+Build the magnetic-moment paper with `tectonic paper/moment.tex`.
+Run `python3 -B scripts/check_moment.py` with NumPy and mpmath for separate checks
+of the spin projection, real-energy integrals, polarization tensor, mass dependence,
+polynomial certificate and moment enclosures. Lean does not call this script.
+
 Build the screening note with `tectonic paper/screening.tex`.
 Run `python3 -B scripts/check_screening.py` with NumPy, SciPy and mpmath
 for the rational certificate, the linear boundary conditions, independent
@@ -1058,6 +1100,10 @@ the free matrix derivation and the main spacetime-algebra development.
 | File | Contents |
 | --- | --- |
 | `Minkowski`, `FreeDirac` | Shared coordinates and metric, then an independent derivation of the free matrix equation |
+| `Vertex*`, `Schwinger`, `Magnetic*` | Magnetic projection, three propagators, one-loop response and comparisons |
+| `Euclidean*`, `Wick*`, `LoopCoordinates`, `Causal*`, `PauliVillars` | Four-ball integral, real-energy contour, ultraviolet subtraction, static limits and spectra |
+| `Pair*`, `Electron*`, `Lepton*`, `Bubble*` | Two-body phase space, spectral and Euclidean polarization, exact two-loop term and heavy-lepton error |
+| `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, moment inequalities and leading hadronic term |
 | `STA`, `Finite`, `Rotor` | The spacetime algebra `Cl(1,3)`, the `sta_norm` tactic, a norm, rotors in the spin plane |
 | `Kinematics`, `Dirac`, `Lorentz`, `Covariance` | The helix; the Dirac–Hestenes equation and plane waves; Lorentz rotors; every frame |
 | `Field`, `Gauge`, `Coupling` | P4 in a field; gauge freedom; minimal coupling and the covariant frequency |
@@ -1211,9 +1257,10 @@ the free matrix derivation and the main spacetime-algebra development.
 Not formalized: the validity of the WKB expansion (its form is assumed), the matrix equivalence
 in representations other than Dirac's, and Hestenes' identification of the Takabayasi angle with
 the duality angle of the ambient field. The classical self-field calculation bounds
-a proposed contribution to the magnetic moment. It leaves the QED calculation of
-`g − 2`, the existence and stability of localized states, and the qualitative parts
-of Hestenes (2025) outside the formalization.
+a proposed contribution to the magnetic moment. The separate QED calculation covers the
+one-loop Pauli form factor and a single vacuum-polarization insertion. The other two-loop
+diagrams, the complete experimental prediction, existence and stability of localized states
+and the qualitative parts of Hestenes (2025) remain outside the formalization.
 
 ## Citing
 
