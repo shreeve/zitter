@@ -96,6 +96,16 @@ private theorem tail_scaled (hs : Tendsto S atTop atTop)
     rw [mul_comm]
     exact (le_div_iff₀ (exp_pos _)).mp (sub_le_comm.mp hi.1)
 
+/-- Removing the endpoint remainder leaves the leading correction
+unchanged at the same log interval T. -/
+theorem offset_leading (hs : Tendsto S atTop atTop)
+    (h : ∀ᶠ i in atTop, (B i).AtOffset (S i) δ) (hd : 4.5 ≤ d) (he : screenB d = 0) :
+    Tendsto (fun i => exp (B i).T * (d - (S i + δ - (B i).T)) / (B i).T ^ (5.5 : ℝ))
+      atTop (𝓝 (criticalNorm ^ 2 / (10 * criticalMass d ^ 2))) := by
+  have ha := (leading (input_long hs h) hd he).sub (tail_scaled hs h)
+  rw [sub_zero] at ha
+  exact ha.congr' (Eventually.of_forall fun _ => by ring)
+
 /-- The first correction to T = s + δ - d at fixed low-energy coupling
 convention. All constants on the right come from the limiting mode or
 the prescribed offset. -/
@@ -103,7 +113,6 @@ theorem input_leading (hs : Tendsto S atTop atTop)
     (h : ∀ᶠ i in atTop, (B i).AtOffset (S i) δ) (hd : 4.5 ≤ d) (he : screenB d = 0) :
     Tendsto (fun i => exp (S i) * ((B i).T - (S i + δ - d)) / S i ^ (5.5 : ℝ))
       atTop (𝓝 (criticalNorm ^ 2 / (10 * criticalMass d ^ 2) * exp (d - δ))) := by
-  have ht := input_long hs h
   have hv := input_limit hs h hd he
   have hu : Tendsto (fun i => (B i).T / S i) atTop (𝓝 1) := by
     have hx := (hv.div_atTop hs).const_sub 1
@@ -113,8 +122,8 @@ theorem input_leading (hs : Tendsto S atTop atTop)
     field_simp
     ring
   have hr := hu.rpow_const (p := (5.5 : ℝ)) (Or.inl one_ne_zero)
-  have ha := (((leading ht hd he).sub (tail_scaled hs h)).mul hv.rexp).mul hr
-  rw [sub_zero, Real.one_rpow, mul_one] at ha
+  have ha := ((offset_leading hs h hd he).mul hv.rexp).mul hr
+  rw [Real.one_rpow, mul_one] at ha
   refine ha.congr' ?_
   filter_upwards [hs.eventually_gt_atTop 0] with i hi
   have hp := (B i).positive

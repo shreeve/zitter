@@ -46,7 +46,9 @@ At log hierarchy $T=\log(\Lambda^2/m^2)$, the inverse coupling
 differs from its limit by order $\E^{-T}T^{11/2}$. We give the
 leading coefficient uniformly over a class of screening laws and
 prove existence for two of them. The finite linear problem has a
-different power, $9/2$. Both retain the mean-field exponent.
+different power, $9/2$. In the regulated one-species problem the
+mean-field mass exponent $1/2$ survives with a logarithmic factor
+of power $-11/4$ in the excess coupling.
 A physical scale and low-energy coupling remain inputs.
 \end{abstract}
 
@@ -76,7 +78,8 @@ Section~\ref{sec:root} defines the zero entirely by real integrals.
 The finite bound \eqref{eq:error} controls the distance to the limit.
 The separate decimal enclosure is much wider. Neither controls the
 physical error of truncating the field equations. Theorem~\ref{thm:leading}
-on page~\pageref{thm:leading} gives the sharp asymptotic result.
+on page~\pageref{thm:leading} gives the leading correction. For the
+mass in terms of the bare coupling, see Section~\ref{sec:review}.
 
 \source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
 \lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
@@ -864,17 +867,85 @@ nor a reason for choosing the Planck cutoff.
 \lean{screen_integer_test}. The input conversions and numerical rows are external.}
 
 \page
+\section{The square-root law in the published variables}\label{sec:review}
+
+Take the one-species case of Roberts and Williams
+\cite[Eqs.~(4.14)--(4.18)]{rw} with $\mu=B(0)>0$.
+Use units $B(0)=1$, $T\ge0$, $s\ge107$ and $s-T\ge2$.
+Their coupling is $\bar\al=3\pi/(s-T)$. With dots denoting
+logarithmic derivatives and primes ordinary $x$ derivatives, set
+\[
+ \omega=1+\frac{\bar\al}{3\pi}\log\frac{\E^T}{1+x},\quad
+ W=(s-T)\omega=s-\log(1+x),\quad
+ D=\frac{3\bar\al}{4\pi}\frac{\omega+\dot\omega}{\omega^2}
+   =\frac{c(W-H)}{W^2}.
+\]
+Here $H=x/(1+x)$ and $D>0$. Their first derivative coefficient
+simplifies to
+\[
+ 1+\frac{\omega+\dot\omega}{\omega}
+ \left(1+\frac{\dot\omega}{\omega+\dot\omega}
+ -\frac{\omega(\dot\omega+\ddot\omega)}{(\omega+\dot\omega)^2}\right)
+ =2-\dot D/D.
+\]
+Thus the equation and both boundaries read
+\[
+ xB''+(2-\dot D/D)B'+\frac{DB}{x+B^2}=0,\quad
+ \lim_{x\downarrow0}x^2B'=0,\quad
+ [(W-H)B+WxB']_{x=\E^T}=0 .
+\]
+Assume $B$ continuous and positive on the closed interval, twice
+differentiable inside, with continuous boundary traces of $x^2B'$.
+Putting $J=-x^2B'/D$ gives $J'=xB/(x+B^2)$, $J(0)=0$ and
+$Y(\E^T)=0$. Hence $J\ge0$ and $B(1)\le1$. Conversely
+\eqref{eq:diff} recovers this problem with $M=B$, $M(0)=1$ and
+the log law. At $1$ the one-sided derivatives coincide by continuity
+of $-DJ/x^2$ and the mean value theorem. Sections~\ref{sec:exists}
+and~\ref{sec:shift} give arbitrarily long examples.
+
+\paragraph{A precise reading of the exponent.}
+Let $\Delta=\bar\al-3\pi/d$ and restore physical units. The tail
+$0\le s-T-w(T)\le\E^{-T}$ is negligible in \eqref{eq:leading}.
+Consequently, as $T\to\infty$,
+\[
+ \Delta\sim A\,\E^{-T}T^{11/2},\qquad
+ A=\frac{3\pi K}{d^2}\simeq0.0002394847124,\qquad
+ \frac{B(0)}{\Lambda}\sim
+ \frac{\sqrt{\Delta}}{\sqrt A\,|\log\Delta|^{11/4}} .
+\]
+In particular $[B(0)/\Lambda]^2/\Delta\to0$. Its product with
+$|\log\Delta|^{11/2}$ tends to $1/A$.
+
+The log-log exponent is $1/2$, in agreement with the exponent
+summarized in \cite[Eq.~(4.18)]{rw}. A stronger reading as asymptotic
+proportionality to $\sqrt\Delta$ with a nonzero constant fails in
+this regulated case. The result does not cover the coupled photon
+equation. Earlier work \cite{k93} already discussed possible logarithmic
+corrections for a chiral order parameter in the gauged NJL and Yukawa
+models. Here we determine a specific power and coefficient for $B(0)$.
+
+\paragraph{Numerical check.}
+Solving the second-order equation directly in $\log x$ reproduces
+the three values of $T$ in Section~\ref{sec:numbers} within $10^{-9}$.
+For the last row, the separate 72-digit Taylor calculation gives
+$\Delta\simeq7.0530\cdot10^{-38}$. The coefficient $1/\sqrt A\simeq64.62$
+is a limiting value of the corrected mass ratio.
+
+\source{\lean{RWGap}, \lean{rw_polarization}, \lean{rw_weight_deriv}, \lean{rw_boundary},
+\lean{rw_iff}, \lean{rw_unbounded}, \lean{rw_excluded},
+\lean{ScreenBranch.offset_leading}, \lean{rw_scaled}, \lean{rw_mass_law}.}
+
+\page
 \section{Prior work and reproducibility}
 
 \paragraph{What was known.}
 Kondo and Nakatani \cite[p.~743]{kn} gave the differential equation
 and boundary conditions in Section~\ref{sec:linear} and reported
 that a general solution in known special functions was unavailable.
-Bloch \cite[p.~55]{bloch} described the same limitation. Kondo \cite[pp.~129--130]{k89} already gave the large-$w$
-asymptotic modes and mean-field exponent. The $9/2$ power follows
-from their leading behaviors and the finite infrared condition.
-The nonlinear coefficient in \eqref{eq:leading} uses the full
-mass denominator. Bloch \cite[p.~136]{bloch} found $1.99953$ and
+Bloch \cite[p.~55]{bloch} described the same limitation.
+Kondo \cite[pp.~129--130]{k89} gave the linear asymptotic modes
+and mean-field exponent. Their leading forms with the infrared
+condition imply the $9/2$ power. Bloch \cite[p.~136]{bloch} found $1.99953$ and
 $2.75233$ for one and two species in the angular approximation.
 The zero of $\U(k-c-1,2k,w)$ gives $1.999534168180$ and
 $2.752331694832$ numerically, using $3\pi/(N_f w)$.
@@ -897,14 +968,19 @@ python3 scripts/check_names.py
 python3 -B scripts/check_screening.py
 python3 -B scripts/check_screen_scaling.py
 \end{verbatim}
-\noindent The scripts check the rational bound, determinant, quadrature and
-nonlinear solutions. Diagrammatic inputs, special-function identities and
-empirical comparisons are external. The analysis concerns a truncated kernel.
+\noindent The second-order equation on page~\pageref{sec:review} is solved independently. The
+truncation, special-function conventions and empirical inputs are external.
 
 \source{\lean{log_screen_nine}, \lean{log_screen_rounding_test}.}
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{10}\small
 \setlength{\itemsep}{1pt}
+\bibitem{rw} C.~D.~Roberts and A.~G.~Williams,
+\href{https://arxiv.org/abs/hep-ph/9403224}{Prog.\ Part.\ Nucl.\ Phys.\ \textbf{33},
+477 (1994)}, arXiv version 2, pp.~47--48.
+\bibitem{k93} K.-i.~Kondo,
+\href{https://arxiv.org/abs/hep-th/9305186}{Mod.\ Phys.\ Lett.\ A \textbf{8},
+3031 (1993)}, hep-th/9305186.
 \bibitem{k89} K.-i.~Kondo,
 \href{https://inspirehep.net/files/a5223ae9e97ba220961d3312dc69e827}{Dynamical
 Chiral Symmetry Breaking and Scaling Law in Strong Coupling Unquenched QED},

@@ -129,6 +129,16 @@ interval](paper/screening.pdf#page=10). No lepton mass enters this
 theorem. [Kondo's early analysis](https://inspirehep.net/files/a5223ae9e97ba220961d3312dc69e827#page=6)
 already gave the asymptotic linear modes and the mean-field exponent.
 
+We also checked the nonlinear differential equation given by
+[Roberts and Williams, Eqs. (4.14)–(4.18)](https://arxiv.org/pdf/hep-ph/9403224#page=47).
+For the one-species case with regulator B(0), Lean proves
+[the two formulations agree](paper/screening.pdf#page=16), including
+the boundary conditions. Let Δ be the excess of their coupling
+above its critical value. The exponent is 1/2, as the review reports.
+**B(0)/Λ divided by √Δ tends to zero.** Multiplying that ratio by
+|log Δ|^(11/4) gives a positive limit of about 64.62 in this convention.
+The exact coefficient follows from the integral. The decimal is numerical.
+
 The [forward calculation](paper/screening.pdf#page=14) gives
 m/Λ ≈ exp((d−σ−s)/2) and the leading correction as s grows. Here
 s is the low-energy inverse coupling in the same units as d,
@@ -748,6 +758,7 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Screened gap** | [Radial max kernel](paper/screening.pdf#page=2), Landau gauge, bare vertex, unit wave function factor, one active species, zero source. In units of the reference mass use L = exp T ≥ 1, a = 9/(4W), W = 3π/α_eff ≥ 1, W ≥ 50 for x ≤ 1. Continuous W with H = −xW′ in [0,1] except for a possible kink at x = 1, 1−H ≤ 6/x for x > 1. Positive continuous M with M(0) ≥ 1 ≥ M(1). | Truncation and normalization are external. For the separate linear test use the [1992 equation and boundaries](https://doi.org/10.1143/ptp/88.4.737), c = 9/(4N_f), 1 < l < r. [Kummer basis identities](https://dlmf.nist.gov/13) are external. |
 | **Screening profiles** | W = s − log(1+x) or s − Φ(x), where Φ = 6∫₀¹ v log(1+xv) dy, v = y(1−y), using the [one-loop polarization](https://www.slac.stanford.edu/pubs/slacpubs/14250/slac-pub-14479.pdf#page=2) with constant loop mass equal to the reference mass. For existence take s ≥ 107 and M(0) = 1. | General shooting conditions in [Section 7](paper/screening.pdf#page=7). Log bare convention 3π/(s−T). For the lepton test take s = 3π/(n α_lab), the hierarchy inputs above with Tₑ in [103,103.08], and identify the reference scale with the measured mass. Also test W(L) = s−T. This identification is independent of the equation. |
 | **Screened scaling** | Use the screened gap above along positive branches with T → ∞. Define η = d/W(exp T) − 1 for the limiting inverse coupling d. For the linear comparison take c = 9/4, l ≥ 4.5, r = l+T, B > 0 with the displayed derivatives at both endpoints, B′(r) = 0 and zero source at l. | [Equal log interval](paper/screening.pdf#page=11) is the comparison convention. For the forward expansion use s → ∞, fixed σ and 0 ≤ s+σ−T−W(exp T) ≤ 6 exp(−T). The two smooth laws satisfy this with σ = 0 and 5/3. The low-momentum boundary data differ between linear and nonlinear comparisons. Existence of long branches, the coefficient and the logarithmic power are proved. The mass is a reference scale. A pole interpretation would require extra physics. |
+| **Regulated differential equation** | [Roberts and Williams](https://arxiv.org/pdf/hep-ph/9403224#page=47), Eqs. (4.14)–(4.16), one species, μ = B(0) = 1 in mass units, s ≥ 107, T ≥ 0, s−T ≥ 2. B continuous and positive on the closed interval, twice differentiable inside. The weighted derivative x²B′ extends continuously to zero at the origin and has a continuous left trace at the cutoff. Zero ultraviolet source. | [Precise equation and comparison](paper/screening.pdf#page=16). The bare parameter is α = 3π/(s−T). Δ = α − 3π/d. The result concerns the mass function of this kernel. The full system with a dynamical photon is outside the assumptions. |
 | **Contact term** | In the [gauged NJL normalization](https://arxiv.org/abs/hep-ph/9212208) use a = b(1−b), (a+g)r = a and P(L) = −rLM(L). No elementary source. | B now records the contact contribution. Take b in [1/600,1/500] and u/L in [1,2] × 10⁻⁴⁵ for the sensitivity test. |
 | **Lepton mass patterns** | Positive ordered square roots of charged-lepton masses. Koide's condition makes three times their squared norm twice the square of their sum. A fixed phase of 2/9 radians is an additional hypothesis. Use R = mμ/mₑ and a calibrated tau rest energy for the conditional ruler. | No running-mass theory. The [measured ratio](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46) supplies electron information. The [tabulated muon mass](https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf#page=1) already uses it. |
 | **Symmetric potential tests** | Real permutation-invariant polynomials in three variables. Require a strict local minimum at a positive ordered triple along fixed sum and pair sum. For integer tests restrict to homogeneous sextics in the ordinary monomial basis, with a common positive factor allowed. Normalize the first entry to 1. | R in [206.76825, 206.76831] or [206.7682781, 206.7682873]. Either Koide exactly or √(mτ/mₑ) in [58.9676, 58.9708]. The second bracket uses the reference mass. These are chosen tests of a model, with no assumption of a fundamental scalar potential. |
@@ -819,6 +830,7 @@ out every choice in a stated class.
 | The inverse coupling approaches d from below by K exp(−T) T^(11/2) to leading order. The squared mass fraction divided by the coupling excess tends to zero. | `ScreenBranch.uniform_leading`, `ScreenBranch.below_limit`, `ScreenBranch.half_exponent`, `ScreenBranch.pure_ratio_zero`, `ScreenBranch.corrected_ratio` | Conditional | Screened scaling |
 | The exact linear boundary problem has positive solutions at every sufficiently large T. The ratio of nonlinear to linear corrections is asymptotic to T/10. | `linear_test`, `linear_root`, `linear_fixed_length`, `linear_leading`, `ScreenBranch.compare_linear` | Conditional | Screened scaling |
 | For increasing inverse input s the leading reference mass fraction is exp((d−σ−s)/2). The massive and log hierarchy difference approaches 5/3 from below. | `ScreenBranch.offset_examples`, `ScreenBranch.input_leading`, `ScreenBranch.mass_prefactor`, `ScreenBranch.mass_correction`, `ScreenBranch.shift_correction`, `ScreenBranch.shift_below` | Conditional | Screened scaling |
+| The one-species regulated differential and integral equations agree both ways. The square-root exponent in the bare coupling survives with a logarithmic factor of power −11/4. | `rw_iff`, `rw_exists`, `rw_excluded`, `rw_polarization`, `rw_scaled`, `rw_mass_law` | Conditional | Regulated differential equation |
 | One Fourier mode is equivalent to the charged Dirac equation with mass squared M² + k² and charge κk. The boundary fixes kR modulo integers. | `circleMode_iff`, `circleMode_test`, `circleMode_current`, `circle_twist` | Conditional | Product direction, nonzero field for twist necessity |
 | A flat geometric contribution can supply less than 10⁻²¹ of the electron charge in magnitude. | `circle_charge_scale`, `equal_charge_equal_mass`, `flat_charge_scale`, `circle_ruler`, `geometric_fraction` | Conditional | Geometric charge, electron interval |
 | Curved charge bounds the mean spinor amplitude. Concentration forces a small invariant scalar gap. | `kosmann_pairing`, `spin_charge_integral`, `spin_gap`, `geometric_gap`, `spin_orbit`, `spin_flat_control`, `electron_concentration`, `electron_neutral` | Conditional | Curved spinor and geometric charge |
@@ -980,6 +992,8 @@ quadrature and numerical integrations of the nonlinear problem.
 Run `python3 -B scripts/check_screen_scaling.py` in the same environment
 to compare two high-precision Taylor integrations to the determinant
 calculation and check the finite linear correction at the same T.
+It also solves the second-order equation directly and recomputes the
+bare coupling difference using 72 decimal digits.
 Build the compact geometry note with `tectonic paper/geometry.tex`.
 Run `python3 -B scripts/check_geometry.py` for the scale, mode counts and
 example with skipped levels. Use `python3 -B scripts/check_tau.py` to verify
@@ -1084,6 +1098,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `ScreenIntegralLimit`, `ScreenLeading`, `ScreenScaling` | Leading correction, mean-field exponent and logarithmic factor |
 | `ScreenLinear`, `ScreenLinearTest`, `ScreenPrimitive`, `ScreenLinearRoot`, `ScreenLinearScale` | Finite linear boundary test, existence and comparison to the nonlinear correction |
 | `ScreenInput`, `ScreenInputMass` | Direct expansion at large inverse input and sign of the offset correction |
+| `ReviewWeight`, `ReviewFlux`, `ReviewToGap`, `ReviewFromGap`, `ReviewCoupling` | Roberts–Williams regulated equation, equivalence and bare coupling law |
 | `LeptonRuler`, `LeptonPhase`, `LeptonProduct`, `LeptonWindow` | Conditional charged-lepton relations, phase and product bounds |
 | `SymmetricPowers`, `SymmetricSlice`, `SymmetricFlat`, `OrderedMasses`, `SexticSelection` | Degree threshold for selection of a distinct triple |
 | `FamilySextic`, `ShapeMinimum`, `SexticCoefficients`, `TightSpectrum` | Integer sextic coefficients on the exact Koide circle |

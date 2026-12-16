@@ -3,7 +3,8 @@
 The first check advances the nonlinear mass M, moment A = J/x and coupling itself with
 Taylor series, without using the determinant equation or its asymptotic
 formula. Decimal arithmetic resolves d - w(T) beyond double precision.
-A separate check tracks a weighted determinant for three threshold laws.
+Separate checks use the bare coupling and second-order equation of
+Roberts and Williams and a weighted determinant for three threshold laws.
 Use NumPy, SciPy and mpmath. Neither method supplies intervals to Lean.
 """
 from decimal import Decimal as D, localcontext
@@ -211,6 +212,49 @@ def input_correction(s, t, scaled, mode):
     return exp(s-t)*(scaled*(t/s)**5.5-tail/s**5.5)
 
 
+def review_equation(s):
+    """Roberts and Williams (4.14)-(4.16), Nf=1, regulator B(0)=1.
+
+    Solve their second-order equation directly in t. The second variable
+    is dB/dt. No integrated mass, large-T law or fitted cutoff is used.
+    """
+    shift = threshold("log", 0)
+
+    def rhs(t, state):
+        b, y = state
+        phi, h = shift(t)
+        # W, its first and second log derivatives
+        u, v, z = s-phi, -h, -h*(1-h)
+        coeff = 1+(u+v)/u*(1+v/(u+v)-u*(v+z)/(u+v)**2)
+        weight = 2.25*(u+v)/u**2
+        return y, -(coeff-1)*y-weight*b/(1+exp(-t)*b*b)
+
+    def uv(t, state):
+        phi, h = shift(t)
+        return (s-phi-h)*state[0]+(s-phi)*state[1]
+
+    uv.terminal = True
+    result = solve_ivp(rhs, (-38., s-3.), [1., 0.], events=uv, method="DOP853",
+                       rtol=3e-13, atol=1e-22, max_step=1.)
+    assert result.success and len(result.t_events[0]) == 1
+    assert min(result.y[0]) > 0
+    return result.t[-1]
+
+
+def bare_excess(s, t, d, delta, coeff):
+    """Compute the tiny bare difference by subtracting at 72 digits."""
+    with localcontext() as ctx, mp.workdps(85):
+        ctx.prec = 72
+        three_pi = D(str(3*mp.pi))
+        scale = three_pi*coeff/d**2
+        gap = three_pi/(s-t)-three_pi/d
+        assert gap > 0
+        # The bare and effective displacements differ by the log tail.
+        tail = (1+(-t).exp()).ln()
+        assert abs((d-(s-t))-(delta-tail)) < D("1e-67")
+        return gap, gap*t.exp()/t**D('5.5'), scale
+
+
 def main():
     d, coeff, s0 = reference(95)
     print(f"Predicted limit in inverse coupling units {coeff:.15f}")
@@ -226,6 +270,12 @@ def main():
         assert abs(float(t)-t_det) < 1e-9
         assert isclose(float(scaled), check, rel_tol=1e-9)
         print(f"T = {t:13.9f}    d-w = {delta:.12e}    scaled = {scaled:.12f}")
+        assert abs(review_equation(float(s))-float(t)) < 1e-9
+        if s == s0:
+            gap, observed, leading = bare_excess(s, t, d, delta, coeff)
+            assert 1.24 < float(observed/leading) < 1.25
+            print(f"Bare coupling excess = {gap:.12e}    scaled = {observed:.12f}")
+            print(f"Bare coefficient = {leading:.14f}    mass factor = {1/leading.sqrt():.12f}")
         linear, factor = linear_shift(t)
         assert abs(linear/linear_shift(t, 48)[0]-1) < D("1e-22")
         comparisons.append((t, factor/(10*coeff), delta/linear))

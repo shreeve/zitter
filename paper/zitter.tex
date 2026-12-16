@@ -1056,24 +1056,23 @@ multiplier reproduces any lepton in the test
 an identification of the reference mass with an observed mass.
 
 \paragraph{Approach to the screened limit.}
-Write $d$ for that root, $w_T$ for the inverse coupling and
-$\eta=d/w_T-1$. As $T\to\infty$, uniformly over the stated
-nonlinear branches, $d-w_T\sim K e^{-T}T^{11/2}$ with
-$K>0$ fixed by the reference solution
-(\lean{ScreenBranch.uniform_leading}). The same log interval
-in the linear problem with a hard infrared boundary gives
-$10K e^{-T}T^{9/2}$ to leading order
-(\lean{linear_test}, \lean{linear_fixed_length}, \lean{linear_leading},
-\lean{ScreenBranch.compare_linear}). Thus the nonlinear mass ratio
-has log-log exponent $1/2$ and a multiplicative factor
-$|\log\eta|^{-11/4}$ (\lean{ScreenBranch.half_exponent},
-\lean{ScreenBranch.corrected_ratio}). The comparison uses distinct
-infrared conditions. At large low-energy inverse coupling $s$
-with offset $\sigma$, the leading estimate
-$m/\Lambda\sim e^{(d-\sigma-s)/2}$ has a negative first correction
-(\lean{ScreenBranch.mass_correction}). The hierarchy shift approaches
-$5/3$ from below (\lean{ScreenBranch.shift_below}). An absolute scale
-still has to be supplied.
+For that root $d$, cutoff value $w_T$ and $\eta=d/w_T-1$, we have
+$d-w_T\sim K e^{-T}T^{11/2}$ uniformly as $T\to\infty$, with
+$K>0$ (\lean{ScreenBranch.uniform_leading}). At equal $T$ the
+linear problem with a hard infrared boundary gives
+$10K e^{-T}T^{9/2}$ (\lean{linear_test}, \lean{linear_fixed_length},
+\lean{linear_leading}, \lean{ScreenBranch.compare_linear}).
+The nonlinear mass ratio scales as $\sqrt\eta\,|\log\eta|^{-11/4}$
+up to a constant (\lean{ScreenBranch.half_exponent},
+\lean{ScreenBranch.corrected_ratio}). For large inverse input $s$
+and offset $\sigma$, $e^{(d-\sigma-s)/2}$ overestimates $m/\Lambda$
+and the hierarchy shift approaches $5/3$ from below
+(\lean{ScreenBranch.mass_correction}, \lean{ScreenBranch.shift_below}).
+With one species and $\mu=B(0)$, we recover Eqs.~(4.14)--(4.16)
+of \href{https://arxiv.org/abs/hep-ph/9403224}{Roberts and Williams}
+in both directions (\lean{rw_iff}). The logarithmic power survives
+in the bare excess $3\pi/(s-T)-3\pi/d$ (\lean{rw_scaled}, \lean{rw_mass_law}).
+An absolute scale remains an input.
 
 \paragraph{Geometric charge and lepton levels.}
 The working note \path{paper/geometry.tex} studies an additional

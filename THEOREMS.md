@@ -1289,6 +1289,22 @@ boundary. The numerical value of K is an independent check.
 | `ScreenBranch.mass_prefactor`, `ScreenBranch.mass_correction` | The leading reference mass fraction exp((d−σ−s)/2) eventually overestimates the true fraction in the model. The leading relative deficit is K exp(d−σ−s) s^(11/2)/2. |
 | `ScreenBranch.shift_correction`, `ScreenBranch.shift_below` | At the same s, 5/3 minus the difference between massive and regulated log hierarchies is asymptotic to K (exp d − exp(d−5/3)) exp(−s) s^(11/2), hence eventually positive. |
 
+## The regulated equation in the bare coupling
+
+Use the [one-species differential problem](paper/screening.pdf#page=16)
+of [Roberts and Williams](https://arxiv.org/pdf/hep-ph/9403224#page=47),
+Eqs. (4.14)–(4.16) with regulator B(0) = 1 in the band s ≥ 107, T ≥ 0, s−T ≥ 2. The coupling in Eq. (4.14) is α = 3π/(s−T).
+Write Δ = α − 3π/d and A = 3π K / d².
+
+| Name | Result |
+| --- | --- |
+| `RWGap`, `rwCoeff`, `rw_coeff_rescale`, `rw_log_deriv`, `rw_weight_pos`, `rw_weight_deriv`, `rw_polarization` | For W = (s−T)ω, D = 9(W−H)/(4W²). The printed coefficient of B′ equals 2−xD′/D. |
+| `rw_inverse`, `rw_boundary`, `rw_flux_deriv`, `rw_slope_deriv` | J = −x²B′/D converts the differential equation to the derivative of the integrated mass. Both derivatives and the ultraviolet zero transform exactly. |
+| `RWGap.upper_one`, `RWGap.toRunning`, `RunningGap.toRW`, `rw_iff` | The positive regular differential solutions and the integral solutions with B(0) = 1 have exactly the same mass profiles. B(1) ≤ 1 follows. |
+| `rw_exists`, `rw_unbounded`, `RWGap.window`, `rw_excluded` | Solutions exist for each s ≥ 107 and for arbitrarily long intervals. Their bare inverse parameter s−T is confined to a narrow interval and cannot be 5 or larger. |
+| `ScreenBranch.offset_leading`, `rw_amplitude_pos`, `rw_scaled` | The small tail correction from changing the coupling convention disappears at leading order. The limit of exp(T) Δ/T^(11/2) is A > 0. |
+| `screen_ratio_limits`, `rw_mass_law` | On these branches Δ tends to zero from above. With ρ = B(0)/Λ, log ρ / log Δ tends to 1/2, ρ²/Δ tends to zero and ρ²(−log Δ)^(11/2)/Δ tends to 1/A. |
+
 ## Compact geometry, charged modes and lepton levels
 
 See [the compact geometry note](paper/geometry.pdf). The results
