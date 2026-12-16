@@ -27,8 +27,8 @@ substitutions. The necessity argument uses one fixed nonzero mass.
 ## Electron magnetic moment
 
 The [paper](paper/moment.pdf) states the conventions and scope. The vertices use the free
-matrix theory, independently of P1–P5. The Feynman rules, electromagnetic coupling and insertion
-prescriptions are physical inputs. All displayed decimals in the proofs are exact rationals.
+matrix theory, independently of P1–P5. The Feynman rules, electromagnetic coupling, charge prescription and
+analytic continuation for the photon line are physical inputs. All displayed decimals in the proofs are exact rationals.
 The names below are grouped by namespace.
 
 ### Spin and one loop in `Vertex`
@@ -93,6 +93,26 @@ The names below are grouped by namespace.
 | `reference_limit`, `charge_subtraction`, `polarization_limit` | Subtract the measured scalar reference at zero and remove both auxiliary masses |
 | `screening_limit`, `cut_representation`, `screening_positive` | The resulting spacelike scalar is the integral of the independently calculated pair density |
 | `folded_value`, `folded_limit`, `insertion_iff`, `muon_both` | The spacelike fold and dispersive vertex give the same unique limit at every positive mass ratio and the same muon enclosure |
+
+### Analytic continuation and nested vertex in `Dressed`
+
+The starting point of [the nested calculation](Zitter/DressedMoment.lean) is `IsShift`.
+Its definition asks for a continuation matching the regulated Euclidean loop after charge
+subtraction and regulator removal, and for actual iterated limits of the real-energy
+diagram. The incoming and outgoing momenta are on shell in the standard Breit frame.
+
+| Names | Result |
+| --- | --- |
+| `complex_read`, `complex_ward`, `tensor_insertion` | Project arbitrary complex Dirac and Pauli coefficients. A longitudinal tensor and a charge counterterm with complex coefficients drop out at each real loop momentum |
+| `connected_domain`, `Continues.unique`, `Continues.shift_fails` | Agreement at all negative real invariants fixes the analytic line on the union of the left and upper half-planes. Adding one violates the condition |
+| `analytic_resolvent`, `continues_resolvent` | The mass integral is analytic if its first inverse moment is absolutely integrable, even with infinite total spectral weight |
+| `fermions_bound`, `energy_decay`, `energy_exchange` | At fixed spatial momentum, the absolute energy integral falls at least as fast as the inverse squared spectral mass. Interchange with the spectrum is valid before rotation |
+| `Causal.radial_value`, `Causal.pv_mass_bound`, `Causal.spatial_norm`, `Causal.spatial_decay` | The integrated absolute bound after rotation has the same mass decay, uniformly in the causal regulator for masses above a positive threshold |
+| `spatial_exchange`, `diagram_limit` | The inserted photon line gives the spectral integral of regulated vertices at each ε > 0. The limit ε → 0⁺ can follow the spectral integral |
+| `mass_threshold`, `inverse_moment`, `photon_continues`, `zero_line_fails` | Construct a continuation of the four-dimensional charge-subtracted loop and exclude the zero line for positive coupling |
+| `diagram_eq`, `from_bubble` | The causal integral is independent of continuation and its boundary is the pair-density fold at every spacelike transfer |
+| `nested`, `shift_iff` | Any on-shell spacelike approach gives the common coefficient. In the standard frame the nested prescription admits exactly this answer |
+| `electron_shift`, `zero_excluded`, `muon_shift` | Recover the equal-mass coefficient, exclude a zero result at positive coupling and certify the muon term from the two original loops |
 
 ### One spacelike reading in `VectorMoment`
 

@@ -128,4 +128,86 @@ theorem pv_bound (G : Fin 4 → SpinMatrix n) (hm : 0 < m) (ht : Q (k - p) < 0)
   unfold C
   field_simp
 
+/-- The exact full-space radial integral used to control a continuum
+of masses after Wick rotation. -/
+theorem radial_value {d : ℝ} (hd : 0 < d) :
+    (∫ l : FourSpace, 1 / (‖l‖^2+d)^3) = π^2/(2*d) := by
+  have h := (aecover_ball (x := (0 : FourSpace)) (tendsto_id : Tendsto id atTop atTop))
+    |>.integral_tendsto_of_countably_generated (radial_int hd)
+  refine tendsto_nhds_unique h ?_
+  have r := (retained_limit (d := d) (D := fun _ : ℝ => d) tendsto_id
+    tendsto_const_nhds).const_mul (π^2/(2*d))
+  rw [mul_one] at r
+  apply r.congr'
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with R hR
+  exact (four_ball hR hd).symm
+
+private theorem mass_floor (m : ℝ) (ht : t ≤ 0) {u : Param} (hu : u ∈ square) :
+    (1-u.2)*w ≤ delta m t w u := by
+  rw [delta, offset_square]
+  have h := mul_nonpos_of_nonpos_of_nonneg ht
+    (mul_nonneg (sq_nonneg u.2) (mul_nonneg hu.1.1 (sub_nonneg.mpr hu.1.2)))
+  nlinarith [sq_nonneg (m*u.2)]
+
+private theorem denom_change (m t w : ℝ) {V : ℝ} (hV : 0 ≤ V) {u : Param}
+    (hu : u ∈ square) (ε : ℝ) (l : FourSpace) :
+    ‖euclidDen (delta m t (w+V) u) ε l - euclidDen (delta m t w u) ε l‖ =
+      (1-u.2)*V := by
+  have e : euclidDen (delta m t (w+V) u) ε l - euclidDen (delta m t w u) ε l =
+      (((1-u.2)*V : ℝ) : ℂ) := by
+    unfold euclidDen delta offset
+    push_cast
+    ring
+  rw [e, Complex.norm_real, Real.norm_of_nonneg (mul_nonneg (sub_nonneg.mpr hu.2.2) hV)]
+
+/-- Uniform bound in the causal regulator. Keeping the Feynman factor
+1-r in the subtracted numerator cancels the same factor in the lower
+bound for the shifted mass. -/
+theorem pv_mass_bound (G : Fin 4 → SpinMatrix n) (hm : 0 < m) (ht : Q (k - p) < 0)
+    {b V : ℝ} (hb : 0 < b) (hV : 0 ≤ V) :
+    ∃ B ≥ (0:ℝ), ∀ w : ℝ, b ≤ w → ∀ ε : ℝ, ∀ u ∈ square,
+      (∫ l, ‖subtraction G m w (w+V) ε p k u l‖) ≤ B / w := by
+  obtain ⟨K,hK,h⟩ := numerator_growth G m p k
+  let d := min (m^2/4) (b/2)
+  have hd : 0 < d := by unfold d; positivity
+  let C := K*(1+1/d) * V * 3
+  have hC : 0 ≤ C := by unfold C; positivity
+  refine ⟨C*(π^2/2), by positivity, ?_⟩
+  intro w hw ε u hu
+  let D := delta m (Q (k-p)) w u
+  let E := delta m (Q (k-p)) (w+V) u
+  have hw' := hb.trans_le hw
+  have ha : d ≤ D := le_trans (min_le_min le_rfl (by linarith : b/2 ≤ w/2))
+    (delta_lower ht.le hw' hu)
+  have hd' := hd.trans_le ha
+  have hD : D ≤ E := by
+    unfold D E
+    rw [delta, delta, offset_square, offset_square]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hu.2.2) hV]
+  have j := sub_nonneg.mpr hu.2.2
+  have pointwise (l : FourSpace) : ‖subtraction G m w (w+V) ε p k u l‖ ≤
+      C*(1-u.2) * (1/(‖l‖^2+D)^3) := by
+    have r : 0 < ‖l‖^2+D := by positivity
+    have e := cube_diff _ _ r (floor_bound D le_rfl ε l) (floor_bound E hD ε l)
+    rw [denom_change m (Q (k-p)) w hV hu] at e
+    have a := (h u hu l).trans (mul_le_mul_of_nonneg_left
+      ((normalized_growth ‖l‖ hd).trans
+        (mul_le_mul_of_nonneg_left (add_le_add le_rfl ha) (by positivity))) hK)
+    have z := mul_le_mul a e (norm_nonneg _) (by positivity)
+    simp only [subtraction, rotated, div_eq_mul_one_div (wickNum G m p k u l),
+      ← mul_sub, norm_mul]
+    apply z.trans_eq
+    unfold C
+    field_simp
+  have i := (radial_int hd').const_mul (C*(1-u.2))
+  have meas := (subtraction_meas G m w (w+V) ε p k).comp
+    (f := fun l => (u,l)) (by fun_prop)
+  have a : Integrable (subtraction G m w (w+V) ε p k u) :=
+    i.mono' meas.aestronglyMeasurable (Filter.Eventually.of_forall pointwise)
+  refine (integral_mono a.norm i pointwise).trans ?_
+  rw [integral_const_mul, radial_value hd']
+  have bnd : (1-u.2)*w ≤ D := mass_floor m ht.le hu
+  field_simp
+  nlinarith [mul_le_mul_of_nonneg_left bnd (mul_nonneg hC (sq_nonneg π))]
+
 end Zitter.Causal

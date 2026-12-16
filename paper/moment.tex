@@ -69,10 +69,11 @@ Logan, Utah, USA
 We formalize the first radiative correction to the electron magnetic moment
 in Lean~4. Starting with the regulated Feynman-gauge vertex, we prove the
 spin projection, energy contour rotation and limits giving
-$a_e^{(1)}=\alpha/(2\pi)$. For a single vacuum-polarization insertion we
-prove agreement of a real-time vertex folded with a pair spectrum and a
-Euclidean fermion loop folded with a static kernel. The agreement holds for
-all positive lepton masses. We recover the equal-mass coefficient
+$a_e^{(1)}=\alpha/(2\pi)$. For one vacuum-polarization insertion we compute the
+four-dimensional Euclidean fermion loop, continue its charge-subtracted
+response and insert it into the real-energy vertex. We prove agreement
+with both the pair spectrum and the spacelike integral for all positive
+lepton masses. We recover the equal-mass coefficient
 $119/36-\pi^2/3$ and certify the error in a heavy-lepton approximation.
 For positive vector spectra we determine the optimal momentum for a single
 proportional estimate and the sharp range given three inverse moments.
@@ -133,8 +134,8 @@ The resulting Schwinger term is well known~\cite{Schwinger,Vertex}.
 The focus here is the chain of implications from this rule.
 
 \lead{Single insertion.}
-For a virtual pair of mass $M>0$ we use two conventional representations
-of the diagram~\cite{Review,Passera}. Their inputs differ.
+For a virtual pair of mass $M>0$ two conventional representations
+of the diagram~\cite{Review,Passera} provide useful checks.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
@@ -152,10 +153,11 @@ of the diagram~\cite{Review,Passera}. Their inputs differ.
 \end{tikzpicture}
 \end{center}
 
-Each route keeps one loop in its original momentum variables. Lean proves
-the common limit and an identity between the two inner responses.
-We take the respective insertion rules as inputs. We have not derived
-them by renormalizing a single eight-dimensional integral. Sections
+Theorem~\ref{thm:nested} connects the two original loop integrals. Taking
+analytic continuation and the photon insertion rule as physical inputs, we
+derive the dispersive representation. We evaluate the inner loop first.
+The result makes no claim of absolute convergence for a simultaneous
+unregulated eight-dimensional integral. Sections
 \ref{sec:probe}--\ref{sec:data} also study spectra without a lepton model.
 
 \lead{Evidence.}
@@ -195,7 +197,8 @@ Direct Clifford contraction gives
 $\pa(F\gamma+H B)=H$ for real $F,H$. A term $q^\mu$ times the
 identity also drops out. On complex numerators use the
 complex-linear extension $\pa_{\mathbb C}(X)=\pa(X)-\ii\pa(\ii X)$.
-It has real part $\pa(X)$.
+Lean checks $\pa_{\mathbb C}(F\gamma+H B)=H$ for arbitrary complex
+$F,H$.
 
 \lead{A check on longitudinal terms.}
 Let $N_p(\ell)=\slsh p-\slsh\ell+m$. Then
@@ -203,8 +206,8 @@ Let $N_p(\ell)=\slsh p-\slsh\ell+m$. Then
  \calS\big(\slsh\ell N_k(\ell)\gamma^\mu N_p(\ell)\slsh\ell\big)
  =\big[m^2-(k-\ell)^2\big]\big[m^2-(p-\ell)^2\big]\calS(\gamma^\mu).
 \]
-Thus at the real numerator level both this longitudinal change and an
-added charge counterterm have zero magnetic projection. No pole was
+At each real loop momentum this term and a charge counterterm have zero
+magnetic projection even with complex coefficients. No pole was
 cancelled to get the identity. This is a check at one loop, with no claim
 about gauge independence at every order.
 
@@ -222,7 +225,7 @@ reads out $1+H(0)$ when the charge form factor tends to one.
 
 \source{\lean{magnetic_gordon}, \lean{pauli_read}, \lean{pauli_transfer},
 \lean{static_tensor_zero}, \lean{project_real}, \lean{ward_shell},
-\lean{pauli_gauge}, \lean{breit_reference}, \lean{spin_response}.}
+\lean{complex_read}, \lean{complex_ward}, \lean{breit_reference}, \lean{spin_response}.}
 
 
 \sect{From real energy to a Euclidean integral}\label{sec:energy}
@@ -394,7 +397,7 @@ mass squared carried by a pair. Write
  z=\sqrt{1-4M^2/u},\qquad u=\frac{4M^2}{1-z^2},\qquad
  \frac{\dd u}{u}=\frac{2z\,\dd z}{1-z^2}.
 \]
-In this section $0<z<1$. The electron and positron spin sums use opposite
+In this section $0<z<1$. The lepton and antilepton spin sums use opposite
 signs for the mass. Contraction of the crossed trace with the negative
 metric gives $4(u+2M^2)$ in a four-component representation. Contraction
 with the total momentum vanishes.
@@ -466,7 +469,13 @@ not be integrable.
 Combine the denominators with parameter $v$, set $l=p-vq$,
 $h=v(1-v)$ and $D_v=D+h q^2$. The second difference gives an integrable
 majorant uniform in $v$ at fixed $D,U,q,a,b$. This justifies the shift and
-interchange. On each centered ball the single-mass integral at fixed $v$,
+interchange. More explicitly, the difference is bounded by a constant
+times $U^2/(\|l\|^2+D)^3$. Reflections and coordinate permutations leave
+the radial numerator
+\[
+ (4D_v+2\|l\|^2)(a\cdot b)-8hP .
+\]
+On each centered ball the single-mass integral at fixed $v$,
 before the loop prefactor, is
 \begin{align*}
  &(a\cdot b)\,S_R(D_v)-8hP\,J_R(D_v),\\
@@ -533,6 +542,124 @@ uses Theorem~\ref{thm:causal} with a common ultraviolet increment.
 \source{\lean{bubble_tensor}, \lean{reference_limit}, \lean{charge_subtraction},
 \lean{polarization_limit}, \lean{cut_representation}, \lean{spectral_log},
 \lean{folded_value}, \lean{causal_lepton}, \lean{insertion_iff}.}
+
+
+\sect{Inserting the computed loop in real time}\label{sec:insert}
+
+There is a stronger starting point for Theorem~\ref{thm:both}. Keep the
+two propagators of \eqref{eq:bubble} in the definition of the inner
+response. Use its zero-transfer subtraction and remove its regulator first.
+Write $E(T)=\lim_{U\to\infty}\Pi_U(T)$ for $T>0$. We now derive the
+spectral insertion in the outer vertex, with no assumed magnetic kernel.
+
+\lead{The photon rule.}
+The physical prescription is to take the analytic continuation from
+spacelike momenta and insert the resulting scalar line~\cite{Review}.
+Let $G$ be analytic on $\mathcal D=\{z:\Re z<0\}\cup\{z:\Im z>0\}$ and
+require
+\begin{equation}\label{eq:analytic}
+ (-T)\,G(-T)=E(T)\qquad (T>0).
+\end{equation}
+With $Z=\ell^2+\ii\epsilon$ and a translation $V\ge0$ in squared mass,
+the real-energy diagram is
+\begin{equation}\label{eq:nested}
+ \mathcal B_\epsilon(G,V)=\frac{e^2}{(2\pi)^4}
+ \Im\int_{\R^3}\dd^3\boldsymbol\ell\int_\R\dd E_\ell\,
+ \frac{\pa_{\mathbb C}(T(\ell))}{A_p A_k}
+       \big[G(Z)-G(Z-V)\big].
+\end{equation}
+Here $T(\ell)$ is the matrix product in \S\ref{sec:energy}. A longitudinal
+photon tensor makes no contribution, even with a complex scalar
+coefficient. Translating the entire line supplies the ultraviolet
+subtraction, with the same increment $V$ for every spectral mass.
+
+\begin{theorem}[Nested vertex]\label{thm:nested}
+There exists a continuation satisfying \eqref{eq:analytic}. All such
+continuations agree on $\mathcal D$. For on-shell external legs as in
+Theorem~\ref{thm:causal}, $m,M>0$ and $\alpha\ge0$,
+\[
+ \lim_{\substack{t\to0^-\\ V/m^2\to\infty}}
+ \left[\lim_{\epsilon\downarrow0}\mathcal B_\epsilon(G,V)\right]
+  =\left(\frac\alpha\pi\right)^2\calC\big((m/M)^2\big).
+\]
+\end{theorem}
+
+\lead{Existence and uniqueness.}
+Set $w(z)=4M^2/(1-z^2)$ and $f(z)=\alpha\,\sigma(z)/(3\pi)$.
+A candidate continuation is
+\[
+ G(\zeta)=\int_0^1\frac{f(z)}{\zeta-w(z)}\,\dd z .
+\]
+On a neighborhood of each $\zeta\in\mathcal D$, the integrand and its
+derivative in $\zeta$ are bounded by constants times $|f|/w$, an integrable
+polynomial weight. This proves analyticity. Equation~\eqref{eq:disp}
+gives the required spacelike values. The identity theorem gives uniqueness
+on the connected domain. The positive real axis is never crossed.
+
+\source{\lean{Continues.unique}, \lean{analytic_resolvent}, \lean{inverse_moment},
+\lean{photon_continues}, \lean{zero_line_fails}, \lean{tensor_insertion},
+\lean{diagram_eq}, \lean{nested}.}
+
+\sect{Why the pair spectrum can be integrated last}\label{sec:exchange}
+
+The main analytic issue in \eqref{eq:nested} is that $f$ itself has infinite
+integral for positive coupling. A bound that is constant in the spectral mass would fail.
+We give two different estimates with the required $1/w$ decay.
+
+\lead{Before rotation.}
+Hold the spatial momentum $\boldsymbol\ell$ and the positive regulator
+$\epsilon$ fixed. The projected numerator divided by the two fermion
+denominators has magnitude at most $C/(1+E_\ell^2)$. Put
+$R=\sqrt{|\boldsymbol\ell|^2+w}$, $D=E_\ell^2-R^2+\ii\epsilon$.
+The elementary inequalities $w\le |D|+1+E_\ell^2$ and
+$(|E_\ell|-R)^2\le|E_\ell^2-R^2|$ yield
+\[
+ \frac{w}{(1+E_\ell^2)|D|}
+ \le b(E_\ell)+(1+\epsilon^{-1})
+    \big[b(E_\ell-R)+b(E_\ell+R)\big],\qquad b(v)=\frac1{1+v^2}.
+\]
+The three translates have the same finite integral. Hence the spectrum
+can be interchanged with real energy at fixed spatial momentum even as
+the poles move to arbitrarily high energies.
+
+\lead{After rotation.}
+Now keep the factor $1-r$ in $D_{w+V}-D_w=(1-r)V$. For
+$w\ge4M^2$ the lower bound on $D_w$ in \S\ref{sec:energy} is uniform.
+By the growth estimate in \S\ref{sec:rotation} the subtracted integrand
+is bounded in norm by
+\[
+ C'\frac{(1-r)V}{(\|l\|^2+D_w)^3}.
+\]
+The four-dimensional integral of this bound is
+$C'\pi^2(1-r)V/(2D_w)\le C'\pi^2 V/(2w)$ by \eqref{eq:ball}.
+Translations preserve the integral of the norm. Integrating the parameters
+and the energy cannot increase this absolute bound.
+
+For each $\epsilon>0$ we may thus interchange the spectrum with the
+remaining spatial integral of the energy-integrated vertex. This gives
+\[
+ \mathcal B_\epsilon(G,V)=
+ \int_0^1 f(z)\calA_\epsilon(w(z),w(z)+V)\,\dd z .
+\]
+At fixed $V$ the latter estimate is uniform in $\epsilon$, so dominated
+convergence gives the boundary value \emph{after} the spectral integral.
+Theorem~\ref{thm:causal} and \eqref{eq:lepton} complete the proof. We
+have neither interchanged the two unregulated loop integrations nor
+taken $\epsilon$ to zero in the raw integrand.
+
+\lead{Numerical stress test.}
+The independent script inserts the complex logarithm directly at fixed
+spatial momentum for two sets of masses. Integrating over energy gives
+the same complex answer as a spectral quadrature of rotated triangles.
+The quadrature splits the energy axis at the two pair thresholds
+$\sqrt{|\boldsymbol\ell|^2+4M^2}$ and
+$\sqrt{|\boldsymbol\ell|^2+4M^2+V}$ and their negatives. This split
+resolves features that a coarse uniform grid can miss.
+
+\source{\lean{fermions_bound}, \lean{energy_decay}, \lean{energy_exchange},
+\lean{pv_mass_bound}, \lean{spatial_norm}, \lean{spatial_decay},
+\lean{spatial_exchange}, \lean{diagram_limit}, \lean{from_bubble},
+\lean{shift_iff}, \lean{electron_shift}, \lean{muon_shift}.}
 
 
 \sect{Exact coefficient and a signed error bound}\label{sec:coeff}
@@ -890,14 +1017,14 @@ python3 scripts/check_names.py
 python3 -B scripts/check_moment.py
 \end{verbatim}
 The last script requires NumPy and mpmath. It uses matrix fits at
-noncollinear momenta, direct real-energy quadrature, all 16 entries of a
+noncollinear momenta, direct energy quadrature with and without the continued polarization, all 16 entries of a
 finite-ball polarization tensor, two parameterizations of the insertion
 and the independent dilogarithm formula of Passera~\cite[Eq.~4]{Passera}.
 These are diagnostics. The Lean proofs use only \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}.
 
 \lead{What to audit first.}
-Check the signs and normalization of \eqref{eq:energy} and \eqref{eq:bubble},
+Check the signs and normalization of \eqref{eq:energy}, \eqref{eq:bubble} and \eqref{eq:nested},
 the order of the limits, the factors in the phase space, and the units of
 $M_j$. The kernel verifies logical consequences of definitions. A mistaken
 physical definition could still pass every proof.

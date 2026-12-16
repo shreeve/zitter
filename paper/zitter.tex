@@ -961,26 +961,25 @@ radiative corrections of QED (the anomaly $a_e \approx \alpha/2\pi$), which neit
 nor P1--P5 supply.
 
 \paragraph{How large is the first correction?}
-A companion calculation~\cite{MomentLean} starts independently of P1--P5. Supply the
-QED vertex rule, on-shell spin sums, $e^2=4\pi\alpha$ and a regulated real-energy
-integral in Feynman gauge. At spacelike transfer two traces extract the magnetic
-coefficient (\lean{pauli_read}). Lean checks the contour rotation
-(\lean{rotate_triangle}) and regulator limits, recovering
-Schwinger's~\cite{Schwinger1948} $\alpha/(2\pi)$ (\lean{schwinger_causal}).
-The transverse spin response tends to $1+\alpha/(2\pi)$ with unit charge at zero
-transfer (\lean{causal_spin}). For $0<\alpha\leq 1/137$ this correction exceeds
-43 times any positive excess allowed by the stationary Maxwell--Dirac estimate
-under its balance and moment hypotheses (\lean{classical_vs_quantum}).
+A separate QED calculation~\cite{MomentLean} supplies the Feynman-gauge vertex,
+spin sums and $e^2=4\pi\alpha$. Lean extracts the magnetic coefficient
+(\lean{pauli_read}), rotates the energy contour (\lean{rotate_triangle})
+and recovers Schwinger's~\cite{Schwinger1948} $\alpha/(2\pi)$
+(\lean{schwinger_causal}). With unit charge this adds to the Dirac value of
+$g/2$ (\lean{causal_spin}). For $0<\alpha\leq1/137$ the correction exceeds
+43 times any positive excess allowed by the stationary estimate above
+(\lean{classical_vs_quantum}).
 
-For a single vacuum-polarization insertion, two standard prescriptions give the
-same limit for every positive internal lepton mass (\lean{insertion_iff}).
-At equal masses this part of the anomaly is
-$(\alpha/\pi)^2(119/36-\pi^2/3)$ (\lean{causal_pair}). The companion paper
-gives the muon-loop enclosure (\lean{muon_both}), an optimal bound for one
-spacelike reading of a positive vector spectrum (\lean{unique_probe}) and
-bounds on the leading hadronic term from three moments
-(\lean{sharp_interval}, \lean{causal_hadron}). These results depend on QED
-inputs beyond the free Dirac equation. Other two-loop diagrams also contribute.
+For one polarization insertion the inner loop is evaluated first. Its
+charge-subtracted analytic continuation enters the vertex. Lean checks
+the longitudinal cancellation (\lean{complex_ward}) and spectral reduction
+(\lean{from_bubble}). For all positive masses the nested and reduced answers
+agree (\lean{shift_iff}, \lean{insertion_iff}). At equal masses this diagram
+contributes $(\alpha/\pi)^2(119/36-\pi^2/3)$ (\lean{electron_shift}).
+The companion also bounds the muon term (\lean{muon_shift}), a positive
+vector spectrum from one spacelike reading (\lean{unique_probe}) and the
+leading hadronic term from three moments (\lean{sharp_interval},
+\lean{causal_hadron}). These calculations require physics beyond P1--P5.
 
 \paragraph{Resonance searches.}
 Hestenes proposes to read the electron clock by driving it resonantly~\cite{Hestenes2008}. Two

@@ -18,9 +18,11 @@ one-line meaning in [THEOREMS.md](THEOREMS.md).
 [review questions](paper/moment-review.txt)) follows the QED calculation independently
 of the zitter model. Supply the interaction rule and coupling. Lean takes the real
 loop-energy integral with its three propagators to Schwinger's leading correction
-**α/(2π)**. It also checks a two-loop contribution in two ways. One keeps the inner
-loop as a four-dimensional integral. The other keeps the outer vertex as a real-time
-integral and uses the spectrum for creation of a lepton pair.
+**α/(2π)**. For one two-loop contribution it computes the four-dimensional polarization
+loop, subtracts its zero-transfer charge response, and inserts its analytic continuation
+into the original real-energy vertex. [The resulting theorem](Zitter/DressedMoment.lean)
+checks the order of the limits. The familiar integral over a lepton-pair spectrum follows
+from that calculation.
 
 With published mass ratios and a coupling from rubidium recoil, the muon loop adds
 **2.80424483 to 2.80424511 × 10⁻¹²** to the electron's anomaly. That is about 21.6
@@ -756,7 +758,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | --- | --- | --- |
 | **Free equation** | At one fixed `m ≠ 0`, use a nonzero finite-dimensional complex amplitude space and a constant-coefficient Hamiltonian affine in momentum. At every momentum the energy modes with `E² = m² + ∑ pᵢ²` span this space. Use `E ↦ iħ∂₀`, `pᵢ ↦ −iħ∂ᵢ`. | Inputs to `derive_free_dirac`. Special relativity supplies the dispersion law. The wave ansatz, completeness and quantum substitution are additional assumptions. |
 | **QED vertex** | Free modes as above, positive mass, nonzero dimension, on-shell external legs with spacelike transfer. Use the Feynman-gauge one-loop rule, external spin sums, charge squared 4πα, common +iε, real energy first, a positive vector mass and one Pauli–Villars subtraction. See [the integral](Zitter/CausalIntegral.lean). | Physical inputs. The magnetic projector, contour, convergence and limit are checked. Take ε to zero at fixed masses before the joint static, photon-mass and ultraviolet limit. Interpreting the transverse Breit response as g/2 uses unit charge at zero transfer. |
-| **One polarization insertion** | Four-component Dirac field with unit charge magnitude, positive internal mass. Use either the optical rule, two single-particle measures, transverse projection and dispersion insertion, or the Euclidean fermion loop with a second mass difference, charge subtraction at zero and spacelike insertion. | The [two prescriptions](Zitter/BubbleInsertion.lean) agree after the indicated limits. The spin trace, integrated phase space, spectral density, transverse tensor and magnetic kernel are derived. No construction of quantized QED or raw eight-dimensional two-loop amplitude is assumed proved. |
+| **One polarization insertion** | Four-component Dirac field with unit charge magnitude, positive internal mass. The inputs to [the nested calculation](Zitter/DressedMoment.lean) are the Euclidean fermion loop with a second mass difference, zero-momentum charge subtraction, analytic continuation of the scalar photon line, and insertion into the Feynman-gauge vertex with one translated ultraviolet subtraction. | The inner regulator goes first. The causal boundary value follows both outer integrations, then the static limit and ultraviolet removal are joint. Lean derives the spectral representation including both interchanges. No simultaneous unregulated eight-dimensional integration is asserted. |
+| **Independent insertion checks** | The two-body calculation uses single-particle measures, optical normalization and transverse projection. The [two reduced prescriptions](Zitter/BubbleInsertion.lean) separately use the dispersive insertion and the spacelike static folding rule. | The spin trace, integrated phase space, cut density, complex logarithm jump and charge-subtracted scalar agree. The nested proof provides a derivation of the spectral insertion in this model. |
 | **Spectra** | For the optimal single reading, vector components have nonnegative squared mass, positive weights and finite integrated response. For the leading hadronic term take the standard once-subtracted dispersion formula, with positive measure and three inverse moments. | The magnetic kernel and inequalities are checked. The sharp interval uses positivity alone. A signed difference of two spectra need not satisfy the single-reading bound. |
 | **Magnetic benchmarks** | Use [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) electron mass and mass ratios, [Morel et al.](https://doi.org/10.1038/s41586-020-2964-7) inverse coupling, [PDG 2024](https://pdg.lbl.gov/2024/listings/rpp2024-list-pi-plus-minus.pdf) charged pion mass and [Charles et al., Table II](https://inspirehep.net/files/784b79df1351daeb300517c56972edc0#page=15) KNT moments. Compare with [Fan et al.](https://doi.org/10.1103/PhysRevLett.130.071801). | External data as decimal intervals. The hadronic test fixes masses and coupling. Its independent one-error box ignores correlations and has no assigned coverage probability. The classical comparison retains all the stationary balance and moment hypotheses below. |
 | **P1** | The charge is a point with velocity `u = e₀ + e₂`, `e_μ = Rγ_μR̃` | Assumed. Needs a no-radiation postulate as well (`circlePower_tendsto`) |
@@ -842,6 +845,7 @@ out every choice in a stated class.
 | Comparison with a classical bound and with the measured anomaly | `classical_vs_quantum`, `schwinger_test` | Conditional | stationary moment hypotheses for the first, data for the second |
 | Pair production density and the discontinuity of the logarithm | `phase_derivative`, `density_cut`, `optical_check`, `polarization_dispersion` | Conditional | single-particle measures and optical rule |
 | Transverse four-dimensional polarization tensor and charge subtraction | `single_surface`, `bubble_tensor`, `bubble_ward`, `polarization_limit`, `cut_representation` | Conditional | regulated Euclidean loop |
+| Charge-subtracted analytic photon line, absolute bounds, spectral insertion and unique nested limit | `complex_read`, `complex_ward`, `photon_continues`, `from_bubble`, `nested`, `shift_iff`, `electron_shift`, `muon_shift` | Conditional | one polarization insertion, no supplied pair spectrum or precomputed magnetic kernel |
 | Same two-loop polarization contribution in two representations at every positive mass ratio | `causal_lepton`, `causal_pair`, `folded_limit`, `insertion_iff` | Conditional | one polarization insertion |
 | Explicit heavy-lepton remainder and muon and tau contributions | `heavy_bound`, `muon_both`, `tau_prediction`, `muon_scale` | Conditional | one insertion and benchmark intervals |
 | Unique optimal momentum for one proportional bound on a vector spectrum | `best_bracket`, `unique_probe`, `spectral_probe`, `signed_counterexample` | Theorem and counterexample | positivity and finite reading |
@@ -1023,7 +1027,8 @@ the inverse fits and checks of the input ranges. It uses the standard library.
 
 Build the magnetic-moment paper with `tectonic paper/moment.tex`.
 Run `python3 -B scripts/check_moment.py` with NumPy and mpmath for separate checks
-of the spin projection, real-energy integrals, polarization tensor, mass dependence,
+of the spin projection, real-energy integrals with and without the analytic photon line,
+polarization tensor, mass dependence,
 polynomial certificate and moment enclosures. Lean does not call this script.
 
 Build the screening note with `tectonic paper/screening.tex`.
@@ -1102,6 +1107,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `Minkowski`, `FreeDirac` | Shared coordinates and metric, then an independent derivation of the free matrix equation |
 | `Vertex*`, `Schwinger`, `Magnetic*` | Magnetic projection, three propagators, one-loop response and comparisons |
 | `Euclidean*`, `Wick*`, `LoopCoordinates`, `Causal*`, `PauliVillars` | Four-ball integral, real-energy contour, ultraviolet subtraction, static limits and spectra |
+| `Dressed*` | Analytic continuation, complex Ward cancellation, interchanges with the real-energy vertex, and the nested two-loop calculation |
 | `Pair*`, `Electron*`, `Lepton*`, `Bubble*` | Two-body phase space, spectral and Euclidean polarization, exact two-loop term and heavy-lepton error |
 | `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, moment inequalities and leading hadronic term |
 | `STA`, `Finite`, `Rotor` | The spacetime algebra `Cl(1,3)`, the `sta_norm` tactic, a norm, rotors in the spin plane |

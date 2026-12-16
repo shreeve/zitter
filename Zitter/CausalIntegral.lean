@@ -104,4 +104,30 @@ theorem causal_limit (e2 : ℝ) :
   rw [amplitude, (rotate_triangle G hm hp hk ht hw hW hε).2]
   simp only [Function.comp_apply, neg_mul, neg_im, I_mul_im, mul_neg, neg_div]
 
+omit hw hW in
+/-- The integral over real spatial momenta of the absolute value after
+energy integration decays at least as fast as the inverse squared mass.
+The constant is independent of the causal regulator ε. -/
+theorem spatial_decay {b V : ℝ} (hb : 0 < b) (hV : 0 ≤ V) :
+    ∃ B ≥ (0 : ℝ), ∀ w : ℝ, b ≤ w → ∀ ε : ℝ, 0 < ε →
+      (∫ q, ‖realEnergy G m w (w+V) ε p k q‖) ≤ B / w := by
+  obtain ⟨B,hB,d⟩ := pv_mass_bound G hm ht hb hV
+  refine ⟨B,hB,?_⟩
+  intro w hw ε hε
+  have h := hb.trans_le hw
+  have j := le_add_of_nonneg_right (a := w) hV
+  have r := subtraction_int G hm ht h j ε
+  have e := realEnergy_eq G hm hp hk ht h j hε
+  simp only [e, norm_mul, norm_neg, norm_I, one_mul]
+  refine (spatial_norm p k (subtraction_meas G m w (w+V) ε p k) r).trans ?_
+  rw [integral_prod _ r.norm]
+  have c : Integrable (fun _ : Param => B/w) area := integrable_const _
+  have a : (∫ _ : Param, B/w ∂area) = B/w := by
+    rw [square_integral c]
+    simp
+  refine le_trans ?_ a.le
+  apply integral_mono_ae r.norm.integral_prod_left c
+  filter_upwards [in_square] with u hu
+  exact d w hw ε u hu
+
 end Zitter.Causal

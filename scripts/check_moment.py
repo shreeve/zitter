@@ -136,6 +136,70 @@ def contour_check():
         assert abs(rhs) > 1e-3
     print("Wick rotation: both real-energy integrals agree with the parameter calculation.")
 
+    # A second test inserts the charge-subtracted photon function before
+    # integrating real energy. Compare against integrating the pair density
+    # against the rotated triangles. Omit the same overall alpha/(3*pi)
+    # in both. The log is evaluated on the causal side of the cut.
+    def continued(z, mass):
+        h = mass*mass/z
+        s = np.sqrt(1-4*h)
+        log = np.log(-(1+s)**2/(4*h))
+        return (-5/3 - 4*h + (1+2*h)*s*log)/z
+
+    def test_fold(order, mass, epsilon, V):
+        nodes, weights = np.polynomial.legendre.leggauss(order)
+        # Use a separate quadrature on the whole real-energy axis. With
+        # E=tan(theta), the two endpoints correspond to infinite energies.
+        # Resolve both pair thresholds instead of relying on a regular
+        # energy grid to sample the narrow feature above threshold.
+        pair = np.sqrt(ell @ ell + 4*mass*mass + np.array([0.0, V]))
+        edges = np.arctan(np.unique(np.r_[-np.inf, -pair, -5, -3, -2, -1, 0, 1, 2, 3, 5,
+                                         pair, np.inf]))
+        mid = (edges[1:]+edges[:-1])/2
+        steps = np.diff(edges)/2
+        e = np.tan(mid[:, None] + steps[:, None]*nodes)
+        z = e*e - ell @ ell + epsilon*1j
+        den = ((e-p[0])**2-float(a)+epsilon*1j)*((e-k[0])**2-float(b)+epsilon*1j)
+        integrand = (p0 + e*(p1 + e*p2)) * (continued(z, mass) - continued(z-V, mass))
+        direct = steps @ ((integrand*(1+e*e)/den) @ weights)
+
+        # Adaptive spacing near r=1 for heavy spectral states.
+        u, wt = (nodes+1)/2, weights/2
+        rr = 1-u**3
+        xx, yy = rr[:, None]*u, rr[:, None]*(1-u)
+        center = xx*p[0] + yy*k[0]
+        base = np.sum((ell-xx[..., None]*p3-yy[..., None]*k3)**2, axis=2)
+        base = base+rr[:, None]**2*m*m-xx*yy*t-epsilon*1j
+        num = 3*(p0+center*(p1+center*p2))
+        left = 6*rr*u**2*wt
+        folded = 0j
+        for y, dy in zip(u, wt):
+            v = 1-y*y
+            den = y*y*(2-y*y)
+            mass2 = 4*mass*mass/den
+            low = base+u[:, None]**3*mass2
+            high = low+u[:, None]**3*V
+            diff = num*(low**-2.5-high**-2.5)-p2*(low**-1.5-high**-1.5)
+            folded += 2*y*dy*v*v*(3-v*v)/den * (left @ diff @ wt)
+        return direct, -1j*np.pi/8*folded
+
+    for mass, eps, V in ((0.45, 0.63, 2.5), (1.4, 0.31, 4.1)):
+        for re in (-3.0, 0, 4*mass*mass, 9*mass*mass):
+            z = mp.mpc(re, eps)
+            edge = mp.mpf('0.25')
+            if re > 4*mass*mass:
+                edge = (1-mp.sqrt(1-4*mass**2/re))/2
+            log = mp.quad(lambda v: 6*v*(1-v)*mp.log(1-z*v*(1-v)/mass**2),
+                          [0, edge, 0.5, 1-edge, 1])/z
+            np.testing.assert_allclose(continued(complex(z), mass), complex(log),
+                                       rtol=2e-11, atol=1e-12)
+        direct, folded = test_fold(96, mass, eps, V)
+        check = test_fold(64, mass, eps, V)
+        np.testing.assert_allclose(direct, folded, rtol=2e-10, atol=1e-11)
+        np.testing.assert_allclose(check, [direct, folded], rtol=2e-10, atol=1e-11)
+        assert abs(direct) > 1e-4
+    print("Nested insertion: the continued complex logarithm and spectral fold agree.")
+
 
 def bubble_check():
     """Direct 4x4 traces for all tensor entries, including the cutoff surface term."""

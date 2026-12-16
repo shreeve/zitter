@@ -15,8 +15,11 @@ cancellation and the order of epsilon, mass and static limits.
 2. Recompute the crossed spin sum, two-body density and logarithm cut.
 Independently integrate the twice-subtracted Euclidean fermion loop.
 Check transversality and the zero-momentum charge subtraction. Trace
-the inputs of Zitter.Polarization.insertion_iff. Which steps still
-depend on the QED rules? Does the manuscript overstate the scope?
+the inputs of Zitter.Dressed.IsShift and Zitter.Dressed.shift_iff.
+Can one derive the spectral representation from the specified analytic
+continuation? Test the absolute bounds at high spectral masses, then
+compare with Zitter.Polarization.insertion_iff. Which steps still depend
+on physical input? Does the manuscript overstate the scope?
 
 3. For d=(m/M)^2, reproduce the equal-mass polarization coefficient
 and try to break the signed remainder bound on 0<d<=1/4. Compare
@@ -36,4 +39,4 @@ Give a verdict and the smallest counterexample or correction for
 each failed claim. Identify any earlier equivalent results and
 separate familiar physics from genuinely useful formal verification.
 If possible run the build, axiom audit, name check and numerical
-cross-check described in section 14. State which checks you executed.
+cross-check described in section 16. State which checks you executed.

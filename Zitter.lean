@@ -676,3 +676,13 @@ import Zitter.BubbleFubini
 import Zitter.BubbleTensor
 import Zitter.BubbleCharge
 import Zitter.BubbleInsertion
+import Zitter.DressedDomain
+import Zitter.DressedAnalytic
+import Zitter.DressedEnergy
+import Zitter.DressedPoles
+import Zitter.DressedExchange
+import Zitter.DressedFubini
+import Zitter.DressedLimit
+import Zitter.DressedLepton
+import Zitter.DressedMoment
+import Zitter.DressedWard
