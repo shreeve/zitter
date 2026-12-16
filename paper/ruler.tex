@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\fm}{\,\mathrm{fm}}
+\newcommand{\ko}{\mathcal K}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title{What fixes an electron length?\\[3pt]
+\large Positronium clocks and the cost of a charged-lepton mass pattern}
+\author{Working note \quad $\cdot$ \quad Lean 4 formalization}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two positronium intervals recover a length close to half the reduced
+Compton wavelength without inserting the electron mass or fine-structure
+constant in the inversion. A third rate tests the approximation.
+Separately, we study the shape of the charged-lepton spectrum in the
+three square roots of mass. A permutation-invariant polynomial needs
+degree at least six to select three distinct positive entries by a
+strict local minimum. For homogeneous sextics we find the smallest
+possible maximum absolute integer coefficient on specified comparison
+windows. In the tighter window this minimum is 3343 on the exact
+Koide circle and 14 with the spread allowed to vary. These are
+conditional tests. None supplies an absolute scale from the equations.
+\end{abstract}
+
+\section{What is being calibrated?}
+
+In energy units $E_e=m_ec^2$, the length and its reference value are
+\[
+ r_0=\frac{\hbar c}{2E_e}=\frac{c}{4\pi F},
+ \qquad F=\frac{E_e}{h},\qquad r_0^{\rm ref}=193.07963372(6)\fm .
+\]
+The reference uses CODATA 2022 \cite{codata}. A femtometer is
+$10^{-15}\,\mathrm m$. This is a unit of length. It need not be an
+orbit or a geometric electron radius. For example the axial spread
+bound in the companion Maxwell--Dirac paper \cite{self} gives
+\[
+ \sigma_z\ \ge\ r_0\sqrt{2[s+(1-s)\log(1-s)]}
+\]
+for net spin fraction $s$ along $z$ under its timing and integrability
+conditions. The reference length makes the bounds $106.96\fm$ at
+$s=1/2$ and $273.06\fm$ at $s=1$. Full alignment over a positive
+duration is excluded for a finite massive charged wave sourcing its
+own field under the $C^2$ assumptions of \cite{self}.
+
+There is also an exact length reading in the electrostatic sheets
+of \cite{self}. The steepest absolute slope of log number density
+along their axis is $1/r_0$ (\lean{axial_sheet_ruler}). Constant
+detector gain drops out. These sheets extend forever sideways and
+exist at every positive mass. The reading needs calibrated distances.
+
+\medskip
+\noindent\textbf{A test for hidden scales.}
+Rescale all frequencies by a common factor. Any expression built
+only from their ratios stays fixed, while a length read from a
+frequency must change inversely. The classical normalized
+Maxwell--Dirac dilation in \cite{self} is a separate result about the
+field equations. The spectroscopy and mass patterns below are extra
+inputs, independent of Hestenes' postulates.
+
+\newpage
+\section{Two frequencies and a separate lifetime}
+
+Use the positronium triplet $1S$--$2S$ interval $f$ and the ground
+hyperfine interval $g$ in cycles per second. The inverse triplet
+lifetime $d$ is a rate in $\mathrm{s}^{-1}$. With $a=\alpha$ the bound-state
+QED inputs \cite{cmy,pst} are written
+\begin{equation}\label{spectral}
+ f=\tfrac{3}{16} F a^2 U,\qquad
+ g=\tfrac{7}{12} F a^4 V,\qquad
+ d=\tfrac49(\pi^2-9) F a^6 W .
+\end{equation}
+The last coefficient includes the conversion from angular frequency.
+At leading order $U=V=W=1$. Every positive pair $f,g$ fits, since
+\[
+ a^2=\frac{9g}{28f},\quad F=\frac{448 f^2}{27 g},\quad
+ r_0=\frac{27cg}{1792\pi f^2}.
+\]
+The third reading can fail. For arbitrary positive $U,V$,
+\begin{equation}\label{triple}
+ \frac{27cg}{1792\pi f^2}=r_0\frac{V}{U^2},\qquad
+ \frac{fd}{g^2}=\frac{12(\pi^2-9)}{49}\frac{UW}{V^2}.
+\end{equation}
+In the leading model, the latter equality is necessary and sufficient
+for a positive pair to fit the third rate too. Already
+$0<f\le1.233608\cdot10^{15}$, $g\ge203.0\cdot10^9$ and
+$d\le7.044\cdot10^6$ imply $fd/g^2<0.211$. The leading constant exceeds
+$0.211$. These deliberately loose margins bracket the measurements.
+
+\paragraph{Numerical test.}
+Use $f=1\,233\,607\,210.5\pm49.6$ MHz \cite{optical} and the
+direct millimeter-wave result
+$g=203.39^{+0.15}_{-0.14}\pm0.11$ GHz \cite{hfs}. Solve $g/f$ for
+$a$ in $0<a\le0.1$, then recover $F$ from $f$. Compare $d$ only
+afterwards with the combined experimental value
+$7.0401(7)\,\mu\mathrm{s}^{-1}$ \cite{rate}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Relative order & $1/a$ & $r_0$ (fm) & Input corners (fm) &
+$d$ ($\mu\mathrm{s}^{-1}$)\\
+\midrule
+Leading &137.3667&192.164&191.996--192.340&7.14150\\
+Through $a$ &137.0284&193.114&192.945--193.291&7.03995\\
+Through $a^2$ &137.0369&193.077&192.908--193.254&7.03978\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four corners vary $f,g$ by their stated errors, combining the
+two errors on $g$ in quadrature for each side. At the last order
+the resulting rate range is $7.0275$--$7.0526\,\mu\mathrm{s}^{-1}$.
+The digits show the change with truncation. The ranges omit theory
+uncertainty and carry no joint confidence level. Published frequencies
+include apparatus and model corrections, including reduced-mass inputs
+in the optical analysis. We make no claim of statistical independence
+from all electron data. A calibrated clock is essential.
+
+\newpage
+\section{What changed between the three rows?}
+At first relative order take $U=1$, $V=1-ka$ and
+$W=1-10.286606\,a/\pi$, with
+$k=12(8/9+\log(2)/2)/(7\pi)$.
+The inverse requires $a^2(1-ka)=9g/(28f)$. For $k>0$ the left side
+is strictly increasing up to $a=2/(3k)$, where its value is
+$4/(27k^2)$. Each positive reading up to this maximum has exactly
+one solution on that branch. Extending the truncated formula beyond
+its range of use would be ambiguous. For instance $a=3/(7k)$ and
+$a=6/(7k)$ give the same positive reading.
+
+At second relative order add the following terms to $U,V,W$,
+respectively, using \cite[eqs.~(91)--(93)]{cmy} and
+\cite[p.~2]{pst}.
+\begin{align*}
+ \Delta U&=-\frac{719}{576}a^2,\\
+ \Delta V&=\frac{12a^2}{7}\bigg[-\frac5{24}\log a+
+  \frac{1367}{648\pi^2}-\frac{4297}{3456}
+  +\left(\frac{221}{144}+\frac{1}{2\pi^2}\right)\log2
+  -\frac{53\zeta(3)}{32\pi^2}+\frac58-\frac{85}{96}\bigg],\\
+ \Delta W&=a^2\bigg[\frac{44.52+0.19}{\pi^2}+\frac{\log a}{3}\bigg].
+\end{align*}
+For $\Delta U$, subtract the $n=1$ triplet shift from the $n=2$ shift,
+including a quarter of the hyperfine interval. The coefficient of
+$Fa^4$ is $-719/3072$. In $\Delta W$ the term $0.19$ accounts for the
+five-photon channel. We use the quoted expansion for a reproducible
+truncation comparison, with no fit of these coefficients.
+
+\section{Can the other two leptons supply the ruler?}
+Write $v=\sqrt{m_\mu/m_e}$, $w=\sqrt{m_\tau/m_e}$ and $R=v^2$.
+Koide's empirical condition \cite{koide,phase} reads
+\begin{equation}\label{koide}
+ 3(1+v^2+w^2)=2(1+v+w)^2 .
+\end{equation}
+For $1<v<w$ it is equivalent to
+$w=2(1+v)+\sqrt{3(1+4v+v^2)}$. The smaller root falls below $v$.
+Use the ratio $R=206.7682827(46)$ \cite{codata} and
+$E_\tau=1776.93\pm0.09$ MeV \cite{pdg}. Then
+\[
+ E_e=E_\tau/w^2\simeq0.5109877\ \mathrm{MeV},\qquad
+ r_0=\hbar c\,w^2/(2E_\tau)\simeq193.0839\fm .
+\]
+Input corners give $193.0741$--$193.0937\fm$ assuming
+\eqref{koide} exactly. The ratio contains electron information. The
+tau supplies the units. Using the tabulated muon mass in MeV as an
+independent anchor would hide its dependence on the electron \cite{pdg}.
+
+\newpage
+\section{Which part of the pattern is restrictive?}
+
+Take the three positive square roots of masses in common units. A
+cyclic parametrization \cite{phase} writes them, up to a common
+positive factor, as
+\[
+ (x,y,z)=(2-A-B,\ 2-A+B,\ 2+2A),\qquad
+ A=\sqrt2\cos\theta,\quad B=\sqrt6\sin\theta .
+\]
+Their sum is 6 and their squared norm is 24. Thus every phase satisfies
+the quadratic relation. Imposing $\theta=2/9$ radians as well yields
+\[
+ 206.7703159 < y^2/x^2 < 206.7703161.
+\]
+The gap to $R$ is about 442 quoted standard uncertainties. No common
+mass multiplier changes this. Even using $206.76825\le R\le206.76831$,
+the ratio needs a relative decrease between 9.7 and 10 parts per million.
+Only the conjunction of the two exact choices is excluded. The exact
+bound uses the Taylor estimate for $\sin(1/288)$, repeated angle
+doubling, and rational enclosures for the resulting squares.
+
+\section{Can a symmetric potential pick a phase?}
+
+Use the three square roots themselves as variables. Write
+$S=x+y+z$, $P=xy+yz+zx$, $r=xyz$. Holding $S,P$ fixed holds
+the spread fixed since $x^2+y^2+z^2=S^2-2P$. The Koide circle has
+$6P=S^2$. By selection we mean a strict local minimum along the
+circle, with $0<x<y<z$. This deliberately narrow test does not address
+the dynamics of a matrix field or additional flavor variables.
+
+\begin{theorem}\label{degree}
+A real permutation-invariant polynomial of total degree at most five
+cannot select such a triple. At a local minimum it is constant over the
+entire real level set of $S,P$. Degree six suffices for any prescribed
+positive ordered triple.
+\end{theorem}
+\begin{proof}
+In elementary symmetric variables the weights are $1,2,3$. Below
+degree six the product $r$ enters at most linearly, as in the
+half-degree argument \cite{riener}. Lean proves the reduction directly
+by summing monomials over the six permutations. If the first entry is
+changed to $t$, solve for the two other entries from their sum $S-t$
+and product $P-t(S-t)$. Their discriminant at $t=x$ is $(y-z)^2>0$.
+The change in $r$ is exactly $(t-x)(t-y)(t-z)$, with nonzero derivative
+at $x$. An affine function with a local minimum here must be constant.
+Conversely, for prescribed invariants $S_0,Q_0,r_*$ minimize
+\[
+ (S-S_0)^2+(x^2+y^2+z^2-Q_0)^2+(r-r_*)^2 .
+\]
+At zero the entries are the ordered roots of the cubic with these
+invariants. This construction inserts the desired spectrum.
+\end{proof}
+
+\newpage
+\section{An exact test of integer coefficients}
+
+Restrict to homogeneous symmetric sextics. Let $(a,b,c,d,e,f,g)$ be the
+integer coefficients on the seven exponent patterns
+$(600,510,420,411,330,321,222)$, each distinct monomial counted once.
+For example $b$ multiplies $x^5y+x^5z+y^5x+y^5z+z^5x+z^5y$.
+We allow a common positive scale. Define the height $H$ as the largest
+absolute coefficient in this ordinary monomial basis. It can change
+under a change of variables. Write
+\[
+ \delta=6P/S^2-1,\quad X=12r/S^3,\qquad
+ \begin{aligned}
+ L&=24a+b-8c+3d-3e+f,\\
+ B&=-12a+7b+4c-3d-3e+f,\\
+ N&=3a-3b-3c+3d+3e-3f+g .
+ \end{aligned}
+\]
+At fixed $S,P$, direct expansion leaves, up to an additive constant,
+$S^3(L+B\delta)r/6+Nr^2$. The local coordinate argument in
+Theorem~\ref{degree} makes strict selection equivalent to
+\begin{equation}\label{vertex}
+ N>0,\qquad L+B\delta+NX=0 .
+\end{equation}
+This selects only the remaining angle. Neither the spread nor the
+absolute scale has been minimized by this test.
+
+\begin{theorem}\label{height}
+Set $x=1,y=v,z=w$. Let the broad and tight windows for $R=v^2$ be
+$[206.76825,206.76831]$ and $[206.7682781,206.7682873]$. Within each
+window minimize $H$ over the allowed ordered triples and integer
+coefficient vectors satisfying \eqref{vertex}. The minima are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Restriction & Broad & Tight\\
+\midrule
+Exact Koide relation $\delta=0$ & 1151 & 3343\\
+$58.9676\le w\le58.9708$ without fixing $\delta$ & 14 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\noindent
+The tight window uses the quoted uncertainty on $R$. The separate
+$w$ interval rounds outwards from the tau bracket using the reference
+electron mass. It deliberately reintroduces the known mass to test
+sensitivity. All windows are deterministic.
+
+\begin{proof}
+Under \eqref{koide}, put $u=1/S$. Then
+$X=2u-12u^2+12u^3$. The ordered root from \eqref{koide} and rational
+bounds for the square roots give
+\[
+ \frac{392}{15833}<X<\frac{41}{1656}\quad\text{(broad)},\qquad
+ \frac{825}{33322}<X<\frac{433}{17489}\quad\text{(tight)} .
+\]
+In each case the endpoints $i/j,k/l$ obey $jk-il=1$. Since $X=-L/N$,
+the two integers $-jL-iN$ and $kN+lL$ are positive. Multiplying them
+by $l$ and $j$ and adding gives $N\ge j+l$.
+
+\newpage
+Thus $(N,-L)$ is componentwise at least $(17489,433)$ or
+$(50811,1258)$, respectively. The coefficient $a$ cancels in
+\[
+ 8N-L=-25b-16c+21d+27e-25f+8g\le122H .
+\]
+Rounding up gives the two lower bounds. For attainability, the first
+two rows below realize the mediants exactly. The intermediate value
+theorem brackets the corresponding $v$ in
+$[14.37943845,14.37944050]$ and $[14.379439424,14.37943974]$.
+
+For the relaxed test even the broad window implies
+$-11\cdot10^{-6}\le\delta\le24\cdot10^{-6}$ and
+$0.024756\le X\le0.024762$. If $H\le13$, direct expansion gives
+\[
+ 8N-L\le1586,\qquad |2B+L|\le390,\qquad 3B+L+4N\le468.
+\]
+Combining these bounds with \eqref{vertex} gives $|B|\le198$.
+For example, at $B\ge0$ use $L\le390-2B$ and
+$N\le(1586+L)/8$ to bound the left side from above. At $B\le0$
+use $L\ge-390-2B$ and $NX>0$ to bound it from below. It follows that
+\[
+ 24756N-4752\le-10^6 L\le24762N+4752 .
+\]
+Together with $8N-L\le1586$ and $N>0$ this leaves only
+$L=-3,N=121$ by checking the six integers $-5\le L\le0$.
+The third constraint forces $B<0$, so
+$B\delta\le198\cdot 11\cdot10^{-6}$, too small for \eqref{vertex}.
+
+The last row below has $(L,B,N)=(-5,-203,202)$. With
+$v=14.379439582$, the left side of \eqref{vertex} changes sign
+between $w=58.969221$ and $58.969229$. Both brackets on $R$ hold.
+Continuity gives a strict minimum on the corresponding circle.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Construction & $a$ & $b$ & $c$ & $d$ & $e$ & $f$ & $g$\\
+\midrule
+Exact, broad &$-305$&$-1151$&$-1149$&1150&1151&$-1151$&1148\\
+Exact, tight &$-888$&$-3342$&$-3342$&3343&3342&$-3343$&3339\\
+Relaxed &$-3$&$-14$&$-13$&11&14&$-14$&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are fitted examples. The first misses the measured central
+ratio by $5.68$ standard uncertainties, the second by $0.81$. The last needs
+$\delta\simeq6.268\cdot10^{-6}$. A small departure from an empirical
+equality has changed the integer problem substantially. A physical
+explanation would still have to supply the coefficients, explain the
+spread and set an absolute scale. The cutoff does not apply to general
+real coefficients or other choices of the fields.
+
+\newpage
+\section{What the checks establish}
+
+All declarations below are in \texttt{Zitter.Spectroscopy}. Lean checks
+algebra and inequalities conditional on their displayed inputs. It
+does not derive the QED coefficients, Koide's equality or the choice
+of scalar potential.
+\begin{itemize}\small\raggedright\setlength{\itemsep}{2pt}
+\item The two-line inverse and lifetime test use
+\lean{spectral_ruler}, \lean{spectral_pair_exists}, \lean{spectral_triple_iff},
+\lean{spectral_leading_excluded}, \lean{spectral_corrections},
+\lean{spectral_rescaling}, \lean{hyperfine_inverse},
+\lean{hyperfine_ruler}, \lean{hyperfine_two_roots}.
+\item The family and phase tests use
+\lean{koide_heaviest}, \lean{koide_ruler}, \lean{koide_phase_family},
+\lean{fixed_phase_ratio}, \lean{fixed_phase_shift}.
+\item The degree threshold follows from
+\lean{symmetric_five}, \lean{triple_variation}, \lean{symmetric_flat},
+\lean{symmetric_competitor}, \lean{sextic_selection}.
+\item The height bounds and witnesses use
+\lean{shape_minimum_iff}, \lean{family_vertex_general},
+\lean{sextic_coefficient_bound}, \lean{sextic_coefficient_attained},
+\lean{tight_coefficient_bound}, \lean{tight_coefficient_attained},
+\lean{relaxed_coefficient_bound}, \lean{relaxed_coefficient_attained}.
+\end{itemize}
+The numerical tables and sensitivity checks are reproduced separately by
+\path{scripts/check_spectral_ruler.py} and \path{scripts/check_lepton_ruler.py}
+with Python 3. The latter evaluates the ordinary monomials independently
+of their reduction, including exact rational checks.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{codata} CODATA recommended values of the fundamental physical
+constants (2022), \href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}
+{Rev. Mod. Phys. \textbf{97}, 025002 (2025)}.
+\bibitem{self} \emph{Energy, size and magnetic moment of classical Maxwell--Dirac
+waves}, companion working draft, sections on scaling and axial measurements
+in \href{https://github.com/shreeve/zitter}{the zitter repository}.
+\bibitem{cmy} A. Czarnecki, K. Melnikov and A. Yelkhovsky,
+Positronium $S$-state spectrum, Phys. Rev. A \textbf{59}, 4316 (1999),
+\href{https://arxiv.org/pdf/hep-ph/9901394}{hep-ph/9901394}.
+\bibitem{pst} J. Pestieau, C. Smith and S. Trine,
+Positronium decay, gauge invariance and analyticity,
+\href{https://arxiv.org/pdf/hep-ph/0105034}{hep-ph/0105034}.
+\bibitem{optical} M. W. Heiss et al., Triplet positronium $1S$--$2S$
+measurement, \href{https://arxiv.org/pdf/2407.02443}{arXiv:2407.02443}, eq.~(13).
+\bibitem{hfs} A. Miyazaki et al., First millimeter-wave spectroscopy of
+ground-state positronium, \href{https://doi.org/10.1093/ptep/ptu181}
+{Prog. Theor. Exp. Phys. \textbf{2015}, 011C01}.
+\bibitem{rate} Y. Kataoka, S. Asai and T. Kobayashi, Orthopositronium
+decay-rate test, \href{https://arxiv.org/pdf/0809.1594}{arXiv:0809.1594}.
+\bibitem{koide} Y. Koide, Charged lepton mass spectrum and a scalar potential
+model, \href{https://arxiv.org/pdf/1004.0580}{arXiv:1004.0580}.
+\bibitem{phase} P. \.Zenczykowski, Koide's $Z_3$-symmetric parametrization,
+quark masses and mixings, \href{https://arxiv.org/pdf/1301.4143}{arXiv:1301.4143},
+eqs.~(1)--(8).
+\bibitem{pdg} Particle Data Group, 2026 listings for the
+\href{https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf}{muon} and
+\href{https://pdg.lbl.gov/2026/listings/rpp2026-list-tau.pdf}{tau}, p.~1.
+\bibitem{riener} C. Riener, On the degree and half degree principle for
+symmetric polynomials, \href{https://arxiv.org/pdf/1001.4464}{arXiv:1001.4464},
+following V. Timofte.
+\end{thebibliography}
+\end{document}

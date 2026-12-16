@@ -205,7 +205,9 @@ radiation formula, the classical moment $\frac e2\, r\wedge\dot r$ of a point ch
 $\frac12\int x\times j$ of a current, and Dirac's Darwin coefficient. They are hypotheses or
 definitions in the Lean source, never axioms. P1--P5 are stated by Hestenes
 in~\cite{Hestenes1990,Hestenes2010,Hestenes2025}; Table~\ref{tab:results} lists, for each main
-result, which postulates and inputs it uses.
+result, which postulates and inputs it uses. A separate self-field
+comparison below uses sourced Maxwell equations for a commuting Dirac
+wave and specifies its own isolation and regularity conditions.
 
 P1 and P5 are the physical core of the model: they turn a property of a field into the motion
 of a particle. P2 and P3 fix the clock, and P4 says how the clock and the charge respond to a
@@ -552,6 +554,405 @@ flow for two specified unit-normalized Breit amplitudes
 (\lean{spinor_circle}, \lean{no_common_flow}). Neither test constrains an
 arbitrary quantum current.
 
+\paragraph{A wave coupled to its own field.}
+Could the electromagnetic field set the scale? In rationalized units
+$\hbar=c=1$, couple a single commuting spinor minimally to its own
+Lorenz-gauge Maxwell potential, with no external field. For every
+$\lambda>0$, the replacements
+\[
+ \psi(X)\mapsto\lambda^{3/2}\psi(\lambda X),\qquad
+ A(X)\mapsto\lambda A(\lambda X),\qquad m\mapsto\lambda m
+\]
+preserve both field equations and unit spatial normalization
+(\lean{coupled_mass_not_unique}). This works even for time-dependent
+fields. Even specifying the complete history of both fields in
+units of $m$ leaves either no solution or a solution at every
+positive mass (\lean{profile_mass_not_unique}).
+
+The companion study \emph{Energy, size and magnetic moment of classical
+Maxwell--Dirac waves} derives the conservation law and trace of the
+total stress-energy directly from the two coupled equations
+(\lean{coupled_conserved}, \lean{coupled_trace}). Take $C^2$ fields
+with integrable stress-energy and derivatives as specified there.
+Write $\mathcal E$ for the conserved signed total energy. Under
+dilation it acquires a factor $\lambda$ and the current dipole a
+factor $1/\lambda$. Spin and both moment ratios in magnetons are
+unchanged (\lean{dilate_spin_integral}, \lean{dilate_magnetons}).
+Using $|\mathcal E|>0$ as the mass scale leaves the same freedom,
+even at fixed $m/|\mathcal E|$ (\lean{energy_scale_not_unique}).
+Given one normalized shape and an independently specified inverse
+length $k>0$, a single weighted charge reading
+$\int\psi^\dagger\psi/(1+k^2|\mathbf x|^2)\,\dd^3x$ at time zero
+strictly between zero and one fixes the dilation
+(\lean{one_ruler_selects_scale}).
+
+If the total momentum density returns once, zero bare mass or a
+current lightlike almost everywhere forces zero signed total energy
+(\lean{massless_recurrent}, \lean{null_recurrent}). For nonzero
+charge, positive mass and unit normalization, the magnitude of this
+energy is strictly below $m$ (\lean{recurrent_strict}).
+
+Even without a return, suppose a fixed integrable spatial envelope
+bounds the momentum density and diagonal stresses at all forward
+times (\lean{uniform_envelope}). Then zero bare mass still implies
+zero total energy (\lean{massless_confined}). If one identifies the
+energy magnitude with the bare mass $m>0$, the long-time average
+fraction of charge moving above any fixed positive speed tends to
+zero (\lean{confined_rest}, \lean{fast_charge_vanishes}).
+These bounds distinguish a fast streamline from a persistent
+circulation of a finite share of the charge.
+
+A slow core also has an energy cost. At any time, a portion of
+electric charge $Q$ inside a ball of radius $R$ requires at least
+$Q^2/(8\pi R)$ of field energy. The estimate holds for the average
+charge in a moving ball and the average field energy
+(\lean{moving_ball_charge}). At $R=1/(2m)$, retaining half the
+charge costs at least $am/4$ with $a=q^2/(4\pi)$
+(\lean{zitter_field_cost}). The matter contribution can be negative.
+
+One initial reading also gives a test for an unknown shape.
+At unit normalization the field energy on any slice with finite
+field energy is at least $kq^2U^2/\pi^2$, where $U$ is its
+weighted reading (\lean{weighted_gauss}). The spatial current
+limits how fast this reading can change (\lean{ruler_transport}).
+Suppose $m>0$, the initial reading is at least $1/2$, momentum
+density returns at $\tau>0$ and the mean squared spatial Dirac
+action is at most $m^2$ over this interval. Then
+\[
+ m^2\geq\mathcal E^2+
+ \left[\frac{q^2}{9\pi^2(k^{-1}+4\tau)}\right]^2
+\]
+(\lean{ruler_mass_lower}). With $k=2m$, $m\tau\leq\pi$ and
+$a\geq1/138$ the sharper transport estimate gives
+$1-|\mathcal E|/m>9\cdot10^{-6}$ (\lean{half_reading_gap}).
+This tests a specified size and time. The reading is a weighted
+average at the initial time, distinct from the mean charge in a
+moving ball. The finite-time extension treats either energy sign
+and includes the change of the spatial moment of momentum when
+there is no exact return (\lean{ruler_growth},
+\lean{ruler_virial_bound}, \lean{recurrent_log_gap}).
+
+A separate bound measures the cost of a narrow wave even when
+a magnetic field reduces its spatial Dirac action. Let $R$ bound
+the time average of the rms charge radius about freely chosen
+centers. Write $\Omega^2$ for the time average of
+$\int |p_0\psi|^2$ with the covariant momentum. At $a\leq1/137$
+a return requires $R^2(\Omega^2-m^2)>1.1966$. Thus $R\leq1/(2m)$
+would require $\Omega>2.405m$, with no assumed upper bound on the
+spatial action (\lean{kinetic_time_square},
+\lean{recurrent_time_radius}, \lean{recurrent_size_cost},
+\lean{recurrent_zitter_rate}). Without return, the same size and
+$\Omega\leq2m$ imply $\mathcal E>1.94m$
+(\lean{compact_clock_floor}). The rate $\Omega$ need not equal
+the frequency of an oscillating current. With the preceding
+action ceiling and deadline $m\tau\leq\pi$, a return at
+$a\leq1/137$ and an initial half-reading at $k=2m$ give a
+fractional energy deficit over $1/400$. An initial rms radius
+at most $1/(2m)$ gives over $23/1000$
+(\lean{slice_uncertainty}, \lean{slice_moment},
+\lean{recurrent_uncertainty}, \lean{initial_half_cost},
+\lean{initial_radius_cost}).
+
+A calibrated history does determine the input mass. In the
+complex column formulation the time average of
+$\int\operatorname{Re}((\beta\psi)^\dagger p_0\psi)$ equals $m$
+by the displacement divergence (\lean{kinetic_mass_reading}).
+For a normalized charged wave, constant kinetic rates $c\pm d$
+in the two rest projections would force the density times the
+electric field to have zero divergence, incompatible with Gauss's
+law (\lean{clock_commutator}, \lean{gauss_rigidity},
+\lean{no_fixed_rates}). This makes the projected kinetic variance
+bound strict (\lean{mean_scalar_strict},
+\lean{field_variance_strict}). With the preceding return and
+regularity hypotheses, mean field energy $F$ and
+$W_\pm=\sqrt{(\Omega\pm|\mathcal E|)^2-F^2}$, one obtains
+$0<W_-$ and $W_+-W_-<2m<W_++W_-$
+(\lean{recurrent_mass_interval}). The signed gap of the two
+projected mean rates equals $2m$ only at zero total energy
+(\lean{returning_beta_rates}). No absolute scale is supplied by
+these relations.
+
+The rate difference itself is subject to a stronger test.
+Let $c$ now vary arbitrarily in space and time. For any real
+mass, nonzero charge parameter and $C^2$ coupled fields, the
+law $p_0\psi=c\psi+d\beta\psi$ with one constant $d\ne0$ on
+all space for $0<t<\tau$ forces vacuum if the density is
+integrable at any one time in $[0,\tau]$. Here $\tau>0$ can
+be arbitrarily short. Gauss's law forces orthogonality of the
+two halves (\lean{relative_clock_orthogonal}). Their product
+of squared norms then comes locally from a free spatial Dirac
+wave wherever both halves are present (\lean{clock_free_patch}).
+A subharmonicity argument rules this out at finite charge
+(\lean{free_density_laplacian}, \lean{no_integrable_root},
+\lean{relative_clock_vacuum}, \lean{no_relative_clock}).
+
+Equivalently the entire local density matrix
+$D=\psi\psi^\dagger$ cannot obey $\mathrm{i}\partial_t D
+=d[\beta,D]$ for such a charged wave. Two entries at suitably
+chosen events jointly exclude every $d\ne0$
+(\lean{no_density_matrix_clock}, \lean{two_clock_readings}).
+The free pair above passes at $d=m$ and has infinite spatial
+norm (\lean{paired_rest_clock}, \lean{paired_readout}). A smooth
+envelope preserves this rate and can normalize a trial wave
+(\lean{normalized_clock_trial}). A $2m$ frequency in just one
+observable remains possible under this test. The companion
+paper gives the full argument.
+
+A prescribed real potential gives another way to read the mass.
+For a $C^2$ Dirac wave with integrable density on one slice,
+suppose $\mathrm{i}\partial_t D=d[\beta,D]$ with constant
+$d\ne0$ on all space for $0<t<\tau$. If the commutator is
+nonzero even once there, then $m=d$ (\lean{readout_mass}).
+The squared speed must vary somewhere at angular frequency
+$4|m|$ (\lean{clock_current_square}, \lean{clock_speed_varies}).
+
+A normalized pair of copies of the Loss--Yau magnetic zero
+mode at opposite rates solves Dirac, with current reversing
+along the field. One copy gives zero on both sides of the
+readout. The pair fails Gauss's law everywhere
+(\lean{lossClock_dirac}, \lean{lossClock_readout},
+\lean{silent_loss_mode}, \lean{lossClock_gauss}).
+Its peak axial dipole in bare magnetons is $m\ell$ for
+$m>0$ and field length $\ell$. Multiplying by field energy
+in units of $m$ gives the helicity $9\pi^2/q^2>968$ for
+$0<q^2/(4\pi)\leq1/137$ (\lean{hopf_dipole},
+\lean{loss_clock_helicity}, \lean{loss_peak_cost}).
+
+Scaling this potential by $g/3$ gives nonzero square-integrable
+spatial zero modes precisely for $|g|=3+2k$, $k=0,1,\ldots$, at any mass
+(\lean{hopf_slice_spectrum}, \lean{hopf_spectrum}).
+For normalized pairs, the absolute axial dipole integral in
+current units times field energy is at most the helicity.
+Equality holds exactly for equal or opposite halves
+throughout the slice (\lean{hopf_helicity_sharp}).
+For positive $g$ the modes are pairs of degree-$k$ homogeneous
+forms. A uniform unit sphere at one time forces radial
+density, possible only at $|g|=3,5$ for nonzero modes.
+Four signed speeds distinguish them
+(\lean{hopf_pair_classification}, \lean{radial_shell_iff},
+\lean{hopf_round_spectrum}, \lean{round_scatter}).
+At $g=5$ the axial dipole can vanish identically with local
+signed speed $-\cos(2mt)$. For unitary pairs three readings
+determine the current and have dot product $\cos(2m\Delta t)$
+across times (\lean{hidden_clock}, \lean{unitary_spatial_current},
+\lean{unitary_correlation}).
+
+In this family the velocity $\mathbf j/\rho$ admits no
+lightlike segment at $m>0$. From a flash ($\rho>0$ and
+$|\mathbf j|=\rho$) to the first stop it covers $1/(2m)$
+along the line, one radian on a loop of that radius. A
+massless example follows the unit lightlike helix
+(\lean{hopf_no_zitterPos}, \lean{hopf_spatial_ruler},
+\lean{hopf_matched_radius}, \lean{massless_equator}).
+Tangency isolates massive flashes. A calibrated fixed probe
+recovers $m$ as the limit of $\sqrt{1-v^2}/(2|\Delta t|)$,
+$v=|\mathbf j|/\rho$ (\lean{hopf_current_isolated},
+\lean{light_speed_mass}).
+
+Flashes can trace horizontal circles centered on the axis.
+With a round shell and positive rotation this forces
+$|g|=5$, angular rate $2m$ and $(r-\sqrt2)^2+h^2=1$ in
+field units. At unit pattern speed $2mr=1$, giving an
+interval of masses as height $h$ varies. The squared cosine
+with the current is $1/2$ (\lean{round_mass_interval},
+\lean{round_level_angle}).
+
+With a round shell, any differentiable path of flashes for
+all time at speed at most $V$ requires $2m\leq(1+\sqrt2)V$.
+Equality forces the inner equator. Sliding realizes every
+allowed constant speed (\lean{round_track_bound},
+\lean{round_track_light}). Without roundness all positive
+masses and speeds occur in the higher modes
+(\lean{hopf_track_spectrum}). Two flashes in the normalized
+round family at $|g|=5$ give $|\cos(2m\Delta t)|$ from
+their positions (\lean{round_flash_correlation}).
+
+One uniform shell also gives a local test. Let $v_\perp$ be
+the speed of a sampling point across the prescribed magnetic
+field. Flashes accumulating at a time of differentiability
+force $|q\mathbf B|v_\perp^2=5m^2$ at that event at any field
+length (\lean{mass_from_local_field}). The field supplies
+the dimensionful input. One isolated reading can agree at
+different masses (\lean{meridian_wrong_mass}).
+
+At strength magnitude five, all possible tangents at a flash
+differ only along the field. Every one occurs on an analytic
+track returning to its starting position after $\pi/m$
+(\lean{scaled_flash_tangents}). Even without round density a
+continuous track takes a whole number of cycles to revisit
+one field line (\lean{scaled_fibre_return}).
+A differentiable track defined for all real times always
+has a first return to the original field line. At
+$|g|=3+2k$ this takes $T=n\pi/m$ with $1\leq n\leq k$,
+independent of the starting time (\lean{scaled_fibre_clock}).
+All $k$ possible masses fit a single circle with the same
+current velocity at each flash (\lean{common_track_masses}).
+At magnitude seven the density can agree as well.
+For example, on the circle of radius $(\sqrt5-2)\ell$
+at unit speed, normalized waves of masses $m$ and $2m$
+can give the same four-current throughout. After a quarter
+lap a probe left at the starting point reads speed zero for
+$m$ and one for $2m$ (\lean{twin_circle}). In general the
+first period $T$ and one stationary speed reading after a
+delay $T/(4k)$ determine the mass (\lean{delayed_mass}).
+With the round shell and field length $\ell$, a unit speed
+cap at one instant is attainable for $m\ell\leq2$.
+A nonempty time window requires $m\ell<2$, and an all-time
+cap requires $2m\ell\leq1+\sqrt2$. Each threshold is sharp
+(\lean{scaled_launch_spectrum}, \lean{scaled_window_spectrum},
+\lean{scaled_all_time_spectrum}).
+
+For a path with one spatial harmonic and arbitrary offset,
+even a cluster of flashes forces a circle. It is horizontal
+at rate $\pm2m$ or a meridian at frequency $m$
+(\lean{round_ellipse_tracks}). At light speed, setting the
+distance from the field center to $1/(2m)$ leaves the
+two equators. Measuring from the orbit center allows
+the full interval (\lean{round_zitter_radius},
+\lean{round_orbit_radius}). With $0<q^2/(4\pi)\leq1/137$,
+keeping any such spot at or below light speed for all time
+requires over $2228m$ in the supplied field
+(\lean{track_energy_cost}).
+
+For a normalized charged wave of positive bare mass, assume also a
+uniform bound on the mean squared norm of the spatial covariant
+Dirac operator applied to the wave. Under the preceding envelope
+condition, $|\mathcal E|=m$ forces the mean charge in every fixed-size
+moving ball to vanish at long times (\lean{confined_charge_vanishes}).
+A separate strict test needs no such envelope. At $|\mathcal E|=m$
+the absolute trace error accumulated over time grows at least
+logarithmically (\lean{traceGap_log_lower}). It equals the magnitude
+of the signed change
+$\sum_i\int x_i[T^{0i}(t,x)-T^{0i}(0,x)]\,\mathrm{d}^3x$
+when the weighted differences are integrable (\lean{coupled_virial}).
+Thus a sublogarithmic sequence of such changes at arbitrarily late
+times implies $|\mathcal E|<m$ (\lean{sublog_virial_strict}).
+For a bounded sequence one can weaken the uniform action bound.
+It suffices to have finite action on each finite interval and
+bounded mean squared action along a possibly different sequence
+of times tending to infinity (\lean{sparse_virial_strict}).
+The key identity
+expresses a kinetic cross term as the divergence of the local
+expectation of the free displacement matrices
+(\lean{displacement_divergence}). These criteria leave the
+absolute scale undetermined.
+
+A different measurement works without assumptions about
+the track or field shape. For the matrix Dirac equation in
+any real external potential, the unnormalized density matrix
+$D=\Psi\Psi^\dagger$ and its four first derivatives in
+calibrated units determine the mass at any nonzero lightlike
+current (\lean{flash_coherence_mass}). These data include
+relative phases. When the potential may vary freely and the
+target charge is nonzero, the possible masses for a complete
+history of $D$ form either a singleton or the whole real line
+(\lean{density_mass_spectrum}). For example a normalized upper
+sector alone admits any mass by a constant change in scalar
+potential. The field tensor and even the complex spinor itself
+can stay fixed (\lean{one_spinor_all_masses}). This prescribed
+field fails Gauss's law. In a related static family with both
+sectors present, the ambiguity can cost infinite magnetic
+energy (\lean{finite_tilt_mass}).
+
+For a coupled solution, Maxwell's equation can restore information
+missing from the first derivatives. On a patch with
+$\sigma=\Psi^\dagger\beta\Psi\ne0$ let $\mathcal M$ be the Maxwell
+operator on potentials. The companion paper constructs a potential
+$V$ from $D$ and its first derivatives. It satisfies
+$\mathcal M(V)=q^2 j+m\mathcal M(j/\sigma)$. Two independent rows
+give $m$ and $q^2$ without a separate field measurement
+(\lean{density_source_identity}, \lean{mass_and_charge}).
+
+Global stationary sheets realize this measurement at zero central
+field. Even the complex waves can agree through second order at
+the center for a continuum of different masses and charges
+(\lean{exists_planar_reading}, \lean{planar_two_jet_alias}).
+For sheets initially at rest with zero field there, a scalar
+number density probe can need six spatial derivatives. For example,
+a factor of four in mass can be invisible through order five
+(\lean{sheet_read_correct}, \lean{sheet_five_solution},
+\lean{sheet_sixth_sharp}). These sheets have infinite total number.
+All the inverse measurements use calibrated coordinates.
+
+For a charged $C^2$ solution with stationary four-current,
+everywhere-positive density and finite total number, at most
+two arbitrarily small spacetime neighborhoods of $D$ fix the mass
+among all $C^2$ coupled solutions. The competing charge and field
+are free. If the first derivatives are silent everywhere, a second
+independent equation exists on the same slice as any reference
+location. The key step excludes a constant ratio between
+$\mathcal M(j/\sigma)$ and $j$ on a whole slice
+(\lean{static_current_rigidity}, \lean{stationary_source_rank},
+\lean{stationary_density_readout}, \lean{stationary_two_neighborhoods}).
+A common detector gain leaves the inferred mass unchanged.
+For $D'(x)=gD(rx)$, $g,r>0$, the mass becomes $rm$. If $\sigma$
+is nonzero somewhere, the exact additional condition is
+$q'^2g=q^2r^3$ (\lean{stationary_calibration_iff}).
+The result identifies parameters conditional on a wave.
+It supplies neither a preferred length nor an existence proof
+for such a wave.
+
+There is also a restriction on intrinsic spin along a coordinate
+axis, say $z$. On a slice require the axial time component to have
+zero time derivative. Over a time interval it suffices that this
+component return pointwise. Let $s$ be the magnitude of the integrated
+spin projection in units of $\hbar/2$ per particle and $X$ the
+mean of $(2m(z-d))^2$ in units $\hbar=c=1$, about any fixed $d$.
+For $0<\int\rho<\infty$, $m\ne0$ and finite $X$, the classical
+Dirac equation with a real external potential implies
+\[
+ X\ge 2[s+(1-s)\log(1-s)] .
+\]
+Thus $X\le1$ forces $s<0.81332$ and full alignment requires $X\ge2$.
+For every $s$ the bound is sharp. A sequence of normalized static
+waves with vanishing spatial current approaches it at that exact
+spin fraction when the prescribed field may vary. At intermediate
+$s$ the spin tilts sideways near both ends of the cloud.
+This is a thickness along the axis. The orbit radius derived from P1--P3 measures a different
+length. Two weighted integrals of $D$ also give the mass wherever the
+pseudoscalar is nonzero
+(\lean{local_axial_mass}, \lean{polarized_snapshot_mass},
+\lean{moving_snapshot_alias}, \lean{snapshot_spin_width},
+\lean{movie_spin_width}, \lean{sharp_spin_width}).
+
+With the Maxwell source equation and $C^2$ fields, $mq\ne0$ and
+finite positive integrated number, the absolute local spin
+projection along $z$ averages strictly below full polarization
+on any interval of positive duration (\lean{movie_spin_strict}).
+Fully polarized electrostatic sheets exist at every positive mass
+with infinite particle number. In these examples the maximum
+absolute derivative of $\log\rho$ along $z$ is $2m$. A finite
+secant has strictly smaller magnitude (\lean{aligned_sheet_exists},
+\lean{axial_sheet_ruler}, \lean{axial_sheet_samples}). This reads a
+mass in calibrated coordinates.
+
+The stationary comparison uses the repulsive electric sign,
+a smooth rapidly decreasing spinor of time dependence
+$e^{-i\omega t}$ and static potentials vanishing at infinity. It derives
+the integral tests used by Lean, including the dilation, weak Poisson
+and Green identities. For $0<a=q^2/(4\pi)\leq 1/137$ they exclude a
+normalized stationary state at $m=0$ (\lean{no_massless_screened}).
+At $m>0$ the rms radius exceeds $1145/(2m)$
+(\lean{electron_spread}) and every ball of radius $1/(2m)$ contains
+at most five billionths of the charge (\lean{electron_peak},
+\lean{peak_ball}). The current dipole along an axis with mean
+angular projection of magnitude at most $1/2$ is smaller in magnitude
+than $1+a^2/2$ units of $|q|/(2m)$ (\lean{Balance.field_moment}).
+At definite projection $1/2$ it is below one unit when the magnitude
+of the total energy sets the magneton mass (\lean{Balance.energy_moment}).
+For a specified weak branch the leading correction in bare units
+cancels (\lean{branch_cancellation}). The companion paper continues
+the positive radial Choquard profile in the axial sector. It gives
+the reduction to the first variation in
+$\epsilon^2=1-(\omega/m)^2$. From these radial equations, regularity,
+vanishing boundary terms and the projected moment data, Lean proves
+that the coefficient of $\epsilon^4$ is at most $-1093/189000$
+(\lean{response_flux}, \lean{shear_sign}, \lean{fourth_negative},
+\lean{weak_moment_sign}). The same sign holds in powers of the
+coupling (\lean{coupling_limit}). This gives a deficit at sufficiently
+weak coupling, with no numerical cutoff (\lean{no_fixed_cutoff}).
+These tests of a classical current use none of P1--P5.
+
 \section{Experimental predictions}\label{sec:experiment}
 
 Every testable consequence derived here, namely $g = 2$, the Zeeman shift of one Bohr magneton
@@ -603,6 +1004,100 @@ None of this is a prediction of the model. By Theorem~\ref{thm:horn2}, P1--P5 wi
 resonance at all; a signal needs an extra coupling at the charge, such as Hestenes' rotating
 dipole, which is the first horn of the dilemma.
 
+\paragraph{Calibrating a length.}
+The separate working note \emph{What fixes an electron length?}
+(\path{paper/ruler.tex}) distinguishes reading $r_0=\hbar/(2m_ec)$
+from explaining its value. Given the leading bound-state QED formulas,
+two measured positronium intervals determine $r_0$ and the electromagnetic
+coupling. Every positive pair fits. A third rate rejects this truncation
+(\lean{spectral_ruler}, \lean{spectral_triple_iff},
+\lean{spectral_leading_excluded}). A separate conditional test uses
+the square roots of the three charged-lepton masses. Combining Koide's
+empirical equality with the proposed exact phase $2/9$ gives a mass
+ratio outside the measurement window (\lean{fixed_phase_ratio}).
+A symmetric polynomial in these three real variables needs degree
+at least six to have a strict local minimum at a positive distinct
+triple (\lean{symmetric_competitor}, \lean{sextic_selection}).
+For homogeneous sextics the integer coefficient bounds are sensitive
+to imposing Koide's equality exactly
+(\lean{tight_coefficient_bound}, \lean{relaxed_coefficient_bound}).
+None of these extra assumptions follows from the Dirac equation.
+
+\paragraph{Breaking the dilation.}
+In a separate Euclidean gap model (\path{paper/gap.tex}), a finite
+cutoff supplies a scale. The positive branch at zero bare mass
+exists exactly above the constant-coupling threshold $\alpha=\pi/3$
+and is unique (\lean{ladder_threshold}, \lean{positive_unique}).
+A nonlinear bound on the exponential hierarchy (\lean{miransky})
+tests two additional assumptions, an unreduced Planck cutoff and
+the identification of the Euclidean crossing with the lepton mass.
+No integer multiple of the laboratory coupling gives the electron
+(\lean{planck_multiplier}, \lean{multiplier_no_integer}).
+The strengths required for the three leptons have decreasing
+increments (\lean{charged_spacing}). The truncation, boundary and
+mass identification are external to P1--P5 and to the free equation.
+
+\paragraph{Screening.}
+A different radial kernel evaluates the running coupling at the
+larger squared momentum (\path{paper/screening.tex}). The linear
+Kondo--Nakatani equation becomes Kummer's equation in an integrated
+variable (\lean{kondo_to_moment}, \lean{moment_to_kummer}).
+For one species the positive nonlinear problem has solutions
+for two screening laws (\lean{screen_forward}). In the stated
+class, with $T=\log(\Lambda^2/m^2)\ge86$, the inverse coupling
+$3\pi/\alpha$ at the cutoff lies within $300(T+1)^7 e^{-T}$
+of a common root specified by real integrals
+(\lean{RunningGap.tricomi_bound}, \lean{tricomi_critical}).
+The limiting coupling rounds to $1.999534168$. At fixed input
+coupling and cutoff the mass ratio for the two prescriptions is
+about $0.4346$ (\lean{screen_mass_ratio}). No integer strength
+multiplier reproduces any lepton in the test
+(\lean{screen_integer_test}). This comparison assumes a cutoff and
+an identification of the reference mass with an observed mass.
+
+\paragraph{Approach to the screened limit.}
+For that root $d$, cutoff value $w_T$ and $\eta=d/w_T-1$, we have
+$d-w_T\sim K e^{-T}T^{11/2}$ uniformly as $T\to\infty$, with
+$K>0$ (\lean{ScreenBranch.uniform_leading}). At equal $T$ the
+linear problem with a hard infrared boundary gives
+$10K e^{-T}T^{9/2}$ (\lean{linear_test}, \lean{linear_fixed_length},
+\lean{linear_leading}, \lean{ScreenBranch.compare_linear}).
+The nonlinear mass ratio scales as $\sqrt\eta\,|\log\eta|^{-11/4}$
+up to a constant (\lean{ScreenBranch.half_exponent},
+\lean{ScreenBranch.corrected_ratio}). For large inverse input $s$
+and offset $\sigma$, $e^{(d-\sigma-s)/2}$ overestimates $m/\Lambda$
+and the hierarchy shift approaches $5/3$ from below
+(\lean{ScreenBranch.mass_correction}, \lean{ScreenBranch.shift_below}).
+With one species and $\mu=B(0)$, we recover Eqs.~(4.14)--(4.16)
+of \href{https://arxiv.org/abs/hep-ph/9403224}{Roberts and Williams}
+in both directions (\lean{rw_iff}). The logarithmic power survives
+in the bare excess $3\pi/(s-T)-3\pi/d$ (\lean{rw_scaled}, \lean{rw_mass_law}).
+An absolute scale remains an input.
+
+\paragraph{Geometric charge and lepton levels.}
+The working note \path{paper/geometry.tex} studies an additional
+spatial direction with a prescribed horizontal derivative. Its
+Fourier mode reduces in both directions to the charged equation,
+with $q=\kappa k$ and $m^2=M^2+k^2$ (\lean{circleMode_iff}).
+If the unwarped Einstein term supplies the Maxwell kinetic term,
+flat geometric charge implies $\alpha\le4Gm^2$
+(\lean{flat_charge_scale}). For a curved internal space,
+given the spinorial Lie derivative, Green and Lichnerowicz identities
+and scalar spectral hypotheses, a charged electron at nonnegative
+weighted scalar curvature requires extreme concentration and a
+light invariant mode (\lean{spin_gap}, \lean{electron_concentration},
+\lean{electron_neutral}). Under nonnegative Ricci curvature, heat
+comparison and the scalar min--max test give a transverse size
+and mode count (\lean{spin_diameter}, \lean{six_tower}).
+Separately, an unfiltered momentum lattice predicts a third mass
+at most $m_\mu+2m_e$ (\lean{family_reflection}). Even allowing
+skipped levels on a single line requires 133 momenta below the tau
+(\lean{line_crowding}). The note compares tree-level decay ratios
+from this third-level bound, equal logarithmic gaps and Koide's
+empirical rule (\lean{tau_ratio_reflection},
+\lean{tau_ratio_logarithmic}, \lean{tau_ratio_koide}).
+These are tests of additional physical assumptions.
+
 \section{Discussion}\label{sec:discussion}
 
 The audit leaves a ledger. On the credit side, the spacetime-algebra formalism is equivalent to
@@ -643,8 +1138,7 @@ Claude Opus 5.5, an AI system made by Anthropic, which drafted Lean proof script
 proof is checked by the Lean kernel; the author reviewed the statements and the text and takes
 full responsibility for them.
 
-\begin{thebibliography}{99}
-\setlength{\itemsep}{0pt}
+\begin{thebibliography}{99}\raggedright
 
 \bibitem{Schrodinger1930}
 E. Schr\"odinger, ``\"Uber die kr\"aftefreie Bewegung in der relativistischen
