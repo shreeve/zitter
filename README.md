@@ -102,6 +102,27 @@ The [chart and comparison](paper/gap.pdf#page=6) show what went in.
 Neither the boundary nor a suitable interaction follows from the
 spacetime algebra.
 
+**What changes if the interaction runs?** In the
+[screened model](paper/screening.pdf) ([source](paper/screening.tex))
+the 1992 [Kondo–Nakatani linear equation](https://doi.org/10.1143/ptp/88.4.737)
+reduces to Kummer's equation. The trick is to track an integral
+of the mass function. The extra singularity disappears. The authors
+reported no solution in known special functions. We have not
+established priority for this reduction.
+
+For the one-species nonlinear model, the limiting effective coupling
+is determined by one zero of Tricomi's function. Its value,
+**1.999534168** to nine decimal places, agrees with
+[earlier numerical work](https://arxiv.org/pdf/hep-ph/0208074#page=144)
+at five places. Lean proves a uniform error bound and existence for
+two screening laws. At the same input strength and cutoff, one gives
+**43.46%** of the other's mass. The familiar one-loop shift of 5/3
+survives the nonlinear equation. With the Planck cutoff and twelve
+times the laboratory strength, the two estimates are **0.23834**
+and **0.54842 MeV**. The multiplier was chosen with the answer in view.
+[No integer multiplier fits](paper/screening.pdf#page=9) any of the
+three charged leptons in the tested prescriptions.
+
 **Could charge fix the scale?** A separate [compact geometry test](paper/geometry.pdf)
 ([source](paper/geometry.tex)) uses one extra momentum for both mass
 and charge. Its Dirac equation reduces to the charged equation in real
@@ -706,6 +727,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Tau comparison** | [Tree V−A decay](https://arxiv.org/pdf/1310.7922#page=4), equal weak couplings, massless neutrinos, no finite-W or radiative correction. Compare reflection, equal log gaps and empirical Koide. R = 206.7682827 from the muon-to-electron ratio. | The Lean bounds start at the phase-space density and use R ≥ 200 or 206.76 ≤ R ≤ 206.77. [Belle II Eq. (6.1)](https://arxiv.org/pdf/2405.14625#page=17) supplies the separate retrospective test. |
 | **Ladder gap** | Euclidean Landau-gauge quenched rainbow truncation, [Roberts and Williams, Eqs. (4.5)–(4.6)](https://arxiv.org/pdf/hep-ph/9403224#page=45). In ℏ = c = 1 units use x = p², L = Λ² > 0, real continuous M,P on [0,L], P(0) = 0, P(L) + LM(L) = LB, M′ = P/x², P′ = −axM/(x+M²) in the interior. For a constant gauge interaction a = 3α/(4π). | `LadderGap` is a separate model. The response theorem can also use a prescribed local a(x). Positive branch means M > 0 on [0,L]. No vacuum stability or identification with a pole mass is proved. |
 | **Hierarchy tests** | At B = 0 the Euclidean crossing M(u)² = u is compared with a measured squared mass. Use one unreduced Planck cutoff, L/uₑ in [560,580] × 10⁴² and log(L/u) in [92.38,92.41] for muon and [86.73,86.76] for tau. Inverse lab α in [137.035999,137.03601]. | [External inputs](paper/gap.pdf#page=8). Optional integer multipliers, common strength unit or fundamental SU(N) with F Dirac flavors and frozen [two-loop fixed point](https://arxiv.org/abs/hep-ph/9806472), D = (13N²−3)F−34N³ > 0, 4aD = 6(N²−1)(11N−2F). |
+| **Screened gap** | [Radial max kernel](paper/screening.pdf#page=2), Landau gauge, bare vertex, unit wave function factor, one active species, zero source. In units of the reference mass use L = exp T ≥ 1, a = 9/(4W), W = 3π/α_eff ≥ 1, W ≥ 50 for x ≤ 1. Continuous W with H = −xW′ in [0,1] except for a possible kink at x = 1, 1−H ≤ 6/x for x > 1. Positive continuous M with M(0) ≥ 1 ≥ M(1). | Truncation and normalization are external. For the separate linear test use the [1992 equation and boundaries](https://doi.org/10.1143/ptp/88.4.737), c = 9/(4N_f), 1 < l < r. [Kummer basis identities](https://dlmf.nist.gov/13) are external. |
+| **Screening profiles** | W = s − log(1+x) or s − Φ(x), where Φ = 6∫₀¹ v log(1+xv) dy, v = y(1−y), using the [one-loop polarization](https://www.slac.stanford.edu/pubs/slacpubs/14250/slac-pub-14479.pdf#page=2) with constant loop mass equal to the reference mass. For existence take s ≥ 107 and M(0) = 1. | General shooting conditions in [Section 7](paper/screening.pdf#page=7). Log bare convention 3π/(s−T). For the lepton test take s = 3π/(n α_lab), the hierarchy inputs above with Tₑ in [103,103.08], and identify the reference scale with the measured mass. Also test W(L) = s−T. This identification is independent of the equation. |
 | **Contact term** | In the [gauged NJL normalization](https://arxiv.org/abs/hep-ph/9212208) use a = b(1−b), (a+g)r = a and P(L) = −rLM(L). No elementary source. | B now records the contact contribution. Take b in [1/600,1/500] and u/L in [1,2] × 10⁻⁴⁵ for the sensitivity test. |
 | **Lepton mass patterns** | Positive ordered square roots of charged-lepton masses. Koide's condition makes three times their squared norm twice the square of their sum. A fixed phase of 2/9 radians is an additional hypothesis. Use R = mμ/mₑ and a calibrated tau rest energy for the conditional ruler. | No running-mass theory. The [measured ratio](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=46) supplies electron information. The [tabulated muon mass](https://pdg.lbl.gov/2026/listings/rpp2026-list-muon.pdf#page=1) already uses it. |
 | **Symmetric potential tests** | Real permutation-invariant polynomials in three variables. Require a strict local minimum at a positive ordered triple along fixed sum and pair sum. For integer tests restrict to homogeneous sextics in the ordinary monomial basis, with a common positive factor allowed. Normalize the first entry to 1. | R in [206.76825, 206.76831] or [206.7682781, 206.7682873]. Either Koide exactly or √(mτ/mₑ) in [58.9676, 58.9708]. The second bracket uses the reference mass. These are chosen tests of a model, with no assumption of a fundamental scalar potential. |
@@ -770,6 +793,10 @@ out every choice in a stated class.
 | Exactly one positive profile above a = 1/4 at fixed finite cutoff and zero source, none at or below it. Dilation transports the cutoff. | `ladder_threshold`, `positive_unique`, `gap_shoot`, `crossing`, `LadderGap.dilate` | Conditional | Ladder gap, nonnegative constant coefficient, a ≤ 2 for crossing |
 | A weak gauge interaction requires a source of at least 83% at the electron test point. A contact term instead requires a coupling within 3 × 10⁻⁴² of critical. | `electron_test`, `slope_window`, `contact_hierarchy` | Conditional | Ladder gap with coefficient ceiling or contact term |
 | The shift in the log squared hierarchy lies between 2.45 and 3.75. A frozen integer multiple of lab α misses. The three required strengths have decreasing steps. | `miransky`, `planck_multiplier`, `multiplier_no_integer`, `charged_spacing`, `charged_integer_cost`, `fundamental_cost` | Conditional | Ladder gap and hierarchy tests |
+| The linear mass equation and both boundaries reduce to a Kummer equation and a two-by-two determinant test. | `kondo_to_moment`, `moment_to_kondo`, `moment_to_kummer`, `kummer_to_moment`, `kummer_boundaries`, `kummer_determinant` | Conditional | Screened gap, linear test and external basis |
+| The nonlinear integral and differential formulations agree. Positive branches exist for both smooth profiles, while a weak cutoff excludes positive solutions. | `running_of_integral`, `RunningGap.integral`, `screen_shoot`, `screen_forward`, `running_gap_excluded` | Conditional | Screened gap, screening profiles |
+| One Tricomi zero controls every endpoint to within 300(T+1)⁷ exp(−T) in W. Critical coupling 1.999534168 to nine places. | `screen_limit`, `screen_b_root`, `RunningGap.tricomi_bound`, `tricomi_limit_iff`, `tricomi_critical` | Conditional | Screened gap, T ≥ 86 |
+| Switching profiles shifts T by 5/3 within 10⁻²⁰. No integer strength multiplier hits any of the three hierarchy intervals. | `screen_threshold_shift`, `screen_mass_ratio`, `screen_laboratory`, `screen_twelve`, `screen_integer_test` | Conditional | Screening profiles and specified comparison inputs |
 | One Fourier mode is equivalent to the charged Dirac equation with mass squared M² + k² and charge κk. The boundary fixes kR modulo integers. | `circleMode_iff`, `circleMode_test`, `circleMode_current`, `circle_twist` | Conditional | Product direction, nonzero field for twist necessity |
 | A flat geometric contribution can supply less than 10⁻²¹ of the electron charge in magnitude. | `circle_charge_scale`, `equal_charge_equal_mass`, `flat_charge_scale`, `circle_ruler`, `geometric_fraction` | Conditional | Geometric charge, electron interval |
 | Curved charge bounds the mean spinor amplitude. Concentration forces a small invariant scalar gap. | `kosmann_pairing`, `spin_charge_integral`, `spin_gap`, `geometric_gap`, `spin_orbit`, `spin_flat_control`, `electron_concentration`, `electron_neutral` | Conditional | Curved spinor and geometric charge |
@@ -923,6 +950,11 @@ and `tectonic paper/ruler.tex`. Build the gap-equation note with `tectonic paper
 Run `python3 -B scripts/check_gap.py` for two independent forms of the numerical integration,
 the inverse fits and checks of the input ranges. It uses the standard library.
 
+Build the screening note with `tectonic paper/screening.tex`.
+Run `python3 -B scripts/check_screening.py` with NumPy, SciPy and mpmath
+for the rational certificate, the linear boundary conditions, independent
+quadrature and numerical integrations of the nonlinear problem.
+
 Build the compact geometry note with `tectonic paper/geometry.tex`.
 Run `python3 -B scripts/check_geometry.py` for the scale, mode counts and
 example with skipped levels. Use `python3 -B scripts/check_tau.py` to verify
@@ -1014,6 +1046,13 @@ the free matrix derivation and the main spacetime-algebra development.
 | `GapPhase`, `PhaseDelay`, `GapTangent`, `GapCompensation`, `GapHierarchy` | Bounds on nonlinear phase delay |
 | `GapLogProfile`, `GapEnvelope`, `GapOscillator`, `MiranskyWindow` | Shifted sine comparison and finite error in exponential scaling |
 | `GapInteger`, `GapFlavor`, `GapGauge` | Integer, flavor-spacing and frozen fixed-point tests |
+| `KondoTransform`, `KummerTransform` | Reduction of the linearized equation and its finite boundary test |
+| `ScreenCompare`, `ScreenCurve`, `ScreenBand`, `ScreenDistance`, `ScreenPath` | Rational certificate and endpoint bounds |
+| `ScreenKernel`, `ScreenInfrared`, `RunningGap`, `ScreenIntegral` | Integral equation, derivative of the running coefficient and ratio bounds |
+| `ScreenInitial`, `ScreenShoot`, `LogScreen` | Existence by shooting and regulated logarithm |
+| `ScreenTransport`, `ScreenError`, `ScreenDifference`, `ScreenAgreement`, `ScreenLimit` | Uniform agreement and a unique limiting inverse coupling |
+| `ScreenMoment`, `ScreenPolarization`, `ScreenDerivative`, `ScreenStandard`, `ScreenMultiplier` | Massive threshold and lepton tests |
+| `TricomiIntegral`, `TricomiEquation`, `TricomiRoot`, `TricomiPath`, `TricomiLimit` | A real integral formula for the common endpoint |
 | `LeptonRuler`, `LeptonPhase`, `LeptonProduct`, `LeptonWindow` | Conditional charged-lepton relations, phase and product bounds |
 | `SymmetricPowers`, `SymmetricSlice`, `SymmetricFlat`, `OrderedMasses`, `SexticSelection` | Degree threshold for selection of a distinct triple |
 | `FamilySextic`, `ShapeMinimum`, `SexticCoefficients`, `TightSpectrum` | Integer sextic coefficients on the exact Koide circle |

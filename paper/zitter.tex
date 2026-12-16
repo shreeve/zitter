@@ -1037,6 +1037,24 @@ The strengths required for the three leptons have decreasing
 increments (\lean{charged_spacing}). The truncation, boundary and
 mass identification are external to P1--P5 and to the free equation.
 
+\paragraph{Screening.}
+A different radial kernel evaluates the running coupling at the
+larger squared momentum (\path{paper/screening.tex}). The linear
+Kondo--Nakatani equation becomes Kummer's equation in an integrated
+variable (\lean{kondo_to_moment}, \lean{moment_to_kummer}).
+For one species the positive nonlinear problem has solutions
+for two screening laws (\lean{screen_forward}). In the stated
+class, with $T=\log(\Lambda^2/m^2)\ge86$, the inverse coupling
+$3\pi/\alpha$ at the cutoff lies within $300(T+1)^7 e^{-T}$
+of a common root specified by real integrals
+(\lean{RunningGap.tricomi_bound}, \lean{tricomi_critical}).
+The limiting coupling rounds to $1.999534168$. At fixed input
+coupling and cutoff the mass ratio for the two prescriptions is
+about $0.4346$ (\lean{screen_mass_ratio}). No integer strength
+multiplier reproduces any lepton in the test
+(\lean{screen_integer_test}). This comparison assumes a cutoff and
+an identification of the reference mass with an observed mass.
+
 \paragraph{Geometric charge and lepton levels.}
 The working note \path{paper/geometry.tex} studies an additional
 spatial direction with a prescribed horizontal derivative. Its

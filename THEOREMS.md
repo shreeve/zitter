@@ -1241,6 +1241,30 @@ rainbow truncation.
 | `charged_spacing`, `charged_integer_cost` | At the shared cutoff the required increments strictly decrease. Any common integer units put the first coefficient above 2100 units. |
 | `fundamental_cost`, `color_window_example` | For the frozen two-loop SU(N) ansatz the necessary window starts at N = 392, F = 1567. This pair passes the window only. |
 
+## Screening and a common critical coupling
+
+Work in `Zitter.MassScale`. See the [screening note](paper/screening.pdf)
+for the precise hypotheses. The screened model differentiates the whole
+kernel including the running coefficient. T is log squared cutoff in
+units of the reference mass. The one-species inverse coupling at
+the upper boundary is W(exp T). Standard-function names use the
+[usual conventions](https://dlmf.nist.gov/13). Lean uses real integrals.
+
+| Name | Result |
+| --- | --- |
+| `kondo_inverse`, `kondo_to_moment`, `moment_to_kondo`, `kondo_boundaries` | The integrated variable A = w²B′/(c(w−1)) removes the pole at 1 from the Kondo–Nakatani mass equation. Recover B = A−A′. Both boundary conditions transform for w > 1, c > 0. |
+| `kondo_indicial`, `moment_to_kummer`, `kummer_to_moment`, `kummer_boundaries`, `kummer_determinant` | A = wᵏ F, k²−k = c, gives Kummer parameters k−c, 2k. The determinant tests nonzero coefficients for any supplied basis. |
+| `RunningGap`, `running_of_integral`, `RunningGap.integral`, `screen_kernel`, `screen_ir`, `RunningGap.flux_path` | Integral and first-order equations agree. The bounded ratio z = 9J/(4WxM) ends at 1 and starts at most 0.05 at x = 1. |
+| `ScreenPath`, `screen_curve_crossing`, `screen_residual`, `screen_forget`, `screen_distance_bounds`, `ScreenPath.nine_places`, `RunningGap.endpoint` | For T ≥ 86 an exact rational comparison puts W(exp T) strictly between 4.71348682572 and 4.713486828, rounding the effective coupling to 1.999534168. |
+| `causal_volterra`, `screen_initial`, `screen_shoot`, `log_screen_exists`, `vp_screen_exists`, `not_screen_path`, `running_gap_excluded` | A causal contraction and first zero give positive solutions for both smooth laws at s ≥ 107. An endpoint W ≥ 19.9 precludes a path ending at 1 or a positive zero-source branch. |
+| `ScreenPath.drift`, `ScreenPath.flux_small`, `screen_difference`, `screen_error`, `ScreenPath.agreement`, `RunningGap.agreement`, `RunningGap.spread`, `screen_limit` | Endpoints of any two branches of length at least N ≥ 86 differ by at most 300(N+1)⁷ exp(−N). Arbitrarily long examples give a unique limit. |
+| `tricomi`, `tricomi_deriv`, `tricomi_equation`, `screen_b_order`, `screen_b_root`, `tricomi_path` | Two parameter shifts of a Laplace integral yield a function with exactly one root d ≥ 4.5 and an exact comparison path. |
+| `RunningGap.tricomi_bound`, `tricomi_limit_iff`, `tricomi_critical` | For p = (2√10−3)/4 the integral form of U(p−2,2p+5/2,d) = 0 on d ≥ 4.5 characterizes the uniform limit. The pairwise bound holds against d with N = T. |
+| `log_screen_nine`, `log_screen_rounding_test` | For the regulated logarithm and T ≥ 86 the bare convention 3π/(s−T) exceeds 1.999534163 by more than 4.5 × 10⁻⁹. |
+| `vp_normalization`, `vp_log_moment`, `vp_shift`, `vp_log_deriv`, `RunningGap.zero_offset`, `RunningGap.vp_offset` | The massive profile has an offset 5/3 with remainder bounded by 6/x. Both offsets yield explicit hierarchy intervals. |
+| `screen_threshold_shift`, `screen_mass_ratio` | With the same s ≥ 107 and cutoff, the two log hierarchies differ by 5/3 within 10⁻²⁰ and the mass ratio is in (0.4345981,0.4345983). |
+| `screen_forward`, `screen_laboratory`, `screen_twelve`, `screen_integer_test` | With external coupling and Planck-scale targets, multiplying the low-energy coupling by 12 puts the two estimates on opposite sides of the electron. Every positive integer misses each lepton for either prescription and for the zero-offset endpoint. |
+
 ## Compact geometry, charged modes and lepton levels
 
 See [the compact geometry note](paper/geometry.pdf). The results

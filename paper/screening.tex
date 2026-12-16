@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\definecolor{ink}{HTML}{163A50}
+\definecolor{teal}{HTML}{00766B}
+\definecolor{rust}{HTML}{A94420}
+\newtheorem{theorem}{Theorem}
+\newcommand{\al}{\alpha}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\st}{\mathord{*}}
+\newcommand{\source}[1]{\par\smallskip\noindent{\small\raggedright\color{ink}\textbf{Lean.} #1\par}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\K}{\mathsf{M}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Log}{\mathrm{log}}
+\newcommand{\VP}{\mathrm{vp}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\UV}{\mathrm{UV}}
+\newcommand{\E}{\mathrm{e}}
+\newcommand{\page}{\newpage}
+\title{A common ultraviolet limit for a screened fermion gap\\[3pt]
+\large Kummer reduction and a uniform error bound for the nonlinear equation}
+\author{Working note \quad $\cdot$ \quad Lean 4 formalization}
+\date{16 December 2026}
+\setlength{\parskip}{3pt}
+\linespread{1.05}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a radial gap equation in the angular max approximation.
+An integrated variable reduces the linear equation of Kondo and
+Nakatani to Kummer's equation. For one active species we characterize
+the common ultraviolet endpoint of positive nonlinear branches by a
+zero of Tricomi's function. We bound the finite-cutoff error uniformly
+over a class of screening laws and prove existence for two such laws.
+The limiting effective coupling rounds to $1.999534168$. Identical
+ultraviolet limits are compatible with very different inferred
+masses at a fixed cutoff. The model requires a physical scale and a
+low-energy coupling as inputs.
+\end{abstract}
+
+\section{Result in brief}
+Set $T=\log(\Lambda^2/m^2)$, where $\Lambda$ is the upper energy
+cutoff and $m$ a reference mass. Measure inverse effective coupling
+in units $w=3\pi/\al_{\rm eff}$. The endpoint $w(T)$ is the value
+at the cutoff. The normalization and admissible profiles are specified
+on the next page.
+
+\begin{theorem}\label{thm:main}
+Let $p=(2\sqrt{10}-3)/4$. There is exactly one $d\ge4.5$ with
+\[
+ \U(p-2,2p+5/2,d)=0 .
+\]
+For every positive zero-source branch in Section~\ref{sec:model}
+with $T\ge86$,
+\begin{equation}\label{eq:error}
+ |w(T)-d| \le 300(T+1)^7 \E^{-T}.
+\end{equation}
+Both $d$ and $w(T)$ lie between $4.71348682572$ and $4.713486828$.
+Consequently $3\pi/d$ and $3\pi/w(T)$ round to the value above.
+\end{theorem}
+
+Here $\U$ denotes Tricomi's confluent hypergeometric function.
+Section~\ref{sec:root} defines the zero entirely by real integrals.
+The error in \eqref{eq:error} concerns agreement between solutions.
+The separate decimal enclosure is much wider. Neither controls the
+physical error of truncating the field equations.
+
+\source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
+\lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
+
+\page
+\section{The radial model}\label{sec:model}
+
+Use a Euclidean bare vertex in Landau gauge, unit wave-function
+factor and the angular approximation evaluating the coupling at the
+larger squared momentum \cite{kn,bloch}. Work in units $m=\hbar=c_{\rm light}=1$.
+Write $x$ for squared momentum, $L=\E^T\ge1$, $W(x)=3\pi/\al_{\rm eff}(x)$,
+$c=9/4$ and $a=c/W$. The mass $M$ is positive and continuous
+on $[0,L]$, with $M(0)\ge1\ge M(1)$. This admits units fixed by
+either $M(0)=1$ or the Euclidean crossing $M(1)=1$. Put
+\begin{align}
+ J(x)&=\int_0^x\frac{yM(y)}{y+M(y)^2}\,\dd y , \nonumber\\
+ M(x)&=\frac{a(x)J(x)}{x}
+      +\int_x^L\frac{a(y)M(y)}{y+M(y)^2}\,\dd y ,
+      \qquad 0<x\le L. \label{eq:integral}
+\end{align}
+There is no additive bare mass. Assume $W$ continuous, $W\ge1$
+on $[0,L]$ and $W\ge50$ on $[0,1]$. On $(0,L)$ take
+$0\le H\le1$, with $H=-xW'$ except possibly at $x=1$.
+For $1<x<L$ assume $1-H\le6/x$.
+
+\paragraph{The derivative of the coupling matters.}
+Let $Y=M-aJ/x$ for $x>0$. Differentiation gives
+\begin{equation}\label{eq:diff}
+ M'=-D\,J/x^2,\qquad
+ D=a-xa'=\frac{c(W-H)}{W^2},\qquad
+ Y'=-\frac{aM}{x+M^2}.
+\end{equation}
+Integrating back, splitting at $1$ if necessary, recovers
+\eqref{eq:integral} from the first equation, $J'$ as above,
+$J(0)=0$ and $Y(L)=0$. Merely inserting a running coefficient
+into the constant-coupling differential equation loses a term.
+
+\paragraph{A bounded ratio.}
+On $0\le t=\log x\le T$ put $w=W(x)$, $h=H(x)$,
+$f=x/(x+M^2)$ and $z=1-Y/M$. Since $J\ge0$, $M$ and $Y$ are
+nonincreasing. Thus $0\le z\le1$, $z(T)=1$ and $1-f\le\E^{-t}$.
+The two equations reduce to
+\begin{equation}\label{eq:ratio}
+ \dot w=-h,\qquad
+ \dot z=R(w,h,f,z)=\frac{cf-(w-h)z(1-z)}{w}.
+\end{equation}
+For the comparison it suffices that $h,f\in[0,1]$ and
+$1-h,1-f\le6\E^{-t}$. At $x\le1$, $(MJ)'\le x$, so
+$(M^2)'\ge-D\ge-0.045$. Hence $M(1)\ge0.95$, $J(1)\le M(1)$,
+$w(0)z(0)\le3$ and $z(0)\le0.05$.
+
+\source{\lean{RunningGap}, \lean{running_of_integral}, \lean{RunningGap.integral},
+\lean{screen_ir}, \lean{screen_kernel}, \lean{RunningGap.flux_path}.}
+
+\page
+\section{The linearized equation in standard functions}\label{sec:linear}
+
+For this section only allow $N_f\ge1$ species, $c=9/(4N_f)$ and
+$w=3\pi/(N_f\al_{\rm eff})$. Take $h=f=1$. Primes in this section
+denote derivatives in $w$. With $B$ denoting the linearized mass,
+Eqs.~(3.12)--(3.13) of Kondo and Nakatani \cite[p.~743]{kn} read
+\[
+ B''+\left(\frac2w-\frac{w}{w-1}\right)B'
+        +c\left(\frac1w-\frac1{w^2}\right)B=0,
+ \quad B+\frac{w B'}{1-w}=0\ \text{at }l,\qquad B'(r)=0 .
+\]
+Here $1<l<r$ run from the ultraviolet to the infrared. Their inverse
+coupling coordinate permits additive subtraction constants. We use
+their zero-offset convention for the numerical comparison.
+
+\paragraph{Change the unknown.}
+Take $A=J/x$ in the linearized problem, with $J$ integrated
+from the finite infrared cutoff. Recover it algebraically by
+\[
+ A=\frac{w^2 B'}{c(w-1)},\qquad A'=A-B,\qquad
+ A''-A'+c\frac{w-1}{w^2}A=0 .
+\]
+In reverse, $B=A-A'$ gives $B'=c(w-1)A/w^2$.
+Thus the pole at $1$ disappears from the equation for $A$.
+The inverse recovery of $A$ from $B'$ requires $w\ne1$.
+
+Set $k=(1+\sqrt{1+4c})/2$, $a_0=k-c$, $b=2k$ and $A=w^k F$.
+Using $k^2-k=c$ gives Kummer's equation
+\[
+ wF''+(b-w)F'-a_0F=0 .
+\]
+For integer $N_f$ the parameters satisfy $b>0$,
+$a_0\in(-1,0)$ for one species and $a_0>0$ for the others.
+Hence the ordinary Kummer functions
+$\K={}_1F_1(a_0;b;\cdot)$ and $\U=\U(a_0,b,\cdot)$ form a basis
+by the nonzero Wronskian \cite[13.2.34]{dlmf}.
+Define $P_l F=(l-k-c)F(l)-l F'(l)$. The conditions become
+$P_l F=F(r)=0$. A nonzero coefficient pair exists exactly when
+\begin{equation}\label{eq:det}
+ (P_l\K)\U(r)-(P_l\U)\K(r)=0 .
+\end{equation}
+This solves the finite linear problem up to a scalar root test.
+For $r\to\infty$, $\U(r)/\K(r)\to0$ and
+$P_l\U=\U(a_0-1,b,l)$ \cite[13.3.26 and 13.7]{dlmf}.
+We prove the one-species nonlinear limit independently below.
+
+\paragraph{Related approach.}
+In an asymptotically free theory Holdom and Terning
+\cite[Eqs.~(12)--(15)]{ht} obtained a Whittaker equation by
+neglecting terms for slow running. Here the transformation is exact
+for the displayed linear equation. Indeed $A=\E^{w/2}V$ gives
+$V''+(-1/4+c/w-c/w^2)V=0$, the Whittaker form with both inverse
+powers retained.
+
+\source{\lean{kondo_inverse}, \lean{kondo_to_moment}, \lean{moment_to_kondo},
+\lean{kondo_boundaries}, \lean{moment_to_kummer}, \lean{kummer_to_moment},
+\lean{kummer_boundaries}, \lean{kummer_determinant}. The standard basis,
+Wronskian and special-function notation are external.}
+
+\page
+\section{A rational certificate for the endpoint}\label{sec:band}
+
+Here and below $c=9/4$. Consider any continuous $w,z$ obeying
+\eqref{eq:ratio} in the interior, with $w(T)>0$, $0\le z\le1$,
+$z(0)\le0.05$ and the stated bounds on $h,f$. We first enclose
+$w(T)$ directly. On $[T-56,T]$, $t\ge30$, so
+$1-h,1-f\le10^{-12}$ and
+\[
+ 0\le w(T)+(T-t)-w(t)\le10^{-10}.
+\]
+
+\paragraph{Constructing the comparison.}
+For the saturated equation $h=f=1$, seek a formal series
+$\sum_{n\ge1} a_n/v^n$ with $\dot v=-1$. Matching coefficients gives
+\[
+ a_1=c,\qquad b_n=\sum_{i=1}^{n-1}a_i a_{n-i},\qquad
+ a_n=(2-n)a_{n-1}+b_n-b_{n-1}\quad(n\ge2).
+\]
+Match a rational function $r=P/Q$ of degrees $10,11$ with monic $Q$
+through order $22$. No convergence of this series is needed.
+For the polynomials in \path{ScreenCurve.lean}, clearing denominators gives
+\begin{align*}
+ cQ^2-(v-1)P(Q-P)+v(P'Q-PQ')&=-K,\\
+ K&=\frac{381314864959386235730775}{70368744177664}.
+\end{align*}
+Expansion about $4.7$ gives $Q\ge1.61\cdot10^9v$ for $v\ge4.7$. Thus
+\[
+ 0<\dot r-R(v,1,1,r)=\frac{K}{vQ^2}\le\frac{4.5\cdot10^{-10}}{v^2}.
+\]
+For $v=d_\pm+T-t$, exact substitution gives
+$r(d_-)>1>r(d_+)$ at $d_-=4.71348682647$, $d_+=4.7134868265$.
+
+\paragraph{Comparison in both directions.}
+Write $R=(cf+hz(1-z))/w-z(1-z)$. If $w(T)\le4.71348682572$,
+then $R(w,h,f,z)-R(v,1,1,z)\ge1.4\cdot10^{-9}/v^2$
+using $d_-$. If $w(T)\ge4.713486828$, the opposite difference is
+at least $10^{-9}/v^2$ using $d_+$. Set $D=r-z$ in the first case
+and $D=z-r$ in the second. In either case $D(T-56)\le0.05$.
+Indeed $r\le0.05$ for $v\ge60$, and $z\le0.05$ while $w\ge55.9$
+by the sign of $R$ at that barrier.
+
+Where $D>0$ we have $\dot D\le2D$, so $D(T)>0$ requires positivity
+throughout. During the first $36$ units, $w\ge19.9$, $z\le0.14$
+by the same barrier argument, and $r\le0.101$. The difference slope
+$(1-1/v)(r+z-1)$ is at most $-0.725$. Including the strict margins
+above gives $\dot D\le-0.725D-2.5\cdot10^{-13}$. Integration for
+$36$ units contradicts positivity. Thus $D(T)\le0$, impossible in
+the first case for $z(T)\le1$, and in the second for $z(T)=1$.
+
+\source{\lean{screen_residual}, \lean{screen_curve_crossing},
+\lean{screen_forget}, \lean{screen_distance_bounds}, \lean{ScreenPath.nine_places}.}
+
+\page
+\section{A uniform estimate from two solutions}\label{sec:agreement}
+
+Take two paths as in Section~\ref{sec:band} with the additional
+conditions $w(0)z(0)\le3$ and $z(T)=1$ on each. Choose any
+$86\le N\le\min(T_1,T_2)$. Align the last $N$ units, evaluating
+path $i$ at time $T_i-N+t$. For $3\le t\le N$, write $r=N-t$
+and $d_i=w_i(N)$ in these coordinates. Integrating $0\le1-h_i\le
+6\E^{-t}$ and using Section~\ref{sec:band} gives
+\[
+ w_i(t)=d_i+r-\delta_i(t),\qquad 0\le\delta_i(t)\le6\E^{-t},
+ \qquad w_i(t)\ge r+4 .
+\]
+
+\paragraph{Use a variable that records the endpoint.}
+Let $u=wz$, so $0\le u\le w$ and $u(N)=w(N)$. Then
+\[
+ \dot u=cf-u+\beta u^2,\qquad \beta=\frac{w-h}{w^2}.
+\]
+At $u=3$ the derivative is nonpositive for $w\ge12$. The initial
+inequality on the full path and monotonicity of $w$ give $u\le3$
+as long as $w\ge12$. Order the endpoints so $d_1\ge d_2$.
+Then $w_2\le w_1+6\E^{-t}$, and
+\begin{align*}
+ (\beta_1-\beta_2)w_1 w_2 &=
+ (w_2-w_1)(1-1/w_1-1/w_2)\\
+ &\quad +(1-h_1)w_2/w_1-(1-h_2)w_1/w_2
+ \ \le\ 24\E^{-t}.
+\end{align*}
+The ordering matters. This estimate has no term proportional to the
+unknown difference of endpoints.
+
+\paragraph{Control the growing part of the difference.}
+Put $E=\E^t(u_1-u_2)$. At $t=3$, $E\le100$. Expanding the two
+quadratics gives
+\[
+ \dot E=(\beta_1u_1+\beta_2u_2)E+
+ \E^t\big[c(f_1-f_2)+(\beta_1-\beta_2)u_1u_2\big].
+\]
+The last term is at most $40$. The coefficient of $E$ is at most
+$2$, improving to $6/(r+4)$ while $r\ge8$. On intervals where
+$E>0$, differentiate $(r+4)^6E$ up to $N-8$ to get
+$12^6 E(N-8)\le50(N+1)^7$. In the last eight units, $E+20$
+grows by at most a factor $\E^{16}$ on any positive interval.
+If an interval starts at a zero, the same upper estimate applies.
+Consequently
+\begin{equation}\label{eq:pair}
+ |d_1-d_2|\le300(N+1)^7\E^{-N}<10^{-21}.
+\end{equation}
+The rate is an upper bound. It need not be asymptotically sharp.
+
+\source{\lean{ScreenPath.drift}, \lean{ScreenPath.flux_small},
+\lean{screen_difference}, \lean{screen_error}, \lean{ScreenPath.agreement},
+\lean{RunningGap.agreement}, \lean{RunningGap.spread}.}
+
+\page
+\section{An exact equation for the limit}\label{sec:root}
+
+Return to one species. Put $p=(2\sqrt{10}-3)/4$, $q=p+3/2$ and
+$b=p+q+1$. Then $0<p<1$, $(1-p)(q+1)=9/16$ and the parameter
+$a_0$ in Section~\ref{sec:linear} is $p-1$. Define, for $w>0$,
+\[
+ F_j(w)=\int_0^\infty \E^{-wt}t^{p+j-1}(1+t)^q\,\dd t
+ \qquad (j=0,1,2).
+\]
+The integrals are positive. The behavior at zero is integrable and
+exponential decay locally dominates the differentiated integrands
+at infinity. Thus $F_0'=-F_1$, $F_1'=-F_2$. Integrate the derivative
+of $\E^{-wt}t^p(1+t)^{q+1}$, whose boundary terms vanish, to obtain
+\[
+ p F_0+(b-w)F_1-wF_2=0.
+\]
+Define two functions by lowering the first parameter twice,
+\begin{align*}
+ G&=(w-q-1)F_0+wF_1,\\
+ \mathcal B&=(w-9/2)G-\tfrac9{16}F_0.
+\end{align*}
+In standard notation $F_0,G,\mathcal B$ are $\Gamma(p)$ times
+$\U(p,b,w),\U(p-1,b,w),\U(p-2,b,w)$, respectively
+\cite[13.4.4 and 13.3.26]{dlmf}. The proof in Lean uses the
+integrals themselves. Direct differentiation gives
+\[
+ wG'=(1-p)G+\tfrac9{16}F_0,\qquad
+ w\mathcal B'=(2-p)\mathcal B+c^2G.
+\]
+
+\paragraph{The root is unique on the required interval.}
+For $w\ge4.5$ we have $G>0$, so $w^{p-2}\mathcal B$ is strictly
+increasing. Also $\mathcal B(4.5)<0$ and for $w\ge6$,
+$\mathcal B(w)>(w-6)G(w)$ by the formula for $G$. Hence a unique
+$d\in(4.5,6)$ has $\mathcal B(d)=0$, with no further zero above it.
+
+\paragraph{The exact path.}
+Set $w=d+T-t$ and
+\[
+ z(t)=\frac{cG(w)}{\mathcal B(w)+cG(w)} .
+\]
+This lies in $(0,1]$, with $z(T)=1$. The derivative identities give
+\eqref{eq:ratio} with $h=f=1$. For $T\ge86$ the lower bound on
+$\mathcal B$ gives $w(0)z(0)\le3$ and $z(0)\le0.05$.
+Section~\ref{sec:band} therefore encloses $d$ itself. Comparing this
+path with a nonlinear solution in \eqref{eq:pair}, taking $N=T$,
+proves Theorem~\ref{thm:main} without interchanging linearization
+and an infinite-cutoff limit.
+
+\source{\lean{tricomi_deriv}, \lean{tricomi_equation}, \lean{screen_b_root},
+\lean{tricomi_path}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff}.}
+
+\page
+\section{Existence and non-examples}\label{sec:exists}
+
+The comparison above does not assume uniqueness of the finite
+nonlinear problem. We now show that the class contains solutions
+with arbitrarily large $T$.
+
+\paragraph{Regular initial data.}
+Let $S\ge86$ and assume the screening bounds of
+Section~\ref{sec:model} on $[0,\E^S]$, with $W,H$ continuous,
+$0\le H\le1$ including the endpoints and $H=-xW'$ throughout the
+interior. Impose the sufficient conditions
+\begin{align*}
+ W&\ge3\text{ everywhere}, & W&\ge100\text{ on }[0,1],\\
+ W&\ge19.9\text{ on }[0,\E^{86}], & W(\E^S)&\le4.71 .
+\end{align*}
+Start at $M(0)=1$ and $J(0)=0$. The apparent singularity in
+\eqref{eq:diff} disappears on substituting $y=xv$,
+\[
+ M'(x)=-D(x)\int_0^1\frac{vM(xv)}{xv+M(xv)^2}\,\dd v .
+\]
+First replace the denominator by its maximum with $1/4$.
+The average is then bounded by $2$ and is Lipschitz with constant
+$12$ in the supremum norm on past values. Since $|D|\le1$,
+integrating the right side defines a contraction with factor $1/2$
+in the supremum norm weighted by $\E^{-24x}$. On $[0,1]$ we have
+$|D|\le0.025$, hence $M\ge0.95$. The floor is therefore inactive
+for every argument $xv$, including $xv\ge1$. This constructs a
+solution of the unmodified initial problem.
+
+\paragraph{Select the boundary by the first zero.}
+At $1$, $Y=M-aJ/x$ is positive. While $Y\ge0$, the mass cannot
+have a first zero, since $J$ would be strictly positive there.
+If $Y$ were positive up to $\E^S$, the ratio would stay in
+$[0,1]$. The lower bound of Section~\ref{sec:band} would contradict
+$W(\E^S)\le4.71$. At the first zero of $Y$, the mass is still
+positive and the integral equation holds. Its location $\E^T$ has
+$T>86$, since $W\ge19.9$ forces $z\le0.14$. This last obstruction
+also excludes any zero-source solution ending with $W(L)\ge19.9$.
+
+\paragraph{Two families.}
+For $s\ge107$ the regulated logarithm $W=s-\log(1+x)$ meets these
+hypotheses with $S=s-4.71$. The massive profile on the next page
+does so with $S=s+5/3-4.71$. The endpoint enclosure forces
+$T\to\infty$ as $s\to\infty$. Thus \eqref{eq:pair} also yields a
+Cauchy construction of the same unique limit using only actual
+nonlinear solutions.
+
+\source{\lean{causal_volterra}, \lean{screen_initial}, \lean{screen_shoot},
+\lean{log_screen_exists}, \lean{vp_screen_exists}, \lean{screen_limit},
+\lean{not_screen_path}, \lean{running_gap_excluded}.}
+
+\page
+\section{The same limiting coupling can give two masses}\label{sec:shift}
+
+Hold the low-momentum inverse coupling $s$ fixed. Compare
+\[
+ W_{\Log}(x)=s-\log(1+x),\qquad W_{\VP}(x)=s-\Phi(x),
+ \qquad
+ \Phi(x)=6\int_0^1 v\log(1+xv)\,\dd y,\quad v=y(1-y).
+\]
+The first is an infrared regulator of the kind used for the
+polarization in \cite[Eq.~(4.7)]{bloch}. The second uses the massive
+one-loop spacelike polarization with a constant mass inside the
+loop \cite{bdg}. Both are applied to the same angular max kernel.
+The identification of the loop mass with the reference mass is a
+model assumption.
+
+\paragraph{The finite offset.}
+Integration gives $\int_0^1 6v\,\dd y=1$ and
+$\int_0^1 6v\log v\,\dd y=-5/3$. For the latter, use symmetry to
+replace $\log v$ by $2\log y$ inside the integral.
+Differentiation under the integral gives
+\[
+ H_{\VP}(x)=x\Phi'(x)=6\int_0^1v\frac{xv}{1+xv}\,\dd y .
+\]
+In particular $0\le H_{\VP}\le1$ and $1-H_{\VP}\le6/x$.
+For $x>0$, bounding $\log(1+1/(xv))$ by $1/(xv)$ almost everywhere
+gives
+\[
+ 0\le\Phi(x)-(\log x-5/3)\le6/x.
+\]
+The magnitude $5/3$ and its associated scale factor are standard
+\cite{bdg}. The comparison estimate controls how closely the
+nonlinear solutions inherit the shift.
+
+\paragraph{Effect on the inferred mass.}
+Let $T$ and $S$ denote the endpoints for the log and massive
+profiles, respectively. When $s\ge107$, both exceed $86$.
+In $w_{\Log}(T)=s-T-\log(1+\E^{-T})$ the last term has magnitude
+at most $\E^{-T}$. The corresponding massive endpoint differs from
+$s-S+5/3$ by at most $6\E^{-S}$. Applying \eqref{eq:pair} gives
+\[
+ \left|(S-T)-\frac53\right|<10^{-20}.
+\]
+At a common cutoff, $m=\Lambda\E^{-T/2}$ for the log law. Hence
+\begin{equation}
+ 0.4345981 < \frac{m_{\VP}}{m_{\Log}}=\E^{(T-S)/2}<0.4345983 .
+\end{equation}
+These are two different approximations at the same input coupling.
+A consistent change of renormalization scheme would also require
+matching the inputs. No ambiguity in a physical pole mass follows.
+
+\source{\lean{vp_normalization}, \lean{vp_log_moment}, \lean{vp_log_deriv},
+\lean{vp_shift}, \lean{RunningGap.vp_offset}, \lean{screen_threshold_shift},
+\lean{screen_mass_ratio}.}
+
+\page
+\section{A diagnostic with the lepton masses}\label{sec:leptons}
+
+Take the unreduced Planck energy $\Lambda=1.220890\cdot10^{22}$ MeV
+as an external cutoff and $I=1/\al_{\rm lab}=137.035999177$
+\cite{codata}. Multiply the low-energy coupling by a trial strength
+$n$, setting $s=3\pi I/n$. There is always just one active species.
+For $s\ge107$, Section~\ref{sec:exists} supplies solutions with $M(0)=1$.
+Their log hierarchies for the two prescriptions satisfy
+\[
+ 4.71348682572<s+\sigma-T<4.713486828001,\qquad
+ \sigma=0\ \text{or}\ 5/3 .
+\]
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Regulated log}&\multicolumn{2}{c}{Massive loop}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$n$&$T$&$m$ (MeV)&$T$&$m$ (MeV)\\
+\midrule
+1  &1286.82038 &$4.54\cdot10^{-258}$&1288.48704 &$1.97\cdot10^{-258}$\\
+11 &112.69868  &0.004116&114.36535 &0.001789\\
+12 &102.91434  &0.548419&104.58100 &0.238342\\
+13 &94.63527   &34.4261 &96.30194  &14.9615\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Central-input computations are shown above. For $n=13$
+the existence bound $s\ge107$ no longer applies. This row is a
+numerical check. The apparent near match at $n=12$ was selected
+after inspecting the target.
+
+\begin{center}
+\begin{tikzpicture}[x=17cm,y=1cm,font=\small]
+ \draw[ink!55] (0,0)--(.6,0);
+ \foreach \x in {0,0.1,0.2,0.3,0.4,0.5,0.6}
+    \draw[ink!60] (\x,0)--++(0,-.09) node[below,text=ink]{\x};
+ \node[anchor=west,text=ink] at (.61,-.24) {MeV};
+ \draw[teal,thick] (.238342,0)--++(0,.61) node[above]{Massive loop};
+ \draw[ink,thick] (.510999,0)--++(0,.61) node[above left]{Electron};
+ \draw[rust,thick] (.548419,0)--++(0,1.13) node[above]{Regulated log};
+ \fill[teal] (.238342,0) circle (2.6pt);
+ \fill[ink] (.510999,0) circle (2.6pt);
+ \fill[rust] (.548419,0) circle (2.6pt);
+\end{tikzpicture}
+
+{\small At twelve times the laboratory coupling, neither profile
+gives the measured mass.}
+\end{center}
+
+\paragraph{A test of all positive integers.}
+Use $137.035999\le I\le137.03601$ and the three target intervals
+$[103,103.08]$, $[92.38,92.41]$, $[86.73,86.76]$ for $T$,
+covering the electron, muon and tau, respectively \cite{codata,pdg}.
+Substitution into the displayed enclosure excludes every integer
+$n$ for each target. The same exclusion holds when $W(L)=s-T$
+exactly. For example, solving backwards for a real $n$ at the
+electron gives $11.98426$ or $12.17251$. These numbers measure the
+tuning required. The tested theory supplies neither that multiplier
+nor a reason for choosing the Planck cutoff.
+
+\source{\lean{screen_forward}, \lean{screen_laboratory}, \lean{screen_twelve},
+\lean{screen_integer_test}. The input conversions and numerical rows are external.}
+
+\page
+\section{Prior work and reproducibility}
+
+\paragraph{What was known.}
+Kondo and Nakatani \cite[p.~743]{kn} gave the differential equation
+and boundary conditions in Section~\ref{sec:linear} and reported
+that a general solution in known special functions was unavailable.
+Bloch \cite[p.~55]{bloch} described the same limitation. The integrated
+variable yields such a representation on $1<l<r$.
+The physical mechanism and the approximate critical couplings
+were already known. Bloch \cite[p.~136]{bloch} found $1.99953$ and
+$2.75233$ for one and two species in the angular approximation.
+The zero of $\U(k-c-1,2k,w)$ gives $1.999534168180$ and
+$2.752331694832$ numerically, using $3\pi/(N_f w)$.
+Only the one-species nonlinear result has been certified here.
+We make no priority claim for the transformation or bounds.
+
+\paragraph{A discrepancy in the last digits.}
+Bloch \cite[p.~57 and Table~4.1]{bloch} quotes $1.999534163$ for
+Oliensis and Johnson \cite{oj}. With the regulated logarithm and the
+bare convention $3\pi/(s-T)$, the difference from that decimal is
+strictly greater than $4.5\cdot10^{-9}$ for $T\ge86$. This compares
+a quoted number with a specific kernel. Matching every convention,
+boundary prescription and numerical error in the original calculation
+would be needed to diagnose the difference. The size of the discrepancy
+has no practical bearing on the lepton test.
+
+\paragraph{How to check.}
+Run the following from the repository root. The last command uses
+NumPy, SciPy and mpmath.
+\begin{verbatim}
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 scripts/check_names.py
+python3 -B scripts/check_screening.py
+\end{verbatim}
+\noindent The script reconstructs the rational certificate using exact
+fractions, compares special functions with quadrature, checks the
+finite determinant ($r=20$, $l\simeq4.712829100831$), and integrates
+the nonlinear problem in two sets of variables. The diagrammatic inputs,
+standard-function dictionary and comparison with empirical data are
+external. No claim is made about a continuum limit of full QED.
+
+\source{\lean{log_screen_nine}, \lean{log_screen_rounding_test}.}
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{kn} K.-i.~Kondo and H.~Nakatani,
+\href{https://doi.org/10.1143/ptp/88.4.737}{Strong Coupling Unquenched QED. II},
+Prog.\ Theor.\ Phys.\ \textbf{88}, 737 (1992).
+\bibitem{bloch} J.~C.~R.~Bloch,
+\href{https://arxiv.org/abs/hep-ph/0208074}{Numerical Investigation of Fermion
+Mass Generation in QED}, PhD thesis (1995), Chapters 4 and 8.
+\bibitem{ht} B.~Holdom and J.~Terning,
+\href{https://particle.physics.ucdavis.edu/archive/nolightdilaton.pdf}{No light dilaton in gauge theories},
+Phys.\ Lett.\ B \textbf{200}, 338 (1988).
+\bibitem{oj} J.~Oliensis and P.~W.~Johnson,
+\href{https://doi.org/10.1103/PhysRevD.42.656}{Phys.\ Rev.\ D \textbf{42}, 656 (1990)}.
+\bibitem{dlmf} NIST,
+\href{https://dlmf.nist.gov/13}{Digital Library of Mathematical Functions},
+Chapter 13.
+\bibitem{bdg} S.~J.~Brodsky and L.~Di Giustino,
+\href{https://www.slac.stanford.edu/pubs/slacpubs/14250/slac-pub-14479.pdf}{SLAC-PUB-14479}
+(2011), Eqs.~(3)--(4).
+\bibitem{codata} NIST,
+\href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}{CODATA
+recommended values of the fundamental physical constants, 2022}.
+\bibitem{pdg} Particle Data Group,
+\href{https://pdg.lbl.gov/2026/listings/rpp2026-list-tau.pdf}{2026 tau listing}, p.~1.
+\end{thebibliography}
+\end{document}
