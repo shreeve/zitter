@@ -18,7 +18,14 @@ one-line meaning in [THEOREMS.md](THEOREMS.md).
 [review questions](paper/moment-review.txt)) follows the QED calculation independently
 of the zitter model. Supply the interaction rule and coupling. Lean takes the real
 loop-energy integral with its three propagators to Schwinger's leading correction
-**α/(2π)**. For one two-loop contribution it computes the four-dimensional polarization
+**α/(2π)**. A [direct check using spin states](Zitter/BreitMeasurement.lean)
+starts with the change in current when the electron spin is flipped. Combining
+two spin directions with the charge signal reproduces the magnetic projection
+at every loop momentum. In fact, a two-term form for the numerator can
+fail before integration. [Either direction alone](Zitter/BreitAxis.lean)
+works after integration. Lean proves why the difference cancels.
+
+For one two-loop contribution Lean computes the four-dimensional polarization
 loop, subtracts its zero-transfer charge response, and inserts its analytic continuation
 into the original real-energy vertex. [The resulting theorem](Zitter/DressedMoment.lean)
 checks the order of the limits. The familiar integral over a lepton-pair spectrum follows
@@ -757,7 +764,8 @@ those inputs. We have no certified interval reaching the electron coupling.
 | | Statement | Status |
 | --- | --- | --- |
 | **Free equation** | At one fixed `m ≠ 0`, use a nonzero finite-dimensional complex amplitude space and a constant-coefficient Hamiltonian affine in momentum. At every momentum the energy modes with `E² = m² + ∑ pᵢ²` span this space. Use `E ↦ iħ∂₀`, `pᵢ ↦ −iħ∂ᵢ`. | Inputs to `derive_free_dirac`. Special relativity supplies the dispersion law. The wave ansatz, completeness and quantum substitution are additional assumptions. |
-| **QED vertex** | Free modes as above, positive mass, nonzero dimension, on-shell external legs with spacelike transfer. Use the Feynman-gauge one-loop rule, external spin sums, charge squared 4πα, common +iε, real energy first, a positive vector mass and one Pauli–Villars subtraction. See [the integral](Zitter/CausalIntegral.lean). | Physical inputs. The magnetic projector, contour, convergence and limit are checked. Take ε to zero at fixed masses before the joint static, photon-mass and ultraviolet limit. Interpreting the transverse Breit response as g/2 uses unit charge at zero transfer. |
+| **QED vertex** | Free modes as above, positive mass, nonzero dimension, on-shell external legs with spacelike transfer. Use the Feynman-gauge one-loop rule, external spin sums, charge squared 4πα, common +iε, real energy first, a positive vector mass and one Pauli–Villars subtraction. See [the integral](Zitter/CausalIntegral.lean). | Physical inputs. The magnetic projector, contour, convergence and limit are checked. Take ε to zero at fixed masses before the joint static, photon-mass and ultraviolet limit. |
+| **Spin interpretation** | Standard four-component matrices, momenta ±b along x with b > 0, the usual identification of the static transverse response with g/2 and unit charge at zero transfer. | Lean builds the two normalized positive-energy columns. For arbitrary matrices the mean transverse response and charge reproduce the complex projector. Either spin direction works in the regulated integral. The spin and charge terms are combined before integration. |
 | **One polarization insertion** | Four-component Dirac field with unit charge magnitude, positive internal mass. The inputs to [the nested calculation](Zitter/DressedMoment.lean) are the Euclidean fermion loop with a second mass difference, zero-momentum charge subtraction, analytic continuation of the scalar photon line, and insertion into the Feynman-gauge vertex with one translated ultraviolet subtraction. | The inner regulator goes first. The causal boundary value follows both outer integrations, then the static limit and ultraviolet removal are joint. Lean derives the spectral representation including both interchanges. No simultaneous unregulated eight-dimensional integration is asserted. |
 | **Independent insertion checks** | The two-body calculation uses single-particle measures, optical normalization and transverse projection. The [two reduced prescriptions](Zitter/BubbleInsertion.lean) separately use the dispersive insertion and the spacelike static folding rule. | The spin trace, integrated phase space, cut density, complex logarithm jump and charge-subtracted scalar agree. The nested proof provides a derivation of the spectral insertion in this model. |
 | **Spectra** | For the optimal single reading, vector components have nonnegative squared mass, positive weights and finite integrated response. For the leading hadronic term take the standard once-subtracted dispersion formula, with positive measure and three inverse moments. | The magnetic kernel and inequalities are checked. The sharp interval uses positivity alone. A signed difference of two spectra need not satisfy the single-reading bound. |
@@ -840,6 +848,7 @@ out every choice in a stated class.
 | --- | --- | --- | --- |
 | Free Dirac equation, Clifford relations and minimum of four components | `derive_free_dirac`, `standard_dirac_iff` | Conditional | Free equation inputs above, no P1–P5 |
 | Spin response from a nonzero spacelike transfer | `pauli_read`, `static_tensor_zero`, `pauli_gauge`, `spin_response` | Identity | Clifford relations, on-shell spin sums and specified spin channel |
+| Magnetic response from normalized spin states | `states_sum`, `read_currents`, `triangle_not_two_terms`, `axis_spectrum`, `axis_schwinger`, `axis_nested` | Conditional | Spin interpretation, QED vertex and for the nested result one polarization insertion |
 | Real-time vertex, contour rotation, regulator removal and Schwinger term | `rotate_triangle`, `feynman_vertex`, `causal_moment`, `schwinger_causal`, `causal_spin` | Conditional | QED vertex, charge normalization for the spin result |
 | Finite transfer, cutoff and arbitrary vector spectra | `shape_derivative`, `cutoff_band`, `spacelike_band`, `regulator_error`, `spectrum_limit` | Conditional | QED vertex, integrable weighted static response |
 | Comparison with a classical bound and with the measured anomaly | `classical_vs_quantum`, `schwinger_test` | Conditional | stationary moment hypotheses for the first, data for the second |
@@ -1107,6 +1116,7 @@ the free matrix derivation and the main spacetime-algebra development.
 | `Minkowski`, `FreeDirac` | Shared coordinates and metric, then an independent derivation of the free matrix equation |
 | `Vertex*`, `Schwinger`, `Magnetic*` | Magnetic projection, three propagators, one-loop response and comparisons |
 | `Euclidean*`, `Wick*`, `LoopCoordinates`, `Causal*`, `PauliVillars` | Four-ball integral, real-energy contour, ultraviolet subtraction, static limits and spectra |
+| `Breit*` | Normalized Dirac states, charge and spin readings, and the direct one-loop and nested limits |
 | `Dressed*` | Analytic continuation, complex Ward cancellation, interchanges with the real-energy vertex, and the nested two-loop calculation |
 | `Pair*`, `Electron*`, `Lepton*`, `Bubble*` | Two-body phase space, spectral and Euclidean polarization, exact two-loop term and heavy-lepton error |
 | `Vector*`, `SpectrumCutoff`, `Hadron*` | Best single spacelike reading for a positive vector spectrum, moment inequalities and leading hadronic term |

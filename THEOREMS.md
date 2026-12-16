@@ -49,6 +49,35 @@ The names below are grouped by namespace.
 | `breit_reference`, `spin_response`, `schwinger_spin` | An explicit transverse matrix element reads F₁ + F₂ in Dirac units. The limit uses F₁(0) = 1 |
 | `schwinger_separation`, `classical_vs_quantum`, `schwinger_test` | For 0 < α ≤ 1/137 the leading quantum term exceeds 43 times any positive excess allowed by the stationary estimate. Compare separately with recoil and trap data |
 
+### Normalized spin measurements in `Breit`
+
+Use the standard four-component matrices at spatial momenta ±b along x with b > 0.
+The [measurement definitions](Zitter/BreitMeasurement.lean) use matrix elements
+between the [external states](Zitter/BreitStates.lean). Charge and spin amplitudes
+are combined pointwise, before either integration. The same QED inputs and order
+of limits as in `Causal` and `Dressed` apply.
+
+| Names | Result |
+| --- | --- |
+| `states_dirac`, `states_mass`, `states_energy`, `states_sum` | Construct the two positive-energy states, verify their Dirac and Euclidean normalizations 2m and 2E, and derive the external spin sum |
+| `transition_eq`, `y_difference`, `transverse_free` | Extract spin amplitudes from the external legs and fix both transverse signs and scales |
+| `read_currents` | For any four complex matrices, the magnetic projector equals (m²/E²)(Gₘ − Gₑ) with Gₘ the mean transverse spin response and Gₑ the charge response |
+| `electric_basis`, `transverse_basis`, `excess_basis` | For complex Dirac and Pauli factors F and H the three readings give F − b²H/m², F + H and H respectively |
+| `measured_ward`, `sample_eq`, `reading_eq` | Longitudinal and charge terms drop out. The explicit spin and charge prescription matches the causal diagram for any photon function before taking either limit |
+| `schwinger_reading_iff`, `nested_reading_iff` | Existence and uniqueness of the successive limits using the direct readings, both for Schwinger's term and for a single lepton polarization loop |
+
+The [one-direction calculation](Zitter/BreitAxis.lean) goes further. In the next rows
+G_z uses spin along z and current in y, and G_y uses spin along y and current in z.
+Either choice still uses the charge amplitude.
+
+| Names | Result |
+| --- | --- |
+| `channels_basis`, `directional_basis` | Both magnetic readings give F + H on a Dirac plus Pauli vertex. Each returns H after combining with charge |
+| `triangle_difference`, `triangle_not_two_terms` | The difference G_z − G_y in the actual loop numerator is 4(ℓ_y² − ℓ_z²). At a unit y-directed momentum, no two complex form factors fit the on-shell numerator |
+| `directional_split`, `difference_integrable`, `difference_cancels` | For spectral masses squared bounded below by a positive constant and finite absolute inverse moment the extra term is integrable in the stated order and cancels by exchanging the transverse coordinates |
+| `axis_spectrum`, `axis_vector`, `axis_bubble` | Either direction gives the same answer at finite causal regulator with one ultraviolet subtraction, including the continued polarization loop |
+| `axis_schwinger`, `axis_nested` | The successive limits exist uniquely with just one spin direction and the charge, for the leading term and the nested two-loop contribution |
+
 ### Real-energy integral in `Causal`
 
 | Names | Result |

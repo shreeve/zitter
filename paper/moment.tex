@@ -69,7 +69,9 @@ Logan, Utah, USA
 We formalize the first radiative correction to the electron magnetic moment
 in Lean~4. Starting with the regulated Feynman-gauge vertex, we prove the
 spin projection, energy contour rotation and limits giving
-$a_e^{(1)}=\alpha/(2\pi)$. For one vacuum-polarization insertion we compute the
+$a_e^{(1)}=\alpha/(2\pi)$. Two transverse spin readings can disagree inside the
+integral. We prove that they give the same answer after integration.
+For one vacuum-polarization insertion we compute the
 four-dimensional Euclidean fermion loop, continue its charge-subtracted
 response and insert it into the real-energy vertex. We prove agreement
 with both the pair spectrum and the spacelike integral for all positive
@@ -167,9 +169,9 @@ known about its spectrum? Positivity is essential to those estimates.
 No priority claim for the identities or the methods is needed.
 
 \source{\lean{derive_free_dirac}, \lean{onShellModes_iff}, \lean{standard_relativistic}.
-The code uses the namespaces \texttt{Zitter.Vertex}, \texttt{Causal},
-\texttt{ElectronLoop}, \texttt{Polarization}, \texttt{VectorMoment} and
-\texttt{Hadronic} under \texttt{Zitter}.}
+Namespaces under \texttt{Zitter} include \texttt{Vertex}, \texttt{Breit},
+\texttt{Causal}, \texttt{ElectronLoop}, \texttt{Polarization}, \texttt{Dressed},
+\texttt{VectorMoment} and \texttt{Hadronic}.}
 
 \sect{Reading the magnetic coefficient}\label{sec:spin}
 
@@ -211,21 +213,32 @@ magnetic projection even with complex coefficients. No pole was
 cancelled to get the identity. This is a check at one loop, with no claim
 about gauge independence at every order.
 
-\lead{A spin measurement.}
-Choose the standard matrices, $p=(E,-b,0,0)$, $k=(E,b,0,0)$,
-$E=\sqrt{m^2+b^2}$, $b>0$. Use the upper spin-up entry, indexed by 0.
-The point charge has $\Re\calS(\gamma^0)_{00}=2m(E+m)$ and the transverse
-current has $\Im\calS(\gamma^2)_{00}=2b(E+m)$. In Dirac units the ratio is
+\lead{Reading the spin directly.}
+Choose $p=(E,-b,0,0)$, $k=(E,b,0,0)$, $E=\sqrt{m^2+b^2}$, $b>0$.
+For $r=p,k$ take the first two columns of $(\slsh r+m)/\sqrt{E+m}$ in
+the standard representation as $U_r$. With $\bar U_r=U_r^\dagger\gamma^0$,
+Lean proves $\slsh r U_r=mU_r$, $\bar U_r U_r=2m\,1_2$,
+$U_r^\dagger U_r=2E\,1_2$ and $U_r\bar U_r=\slsh r+m$.
+Form the two-spin matrices $J^\mu=\bar U_k X^\mu U_p$.
+Write $\Delta_i J$ for the difference of the diagonal amplitudes in
+the two eigenstates of $\sigma_i$, positive first. Define
 \[
- \frac{m}{b}\frac{\Im\calS(F\gamma^2+HB^2)_{00}}
-                       {\Re\calS(\gamma^0)_{00}}=F+H .
+ G_E=\frac{\tr J^0}{4m},\qquad
+ G_M=\frac{-\ii\Delta_z J^2+\ii\Delta_y J^3}{8b}.
 \]
-The conventional identification with $g/2$ in the static limit therefore
-reads out $1+H(0)$ when the charge form factor tends to one.
+For $X=F\gamma+HB$ these give the Sachs combinations~\cite{Sachs}
+$G_E=F-(b/m)^2H$, $G_M=F+H$. Unit charge $F(0)=1$ then gives
+$g/2=1+H(0)$ in the static limit. For \emph{any} four complex
+$4\times4$ matrices, including an unintegrated loop numerator,
+\begin{equation}\label{eq:spin}
+ \pa_{\mathbb C}(X)=\frac{m^2}{E^2}(G_M-G_E).
+\end{equation}
+Section~\ref{sec:axis} proves when either spin direction alone suffices.
 
-\source{\lean{magnetic_gordon}, \lean{pauli_read}, \lean{pauli_transfer},
-\lean{static_tensor_zero}, \lean{project_real}, \lean{ward_shell},
-\lean{complex_read}, \lean{complex_ward}, \lean{breit_reference}, \lean{spin_response}.}
+\source{\lean{magnetic_gordon}, \lean{pauli_read}, \lean{static_tensor_zero},
+\lean{complex_read}, \lean{complex_ward}, \lean{states_dirac}, \lean{states_mass},
+\lean{states_energy}, \lean{states_sum}, \lean{transition_eq},
+\lean{read_currents}, \lean{transverse_basis}, \lean{electric_basis}.}
 
 
 \sect{From real energy to a Euclidean integral}\label{sec:energy}
@@ -371,7 +384,9 @@ $\alpha/(2\pi)\cdot 2/(2+3U)$ by \S\ref{sec:probe}. Apply \eqref{eq:band}
 to the light mass. No relation between the three outer rates is needed.
 
 In the Breit frame choose $w=b^2$, $W=b^2+m^4/b^2$, $t=-4b^2$.
-The boundary value converges as $b\downarrow0$ to $a$ if and only if
+Using the spin amplitudes in \eqref{eq:spin} inside \eqref{eq:energy} gives
+the same integral at every $\epsilon>0$. The boundary value converges as
+$b\downarrow0$ to $a$ if and only if
 \[
  \boxed{\displaystyle a=\frac{\alpha}{2\pi}.}
 \]
@@ -385,7 +400,7 @@ passes through the integral by domination. This includes spectra of
 infinite total weight. The causal boundary value still precedes the fold.
 
 \source{\lean{shape_derivative}, \lean{spacelike_band}, \lean{regulator_error},
-\lean{causal_moment}, \lean{schwinger_causal}, \lean{causal_spin},
+\lean{causal_moment}, \lean{schwinger_causal}, \lean{schwinger_reading_iff}, \lean{causal_spin},
 \lean{spectrum_limit}.}
 
 
@@ -568,7 +583,8 @@ the real-energy diagram is
  \frac{\pa_{\mathbb C}(T(\ell))}{A_p A_k}
        \big[G(Z)-G(Z-V)\big].
 \end{equation}
-Here $T(\ell)$ is the matrix product in \S\ref{sec:energy}. A longitudinal
+Here $T(\ell)$ is the product in \S\ref{sec:energy}. In the Breit frame
+one can again use the two spin directions in \eqref{eq:spin}. A longitudinal
 photon tensor makes no contribution, even with a complex scalar
 coefficient. Translating the entire line supplies the ultraviolet
 subtraction, with the same increment $V$ for every spectral mass.
@@ -598,7 +614,7 @@ on the connected domain. The positive real axis is never crossed.
 
 \source{\lean{Continues.unique}, \lean{analytic_resolvent}, \lean{inverse_moment},
 \lean{photon_continues}, \lean{zero_line_fails}, \lean{tensor_insertion},
-\lean{diagram_eq}, \lean{nested}.}
+\lean{diagram_eq}, \lean{nested}, \lean{measured_ward}, \lean{nested_reading_iff}.}
 
 \sect{Why the pair spectrum can be integrated last}\label{sec:exchange}
 
@@ -661,6 +677,62 @@ resolves features that a coarse uniform grid can miss.
 \lean{spatial_exchange}, \lean{diagram_limit}, \lean{from_bubble},
 \lean{shift_iff}, \lean{electron_shift}, \lean{muon_shift}.}
 
+
+\sect{Why one spin direction suffices}\label{sec:axis}
+
+Can we recover the answer using just one spin direction and the charge?
+Return to $p=(E,-b,0,0)$ and $k=(E,b,0,0)$ with $b>0$.
+In the notation of \S\ref{sec:spin} write
+\[
+ G_z(X)=\frac{-\ii\Delta_z J^2}{4b},\qquad
+ G_y(X)=\frac{\ii\Delta_y J^3}{4b},\qquad
+ R_j(X)=\frac{m^2}{E^2}\big(G_j(X)-G_E(X)\big).
+\]
+Both $G_z$ and $G_y$ give $F+H$ on $F\gamma+HB$. Their mean gives $G_M$.
+Using \eqref{eq:spin}, $\pa_{\mathbb C}(X)$ is the mean of $R_z$ and $R_y$
+for any input $X$.
+
+\lead{A counterexample before integration.}
+For the actual numerator $T$ in \S\ref{sec:energy}, contracting the
+two internal vector indices and evaluating the spin amplitudes gives
+\begin{equation}\label{eq:axis}
+ \boxed{G_z(T(\ell))-G_y(T(\ell))=4(\ell_y^2-\ell_z^2).}
+\end{equation}
+At $\ell=(0,0,1,0)$ this difference is four. No two complex numbers
+$F,H$ can reproduce all the on-shell amplitudes of this numerator.
+The intermediate integrand retains the direction of the loop momentum.
+
+\begin{theorem}[Single spin direction]\label{thm:axis}
+Take a scalar line $G(\zeta)=\int f(\xi)/(\zeta-w(\xi))\,\dd\mu(\xi)$,
+with $m,b>0$, measurable real $f,w$, $w\ge d>0$ almost everywhere, and
+$\int |f|/w\,\dd\mu<\infty$ for a sigma-finite measure $\mu$.
+For $\epsilon>0$ and $V\ge0$, replacing $\pa_{\mathbb C}$ in
+\eqref{eq:nested} by either $R_z$ or $R_y$ preserves convergence in the
+stated order and gives the same value.
+\end{theorem}
+
+\lead{Proof.}
+The difference is proportional to
+\[
+ \frac{\ell_y^2-\ell_z^2}{A_p A_k}\,[G(Z)-G(Z-V)] .
+\]
+The bounds in \S\ref{sec:exchange} apply to any constant matrices in
+the numerator. To test convergence for $m^2+\ell_j^2$, put
+$\operatorname{diag}(1,-1)$ in slot $j$ and zero in all other slots of
+the four matrices used in $T$ and the projector. Direct substitution
+gives $4m^4(m^2+\ell_j^2)/(tS)$. These matrices serve only to apply
+the integral estimates. Subtract the two tests. The energy integral
+converges absolutely at each spatial momentum and its value is integrable
+in space. Exchanging the $y,z$ coordinates preserves the volume and all
+denominators and reverses the sign. The difference integrates to zero.
+
+A point mass yields the single photon with regulator. The pair spectrum
+gives the continued loop. Thus the two successive limits in both
+calculations can start from a single spin direction and the charge.
+
+\source{\lean{channels_basis}, \lean{triangle_difference}, \lean{triangle_not_two_terms},
+\lean{difference_cancels}, \lean{axis_spectrum}, \lean{axis_vector},
+\lean{axis_bubble}, \lean{axis_schwinger}, \lean{axis_nested}.}
 
 \sect{Exact coefficient and a signed error bound}\label{sec:coeff}
 
@@ -1016,8 +1088,10 @@ lake env lean scripts/Axioms.lean
 python3 scripts/check_names.py
 python3 -B scripts/check_moment.py
 \end{verbatim}
-The last script requires NumPy and mpmath. It uses matrix fits at
-noncollinear momenta, direct energy quadrature with and without the continued polarization, all 16 entries of a
+The last script requires NumPy and mpmath. It checks explicit spinors on
+all 64 matrix units, the failure of a two-term fit in \eqref{eq:axis}, fits
+at noncollinear momenta, real-energy quadrature
+with and without the continued polarization, all 16 entries of a
 finite-ball polarization tensor, two parameterizations of the insertion
 and the independent dilogarithm formula of Passera~\cite[Eq.~4]{Passera}.
 These are diagnostics. The Lean proofs use only \lean{propext},
@@ -1042,13 +1116,16 @@ require human review.
 
 \begingroup\small
 \begin{thebibliography}{99}\raggedright
-\setlength{\itemsep}{5pt}
+\setlength{\itemsep}{4pt}
 \bibitem{Schwinger} J. Schwinger,
 \refpaper{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
 and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
 \bibitem{Vertex} V. Kaplunovsky,
 \refpaper{https://web2.ph.utexas.edu/~vadim/Classes/2020f/vertex.pdf}{QED Vertex Correction},
 University of Texas at Austin lecture notes, Eqs.~43--52.
+\bibitem{Sachs} R. G. Sachs,
+\refpaper{https://doi.org/10.1103/PhysRev.126.2256}{High-Energy Behavior of
+Nucleon Electromagnetic Form Factors}, Phys. Rev. \textbf{126}, 2256 (1962).
 \bibitem{Review} F. Jegerlehner and A. Nyffeler,
 \refpaper{https://arxiv.org/abs/0902.3360}{The Muon $g-2$},
 Phys. Rep. \textbf{477}, 1 (2009).

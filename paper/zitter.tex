@@ -963,9 +963,11 @@ nor P1--P5 supply.
 \paragraph{How large is the first correction?}
 A separate QED calculation~\cite{MomentLean} supplies the Feynman-gauge vertex,
 spin sums and $e^2=4\pi\alpha$. Lean extracts the magnetic coefficient
-(\lean{pauli_read}), rotates the energy contour (\lean{rotate_triangle})
+from spin and charge (\lean{read_currents}, \lean{pauli_read}), rotates
+the energy contour (\lean{rotate_triangle})
 and recovers Schwinger's~\cite{Schwinger1948} $\alpha/(2\pi)$
-(\lean{schwinger_causal}). With unit charge this adds to the Dirac value of
+(\lean{axis_schwinger}). Either transverse spin direction gives the
+same answer after integration (\lean{axis_spectrum}). With unit charge this adds to the Dirac value of
 $g/2$ (\lean{causal_spin}). For $0<\alpha\leq1/137$ the correction exceeds
 43 times any positive excess allowed by the stationary estimate above
 (\lean{classical_vs_quantum}).
@@ -974,7 +976,7 @@ For one polarization insertion the inner loop is evaluated first. Its
 charge-subtracted analytic continuation enters the vertex. Lean checks
 the longitudinal cancellation (\lean{complex_ward}) and spectral reduction
 (\lean{from_bubble}). For all positive masses the nested and reduced answers
-agree (\lean{shift_iff}, \lean{insertion_iff}). At equal masses this diagram
+agree (\lean{axis_nested}, \lean{shift_iff}, \lean{insertion_iff}). At equal masses this diagram
 contributes $(\alpha/\pi)^2(119/36-\pi^2/3)$ (\lean{electron_shift}).
 The companion also bounds the muon term (\lean{muon_shift}), a positive
 vector spectrum from one spacelike reading (\lean{unique_probe}) and the

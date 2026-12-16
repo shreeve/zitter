@@ -8,7 +8,13 @@ the mathematics.
 
 1. With metric (+---), spacelike t=(k-p)^2 and on-shell spin sums,
 do the two traces isolate F2 with the sign and normalization of a_e?
-Start at Zitter/CausalIntegral.lean and Zitter/VertexProjector.lean.
+Build the external spinors independently. For arbitrary complex
+vertex matrices, do both transverse spin differences and the charge
+reading in Zitter/BreitProjector.lean reproduce the trace projector?
+Test the actual triangle at l=(0,0,1,0). Can F1 and F2 fit it there?
+Check the proof that each spin direction works after integration in
+Zitter/BreitAxis.lean, including convergence of the difference term.
+Trace Zitter/BreitMeasurement.lean back to Zitter/CausalIntegral.lean.
 Check the real-energy contour, changes of integration order, radial
 cancellation and the order of epsilon, mass and static limits.
 
@@ -39,4 +45,5 @@ Give a verdict and the smallest counterexample or correction for
 each failed claim. Identify any earlier equivalent results and
 separate familiar physics from genuinely useful formal verification.
 If possible run the build, axiom audit, name check and numerical
-cross-check described in section 16. State which checks you executed.
+cross-check described in the reproducibility section.
+State which checks you executed.

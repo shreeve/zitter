@@ -78,6 +78,64 @@ def matrix_check():
     print(f"Matrix checks: {checks} noncollinear pairs, 3 external masses")
 
 
+def spin_check():
+    """Use explicit normalized spinors. Test all matrix units and random complex inputs."""
+    g = dirac_matrices()
+    g[1:] *= -1  # Raised spatial matrices in the repository's convention
+    metric = np.array([1, -1, -1, -1])
+    sx = np.array([[0, 1], [1, 0]])
+    y = np.array([[1, 1j], [1, -1j]]) / sqrt(2)
+    rng = np.random.default_rng(139)
+    checks = 0
+    for m in (0.3, 1., 2.15):
+        for b in (0.19, -0.19, 0.83, -0.83):
+            e = sqrt(m*m + b*b)
+            t, s = -4*b*b, 4*e*e
+            k, p = e*g[0] - b*g[1], e*g[0] + b*g[1]
+            left, right = k + m*np.eye(4), p + m*np.eye(4)
+            out = np.vstack([np.eye(2), -b*sx/(e+m)]) * sqrt(e+m)
+            inc = np.vstack([np.eye(2), b*sx/(e+m)]) * sqrt(e+m)
+            adj = out.conj().T @ g[0]
+            np.testing.assert_allclose(out @ adj, left, atol=2e-15)
+            np.testing.assert_allclose(adj @ out, 2*m*np.eye(2), atol=2e-15)
+            np.testing.assert_allclose(p @ inc, m*inc, atol=2e-15)
+            mag = ((k-p) @ g - g @ (k-p))/(4*m)
+            f, h = 0.41-0.73j, -0.33+0.22j
+            def triangle(ell):
+                shift = np.einsum("a,aij->ij", ell * metric, g)
+                u = (left-shift) @ g @ (right-shift)
+                return sum(sign*(a @ u @ a) for sign, a in zip(metric, g))
+
+            ell = np.vstack([[0, 0, 1, 0], rng.normal(size=(5, 4))])
+            samples = np.stack([triangle(v) for v in np.vstack([ell, ell[:, [0, 1, 3, 2]]])])
+            data = np.concatenate([(f*g+h*mag)[None], np.eye(64).reshape(64, 4, 4, 4),
+                                   rng.normal(size=(8, 4, 4, 4, 2)) @ np.array([1, 1j]), samples])
+            j = adj @ data @ inc
+            ge = np.trace(j[:, 0], axis1=1, axis2=2)/(4*m)
+            gz = -1j*(j[:, 2, 0, 0]-j[:, 2, 1, 1])/(4*b)
+            jy = y.conj() @ j[:, 3] @ y.T
+            gy = 1j*(jy[:, 0, 0]-jy[:, 1, 1])/(4*b)
+            np.testing.assert_allclose([ge[0], gz[0], gy[0]],
+                                       [f-b*b/m**2*h, f+h, f+h], atol=2e-14)
+            # The true numerator can fail a two-form-factor fit before integration.
+            n = len(ell)
+            basis = np.stack([(adj @ a @ inc).ravel() for a in (g, mag)], axis=1)
+            target = j[-2*n].ravel()
+            fit = np.linalg.lstsq(basis, target, rcond=None)[0]
+            assert np.linalg.norm(target-basis @ fit) > 1e-3
+            residual = (gz-gy)[-2*n:]
+            np.testing.assert_allclose(residual[:n], 4*(ell[:, 2]**2-ell[:, 3]**2), atol=1e-12)
+            np.testing.assert_allclose(residual[:n]+residual[n:], 0, atol=1e-12)
+            spin = (m/e)**2*((gz+gy)/2-ge)
+            full = left @ data @ right
+            a = np.trace(g @ full, axis1=2, axis2=3) @ metric
+            d = 2*e*np.trace(full[:, 0], axis1=1, axis2=2)
+            trace = -m*((2*m*m+t)*d-m*s*a)/(t*s*s)
+            np.testing.assert_allclose(spin, trace, rtol=5e-12, atol=5e-13)
+            checks += len(data)
+    print(f"Breit spinors: {checks} charge and spin tests, both momentum directions")
+
+
 def contour_check():
     """Compare the uncombined real-energy integral and the rotated parameter square."""
     g = dirac_matrices()
@@ -372,6 +430,7 @@ def hvp_check():
 if __name__ == "__main__":
     mp.dps = 80
     matrix_check()
+    spin_check()
     contour_check()
     bubble_check()
     lepton_check()

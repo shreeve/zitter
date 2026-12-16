@@ -686,3 +686,10 @@ import Zitter.DressedLimit
 import Zitter.DressedLepton
 import Zitter.DressedMoment
 import Zitter.DressedWard
+import Zitter.BreitSpin
+import Zitter.BreitStates
+import Zitter.BreitProjector
+import Zitter.BreitMeasurement
+import Zitter.BreitDirections
+import Zitter.BreitConvergence
+import Zitter.BreitAxis
