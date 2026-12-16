@@ -986,6 +986,31 @@ and coupling, and independent 2018 error intervals, adding two moments
 to the first narrows the allowed range by $1.37\%$ to $1.45\%$
 (\lean{extra_moments_gain}). These calculations require physics beyond P1--P5.
 
+\paragraph{Repeated pair insertions.}
+For one specified diagram family we concatenate subtracted
+unit-charge lepton tensors on the photon line and take the inner
+regulator limit first~\cite{ChainsLean}. With the same analytic continuation
+and outer prescription either spin axis yields one sequence
+(\lean{reading_iff}). At the three-lepton benchmark the unique minimum
+occurs at 861 insertions. Terms of orders 6 through 862 together add
+between $5$ and $6$ times $10^{-20}$ (\lean{three_lepton_certificate}).
+The series diverges (\lean{terms_grow}, \lean{first_pole}). No bound on
+the omitted diagram families follows.
+
+The spectral integral of a power $m$ has $m-1$ vanishing moments
+(\lean{signed_moments}). A second note~\cite{DispersionLean} asks
+which kernels preserve the answer for every signed density with this
+support and these cancellations. Lean proves a sharp uniform
+bound (\lean{exact_minimum}) and constructs a polynomial minimizing
+the absolute integral at all spacelike momenta and after magnetic
+integration (\lean{simultaneous}). A second test density supplies a
+lower bound and a certificate of optimality (\lean{Static.dual_bound},
+\lean{Static.certify}).
+For the three-lepton mass intervals the static integral can be made
+nonnegative term by term exactly for $m=1,\ldots,5$ and $m=11$
+(\lean{static_best}, \lean{magnetic_classification}).
+The result concerns a method of evaluating this contribution.
+
 \paragraph{Resonance searches.}
 Hestenes proposes to read the electron clock by driving it resonantly~\cite{Hestenes2008}. Two
 clock frequencies are on offer: de Broglie's $m/\hbar$ and the zitter frequency $2m/\hbar$. We
@@ -1170,6 +1195,14 @@ remain the author's responsibility.
 \bibitem{MomentLean}
 S. Shreeve, \emph{The electron magnetic moment in Lean}, companion working paper (2026),
 \texttt{paper/moment.pdf} in the repository.
+
+\bibitem{ChainsLean}
+S. Shreeve, \emph{Vacuum-polarization chains in the electron magnetic moment},
+companion working paper (2026), \texttt{paper/chains.pdf}.
+
+\bibitem{DispersionLean}
+S. Shreeve, \emph{Removing cancellation from a dispersion integral},
+companion working paper (2026), \texttt{paper/dispersion.pdf}.
 
 \bibitem{Schwinger1948}
 J. Schwinger, \href{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics

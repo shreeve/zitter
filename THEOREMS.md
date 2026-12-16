@@ -177,6 +177,75 @@ are fixed. Widths are suprema minus infima in units of 10⁻¹².
 | `first_width`, `three_width` | 0.013688 < D₁ < 0.013690 and 0.01349218 < D₃ ≤ 0.0135 for the independent 2018 error intervals |
 | `extra_moments_gain`, `gain_vs_trap` | 1.37% < 1 − D₃/D₁ < 1.45%. The decrease in full width is less than 0.153% of the 2023 quoted uncertainty on the total g/2 |
 
+## Vacuum-polarization chains
+
+See [the diagram and large-order analysis](paper/chains.pdf) and
+[the conditioning paper](paper/dispersion.pdf). The namespace is
+`Zitter.BubbleChain` with subnamespaces `Diagram`, `ChargeReversal`, `Cut`,
+`Mixed` and `Static`. Here m counts insertions, so the power of α is m + 1.
+For spectral reweighting m ≥ 1 and n = m − 1. The external electron has
+positive mass. Set dᵢ = (mₑ/Mᵢ)² ∈ (0,1], x = Q²/mₑ² and v = mₑ²/s.
+The Euclidean response P includes α/(3π) and the sum over all species.
+
+### From the diagram to a positive spacelike power
+
+| Theorem | Meaning |
+| --- | --- |
+| `component_bound`, `saturated`, `placement`, `maximal_chain` | A proper trivalent vertex with 2L + 1 vertices and L > 0 has at most L − 1 closed fermion components. At equality, excluding a closed triangle, the external photon is between the open ends and an alternating traversal visits every fermion component once |
+| `example_proper`, `sharp`, `disconnected` | Cyclic chains realize the bound at every order. Matching the vertex counts does not imply the graph passes the cut test |
+| `triangle_cancel`, `triangle_nonzero` | Matched triangle orientations cancel for equal scalar weights and reversed momenta. One oriented numerator can be nonzero |
+| `transverse_product`, `tensor_chain`, `euclidean_eq` | Contracting the regulated, subtracted tensors in series and taking their common regulator limit gives P(x)ᵐ |
+| `speed_range`, `pair_ends`, `pair_modulus`, `pair_area`, `pair_dispersion` | The inverse-mass pair density is half-Hölder, ends at d/4, has area d/5 and gives the subtracted logarithm |
+| `split_product`, `face_limit`, `cauchy_bound`, `envelope_int`, `power_formula`, `dispersion` | Split Cauchy factors at distinct heights, control both boundary values and pass to the coincident limit for every positive integer power |
+| `linear_dispersion`, `chain_dispersion`, `spectral_int`, `spectral_support` | P(x)ᵐ is the integral of sₘ(v)/(v + 1/x). The signed jump sₘ is integrable and vanishes from v = 1/4 onwards |
+| `inverse_moment`, `line_continues`, `chain_boundary`, `spectral_moment` | The continued photon line has mass squared mₑ²/v and weight sₘ/v. Absolute estimates justify the two outer integrations, causal limit and static fold |
+| `causal_chain`, `diagram_iff`, `axis_chain`, `reading_iff`, `reading_examples` | Either spin projection with charge has the unique prescribed limit for every finite chain. A shifted answer fails |
+| `magnetic_integral`, `chain_rule`, `bare`, `single_bubble`, `electron_bubble` | Tₘ = (α/π)∫(1−r)P(r²/(1−r))ᵐ dr. At m = 0 this gives Schwinger. At m = 1 it gives the sum of the individual lepton corrections |
+
+### Growth, smallest term and a finite comparison
+
+Write t = −log(1−r), g = Nα/(3π), P = gL, Mₘ = ∫ exp(−2t)L(t)ᵐ dt.
+The profile constants are b = 5/3 − mean(log dᵢ), C = 6 mean(1/dᵢ).
+These results are restricted to the specified chain contribution.
+
+| Theorem | Meaning |
+| --- | --- |
+| `ratio_exclusions`, `mean_bounds`, `curve_step` | L is between (t−b)₊ and t, differs from the lower curve by at most C exp(−t), and increases by at most h over a positive step h |
+| `moment_int`, `moment_pos`, `moment_band` | At m ≥ 1 the excess of Mₘ over exp(−2b)m!/2ᵐ⁺¹ lies between zero and C m!/3ᵐ |
+| `moment_log_convex`, `moment_step`, `ratio_mono`, `ratio_bounds` | The successive ratios increase weakly. Twice Mₘ₊₁ is at most (m+1)Mₘ. A relative bound pins down the late ratios |
+| `tail_constant`, `turn`, `global_turn`, `unique_minimum`, `electron_turn`, `three_turn` | At the benchmark coupling the unique least term is m = 2583 for electron loops or m = 861 for three species with every dᵢ ≥ 10⁻⁸ |
+| `terms_grow`, `no_sum`, `vanishing_coupling` | At every strictly positive coupling the terms grow without bound. They vanish at zero coupling |
+| `borel_series`, `borel_exact_disk`, `regular_analytic`, `first_pole` | The series ∑ Mₘ zᵐ/m! converges exactly for ‖z‖ < 2. Subtracting exp(−2b)/(2−z) leaves a function analytic for ‖z‖ < 3 |
+| `electron_profile`, `polynomial_integral`, `fifth_electron`, `fifth_leptons`, `order_six` | Elementary functions sandwich the profile. Exact rational quadrature and the heavy-species bound give 5.09 < 10²⁰ T₅ < 5.93 |
+| `lepton_step`, `after_five` | The full block T₅ through T₈₆₁ has sum strictly between 5 and 6 times 10⁻²⁰ |
+| `pole_location`, `pole_divergence`, `cutoff_series`, `cutoff_comparison`, `cutoff_after_five` | The geometric replacement has one pole and fails integrability from below. At 24 ≤ T ≤ 400 the series cut at t = T converges and exceeds the first five uncut terms by between 5 and 6 times 10⁻²⁰ |
+| `electron_certificate`, `three_lepton_certificate` | Connect those statements to the same spin readings at the physical inputs. No uncut infinite sum or estimate on the complete QED remainder follows |
+
+### Signed spectra, conditioning and the exact powers
+
+A universal weight must preserve the answer for every integrable density
+supported on [0,1/4] with n prescribed zero moments. The condition number
+is the integral of the absolute value divided by the magnitude of the result.
+The static optimization tests the final integral only.
+
+| Theorem | Meaning |
+| --- | --- |
+| `cancellations`, `combined_area`, `inverse_rules`, `signed_moments`, `both_signs` | Every representing density has moments zero below n and moment n equal to (−1)ⁿ Aᵐ, where A = lim(x→0⁺) P(x)/x = α∑dᵢ/(15π). For m > 1 both signs occur on sets of positive measure |
+| `at_polynomial`, `annihilator`, `forced_polynomial`, `exact_iff` | The universal multipliers at x > 0 are exactly the polynomials of degree at most n normalized at −1/x, up to null sets on the pair interval |
+| `condition_lower`, `fifth_condition`, `filter_identity`, `filtered_dispersion`, `minimax`, `exact_minimum` | The optimal essential bound is 1/Tₙ(1+8/x), attained by normalizing the Chebyshev polynomial Tₙ(1−8v). Its reciprocal lower-bounds the raw condition |
+| `worst_error`, `variation_reduction`, `gain`, `fifth_gain` | Attained worst-case error under pointwise relative perturbations. At m = 5 the Chebyshev multiplier reduces this bound by at least 51,841 at x = 1 and 3,293,209,612,801 at x = 0.01 |
+| `jump`, `power_im`, `signed_phase`, `level_product` | The jump is the imaginary part of a power divided by π. Its interior sign comes from the Chebyshev polynomial Uₙ of the cosine of the boundary phase |
+| `hilbert_order`, `phase_order`, `pair_order`, `align_sign_at`, `sign_free`, `sign_free_pair`, `electron_condition_one` | Ordered translation ratios suffice for cancellation removal at every power. In particular this holds for any single pair threshold |
+| `active`, `inactive_floor`, `inactive_step`, `inactive_secant`, `hilbert_cont`, `phase_ends` | Closed real part above the pair threshold, one-sided bounds below it, continuity and both limiting phases |
+| `early`, `late`, `ordered`, `below_high_level`, `high_order`, `eleven_ordered` | For all physical mass ratios in the input box, the relevant phase levels are ordered at powers 1–5 and 11 even though the full phase reverses |
+| `muon_window`, `tau_window`, `muon_level`, `tau_level`, `passage`, `root_injective`, `no_multiplier` | Explicit reversals force too many distinct polynomial roots at every other positive power, including the whole infinite tail |
+| `condition_one`, `classification`, `exact_classification` | Complete list for the three-lepton mixture at any x > 0, any α > 0 and every mass triple in the box, including non-polynomial candidates and null-set exceptions |
+| `least_monic`, `best_all`, `optimum`, `strict_gap` | One weighted L¹ extremal polynomial minimizes actual conditioning at all positive momenta after normalization. For excluded powers the minimum strictly exceeds one |
+| `dual_test`, `dual_moments`, `exterior`, `exterior_floor` | The sign of an extremal polynomial times the absolute spectrum has the required zero moments. Orient the polynomial strictly positive on the closed negative axis |
+| `Static.integrate`, `Static.magnetic`, `Static.value`, `Static.lower`, `static_best` | Fold through the full static magnetic integral. The second signed density bounds every admissible kernel from below and the folded extremizer reaches that bound |
+| `Static.dual_bound`, `Static.certify`, `simultaneous` | Any test density with the same zero moments and bounded by the absolute spectrum gives a lower bound. One polynomial attains the minimum simultaneously at every positive momentum and after magnetic integration |
+| `cost_least`, `magnetic_iff`, `electron_static`, `magnetic_classification`, `magnetic_strict` | The same classification holds when only the integrated observable must be preserved. There is an attained, strictly larger condition off the list. One mass works at every order |
+
 ## Spacetime algebra — `Minkowski.lean` and `STA.lean`
 
 | Theorem | Meaning |

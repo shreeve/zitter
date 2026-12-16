@@ -164,11 +164,12 @@ The result makes no claim of absolute convergence for a simultaneous
 unregulated eight-dimensional integral. Sections
 \ref{sec:probe}--\ref{sec:resolution} also study spectra without a lepton model.
 
-\lead{Evidence.}
-The known coefficients test the formalization. The estimates ask a different
-question. How much can a magnetic response vary when only a little is
-known about its spectrum? Positivity is essential to those estimates.
-No priority claim for the identities or the methods is needed.
+\lead{Related verification.}
+Armstrong's QED-dev~\cite{Armstrong} reports Lean proofs of Schwinger's
+term and the complete two-loop one-particle-irreducible Pauli coefficient.
+Our independent check rotates the real-energy contour with the three
+propagators still separate and tracks both spin readings. We have not
+proved equivalence of the two regulator prescriptions.
 
 \source{\lean{derive_free_dirac}, \lean{onShellModes_iff}, \lean{standard_relativistic}.
 Namespaces under \texttt{Zitter} include \texttt{Vertex}, \texttt{Breit},
@@ -1181,6 +1182,10 @@ require human review.
 \bibitem{Schwinger} J. Schwinger,
 \refpaper{https://doi.org/10.1103/PhysRev.73.416}{On Quantum-Electrodynamics
 and the Magnetic Moment of the Electron}, Phys. Rev. \textbf{73}, 416 (1948).
+\bibitem{Armstrong} S. Armstrong,
+\refpaper{https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7}{QED-dev},
+revision \texttt{9a2ed7bc} (2026). See also
+\href{https://github.com/scottnarmstrong/QED-dev/blob/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7/QED/Integration/EnergyIntegral.lean}{the energy integral}.
 \bibitem{Vertex} V. Kaplunovsky,
 \refpaper{https://web2.ph.utexas.edu/~vadim/Classes/2020f/vertex.pdf}{QED Vertex Correction},
 University of Texas at Austin lecture notes, Eqs.~43--52.

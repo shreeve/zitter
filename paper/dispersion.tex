@@ -1,0 +1,869 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.03in,bottom=1.02in,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,url,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193E55}
+\definecolor{sea}{HTML}{006D64}
+\definecolor{clay}{HTML}{9C442B}
+\definecolor{rulegray}{HTML}{B8CBCD}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Removing cancellation from a dispersion integral},
+  pdfauthor={Steve Shreeve},
+  pdfsubject={Optimal kernels and the three-lepton threshold classification in Lean 4}}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily\small}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\slsh}[1]{\not\!#1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\av}{\mathbb{E}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\HVP}{\mathrm{HVP}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\Ph}{\Phi}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\source}[1]{\par\medskip\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}\par\nobreak
+  \vspace{-3pt}\noindent{\raggedright\small\color{ink}{\sffamily\bfseries Lean}\quad #1\par}}
+\newcommand{\sect}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\refpaper}[2]{\href{#1}{\emph{#2}}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}CANCELLATION IN DISPERSION INTEGRALS}
+\fancyhead[R]{\small\sffamily\color{sea}SHREEVE}
+\fancyfoot[L]{\small\sffamily\color{ink}16 December 2026 \quad / \quad Working paper}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\e}{\mathrm{e}}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\small\bfseries MATHEMATICAL PHYSICS \hfill WORKING PAPER \quad 16 DECEMBER 2026}
+
+\vspace{14pt}
+{\LARGE\bfseries\color{ink}Removing cancellation from a dispersion integral\par}
+\vspace{3pt}
+{\large A sharp condition for powers of lepton vacuum polarization\\
+in the electron magnetic moment\par}
+\vspace{11pt}
+{\bfseries Steve Shreeve}\\
+Independent Researcher\\
+Logan, Utah, USA
+
+\vspace{10pt}
+\tagline{Abstract}
+Powers of a subtracted vacuum polarization have signed discontinuities.
+We study the ordinary Cauchy representation, keeping the cut density
+fixed. A replacement kernel must preserve the integral for every
+density supported on the pair interval with the same vanishing moments. For
+the $m$th power, $m\ge1$, a single weighted $L^1$ extremal polynomial of
+degree $m-1$ optimizes the relative condition number at every spacelike
+momentum and yields an optimal kernel for the entire magnetic integral.
+With one pair threshold the minimum is always one. For the sum of
+electron, muon and tau loops, throughout specified mass intervals,
+the minimum is one exactly for
+\[
+                     \boxed{m\in\{1,2,3,4,5,11\}.}
+\]
+The exceptions follow from two reversals of the phase of a boundary
+value. We formalize the classification in Lean~4 and give separate
+numerical tests of the size of the effect.
+
+\medskip
+\tagline{Results in brief}
+Imagine finding the weight of a coin by subtracting the weights of
+two trucks. A small error on either scale could hide the coin. Here
+some sums are known to be exactly zero. Adding the right multiples of
+those sums can turn the subtraction into an ordinary addition of small
+positive pieces. With three kinds of particles the trick works at powers
+one through five, fails at six through ten, works again at eleven,
+then never works exactly again under these rules.
+
+\medskip
+\tagline{A numerical example}
+At power six and $Q^2/m_e^2=0.01$, the raw integral has condition
+about $1.55\times10^{16}$. A computed weight brings it to about $1.00006$.
+The small excess above one is practically benign here. Lean proves the
+classification. The decimal estimates come from numerical quadrature.
+
+\medskip
+{\small This is a result about evaluating one family of QED integrals.
+It supplies neither a new electron parameter nor a correction to a
+measured value. The direct spacelike formula remains available.}
+
+\sect{The problem and the physical inputs}\label{sec:inputs}
+
+Use $\hbar=c=1$. Let $m_e>0$ be the external mass and suppose a
+finite nonempty list of unit-charge Dirac species has squared mass
+ratios $d_i=(m_e/M_i)^2\in(0,1]$. The charge is defined at zero transfer.
+For $x=Q^2/m_e^2>0$ put
+\begin{equation}\label{eq:P}
+ P(x)=\frac{\alpha}{3\pi}\sum_i\int_0^1 6u(1-u)
+        \log\bigl(1+d_i x u(1-u)\bigr)\,\dd u,\qquad \alpha>0.
+\end{equation}
+We take the sum \emph{before} raising it to a positive integer power $m$.
+This includes every ordered choice of species in a chain of $m$
+one-loop polarization insertions. The outer magnetic vertex gives
+\begin{equation}\label{eq:mag}
+ T_m=\frac{\alpha}{\pi}\int_0^1 (1-r)\,P(x_r)^m\,\dd r,
+ \qquad x_r=\frac{r^2}{1-r}.
+\end{equation}
+The loop order is $m+1$. The argument of $P$ is an internal virtuality,
+distinct from the external momentum transfer taken to zero in $a_e$.
+
+\lead{Why take a second route?}
+Equation~\eqref{eq:mag} is positive and is a good way to compute $T_m$.
+A dispersive calculation instead uses the jump across the pair cut.
+It tests the analytic continuation and can be compared with
+\eqref{eq:P} without using the latter as numerical input.
+Cancellations in the jump make a direct comparison fragile.
+We ask how far the known zero moments alone can stabilize that route.
+
+\lead{The three-lepton case.}
+The exact inequalities proved here allow every point in the rectangle
+\begin{align*}
+ d&=(1,u^2,w^2),\\
+ 0.00483633159&\le u=m_e/m_\mu\le0.00483633181,\\
+ 0.000287566&\le w=m_e/m_\tau\le0.000287604.
+\end{align*}
+These rational endpoints bracket the CODATA values~\cite{CODATA}.
+They are external assumptions about masses. The classification imposes
+no additional restriction on the size of the positive coupling.
+
+\lead{Scope.}
+The regulated diagram and the passage to~\eqref{eq:mag} are set out
+in the companion~\cite{Chains}. Earlier work uses dispersive and
+Mellin--Barnes methods for this family~\cite{SLK,AFG}. The question
+here is an optimization over equivalent integral representations.
+
+\source{\lean{leptons}, \lean{euclidean_eq}, \lean{reading_iff},
+\lean{chain_rule}, \lean{response_pos}, \lean{mass_box}.}
+
+\sect{Where the negative contributions come from}\label{sec:jump}
+
+Use the inverse spectral mass $v=m_e^2/s$. With
+$z_i=\sqrt{\max(0,1-4v/d_i)}$, define
+\[
+ f(v)=\frac{\alpha}{3\pi}\sum_i \rho_{d_i}(v),\qquad
+ \rho_{d_i}(v)=\frac{z_i(3-z_i^2)}2,\qquad
+ G(z)=\int_0^1\frac{f(u)}{u-z}\,\dd u .
+\]
+The interval $J=[0,1/4]$ contains the support. Extending by zero to
+$[0,1]$ keeps the upper endpoint of the physical cut in the interior.
+Write $H=\Re G(v+\ii 0)$. For $0<v<1$,
+\begin{equation}\label{eq:H}
+ H(v)=\int_0^1\frac{f(u)-f(v)}{u-v}\,\dd u+
+         f(v)\log\frac{1-v}{v}.
+\end{equation}
+The integral is ordinary. Half-H\"older continuity bounds the difference
+quotient by a multiple of $|u-v|^{-1/2}$. The boundary value is
+$H+\ii\pi f$ in our upper-half-plane convention. Let $a=1/x$.
+\begin{equation}\label{eq:disp}
+ s_m(v)=\frac1\pi\Im\big[(H(v)+\ii\pi f(v))^m\big],\qquad
+ G(-a)^m=P(x)^m=\int_J\frac{s_m(v)}{v+a}\,\dd v .
+\end{equation}
+The companion proves the product identity using separated complex
+arguments and dominated convergence. A product of positive transforms
+can also be represented using different kernel orders~\cite{GT}. Here
+the order of the Cauchy kernel stays one.
+
+\lead{The zero moments are compulsory.}
+Set $n=m-1$ and $A=\int f=\alpha\sum_i d_i/(15\pi)$. Any integrable
+density representing the right side for \emph{every} $x>0$ satisfies
+\begin{equation}\label{eq:zero}
+ \int v^k s_m(v)\,\dd v=0\quad(0\le k<n),\qquad
+ \int v^n s_m(v)\,\dd v=(-1)^n A^m.
+\end{equation}
+Indeed $P(x)/x\to A$ at the origin. In $B_k(x)=\int v^k s_m(v)/(1+vx)\,\dd v$
+one has $B_k(x)+xB_{k+1}(x)=B_k(0)$. Successive limits give
+\eqref{eq:zero} with no infinite expansion. If $m>1$, a one-sign
+density would have zero integral but a nonzero higher moment.
+Both signs therefore have positive measure.
+
+\lead{A sign check at the first nontrivial power.}
+At $m=2$, $s_2=2Hf$. It integrates to zero even though
+$\int s_2(v)/(v+a)\,\dd v=P(1/a)^2>0$. A single subtraction can
+replace the kernel by $1/(v+a)-1/(b+a)$ for any $b\in J$. If $H$
+changes sign only at $b$, the two factors change sign together.
+The higher-degree construction generalizes that observation.
+
+\source{\lean{pair_area}, \lean{face_limit}, \lean{jump},
+\lean{chain_dispersion}, \lean{inverse_rules}, \lean{signed_moments},
+\lean{both_signs}.}
+
+\sect{What weights are allowed?}\label{sec:exact}
+
+Let $\mathcal Z_n$ contain the real integrable densities supported
+on $J$ with zero moments of degrees $0$ through $n-1$. There are
+no moment constraints at $n=0$. Fix $a=1/x>0$. A multiplier $w$
+is universal if it is integrable on $J$ and for every $g\in\mathcal Z_n$
+the left side below is integrable and
+\begin{equation}\label{eq:universal}
+              \int_J w(v)\frac{g(v)}{v+a}\,\dd v
+                   =\int_J\frac{g(v)}{v+a}\,\dd v .
+\end{equation}
+The weight may be designed using the particular spectrum. What
+must be universal is its exactness. We do not use the numerical value
+of the first nonzero moment in~\eqref{eq:zero}.
+
+\begin{theorem}\label{th:forced}
+The universal weights are precisely the almost-everywhere classes
+of polynomials $p$ with $\deg p\le n$ and $p(-a)=1$.
+\end{theorem}
+\begin{proof}
+For the forward direction put $D=(w-1)/(v+a)$. On the vector space
+of bounded measurable $h$ on $J$, the form $h\mapsto\int Dh$ vanishes
+on the intersection of the kernels of $h\mapsto\int v^k h$ for $k<n$.
+It factors through their joint image in $\R^n$. Extending a form on
+this image to $\R^n$ gives coefficients $c_k$. Hence
+$\int(D-\sum_{k<n}c_k v^k)h=0$ for all bounded measurable $h$.
+Testing indicators gives equality almost everywhere. Thus
+$w=1+(v+a)\sum_{k<n}c_k v^k$. Conversely, polynomial division and the
+zero moments give~\eqref{eq:universal}, including integrability.
+\end{proof}
+
+\lead{The quantity being minimized.}
+Write $V(F)=\int |F|$ and $\kappa(F)=V(F)/|\int F|$ when the
+denominator is nonzero. For integrable errors $|e|\le\delta|F|$
+the largest possible $|\int e|$ is $\delta V(F)$, attained by
+$e=\delta|F|$. Hence $\kappa$ is the worst relative amplification
+in this model. For a positive answer $\kappa=1$ precisely when
+$F\ge0$ almost everywhere. This says nothing by itself about node
+placement, arithmetic in the weight or uncertainty in a mass.
+
+\source{\lean{ExactWeight}, \lean{annihilator}, \lean{forced_polynomial},
+\lean{exact_iff}, \lean{zero_fails}, \lean{worst_error}, \lean{variation_eq_iff}.}
+
+\sect{A guaranteed improvement without root finding}\label{sec:minimax}
+
+Write $\mathcal T_n$ for the Chebyshev polynomial of the first kind,
+to distinguish it from the magnetic term $T_m$. Map $v\in J$ to
+$1-8v\in[-1,1]$. The exterior point $-a$ maps to $1+8a$. Define
+\begin{equation}\label{eq:filter}
+ D_n(x)=\mathcal T_n(1+8/x),\qquad
+ w_{\rm C}(v)=\frac{\mathcal T_n(1-8v)}{D_n(x)}.
+\end{equation}
+The denominator is at least one. Both arguments of this polynomial
+are dimensionless.
+
+\begin{theorem}\label{th:minimax}
+Among all universal multipliers the smallest essential supremum
+of $|w|$ on $J$ is $D_n(x)^{-1}$. For $F=s_m/(v+a)$,
+\[
+  1\ \le\ \kappa(w_{\rm C}F)\ \le\ \frac{\kappa(F)}{D_n(x)}.
+\]
+In particular the raw condition is at least $D_n(x)$.
+\end{theorem}
+\begin{proof}
+A polynomial representative with essential bound $B$ has the same
+bound everywhere by continuity. For $B>0$ apply the classical
+Chebyshev extremal inequality to $p((1-y)/8)/B$ at $1+8a$.
+The exterior value is $1/B$. A zero bound contradicts $p(-a)=1$.
+The weight in~\eqref{eq:filter} attains the bound at $v=0$.
+Integrate the pointwise estimate and use Theorem~\ref{th:forced}
+to keep the denominator of $\kappa$ fixed.
+\end{proof}
+
+\lead{Exact examples.}
+At five insertions $\mathcal T_4(y)=8y^4-8y^2+1$. Substituting two
+rational momenta gives the following lower bounds on the improvement
+in worst-case error, for any allowed masses.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$x$ & $1+8/x$ & $D_4(x)$\\ \midrule
+$1$ & $9$ & $51\,841$\\
+$1/100$ & $801$ & $3\,293\,209\,612\,801$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+The optimization uses only the support and zero moments.
+A multiplier with a larger uniform norm can still do better for the
+particular spectrum in~\eqref{eq:disp}. We now minimize its actual
+absolute integral.
+
+\source{\lean{condition_lower}, \lean{minimax}, \lean{exact_minimum},
+\lean{filter_identity}, \lean{gain}, \lean{fifth_gain}.}
+
+\sect{One polynomial for all spacelike momenta}\label{sec:best}
+
+Fix the target density $s=s_m$. Choose a monic polynomial $p$ of
+degree $n$ minimizing
+\begin{equation}\label{eq:least}
+              \mathcal L(p)=\int_J |p(v)|\,|s(v)|\,\dd v .
+\end{equation}
+This is classical weighted $L^1$ approximation, closely related to
+canonical nodes of best approximation~\cite{Dryanov}. A minimizer
+exists. The functions $s q$ for $\deg q<n$ form a finite-dimensional
+subspace of $L^1$. Minimize the distance from $s v^n$ on the closed
+ball of radius $2\|s v^n\|_1$ there. Compactness gives a minimum,
+and points outside do no better than zero.
+
+\begin{theorem}\label{th:transfer}
+At every $a>0$, $p(-a)\ne0$ and $p(v)/p(-a)$ minimizes the condition
+of the integral in~\eqref{eq:disp} over all universal multipliers.
+\end{theorem}
+\begin{proof}
+Let $q$ be any polynomial competitor with $q(-a)=1$. Set
+$c=p(-a)$ and $d=(c q-p)/(v+a)$, a polynomial of degree $<n$.
+On $J$,
+\[
+         p+a d=\frac{v}{v+a}\,p+\frac{a}{v+a}\,c q .
+\]
+Take absolute values, multiply by $|s|$ and integrate. Minimality
+of $p$ implies
+\[
+  \mathcal L(p)\le\mathcal L(p+a d)\le\mathcal L(p)
+      -a\int_J\frac{|p s|}{v+a}\,\dd v
+      +a|c|\int_J\frac{|q s|}{v+a}\,\dd v .
+\]
+The subtracted integral is positive. A nonzero polynomial has only
+finitely many roots and $\int s/(v+a)>0$. Thus $c\ne0$. Cancel and
+divide, then use Theorem~\ref{th:forced}.
+\end{proof}
+
+\lead{What can be reused?}
+Compute the coefficients or roots of $p$ once per spectrum and
+power. The exterior normalization is the only part to recompute
+at a different momentum. This proof uses no root separation and no
+derivative of $|p|$. It also works for a general integrable density
+with nonzero Cauchy integrals. The minimum is attained even when it
+exceeds one.
+
+\source{\lean{least_monic}, \lean{Cut.transfer}, \lean{best_all},
+\lean{optimum}, \lean{one_le_weighted}, \lean{strict_gap}.}
+
+\sect{Optimality after the magnetic integration}\label{sec:static}
+
+One could discard exactness at each $x$ and ask only for the right
+final integral. Put $a_r=1/x_r$, and introduce the kernels
+\begin{equation}\label{eq:kernel}
+ K_p(v)=p(v)\int_0^1\frac{1-r}{(v+a_r)\,p(-a_r)}\,\dd r,\qquad
+ T_m=\frac{\alpha}{\pi}\int_J K_1(v)s_m(v)\,\dd v .
+\end{equation}
+We call $K$ admissible when $Kg$ is integrable and $\int Kg=\int K_1 g$
+for every $g\in\mathcal Z_n$. No factorization is required of $K$.
+
+\lead{A second test density.}
+Take a solution of~\eqref{eq:least} and allow reversal of its overall
+sign. Then $h=\sgn(p)|s|$ is in $\mathcal Z_n$, with the sign at a root arbitrary. Indeed, for every
+$\deg q<n$ the derivative of $\mathcal L(p+tq)$ at $t=0$ is zero.
+The polynomial has finitely many roots and the difference quotients
+are dominated by $|q s|$. This proves $\int qh=0$.
+
+If $p(z)=0$ for $z\le0$, test with $q(v)=p(v)/(v-z)$. Then
+$q h=|q s|$ almost everywhere, contradicting the positive absolute
+integral. Choose the sign with $p(0)>0$. Now $p$ is bounded below
+by a positive constant on the whole negative half-line by continuity
+and polynomial growth, also in the constant case.
+
+\begin{theorem}\label{th:static}
+The kernel $K_p$ is admissible and minimizes $V(Ks)$ over all admissible
+$K$. A dual lower bound is exact.
+\[
+                \min_K V(Ks)=\int_J K_1(v) h(v)\,\dd v .
+\]
+\end{theorem}
+\begin{proof}
+For $v\ge0$, $(1-r)/(v+a_r)\le r^2\le1$. The exterior bound and
+boundedness of $p$ on $J$ justify Fubini for any test $g$.
+Theorem~\ref{th:forced} then gives admissibility. For any competitor,
+$\int K_1 h=\int K h\le V(Ks)$ since $|h|=|s|$ almost everywhere.
+The integral multiplying $p(v)$ in~\eqref{eq:kernel} is strictly positive.
+Hence $K_p h=|K_p s|$, giving equality.
+\end{proof}
+
+\lead{A certificate for a proposed polynomial.}
+It suffices that $p$ have degree at most $n$, be positive on the
+closed negative axis and give the $n$ zero moments for $h$. The
+argument above proves static optimality directly. Replacing $K_p$
+by $p(v)/[(v+a)p(-a)]$ in the same comparison proves spacelike
+optimality for this very polynomial at every $a>0$.
+
+\source{\lean{dual_test}, \lean{dual_moments}, \lean{exterior},
+\lean{exterior_floor}, \lean{Static.integrate}, \lean{Static.magnetic},
+\lean{Static.lower}, \lean{static_best}.}
+
+\sect{A phase test for condition one}\label{sec:phase}
+
+For the three leptons, $f>0$ in the interior of $J$. Write
+\[
+ R=\frac H f,\qquad
+ Y=\frac{R}{\sqrt{R^2+\pi^2}}=\cos\arg(H+\ii\pi f).
+\]
+The imaginary part of the power gives, with $U_n$ the Chebyshev
+polynomial of the second kind,
+\begin{equation}\label{eq:sign}
+ s_m=f|H+\ii\pi f|^n U_n(Y),\qquad
+ U_n(Y)=2^n\prod_{j=1}^n(Y-c_j),\quad c_j=\cos(j\pi/m).
+\end{equation}
+As $v$ increases from zero to $1/4$, $Y$ is continuous with limits
+$1$ and $-1$. The levels $c_j$ correspond to $R=\pi\cot(j\pi/m)$.
+
+\lead{A sufficient construction.}
+If every set $\{v:Y(v)\ge c_j\}$ in the interior is an initial interval,
+take its supremum $b_j$. Then
+\[
+ p(v)=\prod_{j=1}^n (b_j-v),\qquad
+            (b_j-v)(Y(v)-c_j)\ge0.
+\]
+The normalized weight $p/p(-a)$ removes all cancellation for every
+$a>0$. Each $b_j>0$ here by the endpoint limits. Thus the same
+construction works for $K_p$.
+
+\lead{Why a reversal is decisive.}
+Suppose a nonzero polynomial $q$ of degree at most $n$ has
+$q U_n(Y)\ge0$ almost everywhere. Continuity gives the inequality
+everywhere in the interior. Fix a level $c$ and put
+$B=q\prod_{c_j\ne c}(Y-c_j)$. On any passage from above $c$ to below
+it, $Y-c+B$ changes weakly from positive to negative since
+$(Y-c)B\ge0$. At an intermediate zero both terms vanish, so $Y=c$
+and $q=0$. This argument allows a flat interval at the level.
+
+All $n$ levels require distinct roots. If $Y(s)<c<Y(t)$ for $s<t$,
+one downward passage precedes $s$ and another follows $t$. That
+requires at least $n+1$ roots. Theorem~\ref{th:forced} excludes every
+universal weight in that case. By Theorem~\ref{th:static} the same
+obstruction applies to a kernel preserving only the magnetic integral,
+since its best representative has the sign of a polynomial.
+
+\lead{The two optimization problems agree on perfect conditioning.}
+For the common optimizer both kernels have the sign of $p(v)$.
+Multiplication by the same $s_m$ therefore gives the same sign in
+both integrals. Their answers are positive. If either minimum equals
+one, its integrand is nonnegative almost everywhere and the other
+minimum must equal one as well.
+
+\source{\lean{signed_phase}, \lean{level_product}, \lean{align_sign_at},
+\lean{passage}, \lean{root_injective}, \lean{obstruction}, \lean{magnetic_iff}.}
+
+\sect{Why a single threshold works at every power}\label{sec:pair}
+
+A useful sufficient condition concerns the unpowered density $f$.
+Suppose it is continuous, nonnegative, half-H\"older on $[0,1]$,
+positive on $(0,b)$ and zero on $[b,1)$ for some $0<b\le1$. Assume
+that for $0<u\le v<b$ and $-u\le t\le1-v$,
+\begin{equation}\label{eq:ratio}
+            t\,\frac{f(v+t)}{f(v)}
+                  \le t\,\frac{f(u+t)}{f(u)}.
+\end{equation}
+This is a translation comparison familiar from log-concave
+densities~\cite{LogConcave}. We prove it directly for a pair.
+
+\lead{The connection to the phase.}
+At a positive height $\eta$ the real part of $G$ satisfies
+\[
+ \frac{\Re G(v+\ii\eta)}{f(v)}
+ =\int_{-v}^{1-v}\frac{t}{t^2+\eta^2}\,
+                  \frac{f(v+t)}{f(v)}\,\dd t.
+\]
+Compare with the expression at $u$. On the common interval
+use~\eqref{eq:ratio}. The additional left interval at $v$ contributes
+a nonpositive amount, and the additional right interval at $u$ a
+nonnegative one. Pass to the two boundary values at the same height.
+Thus $H/f$ and $Y$ are nonincreasing, as required in \S\ref{sec:phase}.
+This proof avoids subtracting divergent principal-value integrals.
+
+\lead{Verification for a fermion pair.}
+On its positive interval the density factors as
+\[
+ \rho_d(v)=\sqrt{1-4v/d}\,(1+2v/d).
+\]
+For an affine factor $L$ and nonnegative $s,t$, the difference
+\[
+ L(y+s)L(y+t)-L(y)L(y+s+t)=(L')^2 st
+\]
+is nonnegative. The inequality survives square roots and products
+of nonnegative factors. If the last argument is past the threshold
+the rightmost density vanishes. This gives~\eqref{eq:ratio} by
+separating the two signs of $t$.
+
+Any single species, with any $d\in(0,1]$, therefore admits a
+nonnegative representation for every positive power and spacelike
+momentum. In particular the electron-only static integral does as well.
+Sums of densities with different endpoints require a new argument.
+
+\source{\lean{hilbert_order}, \lean{pair_middle}, \lean{pair_order},
+\lean{phase_order}, \lean{sign_free}, \lean{sign_free_pair}, \lean{electron_static}.}
+
+\sect{The two reversals in the lepton sum}\label{sec:plot}
+
+Read the plot from left to right in increasing pair energy, hence
+\emph{decreasing} $v$. A level that the curve crosses upwards, then
+downwards and upwards again requires more roots than the zero moments
+allow. The two heavy thresholds cause separate reversals.
+
+\begin{center}
+\begin{tikzpicture}[x=1.50cm,y=0.81cm,font=\small]
+\begin{scope}
+\clip (1.8,3.7) rectangle (9.08,11.65);
+\fill[sea!7] (1.8,3.7) rectangle (9.08,4.9);
+\fill[sea!7] (1.8,10.6) rectangle (9.08,11.65);
+\foreach \x in {2,...,9} \draw[rulegray!60] (\x,3.7)--(\x,11.65);
+\foreach \y in {4,6,8,10} \draw[rulegray!60] (1.8,\y)--(9.08,\y);
+\foreach \x in {4.63098,7.08247} \draw[rulegray,thick] (\x,3.7)--(\x,11.65);
+\foreach \y in {4.88841,10.699} \draw[sea,semithick,dashed] (1.8,\y)--(9.08,\y);
+\foreach \y in {5.4414,9.66883} \draw[clay,semithick,densely dotted] (1.8,\y)--(9.08,\y);
+% Coordinates from python3 -B scripts/check_chains.py --plot
+\draw[ink,line width=1.15pt,line join=round] plot coordinates {
+(1.6000000,3.36481) (1.8244750,3.89673) (2.0909750,4.51974) (2.4077000,5.25287)
+(2.7326250,5.99875) (2.9940000,6.59334) (3.2164250,7.09338) (3.4060500,7.51267)
+(3.5700500,7.86706) (3.7033000,8.14651) (3.8222000,8.38652) (3.9288000,8.59110)
+(4.0241250,8.76220) (4.1102250,8.90341) (4.1502000,8.96334) (4.1871000,9.01473)
+(4.2229750,9.06042) (4.2568000,9.09898) (4.2885750,9.13046) (4.3183000,9.15500)
+(4.3449500,9.17222) (4.3695500,9.18339) (4.3931250,9.18907) (4.4146500,9.18918)
+(4.4361750,9.18353) (4.4556500,9.17248) (4.4741000,9.15575) (4.4915250,9.13318)
+(4.5079250,9.10459) (4.5233000,9.06979) (4.5376500,9.02861) (4.5499500,8.98488)
+(4.5612250,8.93613) (4.5725000,8.87671) (4.5817250,8.81773) (4.5910387,8.74548)
+(4.5971000,8.68928) (4.6032500,8.62228) (4.6083750,8.55611) (4.6135000,8.47672)
+(4.6176000,8.39939) (4.6210209,8.32059) (4.6227250,8.27419) (4.6239405,8.23705)
+(4.6258000,8.17118) (4.6268250,8.12827) (4.6278500,8.07827) (4.6284899,8.04186)
+(4.6292172,7.99301) (4.6299000,7.93500) (4.6303505,7.88399) (4.6305317,7.85769)
+(4.6306597,7.83531) (4.6308141,7.80021) (4.6308911,7.77506) (4.6309295,7.75711)
+(4.6309487,7.74434) (4.6309631,7.72884) (4.6309674,7.71791) (4.6309678,7.71466)
+(4.6309679,7.70853) (4.6309681,7.70376) (4.6309690,7.69423) (4.6309726,7.67522)
+(4.6309774,7.65954) (4.6309870,7.63750) (4.6310061,7.60658) (4.6310446,7.56337)
+(4.6310765,7.53578) (4.6311216,7.50332) (4.6311855,7.46518) (4.6312759,7.42049)
+(4.6314039,7.36828) (4.6315851,7.30748) (4.6318416,7.23699) (4.6322046,7.15567)
+(4.6327185,7.06239) (4.6329750,7.02219) (4.6334458,6.95619) (4.6340000,6.88824)
+(4.6344753,6.83630) (4.6350250,6.78189) (4.6360500,6.69285) (4.6370750,6.61593)
+(4.6379952,6.55466) (4.6391250,6.48730) (4.6401500,6.43225) (4.6422000,6.33562)
+(4.6442500,6.25283) (4.6463000,6.18056) (4.6493750,6.08724) (4.6524500,6.00781)
+(4.6555250,5.93909) (4.6591770,5.86845) (4.6627000,5.80933) (4.6668000,5.74953)
+(4.6719250,5.68573) (4.6770500,5.63170) (4.6821750,5.58556) (4.6883250,5.53867)
+(4.6944750,5.49940) (4.7006250,5.46640) (4.7078000,5.43449) (4.7149750,5.40850)
+(4.7221500,5.38750) (4.7303500,5.36862) (4.7385500,5.35437) (4.7477750,5.34301)
+(4.7580250,5.33527) (4.7754500,5.33167) (4.7949250,5.33874) (4.8164500,5.35676)
+(4.8400250,5.38570) (4.8656500,5.42527) (4.8943500,5.47698) (4.9261250,5.54085)
+(4.9630250,5.62121) (5.0173500,5.74748) (5.0839750,5.90990) (5.3597000,6.60329)
+(5.5032000,6.95934) (5.6272250,7.26147) (5.7522750,7.56076) (5.9152500,7.94298)
+(6.0751500,8.30928) (6.2258250,8.64557) (6.3631750,8.94268) (6.4554250,9.13553)
+(6.5394750,9.30494) (6.6163500,9.45292) (6.6850250,9.57754) (6.7475500,9.68256)
+(6.8029000,9.76630) (6.8531250,9.83182) (6.8972000,9.87766) (6.9300000,9.90169)
+(6.9597250,9.91286) (6.9853500,9.91086) (7.0079000,9.89589) (7.0181500,9.88325)
+(7.0273750,9.86762) (7.0355750,9.84939) (7.0437750,9.82582) (7.0509500,9.79932)
+(7.0571000,9.77059) (7.0625383,9.73867) (7.0673500,9.70297) (7.0704250,9.67479)
+(7.0725206,9.65214) (7.0745250,9.62685) (7.0765750,9.59575) (7.0786250,9.55617)
+(7.0796500,9.53101) (7.0806750,9.49936) (7.0812308,9.47742) (7.0817000,9.45388)
+(7.0820314,9.43172) (7.0822499,9.41129) (7.0823908,9.39083) (7.0824405,9.37845)
+(7.0824628,9.36780) (7.0824672,9.36197) (7.0824675,9.36052) (7.0824678,9.35425)
+(7.0824687,9.34845) (7.0824723,9.33687) (7.0824867,9.31382) (7.0825058,9.29483)
+(7.0825443,9.26816) (7.0826213,9.23085) (7.0826852,9.20699) (7.0827756,9.17888)
+(7.0829036,9.14581) (7.0830848,9.10700) (7.0833413,9.06159) (7.0837043,9.00862)
+(7.0842182,8.94708) (7.0847750,8.89138) (7.0859750,8.79426) (7.0868250,8.73747)
+(7.0878500,8.67775) (7.0894949,8.59595) (7.0909250,8.53489) (7.0924145,8.47862)
+(7.0940000,8.42511) (7.0960500,8.36358) (7.0981000,8.30891) (7.1001500,8.25974)
+(7.1023968,8.21104) (7.1052750,8.15516) (7.1073250,8.11911) (7.1124500,8.03992)
+(7.1186000,7.96105) (7.1247500,7.89546) (7.1319250,7.83173) (7.1391000,7.77877)
+(7.1473000,7.72865) (7.1544750,7.69217) (7.1616500,7.66136) (7.1688250,7.63535)
+(7.1770250,7.61064) (7.1862500,7.58827) (7.1954750,7.57078) (7.2149500,7.54683)
+(7.2364750,7.53628) (7.2610750,7.53933) (7.2877250,7.55612) (7.3164250,7.58580)
+(7.3410250,7.61849) (7.3666500,7.65805) (7.3943250,7.70572) (7.4250750,7.76341)
+(7.4947750,7.90709) (7.5808750,8.09966) (7.7110500,8.40558) (8.1846000,9.53944)
+(8.5228500,10.33648) (9.0240750,11.50228) (9.8000000,13.29361)
+};
+\end{scope}
+\draw[ink,thin] (1.8,11.65)--(1.8,3.7)--(9.08,3.7);
+\foreach \x in {2,...,9} \node[below] at (\x,3.7) {\x};
+\foreach \y in {4,6,8,10} \node[left] at (1.8,\y) {\y};
+\node[anchor=west,text=ink] at (1.8,12.1) {$R=H/f$};
+\node[below] at (5.45,3.05) {$\log_{10}(s/(4m_e^2))$};
+\node[anchor=west,text=sea] at (9.08,10.699) {$(11,1)$};
+\node[anchor=west,text=clay] at (9.08,9.669) {$(10,1)$};
+\node[anchor=west,text=clay] at (9.08,5.441) {$(6,1)$};
+\node[anchor=west,text=sea] at (9.08,4.888) {$(11,2)$};
+\node[text=ink,fill=white,inner sep=2pt] at (4.63,12.1) {$\mu^+\mu^-$};
+\node[text=ink,fill=white,inner sep=2pt] at (7.08,12.1) {$\tau^+\tau^-$};
+\end{tikzpicture}
+
+{\small\raggedright \textbf{Figure 1.} Central masses. Right labels give
+$(m,j)$ for the levels $\pi\cot(j\pi/m)$. Dotted levels are crossed
+backwards. Dashed levels at power eleven avoid both reversals.
+Shading marks the ranges below $4.9$ and above $10.6$ in the displayed
+window. Numerical illustration only.\par}
+\end{center}
+
+\lead{Four certified values suffice for the exclusion.}
+Throughout the mass rectangle in \S\ref{sec:inputs} one has
+\[
+\begin{array}{ll}
+ R(4.2\times10^{-6})<5.4,& R(10^{-5})>8.67,\\
+ R(1.4\times10^{-8})<9,& R(3.2\times10^{-8})>9.72 .
+\end{array}
+\]
+For $6\le m\le9$ or $m\ge12$, take $j=\lfloor m/6\rfloor$. Then
+$6j\le m\le9j$, so $\pi\cot(j\pi/m)$ lies strictly between $5.4$
+and $8.67$. The first pair forces a backwards crossing. For $m=10$,
+$\pi\cot(\pi/10)$ lies strictly between $9$ and $9.72$, so the
+second pair suffices. The argument covers an infinite tail at once.
+
+\source{\lean{muon_window}, \lean{tau_window}, \lean{muon_level},
+\lean{tau_level}, \lean{impossible}, \lean{no_multiplier}.}
+
+\sect{Checking the threshold estimates}\label{sec:boxes}
+
+It remains to verify the four strict inequalities in \S\ref{sec:plot}
+and the order of the levels that avoid those reversals. The factor
+$\alpha/(3\pi)$ cancels out of $R$. Write $H_d$ for the transform
+in~\eqref{eq:H} of $\rho_d$ alone. If $v<d/4$ then
+\begin{equation}\label{eq:active}
+ H_d(v)=z^2-\frac83+\rho_d(v)\log\frac{1+z}{1-z},
+ \qquad z=\sqrt{1-4v/d}.
+\end{equation}
+To obtain this expression, substitute $u=d(1-t^2)/4$ in the
+subtracted integral and cancel $t-z$ before integrating. For $v>d/4$,
+$H_d=-\int_0^{d/4}\rho_d(u)/(v-u)\,\dd u$. The bounds used are
+\begin{align*}
+ -\tfrac83&\le H_d(v)\le-\frac{d}{5v},\\
+ H_d(v)&\ge-\frac{d}{5(v-d/4)},\\
+ H_d(v)&\ge-\frac{d}{5v}-\frac{3d^2}{140v(v-d/4)}.
+\end{align*}
+The last line bounds the reciprocal by its secant and uses
+$\int u\rho_d(u)\,\dd u=3d^2/140$. Continuity through a threshold
+follows by splitting~\eqref{eq:H} at $v$ and rescaling each part to
+the unit interval. A constant times $t^{-1/2}$ dominates locally.
+The electron real part diverges positively at $v=0$ and approaches
+$-8/3$ at $1/4$. These facts give the phase limits in \S\ref{sec:phase}.
+
+\lead{Example of the interval calculation.}
+Enlarge the mass box to
+$d_\mu\in[2.339,2.3391]\,10^{-5}$ and
+$d_\tau\in[8.2,8.4]\,10^{-8}$. At $v=4.2\times10^{-6}$,
+$0.530\le z_\mu\le0.532$, so $\rho_\mu\ge0.719$ and
+$\log((1+z_\mu)/(1-z_\mu))\le1.19$. With $\rho_\mu\le0.724$,
+\eqref{eq:active} gives $H_\mu\le-1.51$.
+The tau term is nonpositive and the electron term is bounded using
+$\log(1/v)\le12.39$. Using $\rho_e\ge0.999$ in the denominator gives, explicitly,
+\[
+ R\le \frac{12.39-5/3-1.51}{0.999+0.719}<5.4 .
+\]
+For the other side at $v=10^{-5}$, only the electron density
+survives. The two negative real parts exceed or equal $-1.13$ and
+$-0.002$. Using $H_e\ge9.84$ and $\rho_e\le1$ gives $R>8.67$. Lean uses rational enclosures for
+the logarithms and trigonometric values throughout.
+
+\source{\lean{active}, \lean{inactive_floor}, \lean{inactive_tail},
+\lean{inactive_secant}, \lean{hilbert_cont}, \lean{phase_ends},
+\lean{speed_lower}, \lean{speed_upper}, \lean{real_upper}.}
+
+\sect{Why eleven is the exception}\label{sec:eleven}
+
+The two sufficient ranges of levels come from the following
+inequalities. Here $v$ increases towards lower pair energies.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Interval & Certified comparison \\ \midrule
+$0<v\le0.00125$ & $R(v)>4.9$\\
+$0.00125\le v<1/4$ & $R$ is nonincreasing\\
+$2\times10^{-9}\le v<1/4$ & $R(v)<10.6$\\
+$0<v<2\times10^{-9}$ & $H-Kf$ is nonincreasing for $K\le11$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Low levels.}
+For the first line one bounds $H_d-4.9\rho_d$ below by $-5.37$
+and strengthens the estimate according to which pairs can contribute.
+The breakpoints used are $5\times10^{-8}$, $3\times10^{-6}$,
+$6\times10^{-6}$, $2.5\times10^{-5}$ and $2.5\times10^{-4}$.
+In the second line write
+\[
+ R=\log\frac{1+z_e}{1-z_e}+
+   \frac{-5/3-4v+H_\mu+H_\tau}{\rho_e}.
+\]
+Both heavy densities vanish there. For $u<v$ the increase of
+$H_d$ is bounded by $(v-u)d/[5(u-d/4)(v-d/4)]$. Together
+the increases are at most $4(v-u)$. The numerator stays negative
+and nonincreasing, while $\rho_e$ decreases.
+
+\lead{High levels.}
+The third line uses the same real-part bounds, splitting at
+$3\times10^{-8}$ and $5\times10^{-6}$ with additional threshold tests.
+In the last line every $z_i\ge0.949$. For $0.949\le r<s\le1$ the
+secant slope of $\rho(z)=z(3-z^2)/2$ is at most $0.15$. Since
+$11(0.15)<2(0.949)$, $z^2-K\rho(z)$ is increasing there for $K\le11$.
+Add the increasing logarithmic product in~\eqref{eq:active}.
+
+\lead{Selection.}
+At $m\le5$ all levels are below $4.9$. At $m=11$ the nine levels
+$j\ge2$ are below $4.9$, while $10.6<\pi\cot(\pi/11)\le11$.
+Every required superlevel set is an initial interval. Together with
+\S\ref{sec:plot} this proves the classification for both objectives.
+At all other powers the attained minimum strictly exceeds one for
+each fixed choice of parameters. No uniform size of this excess is claimed.
+
+\source{\lean{early}, \lean{late}, \lean{below_high_level}, \lean{high_order},
+\lean{eleven_ordered}, \lean{exact_classification}, \lean{magnetic_classification},
+\lean{magnetic_strict}.}
+
+\sect{Computing and testing a weight}\label{sec:algorithm}
+
+The attached program uses $t=-\log(4v)$. It solves $R=\pi\cot(j\pi/m)$
+by bracketing on each side of the pair thresholds, adding grid points
+to detect further crossings. For one crossing per level the weight
+in \S\ref{sec:phase} is already optimal. In the remaining cases the
+following construction gives both a candidate and a numerical
+check of its quality.
+
+\lead{Step 1. Use the zero moments again.}
+Let $b_i=\exp(-t_i)/4$, $p=\prod_i(b_i-v)$, and let $h_p=\sgn(p)|s_m|$.
+For every polynomial $q$ of degree $<n$, the equation to solve is
+\begin{equation}\label{eq:residual}
+              0=\int q h_p=\int q(h_p-s_m)
+                =-2\int_{\{p s_m<0\}} q s_m .
+\end{equation}
+This residual only uses panels on which signs disagree. It avoids
+subtracting complete spectral moments in floating point. The program
+uses a Lagrange basis at initial roots. Moving one simple root varies
+the residual by a boundary term of magnitude
+$2b_i |s_m(b_i) q(b_i)|$ per unit $t_i$. The derivative vanishes at
+a spectral zero, so the initial displacement uses a quadratic estimate.
+A scaled least-squares solve then adjusts all roots.
+
+\lead{Step 2. Check the result from below.}
+Any $h\in\mathcal Z_n$ with $|h|\le|s_m|$ gives
+\[
+                 \int K_1 h\ \le\ \min_K V(Ks_m)\ \le\ V(K_p s_m).
+\]
+In a discrete quadrature rule project $\sgn(p)$ onto the first $n$
+Chebyshev modes with measure $|s_m|\,\dd v$. Let $D$ be the projection
+and $c$ its vector of coefficients. The test
+\[
+          h=\frac{\sgn(p)-D}{1+\sum |c_i|}\,|s_m|
+\]
+has the required discrete orthogonality and size bound in exact
+arithmetic. We compute the projection by QR factorization. Agreement
+of these estimates is a diagnostic. A certified continuum enclosure
+would also need bounds for discretization and roundoff.
+
+\source{\lean{Static.dual_bound}, \lean{Static.certify}, \lean{simultaneous}.
+The exact theorem requires exact orthogonality. The numerical implementation
+is in \texttt{scripts/check\_chains.py}.}
+
+\sect{How much cancellation survives?}\label{sec:results}
+
+Use $u=0.00483633170$, $w=0.000287585$ and
+$\alpha^{-1}=137.035999206$~\cite{CODATA,Morel}. In the table $T_m$
+is the contribution to $a_e$. Conditions refer to a single integral
+over $v$ after folding the magnetic kernel. Each decimal is a numerical
+estimate. The ones in bold also follow exactly from the theorem.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Power $m$ & $T_m$ & Raw $\kappa$ & Reweighted $\kappa$\\
+\midrule
+1 & $8.46441\times10^{-8}$ & $1$ & $\mathbf{1}$\\
+2 & $3.20687\times10^{-11}$ & $5.373$ & $\mathbf{1}$\\
+3 & $2.55333\times10^{-14}$ & $17.15$ & $\mathbf{1}$\\
+4 & $3.18618\times10^{-17}$ & $38.92$ & $\mathbf{1}$\\
+5 & $5.42101\times10^{-20}$ & $72.78$ & $\mathbf{1}$\\
+6 & $1.16379\times10^{-22}$ & $124.68$ & $1.000486$\\
+7 & $3.00641\times10^{-25}$ & $222.45$ & $1.020672$\\
+8 & $9.06231\times10^{-28}$ & $491.53$ & $1.023395$\\
+9 & $3.12356\times10^{-30}$ & $1\,606.8$ & $1.005101$\\
+10 & $1.21576\times10^{-32}$ & $7\,526.4$ & $1.000045$\\
+11 & $5.31460\times10^{-35}$ & $40\,739$ & $\mathbf{1}$\\
+12 & $2.61596\times10^{-37}$ & $217\,735$ & $1.001396$\\
+13 & $1.46827\times10^{-39}$ & $1\,113\,604$ & $1.040820$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The discrete dual values agree to the displayed precision.
+We compared 48 and 80 Gauss--Legendre nodes per panel, splitting at
+thresholds, sign changes and polynomial roots. A separate evaluation
+of~\eqref{eq:mag} uses the original Feynman parameter in~\eqref{eq:P}.
+The static condition can be far smaller than the condition at a fixed
+low momentum. At $x=0.01$ the corresponding estimates are
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$&Raw&Chebyshev~\eqref{eq:filter}&Computed roots\\ \midrule
+5&$6.89\times10^{12}$&$1.312$&$1$\\
+6&$1.55\times10^{16}$&$1.823$&$1.00006$\\
+11&$2.30\times10^{35}$&$4\,125$&$1$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For a stress test with one species the root method also recovered
+the 200th power at $x=0.01$ to about $5\times10^{-14}$ relative error
+using logarithmic scaling. The figures depend on the numerical rule
+and platform. Small magnetic terms do not become more observable
+when the numerical route becomes more stable.
+
+\sect{Reproduction and scope}\label{sec:scope}
+
+Start in the root of the \href{https://github.com/shreeve/zitter}{source repository}
+with its pinned Lean and Mathlib versions. The last two commands require
+Python~3 with NumPy, SciPy and mpmath.
+
+\begin{verbatim}
+lake exe cache get
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 scripts/check_names.py
+python3 -B scripts/check_chains.py
+python3 -B scripts/check_chains.py --weights 8
+\end{verbatim}
+
+The final command prints the roots for the three-lepton example.
+Evaluate $w(v,x)=\prod_j\frac{b_j-v}{b_j+1/x}$ directly in factored form. The program supports powers 1--13 for this
+export. The root finder, discrete dual test and plot are independent
+of Lean.
+
+\lead{What the proof does and does not cover.}
+The theorem concerns linear kernels that are exact for an entire
+class of densities. A different dispersion kernel, extra nonzero
+moments, nonlinear reconstruction or a direct evaluation of
+\eqref{eq:P} changes the problem. Scanning powers up to 120 is only
+a check. The proof for arbitrarily large powers is in \S\ref{sec:plot}.
+We make no priority claim for the approximation theory, QED
+coefficients or their verification. Armstrong's independent
+QED-dev project~\cite{Armstrong} covers the one-loop and two-loop
+Pauli calculations. Here the questions are exactness, conditioning
+and the threshold classification.
+
+\lead{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, Lean proofs, programming
+and text. Physical assumptions and interpretations require human review.
+
+\begingroup\fontsize{9.6}{11.1}\selectfont
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1.8pt}
+\bibitem{CODATA} NIST, \refpaper{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{2022 CODATA constants}, electron--muon and electron--tau mass ratios.
+\bibitem{Chains} S. Shreeve, \emph{Vacuum-polarization chains in the electron magnetic moment},
+companion working paper, \texttt{paper/chains.pdf} (2026).
+\bibitem{SLK} O. P. Solovtsova, V. I. Lashkevich and L. P. Kaptari,
+\refpaper{https://arxiv.org/abs/2210.11071}{Lepton anomaly from QED diagrams with vacuum polarization insertions within the Mellin--Barnes representation} (2022).
+\bibitem{AFG} B. Ananthanarayan, S. Friot and S. Ghosh,
+\refpaper{https://arxiv.org/abs/2003.12030}{Three-loop QED contributions to the $g-2$ of charged leptons with two internal fermion loops}, Phys. Rev. D \textbf{101}, 116008 (2020).
+\bibitem{GT} A. Gomilko and Y. Tomilov, \refpaper{https://arxiv.org/abs/2210.03474}{To the theory of generalized Stieltjes transforms} (2022).
+\bibitem{Dryanov} D. Dryanov and P. Petrov,
+\refpaper{https://doi.org/10.1155/2012/435945}{Canonical sets of best $L^1$-approximation}, J. Funct. Spaces Appl. (2012), 435945.
+\bibitem{LogConcave} A. Saumard and J. A. Wellner,
+\refpaper{https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/}{Log-concavity and strong log-concavity}, Stat. Surv. \textbf{8} (2014).
+\bibitem{Morel} L. Morel et al.,
+\refpaper{https://doi.org/10.1038/s41586-020-2964-7}{Determination of the fine-structure constant with an accuracy of 81 parts per trillion}, Nature \textbf{588}, 61 (2020).
+\bibitem{Armstrong} S. Armstrong, \refpaper{https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7}{QED-dev}, revision \texttt{9a2ed7bc} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
