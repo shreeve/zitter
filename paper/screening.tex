@@ -6,6 +6,8 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={Logarithmic corrections to a screened fermion gap},
+  pdfsubject={An exact linear reduction and a uniform nonlinear scaling law}}
 \DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
 \definecolor{ink}{HTML}{163A50}
 \definecolor{teal}{HTML}{00766B}
@@ -37,19 +39,20 @@
 \maketitle
 
 \begin{abstract}
-We study a radial gap equation in the angular max approximation.
-An integrated variable reduces the linear equation of Kondo and
-Nakatani to Kummer's equation. For one active species we characterize
-the common ultraviolet endpoint of positive nonlinear branches by a
-zero of Tricomi's function. The limiting effective coupling rounds to $1.999534168$.
-At log hierarchy $T=\log(\Lambda^2/m^2)$, the inverse coupling
-differs from its limit by order $\E^{-T}T^{11/2}$. We give the
-leading coefficient uniformly over a class of screening laws and
-prove existence for two of them. The finite linear problem has a
-different power, $9/2$. In the regulated one-species problem the
-mean-field mass exponent $1/2$ survives with a logarithmic factor
-of power $-11/4$ in the excess coupling.
-A physical scale and low-energy coupling remain inputs.
+How fast does a dynamically generated mass vanish at the critical
+coupling? In the one-species angular max approximation of
+Roberts and Williams with regulator $m=B(0)$, let $\Delta$ be the
+bare coupling minus its limiting value, which rounds to $1.999534168$.
+Along positive zero-source solutions as $m/\Lambda\to0$, we prove
+$m/\Lambda\sim C_{\rm gap}\sqrt{\Delta}\,|\log\Delta|^{-11/4}$,
+with $C_{\rm gap}\simeq64.62$. The exponent $1/2$ survives even as
+the ratio to $\sqrt{\Delta}$ vanishes. We derive the coefficient
+from a zero of Tricomi's function. At $T=\log(\Lambda^2/m^2)$ the
+inverse effective coupling approaches its limit at order
+$\E^{-T}T^{11/2}$ uniformly over a class of screening laws.
+The finite linear equation of Kondo and Nakatani reduces to Kummer's
+equation and gives power $9/2$ instead. The cutoff $\Lambda$ remains
+an input. The result concerns a Euclidean mass function.
 \end{abstract}
 
 \section{Result in brief}
@@ -78,8 +81,8 @@ Section~\ref{sec:root} defines the zero entirely by real integrals.
 The finite bound \eqref{eq:error} controls the distance to the limit.
 The separate decimal enclosure is much wider. Neither controls the
 physical error of truncating the field equations. Theorem~\ref{thm:leading}
-on page~\pageref{thm:leading} gives the leading correction. For the
-mass in terms of the bare coupling, see Section~\ref{sec:review}.
+on page~\pageref{thm:leading} gives the leading correction.
+Equation~\eqref{eq:bare} on page~\pageref{eq:bare} gives the mass ratio in terms of the bare coupling.
 
 \source{\lean{screen_limit}, \lean{RunningGap.tricomi_bound}, \lean{tricomi_limit_iff},
 \lean{tricomi_critical}, \lean{RunningGap.endpoint}.}
@@ -634,20 +637,20 @@ extra power of $T$ and the factor $1/10$.
 
 The root enclosure in Theorem~\ref{thm:main} is too wide to check
 \eqref{eq:leading} by subtracting rounded values. We therefore use
-two different calculations. Here $\Delta=d-w(T)$, $\Delta_0=d-l$,
+two different calculations. Here $\delta=d-w(T)$, $\delta_0=d-l$,
 and $K$ is defined in Section~\ref{sec:leading}.
 
 \paragraph{Integrate the original mass and moment.}
 Use $W=s-\log(1+x)$ with $M(0)=1$. Start with a regular Taylor
 series at $x=0$ and advance $N,A$ in log momentum. Locate the zero
 of $N-cA/w$. Repeat with 60 and 72 decimal digits, orders 82 and
-102, and different step sizes. The resulting values of $\Delta$
+102, and different step sizes. The resulting values of $\delta$
 agree to relative tolerance $10^{-14}$. For $s=25,50,3\pi(137.035999177)/12$
 respectively, solve \eqref{eq:det} separately at the same $T$ with $r=l+T$.
 \begin{center}
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
-$T$ & $\Delta$ & $\E^T\Delta/T^{11/2}$ & $\Delta/\Delta_0$ & $T/10$\\
+$T$ & $\delta$ & $\E^T\delta/T^{11/2}$ & $\delta/\delta_0$ & $T/10$\\
 \midrule
 20.2865 & $3.6090\cdot10^{-5}$  & 0.00150686 & 2.7458 & 2.0287\\
 45.2865 & $2.5104\cdot10^{-14}$ & 0.00091116 & 5.2794 & 4.5287\\
@@ -667,7 +670,7 @@ identity on page~\pageref{eq:average}. Evaluate the reference pair
 with its common factor $C$ divided out. Use a high-precision secant
 of $R_*$ at the approximate endpoint. The scaled values above agree
 between methods to relative tolerance $10^{-9}$.
-The table gives $\Delta/(K\E^{-T}T^{11/2})$ at fixed $s$, with
+The table gives $\delta/(K\E^{-T}T^{11/2})$ at fixed $s$, with
 $T$ determined separately for each model. The sharp profile is
 $W=s-\max(0,\log x)$ with $W(0)=s$. The two smooth profiles
 are defined in Section~\ref{sec:shift}.
@@ -904,17 +907,24 @@ of $-DJ/x^2$ and the mean value theorem. Sections~\ref{sec:exists}
 and~\ref{sec:shift} give arbitrarily long examples.
 
 \paragraph{A precise reading of the exponent.}
-Let $\Delta=\bar\al-3\pi/d$ and restore physical units. The tail
-$0\le s-T-w(T)\le\E^{-T}$ is negligible in \eqref{eq:leading}.
-Consequently, as $T\to\infty$,
-\[
+Let $\Delta=\bar\al-3\pi/d$ and $\delta=d-w(T)$ as in Section~\ref{sec:numbers}.
+Then $\Delta=3\pi[\delta-\log(1+\E^{-T})]/[d(s-T)]$.
+By \eqref{eq:leading} the logarithmic term is $o(\delta)$.
+Restoring units, along any such solutions as $T\to\infty$,
+\begin{equation}\label{eq:bare}
  \Delta\sim A\,\E^{-T}T^{11/2},\qquad
  A=\frac{3\pi K}{d^2}\simeq0.0002394847124,\qquad
  \frac{B(0)}{\Lambda}\sim
  \frac{\sqrt{\Delta}}{\sqrt A\,|\log\Delta|^{11/4}} .
-\]
+\end{equation}
 In particular $[B(0)/\Lambda]^2/\Delta\to0$. Its product with
-$|\log\Delta|^{11/2}$ tends to $1/A$.
+$|\log\Delta|^{11/2}$ tends to $1/A$. At the root $\mathcal B(d)=0$,
+Sections~\ref{sec:root} and~\ref{sec:leading} give the coefficient directly,
+\[
+ C_{\rm gap}=\frac{1}{\sqrt A}
+ =c\sqrt{\frac{10}{3\pi}}\,d^k\U(k-c,2k,d),\qquad
+ c=\frac94,\quad k=\frac{1+\sqrt{10}}{2}.
+\]
 
 The log-log exponent is $1/2$, in agreement with the exponent
 summarized in \cite[Eq.~(4.18)]{rw}. A stronger reading as asymptotic
@@ -928,8 +938,7 @@ models. Here we determine a specific power and coefficient for $B(0)$.
 Solving the second-order equation directly in $\log x$ reproduces
 the three values of $T$ in Section~\ref{sec:numbers} within $10^{-9}$.
 For the last row, the separate 72-digit Taylor calculation gives
-$\Delta\simeq7.0530\cdot10^{-38}$. The coefficient $1/\sqrt A\simeq64.62$
-is a limiting value of the corrected mass ratio.
+$\Delta\simeq7.0530\cdot10^{-38}$. Numerically $C_{\rm gap}\simeq64.62$.
 
 \source{\lean{RWGap}, \lean{rw_polarization}, \lean{rw_weight_deriv}, \lean{rw_boundary},
 \lean{rw_iff}, \lean{rw_unbounded}, \lean{rw_excluded},
@@ -939,28 +948,26 @@ is a limiting value of the corrected mass ratio.
 \section{Prior work and reproducibility}
 
 \paragraph{What was known.}
-Kondo and Nakatani \cite[p.~743]{kn} gave the differential equation
-and boundary conditions in Section~\ref{sec:linear} and reported
-that a general solution in known special functions was unavailable.
-Bloch \cite[p.~55]{bloch} described the same limitation.
-Kondo \cite[pp.~129--130]{k89} gave the linear asymptotic modes
-and mean-field exponent. Their leading forms with the infrared
-condition imply the $9/2$ power. Bloch \cite[p.~136]{bloch} found $1.99953$ and
-$2.75233$ for one and two species in the angular approximation.
-The zero of $\U(k-c-1,2k,w)$ gives $1.999534168180$ and
-$2.752331694832$ numerically, using $3\pi/(N_f w)$.
-The nonlinear theorems here are for one species. We claim no priority.
+Kondo and Nakatani \cite[p.~743]{kn} and Bloch \cite[p.~55]{bloch}
+reported no general solution of the linear equation in known special
+functions. Kondo's asymptotic modes \cite[pp.~129--130]{k89} give
+the mean-field exponent and, with the infrared condition, the $9/2$ power.
+Bloch \cite[p.~136]{bloch} found $1.99953$ and $2.75233$ for one and two
+species in the angular approximation. At the relevant zero of
+$\U(k-c-1,2k,w)$, $3\pi/(N_f w)$ gives $1.999534168180$ and
+$2.752331694832$ numerically. Our nonlinear results cover one species.
+We claim no priority.
 
 \paragraph{A discrepancy in the last digits.}
 Bloch \cite[p.~57 and Table~4.1]{bloch} quotes $1.999534163$ for
-Oliensis and Johnson \cite{oj}. With the regulated logarithm and the
-bare convention $3\pi/(s-T)$, the difference from that decimal is
-strictly greater than $4.5\cdot10^{-9}$ for $T\ge86$. Diagnosing the difference
-would require matching the kernel, boundary conventions and numerical
-errors of the original calculation. It has no bearing on the lepton test.
+Oliensis and Johnson \cite{oj}. For $T\ge86$ our regulated $3\pi/(s-T)$
+differs by more than $4.5\cdot10^{-9}$. A diagnosis requires comparing
+kernels, boundary conventions and numerical errors.
 
 \paragraph{How to check.}
-The last two commands require NumPy, SciPy and mpmath.
+Use \href{https://github.com/shreeve/zitter/tree/17f46300b8b9cf374ed9cb8ebeff95b37b6ba96e}{\texttt{github.com/shreeve/zitter} at \texttt{17f4630}}.
+See \href{https://github.com/shreeve/zitter/blob/17f46300b8b9cf374ed9cb8ebeff95b37b6ba96e/Zitter/ReviewCoupling.lean\#L106}{\texttt{ReviewCoupling.lean}}
+for \eqref{eq:bare}. The last two commands use NumPy, SciPy and mpmath.
 \begin{verbatim}
 lake build --wfail
 lake env lean scripts/Axioms.lean

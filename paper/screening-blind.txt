@@ -1,0 +1,15 @@
+Solve independently before consulting papers, code or proposed answers.
+
+In a one-species Euclidean gap equation with zero bare mass, the regulator
+is m = B(0) > 0. Set x = p^2/m^2, M(x) = B(m^2 x)/m,
+T = ln(Lambda^2/m^2) >= 0, L = exp(T), s >= 107 and s - T >= 2.
+Let W(z) = s - ln(1+z). Seek continuous M > 0 on [0,L] with M(0) = 1.
+For 0 < x <= L, with z = max(x,y) inside the integral, require
+
+  M(x) = (9/4) int_0^L y M(y) / [(y + M(y)^2) z W(z)] dy.
+
+Along any such solutions as T tends to infinity, find the limit alpha_c
+of alpha = 3 pi/(s-T) and the first nonzero asymptotic term of
+alpha - alpha_c, including sign and coefficient. Deduce the law for
+m/Lambda. Justify any linearization and address existence for unbounded T.
+Separate proof from numerical evidence. State what remains unresolved.
