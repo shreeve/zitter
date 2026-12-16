@@ -27,7 +27,7 @@
 \raggedbottom
 \title{Energy, size and magnetic moment\\of classical Maxwell--Dirac waves}
 \author{Working draft \quad $\cdot$ \quad Lean 4 formalization}
-\date{15 December 2026}
+\date{16 December 2026}
 \begin{document}
 \maketitle
 
@@ -53,7 +53,11 @@ density-matrix readings suffice to reject all such rates.
 For single slices with steady axial time component or intervals
 on which that component returns, a logarithmic inequality ties
 net spin to axial thickness. In prescribed fields static waves with
-zero spatial current show sharpness at every spin fraction.
+zero spatial current show sharpness at every spin fraction. For a
+massive charged wave sourcing its own Maxwell field, full
+polarization cannot persist at finite positive number. On
+fully polarized electrostatic sheets of infinite extent the
+peak absolute log-density slope is $2m$ for $m>0$.
 With unrestricted real external potentials, a complete
 density-matrix history admits one mass or every mass.
 At a nonzero lightlike current the matrix and its first
@@ -2281,6 +2285,126 @@ the choice of parameters
 fields. The construction does not keep the potential fixed or
 give a uniform bound on its derivatives.
 
+
+\subsection{Why a finite wave cannot keep full alignment}\label{strictspin}
+
+The sharpness examples use fields supplied from outside. What if
+the same wave supplies the Maxwell source?
+
+\begin{theorem}\label{spinstrict}
+For a $C^2$ solution of \eqref{full} with $mq\ne0$, on every
+time slab of positive duration with $0<\int_\tau\rho<\infty$,
+\begin{equation}\label{strictabsolute}
+ \left|\int_\tau L^3\right|\le\int_\tau|L^3|<\int_\tau\rho .
+\end{equation}
+No time symmetry, moment or return condition is required.
+\end{theorem}
+\begin{proof}
+Fix a patch with $L^3=s\rho$, $s=\pm1$, and nonzero density.
+This forces $\Sigma_3\Psi=s\Psi$ with $\Sigma_3=H\alpha^3$.
+Every $p_i\Psi$ lies in the same eigenspace. Of the matrices
+in the equation only $\alpha^1,\alpha^2$ interchange the two
+eigenspaces. Using $\alpha^2=\ii\alpha^1\Sigma_3$ gives
+\[
+ p_0\Psi+\alpha^3p_3\Psi=m\beta\Psi,\qquad
+ (p_1+\ii s p_2)\Psi=0 .
+\]
+The wave cannot lie in one fixed eigenspace of $\alpha^3$
+throughout a smaller open set. The left hand side of the first
+equation would stay in that space, while $\beta$ takes the wave
+to the opposite one.
+
+Commute the second operator with $\alpha^\mu p_\mu-m\beta$.
+The $F_{12}$ terms cancel by the same spin identity, leaving
+\[
+ (C+D\alpha^3)\Psi=0,\qquad
+ C=F_{10}+\ii s F_{20},\qquad D=F_{13}+\ii s F_{23}.
+\]
+If either $C+D$ or $C-D$ were nonzero at one point, it would
+stay nonzero on a neighborhood, forcing the forbidden eigenspace.
+Thus $C=D=0$. Reality gives zero transverse electric and magnetic
+components. This step also applies to prescribed fields.
+
+The cyclic identity gives $\partial_kF_{30}=0$ for $k=1,2$.
+Gauss's law now reads $-\partial_3 F_{30}=q\rho$.
+For a small transverse displacement, $F_{30}$ agrees on two
+parallel longitudinal segments in the patch. Differentiate
+this equality along the segments. Thus $\rho$ is locally constant
+in the transverse direction, using only two derivatives of $A$.
+
+Equality in the second comparison in \eqref{strictabsolute}
+would imply $|L^3|=\rho$ everywhere inside the slab by continuity.
+Wherever $\rho>0$ the sign is locally fixed. Any positive value
+on a transverse line then persists on that whole line, since
+its level set is open and closed there. On almost every time
+slice, almost every such line has finite integral. All these
+lines must have zero density, contradicting positive integrated
+number.
+\end{proof}
+
+Lean separates the algebra (\lean{aligned_split},
+\lean{aligned_field_zero}) from the use of Maxwell
+(\lean{aligned_density_flat}, \lean{aligned_slice_zero}).
+The absolute value in \lean{movie_spin_strict} allows opposite
+signs in disjoint regions. The theorem leaves open how close
+the ratio can come to one, and what happens at a single instant.
+The normalized example of Section~\ref{alignedchannel} attains
+equality without the Maxwell source condition
+(\lean{aligned_external_exists}).
+
+\subsection{Reading a length from an infinite sheet}\label{sheetruler}
+
+We can keep the Maxwell equation and instead allow infinite
+particle number. Take $m>0$, $q\ne0$, $\Psi=(f,0,\ii g,0)^T$
+with $f,g$ real functions of $z$, and $(A^0,\bA)=(-h/q,0)$.
+Direct substitution in \eqref{full} gives
+\begin{equation}\label{axialsheet}
+ f'=(m+h)g,\qquad g'=(m-h)f,\qquad h'=p,\qquad
+ p'=q^2\rho,\qquad \rho=f^2+g^2 .
+\end{equation}
+Here $\bj=0$ and $L^3=\rho$. The magnetic field vanishes.
+
+\begin{theorem}\label{axialpeak}
+For every initial state with $\rho(0)>0$ there is a global $C^2$
+solution of \eqref{axialsheet}. On every such sheet and for any
+constant detector gain $G>0$ and distance factor $r>0$,
+\[
+ \max_{x\in\R}\left|\frac{\dd}{\dd x}\log[G\rho(rx)]\right|=2mr .
+\]
+For any $a<b$ one has
+$|\log[G\rho(b)]-\log[G\rho(a)]|<2m(b-a)$.
+\end{theorem}
+\begin{proof}
+Cancellation of $h$ gives $\rho'=4mfg$ and $|\rho'|\le2m\rho$.
+Thus positive density stays positive. For
+$W=\rho^2+h^2+p^2$ the same estimate and $2|uv|\le u^2+v^2$
+give $|W'|\le(4m+1+q^2)W$. Exponential bounds keep the state
+in a compact ball on every finite interval, giving continuation.
+
+Equality in the slope bound requires $f^2=g^2$. To see that
+this occurs, $h''=q^2\rho>0$ implies $h$ is bounded below by
+each tangent and some tangent has nonzero slope. Thus on some
+interval of length three, $h\ge m+1$ in the chosen units.
+If $f^2>g^2$ everywhere, $g/f$ takes values in $(-1,1)$ but
+has derivative $(m-h)-(m+h)(g/f)^2\le-1$ throughout that interval.
+If $g^2>f^2$ everywhere, use $-f/g$ with derivative
+$-(m+h)+(m-h)(f/g)^2\le-1$. Both violate the mean value theorem.
+Continuity gives an equality point. The chain rule supplies $r$.
+
+Equality for a finite secant would force the log density to be
+affine with extremal slope throughout the interval. There
+$f^2=g^2$ and $fg\ne0$, so $(f^2-g^2)'=4hfg$ forces $h=0$,
+contradicting $h''>0$.
+\end{proof}
+
+Lean constructs the solutions in \lean{aligned_sheet_exists}
+and proves the key crossing in \lean{axial_sheet_crossing}.
+In calibrated physical coordinates the reciprocal peak is
+$\hbar/(2mc)$ by \lean{axial_sheet_ruler}. Inverting a nonzero
+two-point slope overestimates this length for exact readings
+(\lean{axial_sheet_samples}). The reading still requires a unit
+of distance. Each sheet has infinite transverse extent, and
+every $m>0$ is possible.
 
 \section{Can both rates drift together?}\label{relativeclock}
 
@@ -5677,6 +5801,12 @@ model. The Lean development separates the following levels of proof.
  linear axial flux and piecewise constant density on a half-line.
  That last check uses only the divergence constraint and the two
  pointwise bounds.
+ \item Lean checks the strict spin bound and the electrostatic
+ sheet solutions. In four numerical examples, solving directly for
+ the four-component wave and sampling the density on 64, 512 and
+ 8192 intervals of $[-3,3]$ gives worst relative errors in the
+ inferred length of $1.91\%$, $0.040\%$ and $0.00026\%$ or less,
+ respectively. These are sampled errors for the selected data.
  \item The relative-rate proof and the two-entry bound are
  formalized from the coupled equations, $C^2$ regularity and
  a finite nonzero charge integral at one time. Neither a global

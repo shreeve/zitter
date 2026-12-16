@@ -187,7 +187,59 @@ def sampled_checks():
     assert max(errors) < 3e-6
 
 
+def axial_profile(mass, charge, phase, voltage, field, steps):
+    """Integrate the full four-component equation in the z direction.
+
+    The electric variables are A^0 and its derivative. No density
+    derivative, crossing condition or spin reduction enters the solver.
+    """
+    def rhs(_, state):
+        psi, v, w = state[:4], state[4], state[5]
+        current = np.vdot(psi, psi).real
+        dpsi = -1j * CURRENT[3] @ (mass * BETA @ psi + charge * v * psi)
+        return np.r_[dpsi, w, -charge * current]
+
+    initial = np.array([np.cos(phase), 0, 1j * np.sin(phase), 0, voltage, field])
+    z = np.linspace(-3, 3, 2 * steps + 1)
+    sides = []
+    for sign in [-1, 1]:
+        grid = sign * z[steps:]
+        sol = solve_ivp(rhs, (0, grid[-1]), initial, t_eval=grid, method="DOP853",
+                        rtol=2e-12, atol=2e-14)
+        assert sol.success
+        sides.append(sol.y)
+    states = np.column_stack((sides[0][:, :0:-1], sides[1]))
+    psi = states[:4]
+    assert abs(psi[[1, 3]]).max() < 1e-12
+    spatial = np.einsum("ij,aik,kj->aj", psi.conj(), CURRENT[1:], psi)
+    assert abs(spatial).max() < 1e-11
+    return z, np.sum(abs(psi)**2, axis=0)
+
+
+def axial_length(z, density):
+    """Inverse of the largest interior log slope in sampled data."""
+    slope = np.diff(np.log(density)) / np.diff(z)
+    return 1 / abs(slope).max()
+
+
+def axial_checks():
+    """No charge, potential, mass or brightness input to axial_length."""
+    for mass, charge, phase, voltage, field in [
+        (.5, 1., 0., 0., 0.), (.5, -.7, .27, 1.1, -.2),
+        (1., .5, -.38, .3, .3), (.25, -1.1, 1.1, -.5, .1)
+    ]:
+        z, rho = axial_profile(mass, charge, phase, voltage, field, 4096)
+        estimates = [axial_length(z[::k], rho[::k]) for k in (128, 16, 1)]
+        errors = np.abs(np.array(estimates) * (2 * mass) - 1)
+        print(f"Axial sheet m={mass:g}, q={charge:g}, relative errors", errors)
+        assert min(estimates) * 2 * mass >= 1 - 1e-9
+        assert errors[-1] < 1e-5
+        assert np.isclose(axial_length(2.7 * z, 1e4 * rho), 2.7 * estimates[-1],
+                          rtol=2e-10, atol=0)
+
+
 if __name__ == "__main__":
     exact_checks()
     chart_checks()
     sampled_checks()
+    axial_checks()

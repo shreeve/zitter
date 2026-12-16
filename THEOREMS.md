@@ -1165,6 +1165,23 @@ can vary with the desired accuracy.
 | `side_dirac`, `side_normalization` | Spin along x gives zero projection along z and X = 1/(2b) for every b > 0. |
 | `sharp_spin_width` | For each s in [0,1] and δ > 0 a positive density with zero spatial current has exact spin fraction s and X within δ of the logarithmic lower bound. None of these waves sources its own field. |
 
+## Strict polarization and a length from electrostatic sheets
+
+Use the classical equations in Zitter.SelfField with ℏ = c = 1.
+For the local and movie results take m,q ≠ 0 and C² fields.
+The sheet reduction takes m ≥ 0 and h = −qA⁰. The two real
+amplitudes in (f,0,ig,0) depend on z alone, with ρ = f² + g².
+
+| Name | Result |
+| --- | --- |
+| `axial_extreme`, `aligned_split`, `aligned_velocity`, `aligned_curvature`, `aligned_field_zero` | If L³ = ±ρ on an open patch with fixed sign, both transverse electric and magnetic components vanish wherever ρ > 0. This part permits a prescribed field. |
+| `aligned_density_flat`, `aligned_slice_zero` | With Maxwell, positive density is locally constant transversely. If the magnitude of L³ equals ρ in a spacetime neighborhood of every point on a slice, finite number there forces that slice to vanish. |
+| `movie_spin_strict`, `normalized_spin_strict` | Integrate the absolute local projection before averaging. The result is strictly less than the positive finite integrated number on a slab. For unit normalization the upper limit is the duration. |
+| `axialSheetFlow`, `axial_density_deriv`, `axial_density_pos`, `axial_sheet_global` | The four real sheet equations admit global C² solutions for all initial data. ρ′ = 4mfg. Positive initial density stays positive. |
+| `axialSheetColumn`, `axialSheetPotential`, `axial_sheet_current`, `axial_sheet_spin`, `axial_sheet_dirac`, `axial_sheet_maxwell` | For q ≠ 0 the whole column and electrostatic potential solve the coupled equations, with zero spatial current and L³ = ρ. |
+| `axial_sheet_crossing`, `axial_sheet_ruler`, `axial_sheet_samples` | With q ≠ 0 and positive initial density, f² = g² somewhere. For G,r > 0 the maximum absolute derivative of log(Gρ(rx)) is 2mr. At m > 0 every finite secant is strictly smaller in magnitude. |
+| `aligned_sheet_exists`, `aligned_external_exists`, `axial_sheet_uncharged` | A coupled aligned sheet has infinite number. A normalized aligned example in a prescribed field fails Maxwell. In the formal q = 0 ODE a constant profile misses the slope reading. This last control does not give a potential at q = 0. |
+
 ## Reading a length and testing a lepton mass pattern
 
 All results here are in Zitter.Spectroscopy. The input equations and
