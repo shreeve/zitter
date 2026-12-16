@@ -1240,3 +1240,29 @@ rainbow truncation.
 | `log_planck_window`, `electron_window`, `planck_multiplier`, `multiplier_no_integer` | The electron test requires a frozen strength multiplier strictly between 144.0001 and 144.014. |
 | `charged_spacing`, `charged_integer_cost` | At the shared cutoff the required increments strictly decrease. Any common integer units put the first coefficient above 2100 units. |
 | `fundamental_cost`, `color_window_example` | For the frozen two-loop SU(N) ansatz the necessary window starts at N = 392, F = 1567. This pair passes the window only. |
+
+## Compact geometry, charged modes and lepton levels
+
+See [the compact geometry note](paper/geometry.pdf). The results
+are in `Zitter.MassScale`. Units are ℏ = c = 1. The gravitational
+normalization, spin geometry, heat and spectral inputs and weak
+decay model are spelled out in the README. They are separate from
+the free Dirac equation.
+
+| Name | Result |
+| --- | --- |
+| `ProductDirac`, `extra_clifford`, `circle_dispersion`, `circleMode`, `circleMode_dy`, `circleMode_partial` | The fifth generator anticommutes with the four in real spacetime algebra. One phase resolves M² + k² = m² at m > 0 and gives the required derivatives. |
+| `circleMode_iff`, `circleMode_current`, `circleMode_nonzero`, `circleMode_test` | Exact charged reduction, current and spin axis preserved, rest energy succeeds and twice that energy fails. |
+| `circle_twist` | For any nonzero amplitude and prescribed twist, the boundary is equivalent to kR = φ + j with integer j. |
+| `circle_charge_scale`, `circle_ruler`, `equal_charge_equal_mass`, `flat_charge_scale`, `geometric_fraction` | Canonical normalization gives α ≤ 4Gm² and αr₀² ≤ G. Fixed circle charge fixes mass for common bulk mass. The geometric charge fraction in any flat dimension has square below 10⁻⁴² for the electron. |
+| `kosmann_pairing`, `orbital_budget`, `clifford_budget`, `spin_charge_integral` | Algebra of the spinorial Lie derivative and Green identity, orthogonal projections and the integrated charge estimate with a regularized norm. |
+| `test_errors`, `amplitude_mean`, `spin_regulator`, `spin_gap`, `geometric_gap`, `gap_minimum` | With RMS amplitude one, mean b and invariant scalar gap λ, d² ≥ R̄/8 + αb²/(4G) + 3λ(1−b²)/8. No division by a vanishing amplitude. |
+| `spin_flat_control`, `spin_orbit`, `electron_orbit` | Unit data pass the scalar tests exactly for q² ≤ 1. The unweighted spin pairing requires maximum Killing length over 10²¹ times RMS for the electron at R̄ ≥ 0. |
+| `electron_overlap`, `amplitude_concentration`, `electron_concentration` | At R̄ ≥ 0, b² < 10⁻⁴² implies a set of normalized volume below 10⁻⁴¹ carrying over 90% of probability. |
+| `eigenspinor_gradient`, `neutral_gap`, `electron_neutral` | The refined gradient inequality gives λ(1−10⁻⁴²) ≤ ((n−1)/n)²m² in dimension n for the electron. |
+| `heat_overlap`, `spin_diameter`, `six_diameter` | Integrate heat domination and Harnack comparison to obtain 1 ≤ b² exp(n) (1+(mD/n)²)^(n/2) for transverse diameter D. In six dimensions mD > 22 million. |
+| `tent_mass`, `neutral_tower`, `six_tower` | Distance tent layer integral and min–max combination give D²λⱼ ≤ 2(n+1)(n+2)j². In six dimensions at least two million positive invariant modes are below the electron mass. |
+| `family_reflection`, `reflection_sharp` | Third level at most mμ + 2mₑ with an attaining shifted lattice. |
+| `family_crowding`, `family_steps`, `line_crowding` | The first two vectors generate 33 below the tau. If all three lie on an integer line, at least 4 and 67 steps separate the heavier two from the electron and 133 vectors lie below the tau. |
+| `tauPhase`, `tauPhase_endpoints`, `tau_phase_integral`, `tau_phase_nonneg`, `tau_phase_anti`, `tau_phase_threshold`, `tau_phase_bounds` | The dimensionless phase factor falls from one to zero. For x in (0,1] it lies between 2(1−x)⁵/5 and 2(1−x)⁵/(5x). |
+| `tau_ratio_reflection`, `tau_ratio_logarithmic`, `tau_ratio_koide` | Frozen tree-level bounds on the muon-to-electron branching ratio, using only the muon-to-electron mass ratio and the selected rule. |

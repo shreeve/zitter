@@ -1,0 +1,533 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\DeclareUrlCommand\lean{\def\UrlFont{\normalfont\ttfamily}}
+\definecolor{ink}{HTML}{163A50}
+\definecolor{teal}{HTML}{00766B}
+\definecolor{rust}{HTML}{A94420}
+\newtheorem{theorem}{Theorem}
+\newcommand{\al}{\alpha}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\st}{\mathord{*}}
+\newcommand{\source}[1]{\par\smallskip\noindent{\small\raggedright\color{ink}\textbf{Lean.} #1\par}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Scal}{\mathrm{Scal}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\cK}{c(K)}
+\newcommand{\MP}{M_{\rm Pl}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_{\mathbb R}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Rbar}{\overline{\mathcal R}}
+\title{Can charge set the electron length?\\[3pt]
+\large Compact geometry, spinor concentration and a lepton decay test}
+\author{Working note \quad $\cdot$ \quad Lean 4 formalization}
+\date{16 December 2026}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One extra momentum can supply both charge and mass. With the
+Einstein kinetic term this fixes a scale about $10^{21}$ too large
+in mass for the electron. For an internal Dirac spinor on a curved
+space we bound the concentration required to evade the flat result.
+With nonnegative Ricci curvature we obtain a lower bound on the
+diameter transverse to the charge orbits, and hence a count of light
+invariant scalar modes. Separately we test a proposed identification
+of three momentum levels using a dimensionless tau decay ratio.
+We specify which geometric and physical inputs enter the Lean proofs.
+\end{abstract}
+
+\section{What breaks the scaling freedom?}
+
+A dilation of a normalized Maxwell--Dirac solution can change its mass
+while preserving its charge (\lean{coupled_change_mass}). Quantizing
+a momentum in units of $1/R$ still allows $R$ to change. Try a
+stronger condition. Use one and the same internal motion to supply
+the momentum and the electric charge, with the gauge kinetic term
+fixed by gravity. Newton's constant $G$ now sets the units.
+We use $\hbar=c=1$, $\MP=G^{-1/2}$ and $q^2=4\pi\alpha$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.59cm,y=0.87cm,font=\small]
+ \draw[ink!48,thick] (-35,0)--(-12,0);
+ \foreach \x in {-35,-30,-25,-20,-15}{
+  \draw[ink!60] (\x,0)--++(0,-.18);
+  \node[below,ink] at (\x,-.17) {$10^{\x}$};}
+ \node[below,ink] at (-12,-.17) {m};
+ \draw[<->,ink](-33.723,.42)--(-12.714,.42)
+  node[midway,fill=white] {factor $1.02\times10^{21}$};
+ \fill[rust] (-33.723,0) circle (2.5pt);
+ \fill[teal] (-12.714,0) circle (2.5pt);
+ \node[anchor=west,rust] at (-35,1.17) {Flat ceiling $1.89\times10^{-34}$ m};
+ \node[anchor=east,teal] at (-12,1.17) {Electron $1.93\times10^{-13}$ m};
+\end{tikzpicture}
+
+{\small Length $r_0=1/(2m)$ on a logarithmic axis, converted to metres.}
+\end{center}
+
+The reference $193.0796$ fm is half the reduced Compton wavelength
+from the measured mass \cite{codata}. A length defined this way
+carries no claim of a physical orbit. We use laboratory $\alpha$ as
+a fixed matching input. The comparison is conditional on this choice.
+The product geometry and family assignments below are separate tests,
+external to Hestenes' postulates.
+
+\newpage
+\section{A fifth generator in real spacetime algebra}
+
+Use signature $(+---)$, $I=\gamma_0\gamma_1\gamma_2\gamma_3$,
+$B=\gamma_2\gamma_1$ and even amplitudes $X$. The operators
+$X\mapsto\gamma_\mu X\gamma_0$ have an extra anticommuting
+generator $X\mapsto IX$ whose square is $-1$. On the covering
+line with coordinate $y$ adopt the horizontal lift
+$\partial_\mu-\kappa A_\mu\partial_y$. After multiplication on
+the right by $\gamma_0$ the equation is
+\[
+ (\gamma^\mu\partial_\mu\Psi)B
+ -\kappa A(\partial_y\Psi)B+I(\partial_y\Psi)B\gamma_0
+ = M\Psi\gamma_0 .
+\]
+This is a specified operator. A Levi-Civita spin connection on
+the full bundle can introduce additional field-strength terms
+\cite{baptista}. For $M=m\cos\theta$, $k=m\sin\theta$ put
+\[
+ \Psi=e^{I\theta/2}\psi(x)e^{-Bky},\qquad (\partial_y\Psi)B=k\Psi .
+\]
+Anticommuting the left phase past a vector reverses its angle.
+The mass and internal momentum combine through
+$(M-Ik)e^{I\theta/2}=m e^{-I\theta/2}$. Cancelling the two
+invertible phases gives the exact equivalence
+\[
+ \Psi\text{ solves the product equation}
+ \quad\Longleftrightarrow\quad
+ (\gamma^\mu\partial_\mu\psi)B-\kappa k A\psi=m\psi\gamma_0 .
+\]
+Both $\psi\gamma_0\widetilde\psi$ and $\psi\gamma_3\widetilde\psi$
+are preserved. For a nonzero field, a right twist $e^{-2\pi B\phi}$
+over $2\pi R$ is equivalent to $k=(j+\phi)/R$, $j\in\mathbb Z$.
+The twist is prescribed. For an ordinary spin structure the signs
+are periodic or antiperiodic.
+
+\paragraph{Fixing the kinetic term.}
+For a generator $K$ in an unwarped product, take the reduced
+Einstein term $-\EE|K|^2 F_{\mu\nu}F^{\mu\nu}/(64\pi G)$
+with normalized internal volume $\EE$. Matching $-F^2/4$ gives
+$\EE|K|^2=16\pi G$. On a circle $K=\kappa\partial_y$ in arclength
+units \cite{kk}. Thus
+\[
+ q=\kappa k,\qquad \alpha=4G k^2\le 4G m^2,\qquad
+ m\ge \tfrac12\sqrt\alpha\,\MP,\qquad r_0\le\sqrt{G/\alpha}.
+\]
+Equality requires $M=0$. Equal charges at fixed $M$ have equal
+masses. In a flat translation sector with arbitrary positive
+metric, $q=\langle K,p\rangle$ and $|p|^2\le m^2$ give the same
+bound by Cauchy--Schwarz, in any dimension. A geometric fraction
+$f$ of the measured charge then obeys $f^2<10^{-42}$ for an electron.
+\source{\lean{circleMode_iff}, \lean{circleMode_current},
+\lean{circleMode_test}, \lean{circle_twist},
+\lean{circle_charge_scale}, \lean{flat_charge_scale},
+\lean{geometric_fraction}.}
+
+\newpage
+\section{A curved internal space with spin}
+
+Let $Y$ be a closed connected Riemannian spin manifold of dimension
+$n$ with an isometric circle action, lifted to spinors, possibly
+on a double cover. Assume an unwarped product, a single gauge
+kinetic term as above, and a smooth untwisted eigenspinor
+\[
+ D\psi=d\psi,\quad \LL_K\psi=iq\psi,\quad
+ \EE A^2=1,\quad A=|\psi|,\quad m^2=M^2+d^2.
+\]
+Here $D$ denotes the internal Dirac operator. The charge acts by
+the spinorial Lie derivative. Write $b=\EE A$,
+$E=|\nabla\psi|^2$ and $\Rbar=\EE(\Scal\,A^2)$.
+Use any Poincar\'e constant $\lambda\ge0$ on real functions
+invariant under the action. The choice zero always works.
+
+\begin{theorem}\label{thm:overlap}
+Under these hypotheses,
+\[
+ \boxed{\quad d^2\ \ge\ \frac{\Rbar}{8}
+       +\frac{\alpha}{4G}\,b^2+\frac38\lambda(1-b^2) .\quad}
+ \tag{1}
+\]
+In particular $d^2-\Rbar/8\ge\min\{\alpha/(4G),3\lambda/8\}$.
+Also $q^2\le \max_Y|K|^2\,(d^2-\Rbar/8)$.
+\end{theorem}
+
+Use skew Clifford multiplication, $c(v)^2=-|v|^2$. In an orthonormal
+frame the Killing condition gives
+$c(\dd K^\flat)=\sum_i c(e_i)c(\nabla_{e_i}K)$.
+The Leibniz rule and Clifford anticommutator give
+$\{D,\cK\}=c(\dd K^\flat)-2\nabla_K$. Hence \cite{baptista}
+\[
+ 4\LL_K=4\nabla_K-c(\dd K^\flat)=2\nabla_K-\{D,\cK\}.
+\]
+To avoid dividing by zero let $\rho=(A^2+\varepsilon^2)^{1/2}$,
+$\varepsilon>0$, $v=\psi/\rho$, $H=|\dd\rho|^2$. Use the real
+part of the Hermitian pairing. Self-adjointness of $D$ and
+$Dv=dv-c(\dd\rho)v/\rho$ yield
+\begin{align*}
+ 4q\,\EE(A^2/\rho)&=\EE(2J-U),\\
+ J&=\pair{iv}{\nabla_K\psi}, &
+ U&=\pair{i(2d\psi-c(\dd\rho)v)}{\cK v}.
+\end{align*}
+Indeed, moving $D$ from $D(\cK\psi)$ onto $iv$ supplies the
+derivative of the weight. The other half of the anticommutator
+supplies a second copy of $d$. This step retains the spin term
+even where the Killing field vanishes.
+
+\source{\lean{kosmann_pairing} checks the algebra on a real inner
+product space given the displayed derivative, Clifford, Kosmann
+and Green identities. One can sum local frame terms globally
+using smooth weights whose squares sum to one.}
+
+\newpage
+\section{Charge, concentration and a neutral gap}
+
+\begin{proof}[Proof of Theorem \ref{thm:overlap}]
+Pointwise, $v$ and $iv$ are orthogonal vectors of norm at most one and
+$\partial_i\rho=\pair{v}{\nabla_i\psi}$. Apply Bessel's inequality
+to both projections and then Cauchy--Schwarz in the direction of $K$.
+Skewness gives $\pair{\psi}{c(\dd\rho)v}=0$. Thus
+\[
+  J^2\le |K|^2(E-H),\qquad
+  U^2\le |K|^2(4d^2 A^2+H).
+\]
+The estimate $(2J-U)^2\le 8J^2+2U^2$ leaves
+$|K|^2(8E+8d^2 A^2-6H)$ on the right.
+Cauchy--Schwarz under the integral and the
+Schr\"odinger--Lichnerowicz identity
+$\EE E=d^2-\Rbar/4$ \cite{bd} now give
+\[
+ q^2\big(\EE(A^2/\rho)\big)^2
+ \le \EE|K|^2\left(d^2-\Rbar/8-\tfrac38\EE H\right).
+\]
+The charge law makes $\rho$ invariant. Thus
+$\EE H\ge\lambda(1+\varepsilon^2-(\EE\rho)^2)$.
+Both $0\le\rho-A\le\varepsilon$ and
+$0\le A-A^2/\rho\le\varepsilon$ hold everywhere. Letting
+$\varepsilon$ decrease to zero proves (1). The minimum follows
+from $b^2\le1$. Testing instead with $i\psi$ gives the same
+estimate with overlap one, $H=0$ and $\EE(|K|^2A^2)$ replacing
+$\EE|K|^2$. This proves the maximum bound.
+\end{proof}
+
+\paragraph{Consequences for the electron.}
+Assume $\Rbar\ge0$, $\alpha\ge1/138$ and
+$\MP^2/m^2\ge560\times10^{42}$, conservative measured inputs
+\cite{codata}. Equation (1) and the maximum bound require
+\[
+ b^2<10^{-42},\qquad
+ \frac{\max_Y |K|}{(\EE|K|^2)^{1/2}}>10^{21}.
+\]
+In particular a constant-length generator fails. This excludes
+Ricci-flat compact products in this class. Indeed, the Killing
+equation gives $\nabla^*\nabla K=\Ric(K)$, hence
+$\int|\nabla K|^2=\int\Ric(K,K)=0$ in that case.
+
+For
+$S=\{A\ge10^{20}\}$ the normalized volume is at most $b/10^{20}$,
+and $\int_{Y\setminus S}A^2\le10^{20}b$. More than $90\%$ of
+the probability must lie in less than $10^{-41}$ of the volume.
+There is a nonconstant invariant amplitude, so the first positive
+invariant scalar eigenvalue exists and can be used for $\lambda$.
+
+\paragraph{Checks.} A unit plane wave on a unit circle with
+$c(e_1)\psi=-i\psi$ gives $d=q=A=|K|=1$, $J=1/\rho$ and
+$U=-2/\rho$. The limiting inequality is an equality.
+\source{\lean{orbital_budget}, \lean{clifford_budget},
+\lean{spin_charge_integral}, \lean{spin_regulator}, \lean{spin_gap},
+\lean{spin_orbit}, \lean{spin_flat_control}, \lean{geometric_gap},
+\lean{gap_minimum}, \lean{electron_overlap}, \lean{electron_orbit},
+\lean{electron_concentration}.}
+
+\newpage
+\section{Two bounds on the cost of concentration}
+
+\paragraph{A sharper neutral gap.}
+Align $e_1$ with $\dd\rho$ wherever it is nonzero.
+Set $Z_i=c(e_i)\nabla_i\psi$, $u=\psi/A$ off the zero set and
+$u=0$ on it. Put $w=c(e_1)v$, $a_i=\pair{w}{Z_i}$,
+$s_i=\pair{u}{Z_i}$. Then $\sum_i Z_i=d\psi$ implies
+$\sum_i a_i=0$, $\sum_i s_i=dA$, while $a_1^2=H$.
+The two projections are orthogonal, so
+$\sum_i(a_i^2+s_i^2)\le E$. Cauchy--Schwarz in the directions
+$(n-1,-1,\ldots,-1)$ and $(1,\ldots,1)$ gives the refined
+Kato estimate \cite{kato}
+\[
+ n^2 H+(n-1)d^2 A^2\le n(n-1)E .
+\]
+Integrating and repeating the variance argument gives
+\[
+ n^2\lambda(1-b^2)\ \le\
+ (n-1)^2 d^2-\tfrac14 n(n-1)\Rbar.
+\]
+Under the electron conditions, $\sqrt{\lambda}\le
+(1-1/n)m/\sqrt{1-10^{-42}}$. In dimension one a nonconstant
+invariant mode with positive gap is therefore impossible.
+
+\paragraph{A large transverse diameter.}
+Strengthen the assumption to $\Ric\ge0$ everywhere. Let $L$ be
+the diameter of the orbit space with distance the minimum between
+orbits. It is positive here. For the scalar heat semigroup $P_t$
+with $\Delta=\operatorname{div}\nabla$, the local square formula is
+$\rho\Delta\rho=E-H+(\Scal/4-d^2)A^2$. It implies
+$(\partial_t-\Delta)(e^{-d^2t}\rho)\le0$. The maximum principle
+and uniform convergence as $\varepsilon\to0$ give
+$A\le e^{m^2t}P_t A$.
+For any $t,s>0$, Li--Yau \cite{liyau} and invariance give
+\[
+ P_t A(x)\le \left(1+\frac{s}{t}\right)^{n/2}
+       e^{L^2/(4s)}P_{t+s} A(y).
+\]
+Move $y$ along its orbit to apply the distance bound. Average in $y$,
+multiply by $A(x)$ and average in $x$. Heat preserves the mean $b$.
+Taking $t=n/(2m^2)$ and $s=L^2/(2n)$ yields
+\[
+ 1\le b^2 e^n\left(1+(mL/n)^2\right)^{n/2}. \tag{2}
+\]
+\source{\lean{eigenspinor_gradient}, \lean{neutral_gap},
+\lean{electron_neutral}, \lean{heat_overlap}, \lean{spin_diameter}.
+Heat domination and Li--Yau enter as analytic inputs.}
+
+\newpage
+\section{Counting invariant scalar modes}
+
+Order the invariant eigenvalues of $-\Delta$ with multiplicity
+as $0=\lambda_0<\lambda_1\le\cdots$. With $\Ric\ge0$ and
+positive orbit diameter $L$,
+\[
+       L^2\lambda_j\le 2(n+1)(n+2)j^2,\qquad j\ge1.             \tag{3}
+\]
+Choose $j+1$ equally spaced orbits along a minimizing
+segment of length $L$ in the quotient. Such a segment is the projection
+of a minimizing geodesic between closest representatives of two
+maximally separated orbits. The projection cannot shorten any
+subsegment without shortening the whole path. Put $r=L/(2j)$.
+
+For a center $p$ on one orbit, the distance tent
+$f_p(x)=(1-\mathrm{dist}(p,x)/r)_+$ has energy at most
+$V/r^2$, where $V$ is the normalized volume of $B_r(p)$.
+By layer integration and Bishop--Gromov comparison \cite{bg},
+\[
+ \int f_p^2=\int_0^1 2(1-s)\,\mathrm{vol}(B_{sr}(p))\,\dd s
+ \ge V\int_0^1 2(1-s)s^n\,\dd s = \frac{2V}{(n+1)(n+2)}.
+\]
+Replace $f_p(x)$ by the square root of its mean square as $p$
+moves around the orbit with Haar probability. The result is
+invariant, with the same squared norm. Its energy cannot increase.
+Indeed the derivative of a Hilbert norm is bounded by the norm of
+the derivative, applied to the $L^2$ function of the group element.
+This holds almost everywhere for Lipschitz tents, or by smoothing
+the norm as above. The open tubes supporting nonzero values are
+disjoint. Their gradients vanish almost everywhere on the zero
+sets. Every combination therefore obeys the same Rayleigh bound.
+The min--max principle gives (3).
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $L$ exceeds & $\sqrt{\lambda_1}$ below & Modes below $m_e$ at least\\
+\midrule
+3 & $42$ m & $3.0\times10^{-8}$ eV & $1.7\times10^{13}$\\
+4 & $17$ mm & $8.6\times10^{-5}$ eV & $6.0\times10^9$\\
+6 & $8.49\,\mu$m & $0.256$ eV & $2\,000\,000$\\
+7 & $0.99\,\mu$m & $2.4$ eV & $214\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table rounds (2)--(3) outward with $b^2<10^{-42}$ and counts
+only positive modes. For $n=6$ the proof uses $mL>22\,000\,000$.
+Here \emph{neutral} means invariant under the charge action.
+Turning a scalar eigenfunction into an observable excitation
+requires a field, its couplings and background dynamics.
+
+\source{\lean{tent_mass}, \lean{neutral_tower}, \lean{six_diameter},
+\lean{six_tower}. The geometry of the test functions and min--max
+principle supply the hypotheses.}
+
+\newpage
+\section{Could three families be three levels?}
+
+Now drop the gravitational matching. In a flat compact model let
+allowed momenta form a translated lattice and masses equal their norms.
+One may append the same bulk coordinate to every vector and impose
+a common linear charge. A single fixed charge in one charged circle
+already fixes its mass. The following tests allow neutral directions.
+
+\paragraph{Reflection.}
+Label the first two distinct allowed vectors $p$ and $q$ with
+masses $m_e$ and $m_\mu$. Count momentum multiplicity, with one
+family per vector. Since $2p-q$ is allowed and distinct from both,
+\[
+       m_{\rm third}\le\|2p-q\|\le m_\mu+2m_e.                \tag{4}
+\]
+This is sharp for $p=-1$, $q=R$ in $-1+(R+1)\mathbb Z$, $R\ge1$.
+The tau mass violates (4) by a wide margin.
+
+\begin{center}
+\begin{tikzpicture}[x=0.39cm,y=0.95cm,font=\small]
+ \draw[ink!40](-18,0)--(18,0);
+ \foreach \i in {-16,...,16}{\fill[ink!64] (\i,0) circle (1.55pt);}
+ \fill[teal] (0,0) circle (3pt);
+ \fill[teal] (1,0) circle (3pt);
+ \fill[rust] (-1,0) circle (3pt);
+ \draw[rust] (-1,.2)--(-6,.85) node[above] {$2p-q$};
+ \draw[teal] (0,.21)--(0,.85) node[above] {$p$};
+ \draw[teal] (1,.2)--(6,.85) node[above] {$q$};
+ \node[below] at (-16,-.08) {$-16$};
+ \node[below] at (16,-.08) {$16$};
+ \node[below] at (0,-.15) {All 33 points are lighter than the tau.};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Skipping levels.}
+If all integer translates $p+i(q-p)$ are present, the 33 with
+$|i|\le16$ weigh at most $17m_e+16m_\mu<m_\tau$. At least
+31 additional momentum states remain even before using the
+location of the tau. A projection could remove states. Such a
+rule would require separate justification.
+
+For the stronger test put all three on a single line $p+i v$
+in electron units. Let the muon and tau be $n$ and $k$ steps
+from $p$, with either sign. Use $206\le m_\mu\le207$ and
+$3470\le m_\tau\le3480$. The triangle inequalities imply
+\[
+ 205\le |n|\|v\|\le208,\qquad 3469\le |k|\|v\|\le3481 .
+\]
+Thus $50|n|<3|k|$ and $|k|<17|n|$. Integers require
+$|n|\ge4$, $|k|\ge67$, $\|v\|\le52$. All 133 states with
+$|i|\le66$ lie below the tau. A fit to the central values with
+$p=(-0.88920,0.45751)$, $v=(51.91425,0)$, rounded here,
+puts the muon eighth and the tau 134th. It illustrates sharpness
+using both observed ratios as inputs.
+
+\source{\lean{family_reflection}, \lean{reflection_sharp},
+\lean{family_crowding}, \lean{family_steps}, \lean{line_crowding}.}
+
+\newpage
+\section{A separate dimensionless comparison}
+
+Use $R=m_\mu/m_e=206.7682827$, $T=m_\tau/m_e$.
+The target is the Belle II branching ratio for tau decay to
+a muon versus an electron, each with the corresponding two neutrinos.
+At tree level take a pointlike V--A interaction, equal weak
+couplings and massless neutrinos \cite{pich}. Set
+$x=(m_\ell/m_\tau)^2$ and
+$t=(p_\ell+p_{\nu_\tau})^2/m_\tau^2$.
+The spin-averaged squared matrix element has factors
+$(1-t)(t-x)$ from its two scalar products. Two-body phase space
+in the two successive phase-space factors contributes $(1-t)(t-x)/t$.
+With $f(0)=1$,
+\begin{align*}
+ f(x)&=12\int_x^1 (1-t)^2 (t-x)^2\,\frac{\dd t}{t}\\
+     &=1-8x+8x^3-x^4-12x^2\log x,\qquad
+ R_\mu=\frac{f((R/T)^2)}{f(1/T^2)}.
+\end{align*}
+The integrand decreases with $x$ on the shared interval, so
+$f$ is decreasing. Bounding $1/t$ by $1$ and $1/x$ gives
+$\frac25(1-x)^5\le f(x)\le \frac{2}{5x}(1-x)^5$.
+For the reflected lattice $R\le T\le R+2$, whence
+$R_\mu\le f((R/(R+2))^2)/f(1/R^2)$.
+Equally spaced logarithms give $T=R^2$. For a third test take
+the heavy branch of Koide's empirical rule \cite{koide},
+\[
+ T=\left[2(1+\sqrt R)+\sqrt{3(1+4\sqrt R+R)}\right]^2 .
+\]
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Assignment & Lean bound & Frozen value or ceiling & Distance\\
+\midrule
+Reflected lattice & $<2\times10^{-9}$ & $\le 1.01826\times10^{-9}$ & $-263.81$ (bound)\\
+Equal log gaps & $\ge0.9998$ & $0.99981295$ & $+8.81$\\
+Koide & $(0.9725,0.9726)$ & $0.97256388$ & $+1.38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Belle II reports $0.9675\pm0.0007\pm0.0036$ \cite{belle}.
+Distances are signed differences in units of the two reported
+errors combined in quadrature, rounded. No theory error or
+new significance estimate is assigned. The first two assignments
+already fail the mass comparison. With measured masses the same
+tree expression gives $0.97256271$, just $0.00032$ experimental
+error units from the Koide result. The measurement cannot
+distinguish those two ways of supplying the input masses.
+
+\source{\lean{tau_phase_integral}, \lean{tau_phase_anti},
+\lean{tau_phase_threshold}, \lean{tau_phase_bounds},
+\lean{tau_ratio_reflection}, \lean{tau_ratio_logarithmic},
+\lean{tau_ratio_koide}.}
+
+\newpage
+\linespread{1}\selectfont
+\setlength{\parskip}{1pt}
+\section{Scope and reproduction}
+
+\paragraph{Formal boundary.}
+The product operator and its reduction are defined and proved in
+spacetime algebra. For curved spaces the Lean proofs start from
+explicit identities on real inner product spaces, pointwise bounds,
+scalar integrals and spectral hypotheses. The bundle construction,
+the action reduction, the geometric theorems used in Sections 3--6
+and the derivation of the weak decay density are supplied on paper
+or by reference. The results allow a separate assessment of each
+input. Flux twisting, warping, other sources of charge or a different
+mass law can change the conclusions. The measured masses serve as
+tests of extra models. The absolute electron length remains unexplained.
+
+\paragraph{Protocol.}
+The targets and three values in \path{scripts/frozen_tau.py} were
+\href{https://github.com/shreeve/zitter/commit/56d947db431be8436ba3538cf133eb734f6ee1cc}
+{committed before consulting the Belle II paper for this comparison}.
+It was public and the lepton masses were known. This is a retrospective
+test. We neglect radiation and finite-$W$ corrections. With a different
+tau mass the experimental extraction itself could change. The large
+distances help discriminate idealized patterns and carry no likelihood
+interpretation. The inputs for the numerical controls come from
+Refs.~\cite{codata,pdg}. To reproduce the checks, run
+\begin{verbatim}
+lake build --wfail
+lake env lean scripts/Axioms.lean
+python3 -B scripts/check_geometry.py
+python3 -B scripts/check_tau.py
+\end{verbatim}
+The tau script verifies the frozen digest and integrates after
+$t=x^{1-u}$, avoiding subtraction near threshold.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{1.4pt}
+\bibitem{codata} NIST,
+\href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}{CODATA recommended values, 2022}.
+\bibitem{baptista} J.~Baptista,
+\href{https://arxiv.org/abs/2506.09126}{Chiral interactions of fermions and massive gauge fields in
+Kaluza--Klein models}, Secs.~3--4.
+\bibitem{kk} J.~M.~Overduin and P.~S.~Wesson,
+\href{https://arxiv.org/abs/gr-qc/9805018}{Kaluza--Klein gravity}, Eqs.~(24)--(26).
+\bibitem{bd} C.~B\"ar and M.~Dahl,
+\href{https://arxiv.org/abs/math/0201195}{Surgery and the spectrum of the Dirac operator}, p.~3.
+\bibitem{kato} D.~M.~J.~Calderbank, P.~Gauduchon and M.~Herzlich,
+\href{https://arxiv.org/abs/math/9909116}{Refined Kato inequalities and conformal weights}.
+\bibitem{liyau} P.~Li and S.-T.~Yau,
+\href{https://doi.org/10.1007/BF02399203}{On the parabolic kernel of the Schr\"odinger operator}, Sec.~2.
+\bibitem{bg} J.~Morgan and G.~Tian,
+\href{https://www.claymath.org/library/monographs/cmim03c.pdf}{Ricci flow and the Poincar\'e conjecture}, Thm.~1.34.
+\bibitem{pich} A.~Pich, \href{https://arxiv.org/abs/1310.7922}{Precision tau physics}, Sec.~2.
+\bibitem{koide} Y.~Koide, \href{https://arxiv.org/abs/1004.0580}{Charged lepton mass spectrum and a scalar potential model}.
+\bibitem{belle} Belle II, \href{https://arxiv.org/abs/2405.14625}{Test of light-lepton universality in tau decays}, Eq.~(6.1).
+\bibitem{pdg} Particle Data Group, \href{https://pdg.lbl.gov/2026/listings/rpp2026-list-tau.pdf}{2026 tau listing}.
+\end{thebibliography}
+\end{document}

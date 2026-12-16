@@ -102,6 +102,36 @@ The [chart and comparison](paper/gap.pdf#page=6) show what went in.
 Neither the boundary nor a suitable interaction follows from the
 spacetime algebra.
 
+**Could charge fix the scale?** A separate [compact geometry test](paper/geometry.pdf)
+([source](paper/geometry.tex)) uses one extra momentum for both mass
+and charge. Its Dirac equation reduces to the charged equation in real
+spacetime algebra. If gravity supplies the entire electromagnetic kinetic
+term, a flat circle fixes a scale about **10²¹ too heavy**. Adding flat
+directions preserves the obstruction.
+
+On a curved product with untwisted spin and nonnegative weighted
+scalar curvature, a charged electron would have to put **over 90%**
+of its internal probability into **less than 10⁻⁴¹** of the volume.
+For six internal dimensions with nonnegative Ricci curvature, the
+space transverse to the charge orbits would have to span over **8.49 μm**,
+with at least **two million** positive invariant scalar modes below
+the electron mass. Whether a physical field has such excitations
+depends on its dynamics. The note separates the Lean estimates from
+the geometry used as input.
+
+**Could the three charged leptons be consecutive levels?** On an
+unfiltered momentum lattice the third mass would be at most the
+muon mass plus two electron masses. On a single line even a fit
+that skips levels needs at least 133 momentum vectors below the tau.
+
+We [froze three tau-decay tests](https://github.com/shreeve/zitter/commit/56d947db431be8436ba3538cf133eb734f6ee1cc)
+using the muon-to-electron mass ratio before consulting
+[Belle II](https://arxiv.org/abs/2405.14625) for the comparison.
+The data were public and the masses were known. The reflected lattice
+and equal log gaps fail. Koide's empirical rule and the measured masses
+give almost identical values in the tree calculation. The experiment
+cannot distinguish them.
+
 **Can a clock tell us the mass?** In calibrated units, take the real
 pairing of the spinor with its kinetic time momentum, giving opposite
 signs to its upper and lower halves. Its spatial integral averaged
@@ -668,6 +698,12 @@ those inputs. We have no certified interval reaching the electron coupling.
 | **Maxwell–Dirac** | One classical commuting spinor, minimal coupling, sourced Lorenz-gauge Maxwell equations □A = qj, no external field or fixed boundary scale. Normalization means ∫ψ†ψ = 1 on every slice. | The dilation uses the full time-dependent equations at fixed ħ and q. Energy and stationary tests use rationalized units ħ = c = 1 and a = q²/(4π). |
 | **Scale tests** | Compare corresponding times in one frame with a common origin. Use finite slice integrals for the observed moments. The energy scale uses the regularity and decay below, nonzero absolute energy and fixed ratio of bare mass to absolute energy. | The separate calibration test prescribes k in external inverse length units and a weighted charge at time zero. It assumes a given normalized shape. No such measurement is assumed in the field equations. |
 | **Positronium spectroscopy** | Bound-state QED inputs in [the calibration note](paper/ruler.pdf#page=2). With F = mₑc²/h and a = α, take f = (3/16)Fa²U, g = (7/12)Fa⁴V, d = 4(π²−9)Fa⁶W/9. The first two are optical and hyperfine intervals in cycles per second. The last is the triplet decay rate. | Leading order sets U,V,W to 1. The first corrected inverse takes U = 1, V = 1 − ka, k > 0 and 0 < 3ka ≤ 2. QED coefficients, published readings and experimental corrections are external. The numerical second-order calculation is separate. |
+| **Product direction** | In ℏ = c = 1 units use even amplitudes, fifth generator left I, horizontal derivative ∂μ − κ Aμ ∂y, bulk mass M, one Fourier wave and an optional phase boundary over 2πR with R > 0. | `ProductDirac` is a separate choice. The full spin connection on a bundle can add field-strength couplings. |
+| **Geometric charge** | Unwarped Einstein reduction, one canonical Maxwell term, mean squared Killing length 16πG, q² = 4πα, G > 0. Flat charge is the momentum pairing with the generator. Curved charge uses the spin lift of an isometric circle. Four-dimensional m² = M² + d² for internal eigenvalue d. | [Kaluza–Klein normalization](https://arxiv.org/pdf/gr-qc/9805018#page=22). No gauge mixing, flux or extra kinetic terms. Use the laboratory coupling as a fixed input in comparisons, α ≥ 1/138 and 1/(Gm²) ≥ 560 × 10⁴² for the electron. |
+| **Curved spinor** | Closed connected Riemannian spin space with unit total volume measure, normalized untwisted Dirac eigenspinor, [Kosmann derivative](https://arxiv.org/abs/2506.09126), real Green identity, integrated Lichnerowicz formula and Poincaré inequality on invariant functions. | Geometric identities and regularity as detailed in [Sections 3–5](paper/geometry.pdf#page=3). The concentration and neutral gap tests take nonnegative spinor-weighted scalar curvature. The general inequality keeps its sign. |
+| **Heat and scalar modes** | Nonnegative Ricci curvature, scalar heat domination, mean preservation, [Li–Yau](https://doi.org/10.1007/BF02399203) comparison, Bishop–Gromov volume comparison, orbit averages of distance tents and the scalar min–max principle. | Lean checks the consequences of these analytic inputs. The six-dimensional test concerns the positive invariant scalar spectrum, without assigning it a particle content. |
+| **Momentum levels** | One family per momentum, mass a norm on a translated lattice, optionally with a common bulk coordinate or fixed linear charge. Count multiplicities before any projection. | Third-level bound needs reflection through the electron. Integer-line counts use 206–207 and 3470–3480 for the two heavier masses in electron units. |
+| **Tau comparison** | [Tree V−A decay](https://arxiv.org/pdf/1310.7922#page=4), equal weak couplings, massless neutrinos, no finite-W or radiative correction. Compare reflection, equal log gaps and empirical Koide. R = 206.7682827 from the muon-to-electron ratio. | The Lean bounds start at the phase-space density and use R ≥ 200 or 206.76 ≤ R ≤ 206.77. [Belle II Eq. (6.1)](https://arxiv.org/pdf/2405.14625#page=17) supplies the separate retrospective test. |
 | **Ladder gap** | Euclidean Landau-gauge quenched rainbow truncation, [Roberts and Williams, Eqs. (4.5)–(4.6)](https://arxiv.org/pdf/hep-ph/9403224#page=45). In ℏ = c = 1 units use x = p², L = Λ² > 0, real continuous M,P on [0,L], P(0) = 0, P(L) + LM(L) = LB, M′ = P/x², P′ = −axM/(x+M²) in the interior. For a constant gauge interaction a = 3α/(4π). | `LadderGap` is a separate model. The response theorem can also use a prescribed local a(x). Positive branch means M > 0 on [0,L]. No vacuum stability or identification with a pole mass is proved. |
 | **Hierarchy tests** | At B = 0 the Euclidean crossing M(u)² = u is compared with a measured squared mass. Use one unreduced Planck cutoff, L/uₑ in [560,580] × 10⁴² and log(L/u) in [92.38,92.41] for muon and [86.73,86.76] for tau. Inverse lab α in [137.035999,137.03601]. | [External inputs](paper/gap.pdf#page=8). Optional integer multipliers, common strength unit or fundamental SU(N) with F Dirac flavors and frozen [two-loop fixed point](https://arxiv.org/abs/hep-ph/9806472), D = (13N²−3)F−34N³ > 0, 4aD = 6(N²−1)(11N−2F). |
 | **Contact term** | In the [gauged NJL normalization](https://arxiv.org/abs/hep-ph/9212208) use a = b(1−b), (a+g)r = a and P(L) = −rLM(L). No elementary source. | B now records the contact contribution. Take b in [1/600,1/500] and u/L in [1,2] × 10⁻⁴⁵ for the sensitivity test. |
@@ -734,6 +770,12 @@ out every choice in a stated class.
 | Exactly one positive profile above a = 1/4 at fixed finite cutoff and zero source, none at or below it. Dilation transports the cutoff. | `ladder_threshold`, `positive_unique`, `gap_shoot`, `crossing`, `LadderGap.dilate` | Conditional | Ladder gap, nonnegative constant coefficient, a ≤ 2 for crossing |
 | A weak gauge interaction requires a source of at least 83% at the electron test point. A contact term instead requires a coupling within 3 × 10⁻⁴² of critical. | `electron_test`, `slope_window`, `contact_hierarchy` | Conditional | Ladder gap with coefficient ceiling or contact term |
 | The shift in the log squared hierarchy lies between 2.45 and 3.75. A frozen integer multiple of lab α misses. The three required strengths have decreasing steps. | `miransky`, `planck_multiplier`, `multiplier_no_integer`, `charged_spacing`, `charged_integer_cost`, `fundamental_cost` | Conditional | Ladder gap and hierarchy tests |
+| One Fourier mode is equivalent to the charged Dirac equation with mass squared M² + k² and charge κk. The boundary fixes kR modulo integers. | `circleMode_iff`, `circleMode_test`, `circleMode_current`, `circle_twist` | Conditional | Product direction, nonzero field for twist necessity |
+| A flat geometric contribution can supply less than 10⁻²¹ of the electron charge in magnitude. | `circle_charge_scale`, `equal_charge_equal_mass`, `flat_charge_scale`, `circle_ruler`, `geometric_fraction` | Conditional | Geometric charge, electron interval |
+| Curved charge bounds the mean spinor amplitude. Concentration forces a small invariant scalar gap. | `kosmann_pairing`, `spin_charge_integral`, `spin_gap`, `geometric_gap`, `spin_orbit`, `spin_flat_control`, `electron_concentration`, `electron_neutral` | Conditional | Curved spinor and geometric charge |
+| In six dimensions the orbit-space diameter times mass exceeds 22 million and at least two million positive neutral modes lie below the electron. | `spin_diameter`, `neutral_tower`, `six_diameter`, `six_tower` | Conditional | Curved spinor, geometric charge, heat and scalar modes |
+| Reflection bounds the third mass by mμ + 2mₑ. There are ≥33 vectors below the tau on the generated line, ≥133 if all three sit on one integer line. | `family_reflection`, `reflection_sharp`, `family_crowding`, `family_steps`, `line_crowding` | Conditional | Momentum levels |
+| Tau muon-to-electron branching ratio below 2 × 10⁻⁹ for reflection, ≥0.9998 for equal log gaps, between 0.9725 and 0.9726 for Koide | `tau_phase_integral`, `tau_phase_threshold`, `tau_ratio_reflection`, `tau_ratio_logarithmic`, `tau_ratio_koide` | Conditional | Tau comparison |
 | Koide's equality gives an ordered root. Adding phase 2/9 fixes a ratio outside the measurement window at every scale. | `koide_heaviest`, `koide_ruler`, `koide_phase_family`, `fixed_phase_ratio`, `fixed_phase_shift` | Conditional | Lepton mass patterns |
 | Degree five or less leaves arbitrarily close competitors. A sixth-degree sum of squares can select any supplied triple. | `symmetric_five`, `symmetric_flat`, `symmetric_competitor`, `sextic_selection` | Theorem | Symmetric potential tests |
 | Minimum coefficient heights are 1151 or 3343 with exact Koide, and 14 in either relaxed window. All are attained. | `family_vertex_general`, `sextic_coefficient_bound`, `sextic_coefficient_attained`, `tight_coefficient_bound`, `tight_coefficient_attained`, `relaxed_coefficient_bound`, `relaxed_coefficient_attained` | Theorem | Symmetric potential tests, stated windows |
@@ -881,6 +923,12 @@ and `tectonic paper/ruler.tex`. Build the gap-equation note with `tectonic paper
 Run `python3 -B scripts/check_gap.py` for two independent forms of the numerical integration,
 the inverse fits and checks of the input ranges. It uses the standard library.
 
+Build the compact geometry note with `tectonic paper/geometry.tex`.
+Run `python3 -B scripts/check_geometry.py` for the scale, mode counts and
+example with skipped levels. Use `python3 -B scripts/check_tau.py` to verify
+the frozen file digest and independently integrate the three decay tests.
+Both scripts use the standard library.
+
 Run `python3 -B scripts/check_spectral_ruler.py` and `python3 -B scripts/check_lepton_ruler.py`
 for the published-frequency reconstruction, lifetime test and the charged-lepton
 calculations. Both use only the Python standard library.
@@ -955,6 +1003,11 @@ the free matrix derivation and the main spacetime-algebra development.
 | `ScaleOrbit`, `ScaleStress`, `ScaleDecay`, `ScaleDynamics` | Classification by the rescaled fields, stress and time-integrated tests |
 | `ScaleObservables`, `AbsoluteRuler`, `ScaleSelection`, `ScaleExamples` | Spin, dipole, angular momentum and the effect of an independent length |
 | `SpectralRuler`, `HyperfineRuler` | Conditional two-frequency calibration and a third observable |
+| `CircleMode`, `CircleReduction`, `CircleQuantization`, `GeometricCharge` | Horizontal lift in spacetime algebra and the flat charge constraint |
+| `SpinKosmann`, `SpinChargePoint`, `SpinChargeIntegral`, `SpinRegularity`, `SpinGap`, `SpinControl` | Tested spin charge, regularization and saturation |
+| `SpinNeutral`, `SpinConcentration`, `SpinElectron`, `SpinHeat`, `SpinTower` | Cost of concentration, transverse diameter and count of neutral modes |
+| `FamilyLattice`, `FamilySteps` | Reflection and skipped momentum levels |
+| `TauPhase`, `TauRatio`, `TauKoide` | Phase integral and three branching ratio bounds |
 | `GapComparison`, `LadderGap`, `GapSource`, `GapSelection`, `GapDilation` | Source sensitivity, uniqueness and transport of a finite cutoff |
 | `GapCrossing`, `GapMatching`, `ContactScale` | Euclidean crossing and the contact critical line |
 | `GapAverage`, `GapVolterra`, `GapKernel`, `GapInitial`, `GapSlope`, `GapThreshold` | Regular initial solution, shooting and the exact threshold |
