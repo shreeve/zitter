@@ -892,6 +892,26 @@ The result identifies parameters conditional on a wave.
 It supplies neither a preferred length nor an existence proof
 for such a wave.
 
+There is also a restriction on intrinsic spin along a coordinate
+axis, say $z$. On a slice require the axial time component to have
+zero time derivative. Over a time interval it suffices that this
+component return pointwise. Let $s$ be the magnitude of the integrated
+spin projection in units of $\hbar/2$ per particle and $X$ the
+mean of $(2m(z-d))^2$ in units $\hbar=c=1$, about any fixed $d$.
+For $0<\int\rho<\infty$, $m\ne0$ and finite $X$, the classical
+Dirac equation with a real external potential implies
+\[
+ X\ge 2[s+(1-s)\log(1-s)] .
+\]
+Thus $X\le1$ forces $s<0.81332$ and full alignment requires $X\ge2$.
+The latter constant is sharp for prescribed fields. This is a
+thickness along the axis. The orbit radius derived from P1--P3 measures a different
+length. The same axial identity gives a mass measurement by two
+weighted integrals of $D$ wherever the pseudoscalar is nonzero
+(\lean{local_axial_mass}, \lean{polarized_snapshot_mass},
+\lean{moving_snapshot_alias}, \lean{snapshot_spin_width},
+\lean{movie_spin_width}, \lean{sharp_aligned_width}).
+
 The stationary comparison uses the repulsive electric sign,
 a smooth rapidly decreasing spinor of time dependence
 $e^{-i\omega t}$ and static potentials vanishing at infinity. It derives

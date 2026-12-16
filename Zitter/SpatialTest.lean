@@ -3,7 +3,7 @@ Copyright (c) 2026 Steve Shreeve. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Shreeve
 -/
-import Zitter.StressEnvelope
+import Zitter.CompactSignal
 
 /-!
 # Compact scalar tests and a divergence with integrable total
@@ -19,26 +19,12 @@ open MeasureTheory Set Filter Topology
 
 variable {F : Fin 3 → Space → ℝ} {g χ : Space → ℝ}
 
-private theorem test_integrable (hc : HasCompactSupport χ) (hχ : Continuous χ)
-    (hg : Continuous g) : Integrable (fun x => χ x * g x) :=
-  (hχ.mul hg).integrable_of_hasCompactSupport hc.mul_right
-
 /-- Integration by parts against a compact C¹ scalar test. -/
 theorem test_divergence (hf : ∀ k, ContDiff ℝ 1 (F k))
     (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ)
     (div : ∀ x, ∑ k, pd (F k) k x = g x) :
-    (∫ x, χ x * g x) = -∑ k, ∫ x, pd χ k x * F k x := by
-  have h₁ (k) := test_integrable hc hχ.continuous (continuous_pd (hf k) k)
-  have h₂ (k) := test_integrable (hasCompactSupport_pd hc k)
-    (continuous_pd hχ k) (hf k).continuous
-  have h (k) : (∫ x, χ x * pd (F k) k x) = -∫ x, pd χ k x * F k x :=
-    integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (f := χ) (g := F k)
-      (v := Pi.single k 1) (h₂ k) (h₁ k) (test_integrable hc hχ.continuous (hf k).continuous)
-      (fun x _ => hχ.differentiable one_ne_zero x)
-      (fun x _ => (hf k).differentiable one_ne_zero x)
-  simp_rw [← div, Finset.mul_sum]
-  rw [integral_finsetSum _ (fun k _ => h₁ k)]
-  simp_rw [h, Finset.sum_neg_distrib]
+    (∫ x, χ x * g x) = -∑ k, ∫ x, pd χ k x * F k x :=
+  compact_divergence_pairing hf hχ hc div
 
 theorem scaled_pd (hχ : ContDiff ℝ 1 χ) (a : ℝ) (y x : Space) (k : Fin 3) :
     pd (fun t => χ (a • (t - y))) k x = a * pd χ k (a • (x - y)) := by

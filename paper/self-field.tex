@@ -50,6 +50,10 @@ three averages. Even if both rest projections share a freely
 varying phase rate, no nonzero constant difference is possible
 over any open time interval at finite nonzero charge. Two local
 density-matrix readings suffice to reject all such rates.
+For single slices with steady axial time component or intervals
+on which that component returns, a logarithmic inequality ties
+net spin to axial thickness. At full alignment the sharp rms
+lower bound in prescribed fields is $\sqrt{2}/(2|m|)$ for $m\ne0$.
 With unrestricted real external potentials, a complete
 density-matrix history admits one mass or every mass.
 At a nonzero lightlike current the matrix and its first
@@ -1925,6 +1929,225 @@ kinetic time momentum in the fixed rest projections. They need
 not be frequencies of a periodic motion. Lean checks
 \lean{beta_sector_entries}, \lean{beta_sector_weights},
 \lean{kinetic_time_mean} and \lean{returning_beta_rates}.
+
+\section{Mass from spin and the thickness of a wave}\label{spinwidth}
+
+How much of a wave has to lie away from a plane for the total
+spin perpendicular to that plane to be large? For this question
+we can dispense with the Maxwell equation. We first describe
+two measurements that use the same current.
+
+\subsection{Two weighted sums of a density matrix}
+
+Let $\Psi$ be a $C^1$ solution of the first equation in
+\eqref{full} for a real potential. In the representation used here
+$\alpha^0=1$, the spatial $\alpha^i$ have negative Pauli matrices
+in the off-diagonal blocks and $H=\gamma^5$ has $-1_2$ in those
+blocks and zeros elsewhere. Define the axial current
+$L^\mu=\Psi^\dagger H\alpha^\mu\Psi$. Its spatial components are
+twice the intrinsic spin densities. Both $L^\mu$ and
+$\zeta=\operatorname{Im}(\Psi^\dagger H\beta\Psi)$ are linear in
+$D=\Psi\Psi^\dagger$ and each has magnitude bounded by $\rho$.
+We use commuting columns throughout. The classical identity
+\begin{equation}\label{axialflux}
+ \partial_\mu L^\mu=2m\zeta
+\end{equation}
+follows by taking the imaginary part of the Hamiltonian form of
+the equation paired on the left with $\Psi^\dagger H$.
+The potential terms are real by Hermiticity, and differentiating
+the two factors in $L^\mu$ gives the factor of two
+(\lean{axial_trace}, \lean{pseudo_trace}, \lean{axial_z},
+\lean{axial_le_density}, \lean{pseudo_le_density},
+\lean{axial_divergence}). For the pointwise inverse formula
+see \cite[eq.~(10)]{BLJ}.
+
+Take a real compactly supported $C^1$ window $w$ in spacetime.
+Integration by parts gives
+\[
+ S+2mP=0,\qquad
+ S=\int (\partial_\mu w)L^\mu,\qquad P=\int w\zeta .
+\]
+If $\zeta\ne0$ at a point, every neighborhood there admits a
+smooth bump with $P\ne0$, by continuity. The two sums give
+$m=-S/(2P)$ without differentiating the measured entries. The
+units come from the calibrated window. On a single time slice
+the same argument works with spatial derivatives if
+$\partial_t L^0=0$ there, as holds for stationary $D$
+(\lean{local_axial_mass}, \lean{steady_axial_time},
+\lean{local_snapshot_mass}). The ratio is undefined at $P=0$.
+It cancels a common nonzero gain. For readings $A,B$ with
+$|A-S|\le\delta$ and $|B-P|\le\epsilon<|B|$, set $r=-A/(2B)$.
+Then
+\[
+ |m-r|\le\frac{\delta+2|r|\epsilon}{2(|B|-\epsilon)}
+\]
+by subtracting the two balance equations
+(\lean{axialRatio_gain}, \lean{axialRatio_error}). No lower bound
+on the size of a local signal follows from its nonvanishing.
+
+\paragraph{Why time matters.}
+The normalized magnetic zero mode used below can be given equal
+upper and lower amplitudes with relative phase $\ii$ initially.
+Every mass gives the same complete initial column in one fixed
+potential, with $\zeta=\rho>0$ throughout that slice. For $m\ne0$
+the time derivative of $L^0$ cannot vanish on the entire slice.
+Otherwise integrating \eqref{axialflux} over space would give
+$\int\zeta=0$ (\lean{pseudo_mean_zero}, \lean{moving_snapshot_alias}).
+
+\paragraph{Nonzero spin guarantees a signal.}
+Fix a coordinate $z$ and a slice with $\partial_tL^0=0$ and
+$\int\rho<\infty$. Then
+\[
+ S=k\int\cos(kz)L^3,\qquad P=\int\sin(kz)\zeta
+\]
+again satisfy $S+2mP=0$. Indeed, the spatial flux multiplied by
+$\sin(kz)$ is integrable with integrable divergence, so its
+total divergence vanishes by cutoff. If $\int L^3\ne0$, continuity
+of the cosine integral at zero gives $S\ne0$ for every sufficiently
+small $k\ne0$. Thus $m\ne0$ and $P\ne0$ for all these tests.
+No spatial moment is needed. When $(z-d)\zeta$ is integrable,
+divide the centered sine test by $k$ and pass to the limit to get
+\begin{equation}\label{spindipole}
+ \frac12\int L^3=-m\int (z-d)\zeta .
+\end{equation}
+The same identity follows by a constant shift of the origin
+(\lean{axial_sine_balance}, \lean{polarized_snapshot_mass},
+\lean{polarized_has_signal}, \lean{spin_dipole_rule}).
+
+For a movie of duration $\tau>0$ with $\int_\tau\rho<\infty$
+and integrable $\Delta L^0=L^0(\tau,\cdot)-L^0(0,\cdot)$, use
+\begin{equation}\label{spinmovie}
+ S=k\int_\tau \cos(kz)L^3-\int\sin(kz)\Delta L^0,\qquad
+ P=\int_\tau\sin(kz)\zeta .
+\end{equation}
+Integrate \eqref{axialflux} in time first. The spatial divergence
+of the integrated flux is $2m\int_0^\tau\zeta\,\dd t-\Delta L^0$.
+This proves the balance, including the endpoint term. If the
+axial time component returns pointwise, the nonzero spin test
+and \eqref{spindipole} hold over the whole movie under the
+corresponding integrability assumptions
+(\lean{integrated_axial_divergence}, \lean{movie_sine_balance},
+\lean{polarized_movie_mass}, \lean{movie_axial_dipole}).
+
+\subsection{A lower bound on axial thickness}
+
+\begin{theorem}\label{logspin}
+Take either a snapshot with $\partial_tL^0=0$ or an interval
+with $\Delta L^0=0$. In the latter case integrate over the full
+interval as well as space. Fix $m\ne0$, a spatial coordinate
+$z$ and any center $d$. Put
+\[
+ N=\int\rho,\qquad u=2m(z-d),\qquad
+ s=\frac{|\int L^3|}{N},\qquad X=\frac{\int u^2\rho}{N}.
+\]
+For $0<N<\infty$ and finite $X$, one has $0\le s\le1$ and
+\begin{equation}\label{logthickness}
+ X\ge 2\big[s+(1-s)\log(1-s)\big],\qquad
+ s^2+\max(1-X/2,0)^2\le1 ,
+\end{equation}
+where $0\log0=0$. In particular $X\le1$ forces $s<0.81332$,
+and $s=1$ forces $X\ge2$.
+\end{theorem}
+
+\begin{proof}
+Write $F$ for the spatial axial current, $p=\zeta$ and $n=\rho$,
+integrating each in time first in the movie case. In both cases
+$\nabla\cdot F=2mp$, $|F_i|,|p|\le n$. For a $C^1$ real
+function $w$ of $u$ and a constant $a\ge0$ we have
+\begin{equation}\label{spintest}
+ a\left|\int F_3\right|
+ =\left|\int\big[(a-w'(u))F_3-w(u)p\big]\right|
+ \le\int (|a-w'(u)|+|w(u)|)n .
+\end{equation}
+Here we integrated the divergence of $w(u)F$ and divided by
+$2m$. The weight below grows at most linearly and has bounded
+derivative, so the flux and its divergence are integrable.
+
+We want the last integrand to cost at most a constant plus $u^2/2$
+per unit of density. On the positive axis try $0\le w'\le a$
+and impose $a-w'+w=u^2/2+C$ up to the point where $w'=a$.
+Taking $w(0)=0$ and matching to a line of slope $a$ at $u=a$
+gives the following odd extension. For $y\ge0$ take
+\[
+ w_a(y)=
+ \begin{cases}
+  y^2/2+y+e^{-a}-e^{y-a} & 0\le y\le a,\\
+  ay-a^2/2+a-1+e^{-a} & y>a .
+ \end{cases}
+\]
+The formulas and first derivatives agree. Directly,
+$0\le w_a'\le a$ and
+\[
+ |a-w_a'(u)|+|w_a(u)|
+  =u^2/2+a-1+e^{-a}-\tfrac12\max(|u|-a,0)^2 .
+\]
+Thus $as\le X/2+a-1+e^{-a}$ for every $a\ge0$. Use
+$a=-\log(1-s)$ when $s<1$, and let $a\to\infty$ at $s=1$.
+The second inequality follows from
+$1-X/2\le(1+a)e^{-a}$ at the optimizing $a$ and
+$e^a\ge1+a+a^2/2$. For the decimal bound it suffices to
+take $a=42/25$ and use the degree-nine Taylor lower sum
+for $e^a$. It gives $e^{-a}<0.186377$.
+\end{proof}
+
+Lean checks \lean{spin_test}, \lean{spinWeight_smooth},
+\lean{spinWeight_budget}, \lean{spin_width_test},
+\lean{spin_log_bound}, \lean{spin_disk_bound},
+\lean{spin_unit_cap}, \lean{snapshot_spin_width} and
+\lean{movie_spin_width}. The spin here is intrinsic, with
+no orbital term. The rms distance from the plane $z=d$ is
+$\sqrt X/(2|m|)$. Thus a measured distance and polarization
+give a lower bound on $|m|$. Rescaling the solution preserves
+both $s$ and $X$.
+
+\paragraph{Additional restriction from the self-field.}
+For a normalized coupled solution under the stress decay and
+momentum return of Theorem~\ref{return}, define
+$G=\tau(m^2-\calE^2)-m^2\int_\tau\rho|\bv|^2$.
+Cauchy--Schwarz and \eqref{decompose} give
+$(2m\int_\tau w\zeta)^2\le4G\int_\tau w^2\rho$
+for a continuous weight with finite right-hand moment. Hence
+\[
+ S^2\le4G\int_\tau\sin^2(kz)\rho,\qquad
+ \left(\int_\tau L^3\right)^2\le4G\int_\tau (z-d)^2\rho .
+\]
+The first uses \eqref{spinmovie} including its endpoint term.
+The second requires $\Delta L^0=0$ and a finite second moment
+(\lean{recurrent_axial_projection}, \lean{recurrent_spin_sine},
+\lean{recurrent_spin_width}).
+
+\subsection{Sharpness at full alignment}\label{alignedchannel}
+
+A prescribed field supplies a test with $s=1$. We specialize
+the confined state of Campos et al.\ \cite[eqs.~(11)--(12)]{Campos}
+to $q=1$, zero frequency and transverse factor
+$\exp[-(x^2+y^2)/2]$. For $b>0$, $r=\sqrt{b^2+z^2}$ and
+$\theta=-\tfrac12\arctan(z/b)$, in our column convention
+\[
+ \Psi=k e^{-(x^2+y^2)/2-mr}
+       (\cos\theta,0,\ii\sin\theta,0)^T,\qquad
+ (A^0,\bA)=\left(-\frac{bm}{r}-\frac b{2r^2},-y,x,0\right).
+\]
+Indeed the longitudinal factors $f=e^{-mr}\cos\theta$,
+$g=e^{-mr}\sin\theta$ satisfy $f'=(m-A^0)g$ and $g'=(m+A^0)f$.
+Substitution gives the Dirac equation, $L^3=\rho$ and
+$\zeta=-z\rho/r$. The scalar potential is invariant under
+translation in $x$ but the density is not, so at $k\ne0$ the
+Maxwell source equation fails (\lean{polar_voltage_explicit},
+\lean{polar_line_deriv}, \lean{channel_dirac},
+\lean{channel_polarized}, \lean{channel_pseudoscalar},
+\lean{channel_external}).
+
+Fix $m=1/2$ so $u=z$ about zero. For $k=1$,
+$e^{-b}W\le\rho\le W$ with $W=e^{-x^2-y^2-|z|}$.
+Its integrals with weights $1,z^2$ are $2\pi,4\pi$.
+After normalizing, $\int L^3=1$, $\int z\zeta=-1$ and
+$2\le X\le2e^b$ by Theorem~\ref{logspin} and the comparison.
+We can therefore approach $2$ arbitrarily closely with smooth
+prescribed fields. No bound on the field strengths is imposed
+(\lean{laplace_cylinder_moments}, \lean{rounded_cylinder_bounds},
+\lean{channel_normalization}, \lean{channel_reading},
+\lean{sharp_aligned_width}).
 
 \section{Can both rates drift together?}\label{relativeclock}
 
@@ -5312,6 +5535,14 @@ model. The Lean development separates the following levels of proof.
  strict energy theorems. Smoothness, decay and the stated return,
  stress, action or virial conditions enter explicitly where used.
  None of these proofs uses a stationary test.
+ \item Lean checks the axial measurements and the width bound in
+ Section~\ref{spinwidth}, including normalization and the sharp
+ full-alignment constant in a prescribed field. A separate numerical
+ check tests the equation by finite differences, computes both
+ mass readings, and minimizes the second moment for piecewise
+ linear axial flux and piecewise constant density on a half-line.
+ That last check uses only the divergence constraint and the two
+ pointwise bounds.
  \item The relative-rate proof and the two-entry bound are
  formalized from the coupled equations, $C^2$ regularity and
  a finite nonzero charge integral at one time. Neither a global
@@ -5396,6 +5627,10 @@ It also computes the scalar derivatives independently in
 $(f,g,B,H)$ with exact fractions.
 
 \begin{thebibliography}{99}\small\raggedright
+\bibitem{Campos} A. G. Campos, R. Cabrera, H. A. Rabitz and D. I. Bondar,
+Analytic solutions to coherent control of the Dirac equation,
+Phys. Rev. Lett. \textbf{119}, 173203 (2017),
+\href{https://arxiv.org/abs/1705.02001}{arXiv:1705.02001}.
 \bibitem{BLJ} H. S. Booth, G. Legg and P. D. Jarvis,
 Algebraic solution for the vector potential in the Dirac equation,
 \href{https://arxiv.org/abs/hep-th/0104216}{hep-th/0104216} (2001).

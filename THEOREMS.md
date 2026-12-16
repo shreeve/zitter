@@ -1113,3 +1113,38 @@ The length is one. No self-field solution is assumed.
 | `tiltWave_continuous`, `tiltWave_jet_continuous`, `tiltWave_readout` | The column and each measured first derivative are continuous through r = 1, where the inverse test changes from no reading to mass zero. |
 | `tiltPotential_magnetic`, `tilt_field_mass`, `tilt_field_escape` | For r ≠ 0 a central field component fixes the mass. Along any sequence r → 1 at fixed nonzero m its magnitude diverges. |
 | `tilt_electric`, `tilt_external`, `tilt_energy_density`, `tilt_finite_energy_iff`, `finite_tilt_mass` | For constant d the field fails Gauss and its energy is finite exactly when rd = 0. At r ≠ 0 even allowing all real potentials, finite field energy on one slice forces m = 0. |
+
+## Axial measurements and the cost of spin
+
+Use a commuting C¹ Dirac column, real electromagnetic potential
+and ℏ = c = 1. Write L for the axial current and ζ for twice
+the imaginary part of the overlap of the upper and lower pairs.
+On a snapshot assume ∂ₜL⁰ = 0. For a movie assume L⁰ returns
+pointwise unless the endpoint term is shown. Global readings
+require integrable number density on the domain of integration.
+
+| Name | Result |
+| --- | --- |
+| `axial_trace`, `pseudo_trace`, `axial_z`, `axial_examples`, `axial_le_density`, `pseudo_le_density` | L and ζ are linear in D. L³ is twice the spin projection. Each component and ζ have magnitude at most ρ. |
+| `axial_divergence`, `axial_slice`, `steady_axial_time` | ∂μL^μ = 2mζ with cancellation of the potential. Stationary D suffices for the snapshot condition. |
+| `axialRatio_examples`, `axialRatio_eq`, `axialRatio_gain`, `axialRatio_error` | The reading −S/(2P) declines a zero denominator, is independent of common gain and has a certified absolute error bound if the measured denominator clears its error bar. |
+| `localized_signal`, `compact_divergence_pairing`, `axial_window_balance`, `local_axial_mass`, `local_snapshot_mass` | If ζ ≠ 0 anywhere, two integrals give m in any neighborhood there. Use a compact window and its derivatives in spacetime, or in space for a snapshot. |
+| `sine_divergence`, `divergence_moment`, `axial_sine_balance`, `polarized_snapshot_mass`, `polarized_has_signal` | Nonzero integrated axial component forces a reading at every sufficiently small nonzero spatial wave number and a nonzero ζ somewhere. No first moment needed. |
+| `pseudo_mean_zero`, `axial_dipole`, `spin_dipole_rule` | For m ≠ 0 the integral of ζ vanishes. When its first moment exists, integrated spin equals −m times the signed dipole of ζ about any center. |
+| `time_integrated_pd`, `integrated_axial_divergence`, `movie_sine_balance`, `axial_charge_change`, `polarized_movie_mass`, `movie_axial_dipole` | For a movie the balance includes the difference of L⁰ at the ends. When it vanishes the same mass reading and dipole law apply to the entire interval. |
+| `axial_projection`, `recurrent_axial_projection`, `recurrent_spin_sine`, `recurrent_spin_width` | For the normalized coupled wave with stress decay and one momentum return, spin uses part of the energy and speed gap. The bounded sine test retains the endpoint term. |
+
+### Spin and axial width
+
+Let N > 0 be integrated number, u = 2m(z − d), s the magnitude
+of integrated L³ divided by N, X the integral of u²ρ divided by N.
+Take m ≠ 0 and finite X. Any coordinate and any center work.
+
+| Name | Result |
+| --- | --- |
+| `spin_test`, `spinWeight_smooth`, `spinWeight_budget`, `spinWeight_examples` | A spatial divergence identity gives a weighted inequality. An odd C¹ test gives the quadratic cost with a nonpositive tail correction. |
+| `spin_width_test`, `spin_log_bound`, `spin_disk_bound`, `spin_unit_cap`, `spin_width_bound` | For every a ≥ 0, as ≤ X/2 + a − 1 + exp(−a). Optimize over a. |
+| `snapshot_spin_width`, `movie_spin_width` | X ≥ 2[s + (1 − s) log(1 − s)] and s² + max(1 − X/2, 0)² ≤ 1. X ≤ 1 gives s < 0.81332. Full alignment requires X ≥ 2. |
+| `polar_line_deriv`, `polar_voltage_explicit`, `channel_dirac`, `channel_smooth`, `channel_density`, `channel_polarized`, `channel_pseudoscalar`, `channel_external` | Direct verification of the rounded confining profile of Campos et al. with a transverse Gaussian. At every b > 0 it solves the prescribed Dirac equation, with L³ = ρ. Nonzero amplitudes fail Maxwell sourcing. |
+| `gaussian_cross_section`, `laplace_cylinder_moments`, `rounded_cylinder_bounds`, `channel_normalization`, `sharp_aligned_width` | At m = 1/2 the normalized static family has 2 ≤ X ≤ 2 exp(b), proving optimality at s = 1 for prescribed fields. |
+| `channel_reading`, `moving_snapshot_alias` | The channel gives the exact dipole reading 1/2. With ∂ₜL⁰ unrestricted one fixed field and one normalized initial spinor with ζ = ρ > 0 everywhere fit every mass. |
