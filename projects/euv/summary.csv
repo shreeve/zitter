@@ -1,6 +1,6 @@
 id,route,decision,finding,directory
-"01","Free-electron laser","Advance to validation","A published 14.4 kW simulation needs 3.47% net acceptance for one scanner.","01-free-electron-laser"
-"02","Steady-state microbunching","Advance to validation","Using published inputs, 1,049 W of modeled output needs 47.7% net retention.","02-steady-state-microbunching"
+"01","Free-electron laser","Exclude facility","107 m of magnets and gaps alone. The 14.4 kW simulation is a power reference.","01-free-electron-laser"
+"02","Steady-state microbunching","Exclude facility","An approximately 100 m class ring provides no demonstrated compact layout.","02-steady-state-microbunching"
 "03","Inverse Compton scattering","Stop incoherent baseline","The CO₂ reference focus gives about 65 µW before transfer. It reproduces the incoherent part of #20.","03-inverse-compton-scattering"
 "04","Dielectric laser accelerator","Component only","At 1% conversion and 50% transfer, a 6.66 MeV driver needs about 15 mA of usable current.","04-dielectric-laser-accelerator"
 "05","Gas high harmonics","Metrology only","The reported 13.5 nm line yields 2.65 µW. Full delivery would need 189 million times that power.","05-gas-high-harmonics"

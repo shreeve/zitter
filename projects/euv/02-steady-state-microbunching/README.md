@@ -1,6 +1,8 @@
 # 02 · Steady-state microbunching
 
-**Advance to validation.** The 1 kW in-band design target leaves no margin at 50% transfer.
+**Exclude facility.** The ring, injector, and supporting equipment place this design outside the compact replacement shortlist. The 3.2 m radiator is only one subsystem.
+
+The 1 kW in-band design target leaves no margin at 50% transfer.
 
 [Deng's Tsinghua design](https://indico.ihep.ac.cn/event/17563/contributions/115710/attachments/62599/72343/deng.pdf#page=21) targets at least 1 kW in band. [The proof-of-principle experiment](https://www.nature.com/articles/s41586-021-03203-0) establishes the mechanism. It does not demonstrate that target. The [2.5 kW, 160 m ring calculation](https://arxiv.org/abs/2110.08987) uses a distinct angular-dispersion scheme and is excluded from the baseline.
 

@@ -2,7 +2,7 @@
 
 **20 of 20 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
 
-**Recommendation — take #01 to a facility partner. Keep #02 as the alternative.** Neither is established as a compact replacement. Retain #16 as the measured interface comparison. If a compact, plasma-free 500 W source is non-negotiable, none of these studies justifies hardware procurement.
+**No compact candidate qualifies for a 500 W prototype.** Exclude architectures needing a dedicated accelerator facility. A small radiator at the end of a long accelerator or inside a large ring cannot qualify by itself. Count the complete source including the driver, return path, shielding, cooling, and optical delivery. No precise floor-area limit was supplied. #01 and #02 are retained only as power references. #16 is an interface benchmark and still uses a tin plasma.
 
 * **#01.** The [KEK simulation](https://www.qst.go.jp/uploaded/attachment/9867.pdf) has headroom but uses over 107 m of undulator sections and gaps alone. An illustrative five-mirror sensitivity test gives 737 W centered and 475 W with a 0.135 nm shift. Measure spectral overlap with the entire optical path under heat load.
 * **#02.** Recomputing [Deng's example](https://proceedings.jacow.org/fls2023/papers/tu4p28.pdf) gives 13.494 nm and 1,049 W assuming 1.5 A and 0.11 bunching. At half transfer, 524 W drops to 419 W if 80% lies in band. The margin is smaller than the uncertainty of a first-pass design.
@@ -15,8 +15,8 @@ These are three distinct evidence levels. Published hardware tests establish onl
 
 | ID | Route | Decision | Decisive result |
 |---|---|---|---|
-| 01 | [Free-electron laser](01-free-electron-laser/README.md) | Advance to validation | A published 14.4 kW simulation needs 3.47% net acceptance for one scanner. |
-| 02 | [Steady-state microbunching](02-steady-state-microbunching/README.md) | Advance to validation | Using published inputs, 1,049 W of modeled output needs 47.7% net retention. |
+| 01 | [Free-electron laser](01-free-electron-laser/README.md) | Exclude facility | 107 m of magnets and gaps alone. The 14.4 kW simulation is a power reference. |
+| 02 | [Steady-state microbunching](02-steady-state-microbunching/README.md) | Exclude facility | An approximately 100 m class ring provides no demonstrated compact layout. |
 | 03 | [Inverse Compton scattering](03-inverse-compton-scattering/README.md) | Stop incoherent baseline | The CO₂ reference focus gives about 65 µW before transfer. It reproduces the incoherent part of #20. |
 | 04 | [Dielectric laser accelerator](04-dielectric-laser-accelerator/README.md) | Component only | At 1% conversion and 50% transfer, a 6.66 MeV driver needs about 15 mA of usable current. |
 | 05 | [Gas high harmonics](05-gas-high-harmonics/README.md) | Metrology only | The reported 13.5 nm line yields 2.65 µW. Full delivery would need 189 million times that power. |
@@ -46,6 +46,6 @@ Require synchronized measurements of spectral power and angular distribution at 
 
 ## Scope of the checks
 
-All 20 folders contain calculations or a model and local Lean checks. The two leading alternatives add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17. Distinct engineering questions justify separate files.
+All 20 folders contain calculations or a model and local Lean checks. The two facility benchmarks add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17. Distinct engineering questions justify separate files.
 
 Run the [replay instructions](00-common/README.md) to verify the results. See [the audit summary](VALIDATION.md) for independent comparisons and the scope of the tests.

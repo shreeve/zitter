@@ -1,12 +1,14 @@
 # 01 · Free-electron laser
 
-**Advance to validation.** A published 14.4 kW simulation needs 3.47% net acceptance for one scanner.
+**Exclude facility.** The [KEK layout, slide 8](https://conference-indico.kek.jp/event/251/contributions/4779/attachments/3282/4639/Presentation_MIchizono.pdf#page=8) shows a 150–200 m straight section. Treat the design as a power reference only.
+
+A published 14.4 kW simulation needs 3.47% net acceptance for one scanner.
 
 [Nakamura et al., Fig. 5](https://www.qst.go.jp/uploaded/attachment/9867.pdf) simulate 14.4 kW at 9.75 mA and 162.5 MHz with a 2% undulator taper. That taper is a magnet setting, unrelated to the requested spectral bandwidth. The [KEK design](https://conference-indico.kek.jp/event/196/contributions/3937/attachments/2694/3505/Nakamura_Presentation.pdf) uses an 800 MeV accelerator and 64 main cavities. [FLASH2 imaging](https://www.nature.com/articles/s41598-022-18605-x) establishes the wavelength experimentally on another machine.
 
 At 800 MeV the simulated point corresponds to 7.8 MW circulating beam power, 0.185% conversion, and 88.6 µJ per pulse. Energy recovery addresses wall power. It does not create extra EUV. We vary Gaussian full width at half maximum, wavelength drift, optical losses, and maintained output relative to that simulated power. Five 70% reflections, 80% pupil transmission, and 50% sustained output give about 737 W for a centered 2% FWHM spectrum. Moving the center by 0.135 nm lowers that to 475 W. These are sensitivity assumptions.
 
-A shared facility could support this footprint. Compactness remains unresolved. Obtain measured pulse spectra, accepted angular distributions, thermal and pointing stability at high duty, and actual recovery losses. Reject a single-scanner configuration if combined retained fraction drops below 500/14400. The cited calculation is SASE. A separate phase-lock requirement would demand seeding evidence.
+A facility-scale design fails the compactness requirement. Obtain measured pulse spectra, accepted angular distributions, thermal and pointing stability at high duty, and actual recovery losses. Reject a single-scanner configuration if combined retained fraction drops below 500/14400. The cited calculation is SASE. A separate phase-lock requirement would demand seeding evidence.
 
 [Input assumptions and accounting](../00-common/README.md) · [Calculation](model.py) · [Results](results.csv) · [Lean check](Check.lean)
 
