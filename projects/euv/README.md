@@ -4,13 +4,19 @@
 
 ## First measurement to fund
 
-[**#27 · High-repetition lithium discharge**](27-lithium-discharge/README.md) tests wide-angle collection and electrical energy recovery. The [historical discharge report](https://www.photonicsonline.com/doc/euv-135nm-light-generation-using-a-dense-plas-0003) inferred 0.76 J per pulse into all directions and demonstrated a quarter-second burst at 200 Hz. The [follow-up source-size tests](https://paperzz.com/doc/8515498/2-fomenkov-13.5nm-characterization) at up to 2,500 Hz used argon. Sustained lithium yield is the first unresolved question.
+[**#27 · High-repetition lithium discharge**](27-lithium-discharge/README.md) would replace the tin droplets and drive lasers with electrical flashes in lithium. Its [measured emission line](27-lithium-discharge/ENGINEERING.md#why-this-particular-wavelength) near 13.5 nm was about one ninth the width of the allowed band. The [original team](https://www.photonicsonline.com/doc/euv-135nm-light-generation-using-a-dense-plas-0003) estimated 0.76 J per flash in all directions and ran a 200 Hz burst for a quarter of a second. The [later tests at 2.5 kHz](27-lithium-discharge/EVIDENCE.md) used argon.
 
-- **4 kHz.** The idealized 605 W case falls to 403 W with explicit losses.
-- **5 kHz.** At 90% pulse yield the same losses give 504 W. The modeled 6 kHz result is 604 W. An additional 1% loss misses the target. At 90% uptime, measure at least 111.11 mJ per actual shot behind the accepted pupil.
-- **Power.** With a hypothetical 100 kW charger input limit, 95% charging efficiency, and reported energy recovery, those optical assumptions allow at most 427 W. Recovery must improve without reducing light yield.
+**First, measure how much light reaches the collector as the source heats up.** The model assumes 90% of the original yield, 90% uptime, and the [same optical losses](27-lithium-discharge/ENGINEERING.md#follow-one-pulse) at each rate.
 
-[Published data audit](27-lithium-discharge/EVIDENCE.md) · [Measurement plan](27-lithium-discharge/EXPERIMENT.md) · [Numerical scenarios](27-lithium-discharge/results.csv) · [Electrical limits](27-lithium-discharge/limits.csv) · [Lean checks](27-lithium-discharge/Check.lean)
+| Active rate | Modeled power at scanner | What matters |
+|---|---:|---|
+| 4 kHz | 403 W | The idealized 605 W estimate falls short once losses are included. |
+| 5 kHz | 504 W | A further 1% loss drops delivery below 500 W. |
+| 6 kHz | 604 W | More optical margin, with about 142 kW average charger input before cooling and other equipment. |
+
+At 6 kHz the assumed optics require about **203 mJ per flash** in the open directions to deliver **93 mJ** at the scanner. Confirm both on the same device over a full shift. A hypothetical 100 kW charger limit at 95% efficiency would cap delivery below 427 W with the reported energy recovery and modeled pulse yield.
+
+[Engineering guide](27-lithium-discharge/ENGINEERING.md) · [Offline calculator](27-lithium-discharge/explore.html) · [Data audit](27-lithium-discharge/EVIDENCE.md) · [Test plan](27-lithium-discharge/EXPERIMENT.md) · [Exact thresholds](27-lithium-discharge/thresholds.csv) · [Electrical limits](27-lithium-discharge/limits.csv) · [Lean checks](27-lithium-discharge/Check.lean)
 
 ## All 27 studies
 
@@ -44,6 +50,6 @@ The count includes related studies, components, and benchmarks. **Experiment** m
 | 24 | [Time-varying optical cavities](24-time-varying-cavities/README.md) | Model | Stop | A 64-fold shift requires 418 steps at a 1% cap and 99.834% retention per step to keep half. |
 | 25 | [Swept planar ionization front](25-moving-ionization-fronts/README.md) | Model | Stop hydrogen case | At 100 kW, half transfer, and no probe gain, the dilute hydrogen model caps delivery at 353.34 W. |
 | 26 | [Electrically pumped, stimulated lithium EUV](26-stimulated-lithium/README.md) | Model | Test collection | At fixed 0.76 J yield, 0.03 sr of extra collection beats one modeled gain tube. |
-| 27 | [High-repetition lithium discharge](27-lithium-discharge/README.md) | Model | Measure first | Explicit losses give 403 W at 4 kHz and 504 W at 5 kHz. Neither operating point is verified. |
+| 27 | [High-repetition lithium discharge](27-lithium-discharge/README.md) | Model | Measure first | Modeled delivery is 504 W at 5 kHz and 604 W at 6 kHz. Sustained lithium yield remains unverified. |
 
 [Comparison CSV](summary.csv) · [Shared assumptions and replay](00-common/README.md) · [Validation scope](VALIDATION.md) · [Replay log](00-common/verified.txt)

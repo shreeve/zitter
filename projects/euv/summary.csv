@@ -25,4 +25,4 @@
 "24","Time-varying optical cavities","Stop","A 64-fold shift requires 418 steps at a 1% cap and 99.834% retention per step to keep half.","24-time-varying-cavities","Model"
 "25","Swept planar ionization front","Stop hydrogen case","At 100 kW, half transfer, and no probe gain, the dilute hydrogen model caps delivery at 353.34 W.","25-moving-ionization-fronts","Model"
 "26","Electrically pumped, stimulated lithium EUV","Test collection","At fixed 0.76 J yield, 0.03 sr of extra collection beats one modeled gain tube.","26-stimulated-lithium","Model"
-"27","High-repetition lithium discharge","Measure first","Explicit losses give 403 W at 4 kHz and 504 W at 5 kHz. Neither operating point is verified.","27-lithium-discharge","Model"
+"27","High-repetition lithium discharge","Measure first","Modeled delivery is 504 W at 5 kHz and 604 W at 6 kHz. Sustained lithium yield remains unverified.","27-lithium-discharge","Model"

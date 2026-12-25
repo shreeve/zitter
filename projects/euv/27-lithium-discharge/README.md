@@ -2,11 +2,11 @@
 
 ## In basic terms
 
-**The idea.** Replace the tin droplets and lasers in a chipmaking machine with a compact lithium flashlamp and a curved mirror.
+**The idea.** Replace the tin droplets and drive lasers in a chipmaking light source with a compact lithium flashlamp and a curved mirror.
 
 **Why it works.** An electric pulse creates a magnetic field that squeezes and heats lithium gas. Some atoms lose two electrons. The remaining electron can release extreme ultraviolet (EUV) light as it drops to a lower energy level.
 
-**Our lucky break.** Lithium naturally emits near **13.5 nm**, exactly where the scanner’s mirrors work. The [measured line](ENGINEERING.md#why-this-particular-wavelength) is **nine times narrower** than our 2% allowance.
+**Our lucky break.** Lithium naturally emits near **13.5 nm**, exactly where the scanner’s mirrors work. The [measured line](ENGINEERING.md#why-this-particular-wavelength) was **0.03 nm wide**, just one ninth of our 0.27 nm allowance (2%).
 
 **How we could reach 500 W.** We need about **15%** of the [estimated 0.76 joule per flash](EVIDENCE.md) to reach the scanner. At 5,000 flashes per second and 90% uptime, the model gives
 
