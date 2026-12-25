@@ -1,5 +1,7 @@
 # 25 · Swept planar ionization front
 
+[All 27 studies](../README.md) · Model · The apparent 805 W solution requires more group delay than the modeled gas provides. See [#21](../21-flying-focus/README.md) for a different geometry.
+
 **Stop hydrogen baseline.** The 805 W trial requires unrealistic gas dispersion. The linear hydrogen model caps delivery at 353.34 W for 100 kW input, half transfer and no probe gain.
 
 Use a timed line of transverse pumps to sweep a planar boundary down the beam axis. A moving illumination pattern may outrun light while each pump obeys causality. The probe starts ahead of the boundary. This tests a single crossing, distinct from riding a gradient in [#21](../21-flying-focus/README.md). See [Savage et al.](https://www.seas.ucla.edu/plasma/journals_files/files/journals/1993_Savage.pdf), [demonstrated front control](https://doi.org/10.1103/PhysRevLett.120.225001) and [superluminal front theory](https://www.mdpi.com/2073-8994/16/1/112). These references motivate the kinematics. They do not supply the proposed EUV output.

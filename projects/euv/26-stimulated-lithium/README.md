@@ -1,5 +1,7 @@
 # 26 · Electrically pumped, stimulated lithium EUV
 
+[All 27 studies](../README.md) · Model · The 605 W case depends on sustained yield and optical access. [#27](../27-lithium-discharge/README.md) tests both against losses and power limits.
+
 **Stop the combined prototype. Test collection first.** Lithium can emit at the correct wavelength. The experiments that establish pulse yield and optical amplification used different pumps, geometries, and time scales. The evidence does not establish an electrically pumped 500 W laser.
 
 A useful design comparison emerges even under very generous assumptions. At fixed 0.76 J line yield, an increase in effective collection from 0.38 to 0.41 steradians beats the modeled gain of adding one 0.3 mm diameter amplifier at unchanged downstream efficiency. The main uncertainty is how much light a compact discharge can keep delivering into a real collector.
@@ -9,7 +11,7 @@ A useful design comparison emerges even under very generous assumptions. At fixe
 | Evidence | What it establishes | What it leaves open |
 |---|---|---|
 | [Lithium dense plasma focus, Part II](https://www.photonicsonline.com/doc/euv-135nm-light-generation-using-a-dense-plas-0003), sections on calibration, repetition, and optics | 25 J stored per discharge. The authors inferred 0.76 J in the 13.5 nm line into 4π by calibrated photodiode and spectral corrections. The 200 Hz test lasted 0.25 s with 6% pulse variation. A 0.38 sr optic was proposed. | 152 W during the burst was all-direction power. The spectrum, stability, and average output at 4 kHz remain unverified. The team's grating efficiency approximation and angular extrapolation need retesting. |
-| [2024 EUV Source Workshop, slides 6 and 17](https://euvlitho.com/2024/S5.pdf) | The high-energy design had position instability and electrode erosion. Lower stored energies and operation up to 2,500 Hz were explored. Cold lithium can reabsorb the line. | The 0.76 J pulse cannot be attributed to the improved stability or repetition rate. The [6 mJ capillary](../07-lithium-transitions/README.md) was yet another source. |
+| [2024 EUV Source Workshop, slides 6 and 17](https://euvlitho.com/2024/S5.pdf) | The high-energy design had position instability and electrode erosion. The follow-up [source-size study](https://paperzz.com/doc/8515498/2-fomenkov-13.5nm-characterization) used argon alone in its repetition tests up to 2,500 Hz. Cold lithium can reabsorb the line. | The 0.76 J pulse cannot be attributed to the improved stability or repetition rate. The [6 mJ capillary](../07-lithium-transitions/README.md) was yet another source. |
 | [Korobkin et al., PRL](https://doi.org/10.1103/PhysRevLett.77.5206), [abstract with gain value](https://openalex.org/W2012206460) | Reported gain-length product about 5.5 at 13.5 nm in a 5 mm long, 0.3 mm diameter LiF capillary. The pump was 50 mJ, 250 fs UV at 2 Hz with separate preparation. | No absolute electrically stimulated pulse yield follows. [Recombination modeling](https://pubmed.ncbi.nlm.nih.gov/15169108/) highlights sensitivity to electron distributions and spatial variation. |
 | [5 sr collector measurements](https://www.euvlitho.com/2010/P23.pdf) | 660 mm diameter collector for a tin laser plasma, with measured angle-dependent coating performance. | Electrode clearance, debris filters, source wander, angular acceptance, and [lithium deposition](https://experts.illinois.edu/en/publications/plasma-cleaning-of-lithium-off-of-collector-optics-material-for-u/) could remove the margin. Peak coating reflectance differs from complete delivery. |
 
@@ -48,7 +50,7 @@ The [reservoir calculation](reservoir.csv) varies assumed fractional FWHM from 0
 
 ## 4. Compare collection and stimulation on equal terms
 
-Grant 4,000 sustained pulses/s at the large discharge's 25 J and 0.76 J line yield, all within the specified band. That is **100 kW stored electrical power** before charger losses and 3,040 W emitted. This 20-fold rate extrapolation from a short burst is the biggest unsupported step. No electrical, thermal, or size limit is inferred from it. At least 96.96 kW of that flow is outside the useful line and would need accounting for radiation, heat, or recovery. Compactness includes the electrodes, lithium handling, vacuum, collector, pulsed power, and cooling. A millimeter emitter cannot establish it.
+Grant 4,000 sustained pulses/s at the large discharge's 25 J and 0.76 J line yield, all within the specified band. That is **100 kW stored electrical power** before charger losses and 3,040 W emitted. This 20-fold rate extrapolation from a short burst is the biggest unsupported step. No electrical, thermal, or size limit is inferred from it. Of this, 96.96 kW is outside the line and would need accounting for radiation, heat, or recovery. Compactness includes the electrodes, lithium handling, vacuum, collector, pulsed power, and cooling. A millimeter emitter cannot establish it.
 
 Take f = clear solid angle / 4π. Treat fraction d as redirected into accepted rays with the rest isotropic. Transfer T includes all losses after geometric acceptance. With duty factor D the delivered power is 3,040 D T [d + (1−d) f]. The gain mechanism receives no additional pump energy charge in this comparison. The fixed line yield and one photon per participating ion link d to the extraction bound. If recycling changes the total yield, remeasure both terms.
 
@@ -64,7 +66,7 @@ Take f = clear solid angle / 4π. Treat fraction d as redirected into accepted r
 
 The one-bore benefit is worth just **0.0295 sr** of extra isotropic collection at 0.38 sr. This is an engineering comparison at equal throughput and fixed pulse yield. It favors measuring the angular distribution and improving access to the source before investing in gain.
 
-With no gain, a perfect 5 sr opening at 4 kHz requires **41.34%** transfer after angular capture. At 50% transfer, losing 10% each to obstruction and downtime cuts 605 W to 490 W. Losing another 10% in line yield cuts it to 441 W. With 30% transfer even the unobstructed full-duty case gives only 363 W. Each loss is counted once. A 5 sr cone subtends about 79° half-angle, challenging for electrodes and debris protection. No evidence here shows a compatible scanner pupil, brightness, or collector lifetime.
+With no gain, a perfect 5 sr opening at 4 kHz requires **41.34%** transfer after angular capture. At 50% transfer, losing 10% each to obstruction and downtime cuts 605 W to 490 W. Losing another 10% in line yield cuts it to 441 W. With 30% transfer even the unobstructed full-duty case gives only 363 W. Each loss is counted once. A 5 sr cone subtends about 78.22° half-angle, challenging for electrodes and debris protection. No evidence here shows a compatible scanner pupil, brightness, or collector lifetime.
 
 ## Investment decision and falsifiable next test
 

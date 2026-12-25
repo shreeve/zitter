@@ -1,5 +1,7 @@
 # 15 · Plasma mirrors
 
+[All 27 studies](../README.md) · Experiment · A useful comparison with [#05](../05-gas-high-harmonics/README.md) requires yield, repetition, and divergence measured together in band.
+
 **Stop extrapolation.** A 30 µJ broadband benchmark misses the band. Even 30 µJ entirely in band would need 33.3 MHz at half transfer.
 
 [The relativistic mirror experiment](https://link.springer.com/article/10.1007/s00340-014-5968-x) reports 30 µJ integrated over 17–80 nm. That interval excludes 13.5 nm. [Kilohertz work](https://spj.science.org/doi/10.34133/2022/9893418) demonstrates repetition in another setup. These milestones cannot be multiplied into an experimental claim.

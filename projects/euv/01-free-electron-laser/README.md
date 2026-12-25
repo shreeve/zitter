@@ -1,5 +1,7 @@
 # 01 · Free-electron laser
 
+[All 27 studies](../README.md) · Simulation · Even the shorter gain estimates still need a complete accelerator layout. Compare the ring in [#02](../02-steady-state-microbunching/README.md).
+
 **Exclude facility.** The [KEK layout, slide 8](https://conference-indico.kek.jp/event/251/contributions/4779/attachments/3282/4639/Presentation_MIchizono.pdf#page=8) shows a 150–200 m straight section. Treat the design as a power reference only.
 
 A published 14.4 kW simulation needs 3.47% net acceptance for one scanner.

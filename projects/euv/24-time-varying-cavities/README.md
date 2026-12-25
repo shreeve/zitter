@@ -1,5 +1,7 @@
 # 24 · Time-varying optical cavities
 
+[All 27 studies](../README.md) · Model · Measure frequency shift and survival together at the shortest wavelength. [#22](../22-cascaded-conversion/README.md) has a related loss budget.
+
 **Stop.** A 64-fold frequency increase needs 418 successive shifts at a 1% cap and 99.834% photon retention per shift to keep half.
 
 A trapped mode can follow a changing resonance. [Tanabe et al.](https://arxiv.org/abs/0812.4144) demonstrated this in a silicon photonic crystal near 1,608 nm. [Time-dependent metasurfaces](https://www.nature.com/articles/s41467-019-09313-8) also produced shifted, broadened harmonic spectra. Neither provides a resonator spanning six octaves.

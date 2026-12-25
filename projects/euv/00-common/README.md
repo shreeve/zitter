@@ -6,13 +6,15 @@ For each route identify the plane of the quoted power. Multiply average source p
 
 Each local README identifies measured evidence, design studies, and assumptions. A budget pass means only that a scenario clears this arithmetic. Stop decisions apply to stated routes. Component studies require a host emitter. Shared code uses SI unless column names specify otherwise. These stand-alone experiments are separate from the Zitter library, theorem index, and paper. Lean checks conditional algebra and rational arithmetic. Its kernel does not attest to physical inputs, transcriptions, floating-point integrals, or economic assumptions.
 
-The NumPy and SciPy pins support the hybrid calculation. Its original standalone archive is kept in that project, with live files linked to these common dependencies. The other screens use the Python standard library.
+The NumPy and SciPy pins support the hybrid calculation. Its original standalone archive is kept in that project, with live files linked to these common dependencies. The other screens use the Python standard library. The runner also compares the [project index](../README.md) with [summary.csv](../summary.csv), so keep the numerical findings and evidence labels identical in both.
 
-## Laser conversion screens
+## Spectral and power accounting
 
-For #21–25 the bandwidth criterion is a maximum 2% full width at half maximum for a single line. Count only energy inside the fixed wavelength window even when FWHM passes. A set of unresolved or disjoint lines needs the transmitted spectrum measured as a whole. A center-frequency calculation alone cannot qualify a source. Count all optical inputs, including probe and pump, before wall-plug losses.
+For a resolved line in any project the bandwidth criterion is a maximum 2% full width at half maximum (0.270 nm). Count only energy inside the fixed wavelength window even when FWHM passes. A set of unresolved or disjoint lines needs the transmitted spectrum measured as a whole. A center-frequency calculation alone cannot qualify a source. Count all optical inputs, including probe and pump, before wall-plug losses.
 
-With half transfer, 1 kW, 10 kW and 100 kW optical input would require 100%, 10% and 1% in-band source efficiency respectively. The 100 kW sensitivity case grants substantial power without claiming that its driver, cooling and delivery system would fit in a compact installation. It is neither a requirement nor an absolute limit.
+For laser-driven cases with half transfer, 1 kW, 10 kW and 100 kW optical input would require 100%, 10% and 1% in-band source efficiency respectively. The 100 kW sensitivity case grants substantial power without claiming that its driver, cooling and delivery system would fit in a compact installation. It is neither a requirement nor an absolute limit.
+
+[Project 27](../27-lithium-discharge/README.md) counts the light after the pupil and tracks the capacitor and charger separately. The shared discharge yield in #26 and #27 is an inferred 4π total. The independent reference measurements in #07 and #17 cannot be substituted into that budget.
 
 ## Reproduction
 
@@ -20,6 +22,8 @@ Run from the repository root with the pinned Lean toolchain installed and a Pyth
 
     python3 -B projects/euv/00-common/verify.py
 
-On the shared Mac use the Ripsaw wrapper around the command, with an absolute interpreter path if needed. To run an individual case, enter its directory and run `python3 -B model.py` and `lean Check.lean`. #01 and #02 also include gain.py and radiator.py respectively. #20 uses its own run.sh. #26 also includes validate.py, which checks its generated tables after model.py. The toolchain matches the Zitter root pin.
+On the shared Mac use the Ripsaw wrapper around the command, with an absolute interpreter path if needed. To run an individual case, enter its directory and run `python3 -B model.py` and `lean Check.lean`. #01 and #02 also include gain.py and radiator.py respectively. #20 uses its own run.sh. #26 and #27 run validate.py after model.py. The [#27 spectrum reader](../27-lithium-discharge/EXPERIMENT.md) is a separate command with measured inputs. The toolchain matches the Zitter root pin.
 
-The [92-element table](factors.csv) contains interpolated optical factors derived from the [CXRO data](https://henke.lbl.gov/optical_constants/asf.html), for use in #06, #14, #23 and #24. [henke.py](henke.py) regenerates it from an archived sf.tar.gz or downloads the file and checks the pinned SHA-256 before reading. Use `python3 -B henke.py` inside 00-common. No network access is needed for the normal replay. Within each interval we linearly interpolate f₁ and f₂ in photon energy. Their ratio is monotone or constant when f₂ is positive, so extrema use endpoints and table knots. Near-edge uncertainties are not modeled.
+The [92-element table](factors.csv) contains interpolated optical factors derived from the [CXRO data](https://henke.lbl.gov/optical_constants/asf.html), for use in #06, #14, #23, and #24. [henke.py](henke.py) regenerates it from an archived sf.tar.gz or downloads the file and checks the pinned SHA-256 before reading. Use `python3 -B henke.py` inside 00-common. No network access is needed for the normal replay. Within each interval we linearly interpolate f₁ and f₂ in photon energy. Their ratio is monotone or constant when f₂ is positive, so extrema use endpoints and table knots. Near-edge uncertainties are not modeled.
+
+[All 27 studies](../README.md) · [Validation](../VALIDATION.md)

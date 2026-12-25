@@ -1,4 +1,6 @@
-# Feasibility of a compact 13.5 nm electron radiator
+# 20 · Hybrid electron–laser radiator
+
+[All 27 studies](../README.md) · Model · Use [#03](../03-inverse-compton-scattering/README.md) as the independent baseline. The high-gain facility in [#01](../01-free-electron-laser/README.md) is excluded from the compact shortlist.
 
 **Decision — stop this configuration before hardware procurement.** The considered architecture is a single-pass, low-gain inverse Thomson radiator. A counterpropagating laser drives electrons whose longitudinal density is already modulated at the required pitch. This is a desktop calculation. Nothing was built or measured. It does not rule out a high-gain FEL, tapered interaction or a storage ring. The earlier suggestion that this subsystem was a strong candidate for production power was too optimistic.
 
@@ -48,7 +50,7 @@ This second test assumes on-axis resonance is maintained, one pump photon is con
 
 ## Spending decision
 
-Do not commission a 500 W prototype on these numbers. For production, a separate design with sustained gain and energy transfer deserves comparison, such as an energy-recovery FEL. [NIST's xLight announcement](https://www.nist.gov/news-events/news/2026/06/department-commerce-announces-finalization-chips-incentives-xlight-support) describes a funded prototype program. It does not establish a commercial output.
+Do not commission a 500 W prototype on these numbers. Energy-recovery FELs serve as facility-scale power benchmarks. [NIST's xLight announcement](https://www.nist.gov/news-events/news/2026/06/department-commerce-announces-finalization-chips-incentives-xlight-support) describes a funded prototype program. It does not establish a commercial output.
 
 For a partner lab already operating suitable equipment, the smaller question is whether bunching survives into a sufficiently bright, usable optical mode. At the best CO₂ grid point, even 1 mW delivered would require a bunching amplitude of at least 0.0767 in this optimistic model. Before any purchase, obtain measured phase-space and cavity parameters and recompute the threshold. Compare modulator on and off at identical charge and light power, measure spectral power against angle, and vary bunch charge while checking focus and pulse duration. An intensity increase alone does not prove phase locking. This is a different metrology objective and cannot be counted as achieving the requested output.
 

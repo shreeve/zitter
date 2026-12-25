@@ -1,5 +1,7 @@
 # 22 · Cascaded frequency conversion
 
+[All 27 studies](../README.md) · Model · The first unproven step is a useful 216 to 108 nm doubler. [#23](../23-multicolor-harmonics/README.md) tests an alternative to repeated doubling.
+
 **Stop.** With a 100 kW drive and two favorable doublers, the four remaining stages need 39.8% geometric mean efficiency each.
 
 Start with 864 nm. Six ideal doublers land at 432, 216, 108, 54, 27 and 13.5 nm. We grant the first two 80% and 50% energy efficiency respectively. These are placeholders. Assume zero loss between stages and a perfectly centered narrow output. The 100 kW case leaves 40 kW at 216 nm and must yield 1 kW before half transfer. Thus the last four efficiencies must multiply to 0.025 or more. Lean checks that even 39% at each falls short. Any one of those stages below 2.5% fails even if all the others are perfect.

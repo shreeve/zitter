@@ -1,5 +1,7 @@
 # 14 · Cherenkov radiation
 
+[All 27 studies](../README.md) · Model · Use the absorption data when assessing multilayer escape in [#18](../18-nanophotonic-radiation/README.md).
+
 **Stop bulk foil.** Of 92 elements, nine pass the index sign test somewhere in band. The strongest modeled escape ceiling is below 2.6 mW at 100 mA.
 
 We used [CXRO scattering factors](https://henke.lbl.gov/optical_constants/asf.html) with the [Henke index convention](https://henke.lbl.gov/optical_constants/pert_form.html). For number-density factor D > 0, n′ = 1 − D f₁ and extinction κ = D f₂. Even with electron speed approaching c a propagating bulk cone requires f₁ < 0. Silicon fails across this interpolated band. [Earlier work near 99.7 eV](https://research.tue.nl/files/2268067/200410462.pdf#page=123) addresses a different wavelength.

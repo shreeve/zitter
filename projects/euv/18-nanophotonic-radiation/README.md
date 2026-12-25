@@ -1,5 +1,7 @@
 # 18 · Nanophotonic electron radiation
 
+[All 27 studies](../README.md) · Experiment · At 100 mA and half transfer, require 109 escaped photons per electron. Compare [#12](../12-smith-purcell/README.md).
+
 **Hold for yield data.** A multilayer test demonstrated EUV enhancement. Its 60 eV design point corresponds to 20.66 nm.
 
 [Uglov et al.](https://proceedings.jacow.org/IPAC2014/papers/thpme115.pdf) studied a 5.7 MeV electron beam and 50 Mo/Si bilayers with an 11.32 nm period. Their 60 eV value is an expected photon energy for one geometry. The observed enhancement should not be interpreted as calibrated 13.5 nm power.

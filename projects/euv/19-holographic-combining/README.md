@@ -1,5 +1,7 @@
 # 19 · Holography and coherent combining
 
+[All 27 studies](../README.md) · Component · Check the host source first. Even lossless combining leaves the per-emitter requirement in [#05](../05-gas-high-harmonics/README.md).
+
 **Component only.** A static hologram cannot convert infrared to EUV. With EUV supplied, 90% combining needs about 0.70 nm rms path control for a large array.
 
 [Berkeley's beam-shaping study](https://escholarship.org/uc/item/7893435k) addresses spatial uniformity and coherence of an existing EUV beam. A stationary linear element preserves frequency. Use as a possible illuminator for #01 or #02. Suppressing speckle is a different objective from summing phase-locked fields into a single mode.

@@ -1,5 +1,7 @@
 # 21 · Photon acceleration with a flying focus
 
+[All 27 studies](../README.md) · Simulation · Compare with [#25](../25-moving-ionization-fronts/README.md), where a single moving boundary replaces the extended gradient.
+
 **Stop.** Even redirecting all 43 µJ of the published estimate into band would demand 130 MW of optical drive at half transfer.
 
 A bright moving focus ionizes the gas just as a second pulse passes through. Photons on a rising density gradient shift to shorter wavelengths. The attraction is continuous tuning. Different parts of the pulse experience different gradients.

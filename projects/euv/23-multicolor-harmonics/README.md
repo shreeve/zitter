@@ -1,5 +1,7 @@
 # 23 · Multicolor phase-matched harmonics
 
+[All 27 studies](../README.md) · Model · Test improvement over [#05](../05-gas-high-harmonics/README.md) behind the same pupil and at equal optical drive.
+
 **Metrology only.** Three ideal lines fit in band near a 1,593 nm pump. Even granting 10⁻⁶ per line, 100 kW delivers just 0.15 W at half transfer.
 
 [Jiao et al.](https://journals.aps.org/pra/abstract/10.1103/jzzc-zgdg) predict selective off-axis enhancement of harmonic 118 in neon, specifically at 13.5 nm. The prediction concerns angle-dependent emission. A gain outside the collector can be useless. An independent [helium experiment, Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13788191/) found about 2.7 µW in the nominal 2% energy band on harmonic 37 with a 516 nm driver. The plasma shifted that line. The reported 10⁻⁶ conversion belongs to the lower-energy harmonic 33 over its full linewidth. We use it as a favorable sensitivity case for **each** line, without assuming it has been achieved in neon. Energy and wavelength windows differ slightly at the edges.

@@ -1,6 +1,8 @@
 # 16 · Electrical discharge
 
-**Hold.** A 702 W hemisphere gives 62 W at the interface by ray tracing. A separate tool reported 30 W.
+[All 27 studies](../README.md) · Experiment · Use measured interface power as the reference plane for the lithium discharge in [#27](../27-lithium-discharge/README.md).
+
+**Interface benchmark.** A 702 W hemisphere gives 62 W at the interface by ray tracing. A separate tool reported 30 W.
 
 [Ushio, Figure 7](https://www.ushio.co.jp/jp/technology/lightedge/200803/100357.html) distinguishes the burst discharge from its 3.3 mm² sr collector calculation. We use 62/702 as a modeled transfer, without another transport factor. [XTREME's 30 W report](https://www.ushio.co.jp/en/news/1002/2011-2011/101316.html) is independent evidence of interface power on a different design. Neither is a 500 W demonstration.
 
