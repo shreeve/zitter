@@ -90,6 +90,29 @@ def tables():
         near(integral, row["fraction_in_window"], 1e-7)
 
 
+def published():
+    marks = read("evidence/markers.csv")
+    # Scale cancels from the coefficient of variation. Use raw pixel moments.
+    v = [264 - float(m["y_px"]) for m in marks]
+    for r, selection in zip(read("burst.csv"), (v, v[:-1], v[1:]), strict=True):
+        n = len(selection)
+        assert n == int(r["points"])
+        cv = sqrt(n*sum(y*y for y in selection)/sum(selection)**2-1)
+        near(cv, r["population_cv"])
+        assert .054 < cv < .060
+    cases = {r["case"]: r for r in read("results.csv")}
+    for r, hz in zip(read("thresholds.csv"), (5000, 6000), strict=True):
+        row = cases[f"stress_{hz//1000}k"]
+        assert int(r["active_Hz"]) == hz
+        near(r["min_source_J"], row["required_line_J"])
+        near(r["retained_90pct_IF_W"], row["delivered_W"])
+        near(float(r["full_yield_IF_W"])*float(r["min_retention"]), 500)
+        near(float(r["min_open_mean_mJ_sr"])*4.5*.457002*hz*.9/1000, 500)
+        near(float(r["min_calibration_fraction_at_90pct"]) *
+             float(row["delivered_W"])/.69, 500)
+        near(float(r["shots_8h"])*float(r["min_IF_J"]), 500*8*3600)
+
+
 def instrument():
     # Entirely synthetic, not experimental data.
     def trial(signal, seconds=1, shift=".001", drop=None):
@@ -122,5 +145,6 @@ def instrument():
 
 if __name__ == "__main__":
     tables()
+    published()
     instrument()
-    print("Lithium collection, energy, radiance, and spectral checks OK")
+    print("Lithium trace, rate, collection, energy, radiance, and spectral checks OK")

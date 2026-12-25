@@ -1,6 +1,6 @@
 # What the validation covers
 
-[All 27 studies](README.md) include 58 Lean declarations and 46 generated CSV tables. [Runner](00-common/verify.py) · [Log](00-common/verified.txt)
+[All 27 studies](README.md) include 61 Lean declarations and 48 generated CSV tables. [Runner](00-common/verify.py) · [Log](00-common/verified.txt)
 
 | Check | Evidence | Limitation |
 |---|---|---|
@@ -18,6 +18,6 @@
 | #24 | A stage-by-stage ledger checks stored power, work, and lost light. Lean brackets the 1% stage count. | The required materials and simultaneous tuning remain unverified. |
 | #25 | Solving the dispersion relation forward checks both edges. Finite differences check the bandwidth derivative. The product, power and hydrogen bounds have regression checks. | The sharp-front model predicts no amplitude. Dilute ground-state dispersion excludes nonlinear response. |
 | #26 | [Cross-checks](26-stimulated-lithium/validate.py) independently sample the ionization kernel, axial timing, and spectral profile and verify collection budgets. Lean checks conditional inversion, extraction, and aperture bounds. | The gain and electrical pulse data come from different sources. There is no validated electrical gain or sustained 4 kHz operation at the assumed yield. |
-| #27 | [Cross-checks](27-lithium-discharge/validate.py) compare three #26 cases, integrate angle and spectrum numerically, check energy closure and the inverse rate limits, and exercise the spectrum reader with synthetic inputs. | Neither the electrode geometry nor the coupled operating point has been validated in hardware. |
+| #27 | [Cross-checks](27-lithium-discharge/validate.py) compare three #26 cases, integrate angle and spectrum numerically, check energy closure and the inverse rate limits, and exercise the spectrum reader with synthetic inputs. | The [digitized burst](27-lithium-discharge/EVIDENCE.md) checks relative pulse variation only. No simultaneous high-rate lithium calibration was located. |
 
 [Independent calculations and regression tests](00-common/conversion_checks.py) run on regenerated tables. The independent screens are separate from the main Zitter paper. See the [index](README.md) for each decision and its evidence.

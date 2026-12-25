@@ -7,10 +7,10 @@
 [**#27 · High-repetition lithium discharge**](27-lithium-discharge/README.md) tests wide-angle collection and electrical energy recovery. The [historical discharge report](https://www.photonicsonline.com/doc/euv-135nm-light-generation-using-a-dense-plas-0003) inferred 0.76 J per pulse into all directions and demonstrated a quarter-second burst at 200 Hz. The [follow-up source-size tests](https://paperzz.com/doc/8515498/2-fomenkov-13.5nm-characterization) at up to 2,500 Hz used argon. Sustained lithium yield is the first unresolved question.
 
 - **4 kHz.** The idealized 605 W case falls to 403 W with explicit losses.
-- **5 kHz.** The same losses give 504 W. An additional 1% loss misses the target. At 90% uptime, measure at least 111.11 mJ per actual shot behind the accepted pupil.
+- **5 kHz.** At 90% pulse yield the same losses give 504 W. The modeled 6 kHz result is 604 W. An additional 1% loss misses the target. At 90% uptime, measure at least 111.11 mJ per actual shot behind the accepted pupil.
 - **Power.** With a hypothetical 100 kW charger input limit, 95% charging efficiency, and reported energy recovery, those optical assumptions allow at most 427 W. Recovery must improve without reducing light yield.
 
-[Measurement plan](27-lithium-discharge/EXPERIMENT.md) · [Numerical scenarios](27-lithium-discharge/results.csv) · [Electrical limits](27-lithium-discharge/limits.csv) · [Lean checks](27-lithium-discharge/Check.lean)
+[Published data audit](27-lithium-discharge/EVIDENCE.md) · [Measurement plan](27-lithium-discharge/EXPERIMENT.md) · [Numerical scenarios](27-lithium-discharge/results.csv) · [Electrical limits](27-lithium-discharge/limits.csv) · [Lean checks](27-lithium-discharge/Check.lean)
 
 ## All 27 studies
 

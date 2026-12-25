@@ -2,6 +2,8 @@
 
 **First test the absolute 13.5 nm energy per accepted pulse.** Without a direct measurement, the projected yield and the assumed angular distribution can compensate for each other on paper. None of the sources below establishes a sustained 500 W result. The study uses published data and conditional models only.
 
+[Published pulse trace and follow-up data](EVIDENCE.md) · [5 and 6 kHz acceptance thresholds](thresholds.csv)
+
 ## Evidence ledger
 
 | Quantity | Evidence and use |

@@ -60,4 +60,27 @@ private theorem chargerBound (shots power : Rat)
     power < 427 := by grind
 #print axioms chargerBound
 
+-- Average net energy density over the actual 4.5 sr opening in mJ/sr.
+-- No 4π extrapolation. Bound the threshold on both sides in each case.
+private theorem acceptedFive (m : Rat) :
+    let power := 4500 * (9/2) * (m/1000) * (457002/1000000)
+    (500 ≤ power → 5402/100 < m) ∧ (5403/100 ≤ m → 500 ≤ power) := by
+  dsimp
+  grind
+#print axioms acceptedFive
+
+private theorem acceptedSix (m : Rat) :
+    let power := 5400 * (9/2) * (m/1000) * (457002/1000000)
+    (500 ≤ power → 4502/100 < m) ∧ (4503/100 ≤ m → 500 ≤ power) := by
+  dsimp
+  grind
+#print axioms acceptedSix
+
+-- At unchanged total diode signal, a different spectral partition changes
+-- the inferred watts. This is sensitivity, not a claim of calibration error.
+private theorem partition (baseline revised : Rat)
+    (upper : baseline ≤ 504) (scaling : 69 * revised = 68 * baseline) :
+    revised < 500 := by grind
+#print axioms partition
+
 end Route27

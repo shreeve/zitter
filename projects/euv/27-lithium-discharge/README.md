@@ -2,9 +2,23 @@
 
 [All 27 studies](../README.md) · Model · Measure delivered joules per pulse, duty, and net electrical return on one device. [#26](../26-stimulated-lithium/README.md) explains why the gain tube is omitted.
 
-**Decision — fund a measurement campaign only.** No compact source has been qualified here. Under explicit losses this design needs **more than 4,963 active pulses/s**. At 5 kHz, another 1% loss would take it below 500 W. The historical lithium test lasted 50 shots. The central question is whether the **same device** can maintain the required energy in the accepted rays, keep its optics clean, and remove the waste heat.
+**Decision — fund a measurement campaign only.** No compact source has been qualified here. Under explicit losses this design needs **more than 4,963 active pulses/s**. At 5 kHz, another 1% loss would take it below 500 W. The historical lithium benchmark was a quarter-second burst at 200 Hz. The central question is whether the **same device** can maintain the required energy in the accepted rays, keep its optics clean, and remove the waste heat.
 
-[Evidence and test plan](EXPERIMENT.md) · [Calculations](model.py) · [Lean checks](Check.lean) · [Independent checks](validate.py) · [All projects](../README.md)
+[Experimental data audit](EVIDENCE.md) · [Test plan](EXPERIMENT.md) · [Calculations](model.py) · [Lean checks](Check.lean) · [Independent checks](validate.py) · [All projects](../README.md)
+
+## In basic terms
+
+Imagine a camera flash inside a mirrored bowl. Here the flash comes from a tiny electrical discharge in lithium vapor. The discharge strips two electrons from some lithium atoms. When the remaining electron drops from an excited state, it can give off exactly the color of extreme ultraviolet light a chipmaking machine uses, near 13.5 nm.
+
+The flash shines in many directions. The bowl catches only part of it. Some light disappears at each optical surface, and the scanner accepts only rays arriving in the right place at the right angle. **Our 500 W target is what gets through that last opening**, averaged over time including stops. The allowed range of colors is just 13.365 to 13.635 nm.
+
+Think of a joule as the light energy in one flash and a watt as one joule arriving every second. At 5,000 flashes per second with 90% uptime, we get 4,500 flashes per elapsed second. Each must deliver about **0.111 J** on average. The old 0.76 J estimate counts light in every direction. The big question is how much gets through after millions of flashes, as the electrodes heat up and lithium coats the mirror.
+
+## How close has anyone come?
+
+[The original burst graph](EVIDENCE.md) gives about 5.9% variation when digitized, consistent with the team's report. The graph has no absolute joule scale. I found no published, sustained 5–6 kHz lithium discharge demonstrating the claimed pulse yield and 500 W at the scanner. The 625 W figure in a separate lithium program was a burst-mode design specification.
+
+At full 0.76 J yield with the assumed optical losses and 90% uptime, the model gives **560 W at 5 kHz or 672 W at 6 kHz**. At 90% yield those numbers become **504 W and 604 W**. A more direct test is to measure the in-band light pointing toward the collector. With our assumed transmission, each pulse must average 54.03 mJ per steradian over the open angles at 5 kHz or about 45.02 at 6 kHz. See the [unrounded thresholds](thresholds.csv).
 
 ## Optical budget
 
@@ -47,4 +61,4 @@ A 660 mm mirror and a small discharge do not define the complete footprint. No m
 
 ## Replay
 
-From this directory run `python3 -B model.py`, `python3 -B validate.py`, and `lean -DwarningAsError=true Check.lean`. The checks require the sibling #26 tables. [Full offline replay](../00-common/README.md) regenerates those first. Lean checks conditional arithmetic using outward bounds on angular acceptance and pulse yield. Angular integration, radiometry, spectral resolution, charger behavior, and the physical inputs require independent validation.
+From this directory run `python3 -B model.py`, `python3 -B published.py`, `python3 -B validate.py`, and `lean -DwarningAsError=true Check.lean`. The checks require the sibling #26 tables. [Full offline replay](../00-common/README.md) regenerates those first. Lean checks conditional arithmetic using outward bounds on angular acceptance and pulse yield. Angular integration, radiometry, spectral resolution, charger behavior, and the physical inputs require independent validation.

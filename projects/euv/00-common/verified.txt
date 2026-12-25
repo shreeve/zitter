@@ -26,9 +26,9 @@ Catalog, directories, and evidence rows 27
 25-moving-ionization-fronts OK
 Lithium rate, timing, photon inventory, and delivery checks OK
 26-stimulated-lithium OK
-Lithium collection, energy, radiance, and spectral checks OK
+Lithium trace, rate, collection, energy, radiance, and spectral checks OK
 27-lithium-discharge OK
-Lean declarations 58 regenerated CSV tables 46
+Lean declarations 61 regenerated CSV tables 48
 Budget checks 01-20 OK
 Independent conversion checks 21-25 OK
 Cross-model monochromatic and finite-width comparisons 32
