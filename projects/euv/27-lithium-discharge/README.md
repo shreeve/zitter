@@ -1,12 +1,22 @@
 # 27 · High-repetition lithium discharge
 
+## In basic terms
+
+**The idea.** Replace the tin droplets and lasers in a chipmaking machine with a compact lithium flashlamp and a curved mirror.
+
+**Why it works.** An electric pulse creates a magnetic field that squeezes and heats lithium gas. Some atoms lose two electrons. The remaining electron can release extreme ultraviolet (EUV) light as it drops to a lower energy level.
+
+**Our lucky break.** Lithium naturally emits near **13.5 nm**, exactly where the scanner’s mirrors work. The [measured line](ENGINEERING.md#why-this-particular-wavelength) is **nine times narrower** than our 2% allowance.
+
+**How we could reach 500 W.** We need about **15%** of the [estimated 0.76 joule per flash](EVIDENCE.md) to reach the scanner. At 5,000 flashes per second and 90% uptime, the model gives
+
+> **0.112 joule delivered per flash × 4,500 flashes per second ≈ 504 watts.**
+
+**The catch.** Researchers ran lithium at 200 flashes per second for a quarter of a second. Can we run **25 times faster for hours** while keeping the flash bright, the electrodes cool, and the mirror clean?
+
 [All 27 studies](../README.md) · [Engineering guide](ENGINEERING.md) · [Experimental evidence](EVIDENCE.md) · [Test plan](EXPERIMENT.md) · [Interactive calculator](explore.html)
 
-**Can we replace the tin droplets and their drive lasers with an electrical flash in lithium?** The target is a compact source delivering **500 W of usable extreme ultraviolet (EUV) light** to a chipmaking machine, centered at **13.5 nm** within a **2% band**.
-
-**Verdict — measure the lithium flash first.** The color looks promising. The best evidence behind our power estimate is a [quarter-second burst at 200 flashes per second](EVIDENCE.md). We need roughly **25 to 30 times that rate**, maintained over a shift, with a clean mirror and a stable image. We found no demonstration of the complete system.
-
-## In basic terms
+## Follow one flash
 
 Imagine a camera flash inside a mirrored bowl. The flash is a speck of hot, electrically charged gas called a **plasma**. The bowl catches some of the light and aims it through a small opening. The chipmaking machine, or scanner, accepts only the light of the right color arriving in the right place and direction.
 
