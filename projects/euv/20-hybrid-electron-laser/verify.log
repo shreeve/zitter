@@ -1,0 +1,7 @@
+'EUV.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.infrared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.carbonDioxide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.loss1030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EUV.loss10600' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+# EUV source assessment
+
+**20 of 20 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
+
+**Recommendation — take #01 to a facility partner. Keep #02 as the alternative.** Neither is established as a compact replacement. Retain #16 as the measured interface comparison. If a compact, plasma-free 500 W source is non-negotiable, none of these studies justifies hardware procurement.
+
+* **#01.** The [KEK simulation](https://www.qst.go.jp/uploaded/attachment/9867.pdf) has headroom but uses over 107 m of undulator sections and gaps alone. An illustrative five-mirror sensitivity test gives 737 W centered and 475 W with a 0.135 nm shift. Measure spectral overlap with the entire optical path under heat load.
+* **#02.** Recomputing [Deng's example](https://proceedings.jacow.org/fls2023/papers/tu4p28.pdf) gives 13.494 nm and 1,049 W assuming 1.5 A and 0.11 bunching. At half transfer, 524 W drops to 419 W if 80% lies in band. The margin is smaller than the uncertainty of a first-pass design.
+* **#16.** A published [30 W interface result](https://www.ushio.co.jp/en/news/1002/2011-2011/101316.html) and [62 W collector calculation](https://www.ushio.co.jp/jp/technology/lightedge/200803/100357.html) are different evidence. Counting hemisphere output as delivered power would incorrectly qualify a discharge.
+* **#14 and #17.** The first shows why matching an index condition alone fails in an absorbing target. The second has reported gain at the exact wavelength. Its operating duty is the barrier.
+
+These are three distinct evidence levels. Published hardware tests establish only their stated observables. Reproducing a design equation establishes arithmetic consistency. Sensitivity cases can rule out a parameter choice or identify a required measurement.
+
+[Shared assumptions, definitions, and reproduction](00-common/README.md) · [Comparison data](summary.csv)
+
+| ID | Route | Decision | Decisive result |
+|---|---|---|---|
+| 01 | [Free-electron laser](01-free-electron-laser/README.md) | Advance to validation | A published 14.4 kW simulation needs 3.47% net acceptance for one scanner. |
+| 02 | [Steady-state microbunching](02-steady-state-microbunching/README.md) | Advance to validation | Using published inputs, 1,049 W of modeled output needs 47.7% net retention. |
+| 03 | [Inverse Compton scattering](03-inverse-compton-scattering/README.md) | Stop incoherent baseline | The CO₂ reference focus gives about 65 µW before transfer. It reproduces the incoherent part of #20. |
+| 04 | [Dielectric laser accelerator](04-dielectric-laser-accelerator/README.md) | Component only | At 1% conversion and 50% transfer, a 6.66 MeV driver needs about 15 mA of usable current. |
+| 05 | [Gas high harmonics](05-gas-high-harmonics/README.md) | Metrology only | The reported 13.5 nm line yields 2.65 µW. Full delivery would need 189 million times that power. |
+| 06 | [Solid high harmonics](06-solid-high-harmonics/README.md) | Stop demonstrated spectrum | The cited multi-spot experiment reports 73 nm for harmonic 11. A near-800 nm driver needs harmonic 59 in our window. |
+| 07 | [Lithium transitions](07-lithium-transitions/README.md) | Stop 6 mJ baseline | At 50% delivery the reported pulse yield requires 166,667 pulses/s. |
+| 08 | [Electron-impact fluorescence](08-electron-impact-fluorescence/README.md) | Metrology only | At 23 µW/mA in band, a linear extrapolation to 500 W needs 21.7 kA even without optical losses. |
+| 09 | [Synchrotron bending magnet](09-synchrotron-radiation/README.md) | Stop single port | A 48-point ring sweep tops out near 38 mW delivered through a 10 mrad port. |
+| 10 | [Magnetic undulator](10-magnetic-undulator/README.md) | Stop spontaneous baseline | Even all wavelengths together give under 141 W at 0.5 A and 200 periods on fundamental resonance. |
+| 11 | [Optical and microwave undulators](11-optical-microwave-undulator/README.md) | Stop pulsed RF baseline | Even 100% conversion of a generous 129 MeV electron budget gives only 193.5 W. |
+| 12 | [Smith–Purcell emission](12-smith-purcell/README.md) | Stop low-energy grating | At 6.66 MeV the modeled intensity decay length is just 15 nm. A 100 nm gap retains about 0.13%. |
+| 13 | [Resonant transition radiation](13-transition-radiation/README.md) | Stop foil design | A 17 mW calculation at 100 mA peak would need 29,412× more output even at continuous duty and perfect transfer. |
+| 14 | [Cherenkov radiation](14-cherenkov/README.md) | Stop bulk foil | Of 92 elements, nine pass the index sign test somewhere in band. The strongest modeled escape ceiling is below 2.6 mW at 100 mA. |
+| 15 | [Plasma mirrors](15-plasma-mirror/README.md) | Stop extrapolation | A 30 µJ broadband benchmark misses the band. Even 30 µJ entirely in band would need 33.3 MHz at half transfer. |
+| 16 | [Electrical discharge](16-electrical-discharge/README.md) | Hold | A 702 W hemisphere gives 62 W at the interface by ray tracing. A separate tool reported 30 W. |
+| 17 | [Stimulated EUV emission](17-stimulated-euv/README.md) | Stop reported duty | Li III gain was reported at 13.5 nm itself. The demonstrated pump repetition was 2 Hz. |
+| 18 | [Nanophotonic electron radiation](18-nanophotonic-radiation/README.md) | Hold for yield data | A multilayer test demonstrated EUV enhancement. Its 60 eV design point corresponds to 20.66 nm. |
+| 19 | [Holography and coherent combining](19-holographic-combining/README.md) | Component only | A static hologram cannot convert infrared to EUV. With EUV supplied, 90% combining needs about 0.70 nm rms path control for a large array. |
+| 20 | [Hybrid electron–laser](20-hybrid-electron-laser/README.md) | Stop baseline | 0.164 W best screened delivery. The apparent 645 W case fails the resonance budget. |
+
+Review order, with the completed hybrid study first
+
+20 → 01 → 02 → 16 → 07 → 10 → 11 → 03 → 05 → 15 → 17 → 08 → 13 → 12 → 18 → 14 → 06 → 09 → 04 → 19
+
+## What to measure before funding
+
+Require synchronized measurements of spectral power and angular distribution at the intermediate focus over an operating shift, including interruptions. Integrate the accepted part of each spectrum, compare with a calibrated power meter, and record the bandwidth convention, spatial coherence, dose variation, power consumption, and collector degradation. Reject peak-only data, and report footprint including beam handling and energy recovery. An inline optic that changes wavefront shape can make power more useful, but cannot create photons.
+
+## Scope of the checks
+
+All 20 folders contain calculations or a model and local Lean checks. The two leading alternatives add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17. Distinct engineering questions justify separate files.
+
+Run the [replay instructions](00-common/README.md) to verify the results. See [the audit summary](VALIDATION.md) for independent comparisons and the scope of the tests.

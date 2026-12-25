@@ -1,0 +1,21 @@
+01-free-electron-laser OK
+02-steady-state-microbunching OK
+03-inverse-compton-scattering OK
+04-dielectric-laser-accelerator OK
+05-gas-high-harmonics OK
+06-solid-high-harmonics OK
+07-lithium-transitions OK
+08-electron-impact-fluorescence OK
+09-synchrotron-radiation OK
+10-magnetic-undulator OK
+11-optical-microwave-undulator OK
+12-smith-purcell OK
+13-transition-radiation OK
+14-cherenkov OK
+15-plasma-mirror OK
+16-electrical-discharge OK
+17-stimulated-euv OK
+18-nanophotonic-radiation OK
+19-holographic-combining OK
+20-hybrid-electron-laser OK
+Cross-model monochromatic and finite-width comparisons 32
