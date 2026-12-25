@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow one lithium flash · EUV 27</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:#142d40;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:32px 24px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.18}
+h2{font-size:19px;letter-spacing:-.02em;margin-bottom:12px}
+small,footer{color:#465e70;font-size:14px}p{margin-top:7px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.13em;color:#116864;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+button{background:white;color:inherit;border:1px solid #b8c8cc;border-radius:24px;padding:8px 18px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#145d60;color:white;border-color:#145d60}
+button:hover{box-shadow:0 0 0 2px #62bfb6}
+section{background:#fff;padding:22px;border-radius:14px;border:1px solid #dae4e7}
+.metrics,.layout{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.metrics{background:#102d42;color:white;border:none;margin-bottom:16px}
+.metrics strong{display:block;font-size:clamp(26px,3.3vw,36px);letter-spacing:-.035em;color:#8af0db}
+.metrics small{color:#d3e3eb;display:block}
+.layout{grid-template-columns: .93fr 1.15fr}
+label,.pair{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px}
+output,.pair b{font-weight:650;white-space:nowrap}
+input{width:100%;margin:5px 0 12px;accent-color:#12756e}
+.track{background:#e5eef1;border-radius:6px;margin:5px 0 12px;overflow:hidden}
+.fill{background:#40738c;height:12px;border-radius:6px}
+.flow:last-child .fill{background:#138478}
+.note{background:#e8f6f2;padding:14px;border-radius:8px;font-size:15px;margin-top:14px}
+footer{margin:18px 0}summary{font-weight:650;cursor:pointer}
+@media(max-width:760px){
+ main{padding:22px 14px}.layout,.metrics{grid-template-columns:1fr}
+ .metrics div{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .metrics small{grid-column:1/-1}.metrics{gap:8px}section{padding:16px}
+ button{font-size:14px;padding:8px 13px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">EUV / 27 &nbsp; · &nbsp; LITHIUM DISCHARGE &nbsp; · &nbsp; SIMULATION</div>
+<h1>Follow one lithium flash</h1>
+<p>Can enough light reach the scanner to average <b>500 W</b> in the 13.365–13.635 nm band?</p>
+<nav aria-label="Load an example">
+<button type="button">5 kHz</button><button type="button">6 kHz</button><button type="button">6 kHz with losses</button>
+</nav>
+<section class="metrics" aria-live="polite" aria-label="Calculated results">
+<div>At the scanner<strong id="watts"></strong><small id="margin"></small></div>
+<div>Per trigger<strong id="pulse"></strong><small id="need"></small></div>
+<div>Average charger input<strong id="power"></strong><small>Excludes cooling and auxiliaries</small></div>
+</section>
+<div class="layout">
+<section>
+<h2>Change the assumptions</h2>
+<div id="controls"></div>
+<small>Yield is the fraction retained from the historical 760 mJ estimate. Uptime includes all stops. Recovery counts energy available for the next pulse.</small>
+</section>
+<section>
+<h2>Where the light goes</h2>
+<div id="bars"></div>
+<small>Each bar shows energy left from the same flash. Bar lengths share a fixed 760 mJ scale.</small>
+<p class="note" id="diagnosis"></p>
+<p id="load"></p>
+</section>
+</div>
+<footer>
+<details><summary>Equations and limits</summary>
+<p>Average triggers/s = active kHz × 1,000 × uptime. Accepted J/trigger = 0.76 × yield × open steradians / (4π) × 0.91 gas × mirror reflectance × 0.90 other optics × 0.90 pupil. Multiply the two for delivered watts. All percentages enter as fractions. The default 4.5 sr already includes 10% blockage of a 5 sr collector.</p>
+<p>Average charger W = average triggers/s × (25 J − reusable J) / 0.95. Recovery is hypothetical except for the reported 0.081 J reference. The calculation assumes unchanged light output as recovery changes. The historical 19 J still present during the pulse has no demonstrated reuse at that level.</p>
+</details>
+<p><b>Conditional estimates only.</b> The source is assumed uniform in angle. The historical 200 Hz burst lasted 0.25 s. This calculator cannot predict the plasma, bandwidth, heat distribution, lifetime, or installed size. Compare with the engineering guide and verify with measurements.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fields = [
+  ["rate","Active rate",0.2,8,0.05,2," kHz"],
+  ["duty","Uptime",10,100,1,0,"%"],
+  ["yield","Retained line yield",10,100,1,0,"%"],
+  ["open","Clear solid angle",0.1,6.28,0.01,2," sr"],
+  ["mirror","Mirror reflectance",10,80,1,0,"%"],
+  ["return","Reusable energy",0,19,0.001,3," J"]
+];
+const examples = [[5,90,90,4.5,62,0.081],[6,90,90,4.5,62,0.081],[6,85,80,4.5,59,0.081]];
+const buttons = Array.from(document.querySelectorAll("button"));
+const stages = ["Leaving the plasma","Open directions","After gas","After reflection","Other optics passed","Accepted at focus"];
+byId("controls").innerHTML = fields.map(([id,name,min,max,step]) =>
+  `<label for="${id}">${name}<output id="${id}-out" for="${id}"></output></label>
+   <input id="${id}" type="range" min="${min}" max="${max}" step="${step}">`).join("");
+byId("bars").innerHTML = stages.map((name,i) =>
+  `<div class="flow"><div class="pair">${name}<b id="energy${i}"></b></div>
+   <div class="track"><div class="fill" id="bar${i}"></div></div></div>`).join("");
+function update(){
+  const values = fields.map(([id,,,,,digits,unit]) => {
+    const v = Number(byId(id).value);
+    byId(id+"-out").textContent = v.toFixed(digits)+unit;
+    return v;
+  });
+  buttons.forEach((button,i) => button.setAttribute("aria-pressed",String(examples[i].every((v,j)=>v===values[j]))));
+  const [rate,duty,retained,open,mirror,reused] = values;
+  const shots = rate*1000*duty/100;
+  const transfer = [retained/100,open/(4*Math.PI),0.91,mirror/100,0.9,0.9];
+  let mj = 760;
+  transfer.forEach((factor,i) => {
+    mj *= factor;
+    byId("energy"+i).textContent = mj.toFixed(2)+" mJ";
+    byId("bar"+i).style.width = 100*mj/760+"%";
+  });
+  const watts = mj*shots/1000;
+  const kw = shots*(25-reused)/950;
+  byId("watts").textContent = watts.toFixed(2)+" W";
+  byId("watts").style.color = watts>=500 ? "#8af0db" : "#ffd18a";
+  byId("pulse").textContent = mj.toFixed(2)+" mJ";
+  byId("power").textContent = kw.toFixed(2)+" kW";
+  byId("margin").textContent = Math.abs(watts-500).toFixed(2)+" W "+(watts>=500?"above":"below")+" target";
+  byId("need").textContent = (500000/shots).toFixed(2)+" mJ needed on average";
+  const margin = watts>=500
+    ? "A further loss of "+(100*(1-500/watts)).toFixed(2)+"% would use up the optical margin."
+    : "At this rate and uptime each flash needs "+(500000/shots-mj).toFixed(2)+" mJ more at the focus.";
+  byId("diagnosis").textContent = "At "+shots.toFixed(0)+" triggers per elapsed second, "+mj.toFixed(2)+" mJ per trigger gives "+watts.toFixed(2)+" W. "+margin;
+  byId("load").textContent = "During a train the charger would draw "+(kw*100/duty).toFixed(2)+" kW without buffering. At fixed light yield, recovering energy reduces that load and leaves delivered light unchanged.";
+}
+buttons.forEach((button,i)=>button.addEventListener("click",()=>{
+  fields.forEach(([id],j)=>{ byId(id).value=examples[i][j]; });
+  update();
+}));
+byId("controls").addEventListener("input",update);
+buttons[0].click();
+</script>
+</body>
+</html>
