@@ -1,0 +1,97 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
+import Zitter.BoundCertIron
+
+/-!
+# Hydrogen-like iron at the 1S (j=1/2) threshold
+-/
+
+noncomputable section
+
+namespace Zitter.BoundElectron.Parity
+
+open Real Set MeasureTheory Filter Topology
+
+open scoped NNReal
+
+variable {a b c d E e k r s t x y z u v R : ℝ}
+variable {A D P Q V F G U H W Z : ℝ → ℝ}
+variable {μ : Measure ℝ≥0} [IsFiniteMeasure μ]
+
+variable {σ δ w X : ℝ} {n m l : ℕ}
+
+namespace Cert
+
+
+def oneSLower : Witness where
+  p :=
+    [970536045975391174656, 592171465776508829696, 197611299939216097280,
+     45617305914028130304, 7556630069822229504, 955134134800261504, 80579611688431552,
+     9226204491117954]
+  q :=
+    [489715805955234988032, 107681522276619223040, 27422530136409636864,
+     4544532968022967296, 570159785231015744, 48230971587803488, 5519575481776423]
+  num :=
+    [10002268381116211200000, -3077621040343449600000, 430866945648082944000,
+     -35905578804006912000, 1951390152391680000, -70959641905152000, 1689515283456000,
+     -24135932620800, 158789030400]
+  den :=
+    [10002268381116211200000, 6924647340772761600000, 2354380095862738944000,
+     523195576858386432000, 85303626661693440000, 10856825211488256000, 1120148632931328000,
+     96012739965542400, 6948290392243200, 428906814336000, 22706831347200, 1032128697600,
+     40138338240, 1323241920, 36352800, 807840, 13770, 162, 1]
+  nodes := []
+  cuts := [256, 1024, 2048]
+
+theorem oneSLower_checked :
+    verify oneSLower (-1) (-1) 10000000000 359979170 8357400000
+      (4999999999) 10000000000000000 0 = true := by decide +kernel
+
+theorem oneSLower_bound (h : Iron z) :
+    0.83574 ≤ z * lengthAt (debye z) (-1) 0 := by
+  have b := verify_absence (δ := 0.83574) (a := 4999999999 / 10000000000)
+    oneSLower_checked (z := z) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) h.box.1 h.box.2 (by exact_mod_cast h.square.2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [margin]) (by norm_num [margin])
+  simpa using b
+
+def oneSUpper : Witness where
+  p :=
+    [1092344218199831609344, 632203806495646941184, 203898119057922621440,
+     45753616445482442752, 7320818107385488384, 916540881794295680, 70722167402078184,
+     9209581101925746]
+  q :=
+    [551177873028759486464, 103893692702531846144, 28282336204713357312,
+     4359363561187708928, 548446178138503296, 42313501217254680, 5509817445803321]
+  num :=
+    [30006805143348633600000, -10002268381116211200000, 1538810520171724800000,
+     -143622315216027648000, 8976394701001728000, -390278030478336000, 11826606984192000,
+     -241359326208000, 3016991577600, -17643225600]
+  den :=
+    [30006805143348633600000, 20004536762232422400000, 6539944710729830400000,
+     1395188204955697152000, 217998157024327680000, 26538906072526848000,
+     2613680143506432000, 213361644367872000, 14668613050291200, 857813628672000,
+     42890681433600, 1834895462400, 66897230400, 2058376320, 52509600, 1077120, 16830, 180,
+     1]
+  nodes := []
+  cuts := [128, 512, 1024, 2048]
+
+theorem oneSUpper_checked :
+    verify oneSUpper (1) (-1) 10000000000 359979150 8357430000
+      (5000000000) 10000000000000000 0 = true := by decide +kernel
+
+theorem oneSUpper_bound (h : Iron z) :
+    z * lengthAt (debye z) (-1) 0 < 0.835743 := by
+  have b := verify_binding (δ := 0.835743) oneSUpper_checked (z := z)
+    (by norm_num) (by norm_num [freeScale]) (by norm_num) (by norm_num)
+    h.box.1 h.box.2 (by exact_mod_cast h.square.1) (by norm_num)
+    (by norm_num) (by norm_num)
+  simpa using b
+
+end Cert
+
+end Zitter.BoundElectron.Parity

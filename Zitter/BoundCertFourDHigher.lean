@@ -1,0 +1,99 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
+import Zitter.BoundCertFourD
+
+/-!
+# Hydrogen-like iron at the 4D (j=5/2) threshold
+-/
+
+noncomputable section
+
+namespace Zitter.BoundElectron.Parity
+
+open Real Set MeasureTheory Filter Topology
+
+open scoped NNReal
+
+variable {a b c d E e k r s t x y z u v R : ℝ}
+variable {A D P Q V F G U H W Z : ℝ → ℝ}
+variable {μ : Measure ℝ≥0} [IsFiniteMeasure μ]
+
+variable {σ δ w X : ℝ} {n m l : ℕ}
+
+namespace Cert
+
+
+def fourDHigherLower : Witness where
+  p :=
+    [4089067149211832156160, -2262607423898500464640, -2080197059017995976704,
+     -699810537799300415488, -158337140707612819456, -27413616785572761600,
+     -3942917817383214592, -360762391718210048, -36872294481025696]
+  q :=
+    [682194556431808593920, -403073526148092526592, -113383616496315777024,
+     -20600648808472965120, -4202576809703716352, -551933300142769792, -54027650021757904,
+     -5311993483421799]
+  num :=
+    [10002268381116211200000, -3077621040343449600000, 430866945648082944000,
+     -35905578804006912000, 1951390152391680000, -70959641905152000, 1689515283456000,
+     -24135932620800, 158789030400]
+  den :=
+    [10002268381116211200000, 6924647340772761600000, 2354380095862738944000,
+     523195576858386432000, 85303626661693440000, 10856825211488256000, 1120148632931328000,
+     96012739965542400, 6948290392243200, 428906814336000, 22706831347200, 1032128697600,
+     40138338240, 1323241920, 36352800, 807840, 13770, 162, 1]
+  nodes := [(211, 234)]
+  cuts := [128, 512, 1024, 2048]
+
+theorem fourDHigherLower_checked :
+    verify fourDHigherLower (-1) (-3) 10000000000 359979170 171963980000
+      (24999999999) 10000000000000000 1 = true := by decide +kernel
+
+theorem fourDHigherLower_bound (h : Iron z) :
+    17.196398 ≤ z * lengthAt (debye z) (-3) 1 := by
+  have b := verify_absence (δ := 17.196398) (a := 24999999999 / 10000000000)
+    fourDHigherLower_checked (z := z) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) h.box.1 h.box.2 (by exact_mod_cast h.square.2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [margin]) (by norm_num [margin])
+  simpa using b
+
+def fourDHigherUpper : Witness where
+  p :=
+    [871411770849805205504, -465781999219079839744, -452736443833352060928,
+     -157603235217448108032, -36106242034964983808, -6307716309898464256,
+     -915748696492262400, -85246586391767968, -9018037214544786]
+  q :=
+    [145380813018432126976, -83161815486909710336, -25840465030247915520,
+     -4861687012792718336, -923969129978735488, -133538751565363904, -12394418600583276,
+     -1311035553500233]
+  num :=
+    [30006805143348633600000, -10002268381116211200000, 1538810520171724800000,
+     -143622315216027648000, 8976394701001728000, -390278030478336000, 11826606984192000,
+     -241359326208000, 3016991577600, -17643225600]
+  den :=
+    [30006805143348633600000, 20004536762232422400000, 6539944710729830400000,
+     1395188204955697152000, 217998157024327680000, 26538906072526848000,
+     2613680143506432000, 213361644367872000, 14668613050291200, 857813628672000,
+     42890681433600, 1834895462400, 66897230400, 2058376320, 52509600, 1077120, 16830, 180,
+     1]
+  nodes := [(211, 234)]
+  cuts := [128, 512, 1024, 2048]
+
+theorem fourDHigherUpper_checked :
+    verify fourDHigherUpper (1) (-3) 10000000000 359979150 171964010000
+      (25000000000) 10000000000000000 1 = true := by decide +kernel
+
+theorem fourDHigherUpper_bound (h : Iron z) :
+    z * lengthAt (debye z) (-3) 1 < 17.196401 := by
+  have b := verify_binding (δ := 17.196401) fourDHigherUpper_checked (z := z)
+    (by norm_num) (by norm_num [freeScale]) (by norm_num) (by norm_num)
+    h.box.1 h.box.2 (by exact_mod_cast h.square.1) (by norm_num)
+    (by norm_num) (by norm_num)
+  simpa using b
+
+end Cert
+
+end Zitter.BoundElectron.Parity

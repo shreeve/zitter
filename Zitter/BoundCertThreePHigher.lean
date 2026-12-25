@@ -1,0 +1,99 @@
+/-
+Copyright (c) 2026 Steve Shreeve. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Shreeve
+-/
+import Zitter.BoundCertThreeP
+
+/-!
+# Hydrogen-like iron at the 3P (j=3/2) threshold
+-/
+
+noncomputable section
+
+namespace Zitter.BoundElectron.Parity
+
+open Real Set MeasureTheory Filter Topology
+
+open scoped NNReal
+
+variable {a b c d E e k r s t x y z u v R : ℝ}
+variable {A D P Q V F G U H W Z : ℝ → ℝ}
+variable {μ : Measure ℝ≥0} [IsFiniteMeasure μ]
+
+variable {σ δ w X : ℝ} {n m l : ℕ}
+
+namespace Cert
+
+
+def threePHigherLower : Witness where
+  p :=
+    [4064859075144883634176, -2874848967457764278272, -1993343024887313203200,
+     -593214345984391249920, -125571395003238858752, -20444809146717577216,
+     -2827724155977625088, -163065508171670208, -22653435506881976]
+  q :=
+    [1018512566440377188352, -630908199514371260416, -89710558732559122432,
+     -19169398661505560576, -3732207800445174272, -465816884825477440, -27925440411210592,
+     -3834542725416223]
+  num :=
+    [10002268381116211200000, -3077621040343449600000, 430866945648082944000,
+     -35905578804006912000, 1951390152391680000, -70959641905152000, 1689515283456000,
+     -24135932620800, 158789030400]
+  den :=
+    [10002268381116211200000, 6924647340772761600000, 2354380095862738944000,
+     523195576858386432000, 85303626661693440000, 10856825211488256000, 1120148632931328000,
+     96012739965542400, 6948290392243200, 428906814336000, 22706831347200, 1032128697600,
+     40138338240, 1323241920, 36352800, 807840, 13770, 162, 1]
+  nodes := [(199, 220)]
+  cuts := [64, 128, 256, 512, 1024, 2048]
+
+theorem threePHigherLower_checked :
+    verify threePHigherLower (-1) (-2) 10000000000 359979170 88549520000
+      (14999999999) 10000000000000000 1 = true := by decide +kernel
+
+theorem threePHigherLower_bound (h : Iron z) :
+    8.854952 ≤ z * lengthAt (debye z) (-2) 1 := by
+  have b := verify_absence (δ := 8.854952) (a := 14999999999 / 10000000000)
+    threePHigherLower_checked (z := z) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) h.box.1 h.box.2 (by exact_mod_cast h.square.2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [margin]) (by norm_num [margin])
+  simpa using b
+
+def threePHigherUpper : Witness where
+  p :=
+    [7571430188995454173184, -5805736548053161082880, -3337306133333469036544,
+     -929752464264890679296, -191070109540453416960, -30310735874167287808,
+     -4056737285624378880, -206241880827023488, -34242397106708556]
+  q :=
+    [1897135500558835646464, -1288126403075741581312, -82947081125187059712,
+     -35935964471732989952, -5077232547377936384, -686095491744866048, -34975114080039680,
+     -5800569066690575]
+  num :=
+    [30006805143348633600000, -10002268381116211200000, 1538810520171724800000,
+     -143622315216027648000, 8976394701001728000, -390278030478336000, 11826606984192000,
+     -241359326208000, 3016991577600, -17643225600]
+  den :=
+    [30006805143348633600000, 20004536762232422400000, 6539944710729830400000,
+     1395188204955697152000, 217998157024327680000, 26538906072526848000,
+     2613680143506432000, 213361644367872000, 14668613050291200, 857813628672000,
+     42890681433600, 1834895462400, 66897230400, 2058376320, 52509600, 1077120, 16830, 180,
+     1]
+  nodes := [(199, 220)]
+  cuts := [64, 128, 256, 512, 1024, 2048]
+
+theorem threePHigherUpper_checked :
+    verify threePHigherUpper (1) (-2) 10000000000 359979150 88549550000
+      (15000000000) 10000000000000000 1 = true := by decide +kernel
+
+theorem threePHigherUpper_bound (h : Iron z) :
+    z * lengthAt (debye z) (-2) 1 < 8.854955 := by
+  have b := verify_binding (δ := 8.854955) threePHigherUpper_checked (z := z)
+    (by norm_num) (by norm_num [freeScale]) (by norm_num) (by norm_num)
+    h.box.1 h.box.2 (by exact_mod_cast h.square.1) (by norm_num)
+    (by norm_num) (by norm_num)
+  simpa using b
+
+end Cert
+
+end Zitter.BoundElectron.Parity
