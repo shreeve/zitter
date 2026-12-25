@@ -23,5 +23,6 @@
 23-multicolor-harmonics OK
 24-time-varying-cavities OK
 25-moving-ionization-fronts OK
+26-stimulated-lithium OK
 Independent conversion checks 21-25 OK
 Cross-model monochromatic and finite-width comparisons 32

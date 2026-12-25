@@ -1,8 +1,12 @@
 # EUV source assessment
 
-**25 of 25 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface with at most 2% bandwidth. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
+**26 of 26 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface with at most 2% bandwidth. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
 
 **No compact candidate qualifies for a 500 W prototype.** Exclude architectures needing a dedicated accelerator facility. A small radiator at the end of a long accelerator or inside a large ring cannot qualify by itself. Count the complete source including the driver, return path, shielding, cooling, and optical delivery. No precise floor-area limit was supplied. #01 and #02 are retained only as power references. #16 is an interface benchmark and still uses a tin plasma.
+
+## Electrically pumped lithium
+
+[Project 26](26-stimulated-lithium/README.md) combines the questions from #07, #16, and #17. **Test collection before building a gain stage.** The electrical discharge and optical gain benchmarks came from different experiments. One small modeled gain tube adds less than 4 W at a hypothetical 4 kHz. An unobstructed 5 sr collector gives a 605 W budget at 50% onward transfer only by sustaining the historical 0.76 J line pulse at 20 times the demonstrated burst rate. Two 10% losses reduce that to 490 W. Neither the duty nor the collection geometry has been demonstrated together.
 
 ## Compact conversion routes 21–25
 
@@ -48,10 +52,11 @@ These are three distinct evidence levels. Published hardware tests establish onl
 | 23 | [Multicolor phase-matched harmonics](23-multicolor-harmonics/README.md) | Metrology only | Three ideal lines fit in band near a 1,593 nm pump. Even granting 10⁻⁶ per line, 100 kW delivers just 0.15 W at half transfer. |
 | 24 | [Time-varying optical cavities](24-time-varying-cavities/README.md) | Stop | A 64-fold frequency increase needs 418 successive shifts at a 1% cap and 99.834% photon retention per shift to keep half. |
 | 25 | [Swept planar ionization front](25-moving-ionization-fronts/README.md) | Stop hydrogen baseline | The 805 W trial requires unrealistic gas dispersion. The linear hydrogen model caps delivery at 353.34 W for 100 kW input, half transfer and no probe gain. |
+| 26 | [Electrically pumped, stimulated lithium EUV](26-stimulated-lithium/README.md) | Test collection first | At fixed 0.76 J line yield, adding 0.03 sr of collection beats one modeled gain tube. Sustained 4 kHz operation remains unverified. |
 
 Review order, with the completed hybrid study first
 
-20 → 01 → 02 → 16 → 07 → 10 → 11 → 03 → 05 → 15 → 17 → 08 → 13 → 12 → 18 → 14 → 06 → 09 → 04 → 19 → 21 → 22 → 23 → 24 → 25
+20 → 01 → 02 → 16 → 07 → 10 → 11 → 03 → 05 → 15 → 17 → 08 → 13 → 12 → 18 → 14 → 06 → 09 → 04 → 19 → 21 → 22 → 23 → 24 → 25 → 26
 
 ## What to measure before funding
 
@@ -59,6 +64,6 @@ Require synchronized measurements of spectral power and angular distribution at 
 
 ## Scope of the checks
 
-All 25 folders contain calculations or a model and local Lean checks. The two facility benchmarks add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17, as well as #05 with #23 and #21 with #25. Distinct engineering questions justify separate files.
+All 26 folders contain calculations or a model and local Lean checks. The two facility benchmarks add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17, as well as #05 with #23 and #21 with #25. Distinct engineering questions justify separate files.
 
 Run the [replay instructions](00-common/README.md) to verify the results. See [the audit summary](VALIDATION.md) for independent comparisons and the scope of the tests.

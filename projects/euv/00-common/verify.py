@@ -34,10 +34,10 @@ def main():
         except ValueError: continue
         raise ValueError('Invalid acceptance passed')
     with (ROOT/'summary.csv').open() as f: summary=list(csv.DictReader(f))
-    assert [r['id'] for r in summary]==[f'{i:02}' for i in range(1,26)]
+    assert [r['id'] for r in summary]==[f'{i:02}' for i in range(1,27)]
     index=(ROOT/'README.md').read_text()
     assert {r['directory'] for r in summary}=={d.name for d in ROOT.glob('[0-9][0-9]-*') if d.is_dir() and d.name!='00-common'}
-    assert 'Queued' not in index and '25 of 25 routes assessed' in index
+    assert 'Queued' not in index and '26 of 26 routes assessed' in index
     for doc in ROOT.rglob('*.md'):
         for link in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
             if '://' not in link:assert (doc.parent/link.split('#')[0]).exists(),(doc,link)
