@@ -4,6 +4,7 @@ Runs in a temporary copy. Set PYTHON to an interpreter with the two pinned packa
 from pathlib import Path
 import csv, os, sys, subprocess, re, shutil, tempfile, math, hashlib
 sys.dont_write_bytecode=True
+from conversion_checks import check_conversions
 from euv import deliver,gaussian_band,coupling,photon,e
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -21,7 +22,7 @@ def check_lean(log):
     lines=re.findall(r'depends on axioms: \[([^\]]*)\]',log)
     assert lines,log
     for line in lines:
-        assert set(line.split(', ')) <= {'propext','Quot.sound','Classical.choice'},line
+        assert {name.strip() for name in line.split(',')} <= {'propext','Quot.sound','Classical.choice'},line
 
 def main():
     if not __debug__: raise RuntimeError('Enable Python assertions')
@@ -33,9 +34,10 @@ def main():
         except ValueError: continue
         raise ValueError('Invalid acceptance passed')
     with (ROOT/'summary.csv').open() as f: summary=list(csv.DictReader(f))
-    assert [r['id'] for r in summary]==[f'{i:02}' for i in range(1,21)]
+    assert [r['id'] for r in summary]==[f'{i:02}' for i in range(1,26)]
     index=(ROOT/'README.md').read_text()
-    assert 'Queued' not in index
+    assert {r['directory'] for r in summary}=={d.name for d in ROOT.glob('[0-9][0-9]-*') if d.is_dir() and d.name!='00-common'}
+    assert 'Queued' not in index and '25 of 25 routes assessed' in index
     for doc in ROOT.rglob('*.md'):
         for link in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
             if '://' not in link:assert (doc.parent/link.split('#')[0]).exists(),(doc,link)
@@ -59,10 +61,16 @@ def main():
             else:
                 for src in sorted(folder.glob('*.py')):
                     subprocess.run([sys.executable,'-B',src.name],cwd=folder,check=True,stdout=subprocess.DEVNULL)
-                log=subprocess.check_output(['lean','-DwarningAsError=true','Check.lean'],cwd=folder,text=True)
-                check_lean(log)
-            for table in (ROOT/name).glob('*.csv'):check_table(table,folder/table.name)
+                run=subprocess.run(['lean','-DwarningAsError=true','Check.lean'],cwd=folder,text=True,stdout=subprocess.PIPE)
+                if run.returncode:
+                    print(name,run.stdout,flush=True)
+                    run.check_returncode()
+                check_lean(run.stdout)
+            originals={p.name for p in (ROOT/name).glob('*.csv')}
+            assert originals and originals=={p.name for p in folder.glob('*.csv')},name
+            for table in originals:check_table(ROOT/name/table,folder/table)
             print(name,'OK',flush=True)
+        check_conversions(tmp)
         with (tmp/'03-inverse-compton-scattering/results.csv').open() as f:
             ref={(float(r['pump_nm']),float(r['waist_um']),float(r['electron_rms_um'])):float(r['source_W']) for r in csv.DictReader(f)}
         with (tmp/'20-hybrid-electron-laser/screen.csv').open() as f:

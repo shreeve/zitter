@@ -18,4 +18,10 @@
 18-nanophotonic-radiation OK
 19-holographic-combining OK
 20-hybrid-electron-laser OK
+21-flying-focus OK
+22-cascaded-conversion OK
+23-multicolor-harmonics OK
+24-time-varying-cavities OK
+25-moving-ionization-fronts OK
+Independent conversion checks 21-25 OK
 Cross-model monochromatic and finite-width comparisons 32

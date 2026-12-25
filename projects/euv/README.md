@@ -1,8 +1,16 @@
 # EUV source assessment
 
-**20 of 20 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
+**25 of 25 routes assessed.** The goal is 500 W usable in 13.365–13.635 nm at the scanner interface with at most 2% bandwidth. This is a feasibility screen. No route here has demonstrated all three targets in an integrated replacement scanner source.
 
 **No compact candidate qualifies for a 500 W prototype.** Exclude architectures needing a dedicated accelerator facility. A small radiator at the end of a long accelerator or inside a large ring cannot qualify by itself. Count the complete source including the driver, return path, shielding, cooling, and optical delivery. No precise floor-area limit was supplied. #01 and #02 are retained only as power references. #16 is an interface benchmark and still uses a tin plasma.
+
+## Compact conversion routes 21–25
+
+**None clears the full test.** The closest apparent pass disappears when the gas properties are constrained. In [#25](25-moving-ionization-fronts/README.md), an adjustable group delay gives 805 W on paper. Dilute ground-state hydrogen cannot supply the assumed delay. Even with ideal probe conversion and spectral acceptance, the hydrogen model gives at most 353.34 W for a 100 kW optical budget and half transfer. Increasing density shortens the apparatus with little change in ionization energy per probe joule. This is conditional on the probe intensity, no pump-to-probe gain and no energy recovery.
+
+The most informative small experiment is [#23](23-multicolor-harmonics/README.md) for metrology. A spectrometer behind a replica pupil could test whether a two-color driver increases the combined accepted power of three adjacent orders at fixed total input. The production gap remains over three orders of magnitude even in the favorable example. No hardware purchase is recommended for a 500 W prototype.
+
+## Earlier benchmarks
 
 * **#01.** The [KEK simulation](https://www.qst.go.jp/uploaded/attachment/9867.pdf) has headroom but uses over 107 m of undulator sections and gaps alone. An illustrative five-mirror sensitivity test gives 737 W centered and 475 W with a 0.135 nm shift. Measure spectral overlap with the entire optical path under heat load.
 * **#02.** Recomputing [Deng's example](https://proceedings.jacow.org/fls2023/papers/tu4p28.pdf) gives 13.494 nm and 1,049 W assuming 1.5 A and 0.11 bunching. At half transfer, 524 W drops to 419 W if 80% lies in band. The margin is smaller than the uncertainty of a first-pass design.
@@ -35,10 +43,15 @@ These are three distinct evidence levels. Published hardware tests establish onl
 | 18 | [Nanophotonic electron radiation](18-nanophotonic-radiation/README.md) | Hold for yield data | A multilayer test demonstrated EUV enhancement. Its 60 eV design point corresponds to 20.66 nm. |
 | 19 | [Holography and coherent combining](19-holographic-combining/README.md) | Component only | A static hologram cannot convert infrared to EUV. With EUV supplied, 90% combining needs about 0.70 nm rms path control for a large array. |
 | 20 | [Hybrid electron–laser](20-hybrid-electron-laser/README.md) | Stop baseline | 0.164 W best screened delivery. The apparent 645 W case fails the resonance budget. |
+| 21 | [Photon acceleration with a flying focus](21-flying-focus/README.md) | Stop | Even redirecting all 43 µJ of the published estimate into band would demand 130 MW of optical drive at half transfer. |
+| 22 | [Cascaded frequency conversion](22-cascaded-conversion/README.md) | Stop | With a 100 kW drive and two favorable doublers, the four remaining stages need 39.8% geometric mean efficiency each. |
+| 23 | [Multicolor phase-matched harmonics](23-multicolor-harmonics/README.md) | Metrology only | Three ideal lines fit in band near a 1,593 nm pump. Even granting 10⁻⁶ per line, 100 kW delivers just 0.15 W at half transfer. |
+| 24 | [Time-varying optical cavities](24-time-varying-cavities/README.md) | Stop | A 64-fold frequency increase needs 418 successive shifts at a 1% cap and 99.834% photon retention per shift to keep half. |
+| 25 | [Swept planar ionization front](25-moving-ionization-fronts/README.md) | Stop hydrogen baseline | The 805 W trial requires unrealistic gas dispersion. The linear hydrogen model caps delivery at 353.34 W for 100 kW input, half transfer and no probe gain. |
 
 Review order, with the completed hybrid study first
 
-20 → 01 → 02 → 16 → 07 → 10 → 11 → 03 → 05 → 15 → 17 → 08 → 13 → 12 → 18 → 14 → 06 → 09 → 04 → 19
+20 → 01 → 02 → 16 → 07 → 10 → 11 → 03 → 05 → 15 → 17 → 08 → 13 → 12 → 18 → 14 → 06 → 09 → 04 → 19 → 21 → 22 → 23 → 24 → 25
 
 ## What to measure before funding
 
@@ -46,6 +59,6 @@ Require synchronized measurements of spectral power and angular distribution at 
 
 ## Scope of the checks
 
-All 20 folders contain calculations or a model and local Lean checks. The two facility benchmarks add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17. Distinct engineering questions justify separate files.
+All 25 folders contain calculations or a model and local Lean checks. The two facility benchmarks add longer sensitivity studies. The early stops use deliberately simple necessary conditions, and some check only a unit conversion or numerical inequality. No comprehensive plant design, standalone novelty claim, or experimental validation follows from these checks. The projects overlap, particularly #03 with #20 and #07 with #17, as well as #05 with #23 and #21 with #25. Distinct engineering questions justify separate files.
 
 Run the [replay instructions](00-common/README.md) to verify the results. See [the audit summary](VALIDATION.md) for independent comparisons and the scope of the tests.

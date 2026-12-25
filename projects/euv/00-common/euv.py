@@ -39,3 +39,13 @@ def coupling(K):
     return fsum((-1)**i*(x/2)**(2*i)/factorial(i)**2*(1-x/2/(i+1)) for i in range(15))
 def resonant_nm(E_GeV,period_m,K):
     return period_m*1e9*(1+K*K/2)/(2*(E_GeV*1000/mc2)**2)
+
+# A fixed wavelength window, independent of the actual linewidth.
+band_lo_nm=13.365
+band_hi_nm=13.635
+
+def required_efficiency(input_W,transport):
+    """Source energy in the specified band / total driver energy needed."""
+    if not isfinite(input_W) or input_W<=0 or fraction(transport)==0:
+        raise ValueError('positive drive and transmission required')
+    return goal/(input_W*transport)

@@ -19,3 +19,8 @@ id,route,decision,finding,directory
 "18","Nanophotonic electron radiation","Hold for yield data","A multilayer test demonstrated EUV enhancement. Its 60 eV design point corresponds to 20.66 nm.","18-nanophotonic-radiation"
 "19","Holography and coherent combining","Component only","A static hologram cannot convert infrared to EUV. With EUV supplied, 90% combining needs about 0.70 nm rms path control for a large array.","19-holographic-combining"
 "20","Hybrid electron–laser","Stop baseline","0.164 W best screened delivery. The apparent 645 W case fails the resonance budget.","20-hybrid-electron-laser"
+"21","Photon acceleration with a flying focus","Stop","Even redirecting all 43 µJ of the published estimate into band would demand 130 MW of optical drive at half transfer.","21-flying-focus"
+"22","Cascaded frequency conversion","Stop","With a 100 kW drive and two favorable doublers, the four remaining stages need 39.8% geometric mean efficiency each.","22-cascaded-conversion"
+"23","Multicolor phase-matched harmonics","Metrology only","Three ideal lines fit in band near a 1,593 nm pump. Even granting 10⁻⁶ per line, 100 kW delivers just 0.15 W at half transfer.","23-multicolor-harmonics"
+"24","Time-varying optical cavities","Stop","A 64-fold frequency increase needs 418 successive shifts at a 1% cap and 99.834% photon retention per shift to keep half.","24-time-varying-cavities"
+"25","Swept planar ionization front","Stop hydrogen baseline","The 805 W trial requires unrealistic gas dispersion. The linear hydrogen model caps delivery at 353.34 W for 100 kW input, half transfer and no probe gain.","25-moving-ionization-fronts"

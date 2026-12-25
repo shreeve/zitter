@@ -8,6 +8,12 @@ Each local README identifies measured evidence, design studies, and assumptions.
 
 The NumPy and SciPy pins support the hybrid calculation. Its original standalone archive is kept in that project, with live files linked to these common dependencies. The other screens use the Python standard library.
 
+## Laser conversion screens
+
+For #21–25 the bandwidth criterion is a maximum 2% full width at half maximum for a single line. Count only energy inside the fixed wavelength window even when FWHM passes. A set of unresolved or disjoint lines needs the transmitted spectrum measured as a whole. A center-frequency calculation alone cannot qualify a source. Count all optical inputs, including probe and pump, before wall-plug losses.
+
+With half transfer, 1 kW, 10 kW and 100 kW optical input would require 100%, 10% and 1% in-band source efficiency respectively. The 100 kW sensitivity case grants substantial power without claiming that its driver, cooling and delivery system would fit in a compact installation. It is neither a requirement nor an absolute limit.
+
 ## Reproduction
 
 Run from the repository root with the pinned Lean toolchain installed and a Python environment containing the packages in [requirements.txt](requirements.txt). The recorded replay used Python 3.14.7. The verification script works in a temporary directory and does not overwrite the recorded results.
@@ -16,4 +22,4 @@ Run from the repository root with the pinned Lean toolchain installed and a Pyth
 
 On the shared Mac use the Ripsaw wrapper around the command, with an absolute interpreter path if needed. To run an individual case, enter its directory and run `python3 -B model.py` and `lean Check.lean`. #01 and #02 also include gain.py and radiator.py respectively. #20 uses its own run.sh. The toolchain matches the Zitter root pin.
 
-The [92-element table](factors.csv) contains interpolated optical factors derived from the [CXRO data](https://henke.lbl.gov/optical_constants/asf.html), for use in #06 and #14. [henke.py](henke.py) regenerates it from an archived sf.tar.gz or downloads the file and checks the pinned SHA-256 before reading. Use `python3 -B henke.py` inside 00-common. No network access is needed for the normal replay. Within each interval we linearly interpolate f₁ and f₂ in photon energy. Their ratio is monotone or constant when f₂ is positive, so extrema use endpoints and table knots. Near-edge uncertainties are not modeled.
+The [92-element table](factors.csv) contains interpolated optical factors derived from the [CXRO data](https://henke.lbl.gov/optical_constants/asf.html), for use in #06, #14, #23 and #24. [henke.py](henke.py) regenerates it from an archived sf.tar.gz or downloads the file and checks the pinned SHA-256 before reading. Use `python3 -B henke.py` inside 00-common. No network access is needed for the normal replay. Within each interval we linearly interpolate f₁ and f₂ in photon energy. Their ratio is monotone or constant when f₂ is positive, so extrema use endpoints and table knots. Near-edge uncertainties are not modeled.
